@@ -4,11 +4,23 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-11-25
+
+- **docs**: Sprint 34 merged to develop (PR #134) and to main (PR #144). Manual Validation recorded complete. D9 option 1: card F217, priority 10, the first task of Sprint 35, adds the 5% alert budget beside 0.5% and 0.1%, required from amendment P2-A10 on, with the team lead's reason (the 5% list is the pool a fraud team filters and re-ranks with its own tools). D10 option 1: F25 gains an emulator arm, an integer-level mode in `dirac3_emulator.py` run on the same instances before the device block, so greedy, the emulator and Dirac-3S are reported side by side.
+
 ### 2026-11-24
 
 - **docs**: Sprint 34 retrospective improvements applied (team lead: "i1. a i2. a i10. a", with i3 to i9 answered earlier). i1: a card names each refusal with its test (`SPRINT_PLANNING.md`); a refusal lives in a small named function a test calls in-process, and an agent's report lists each refusal with its test and red proof (`SPRINT_CHECKLIST.md` Phase 4, `docs/agent_prompts/research.md`). i2: files written while the pre-push gate runs go to the new gitignored `wip/` folder (`.gitignore`, `SPRINT_CHECKLIST.md` Phases 4 and 7). i8: the Manual Validation screen list is printed from the validation file (Phase 5). i10: retrospective items carry a Source line and an Effort line with each option's effort and test-time impact (`SPRINT_RETROSPECTIVE.md` step 5). Backlog cards F210, F213, F214, F215 and F216 added to the master plan.
 
+- **docs**: Sprint 34 retrospective (`docs/sprints/SPRINT_34_RETROSPECTIVE.md`): the team lead's feedback recorded verbatim, Claude's 16 categories, items i1 to i10 in the merged format, each answered.
+
+- **docs**: Sprint 34 Manual Validation answers (`docs/sprints/SPRINT_34_VALIDATION.md`, `SPRINT_34_DECISIONS.md`): D6 option 1 (Experiment 5b runs in Sprint 35), D7 option 3 (the local tag hook only), the change lists accepted, F204-F208 accepted. F25 released by the team lead ("i give my approval to release and run F25 on Dirac-3S"); D8 option 1 plans it for Sprint 35 (amendment P2-A9, runner, F104's gate, then the two cost probes, 2 calls, about 195 s extrapolated from Dirac-3), with the probes and the first run approved in advance.
+
 - **docs**: the short review of the improvement commits: the Phase 4 and Phase 7 gate lines name the pre-push run (`select_proofs.py --tests` with a base other than HEAD) and the gate's one exempt file, `.claude/sprint_status.json`; the ignore rule is `/wip/`, the root folder only.
+
+### 2026-11-23
+
+- **docs**: Sprint 34's Task E to I results, the learning documents and the Phase 5 fixes were committed this day; their entries are under 2026-11-22, where the sprint's entries were written as one block (reconciled 2026-11-25 from git history). Also this day: the Manual Validation handover (`docs/sprints/SPRINT_34_VALIDATION.md`) and Claude's retrospective draft.
 
 ### 2026-11-22
 

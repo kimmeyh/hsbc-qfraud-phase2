@@ -47,6 +47,7 @@ Adapted 2026-08-30 from spamfilter-multi's ALL_SPRINTS_MASTER_PLAN.md structure.
 | 31 | docs/sprints/SPRINT_31_SUMMARY.md | [OK] Complete | ~4 days (Nov 4 - Nov 7, 2026) |
 | 32 | docs/sprints/SPRINT_32_SUMMARY.md | [OK] Complete | ~9 days (Nov 8 - Nov 16, 2026) |
 | 33 | docs/sprints/SPRINT_33_SUMMARY.md | [OK] Complete | ~3 days (Nov 16 - Nov 18, 2026) |
+| 34 | docs/sprints/SPRINT_34_SUMMARY.md | [OK] Complete | ~5 days (Nov 21 - Nov 25, 2026) |
 
 ## Last Completed Sprint
 
@@ -67,8 +68,9 @@ approved for Sprint 35 (D6 option 1); the tag hook only (D7 option 3).
 Retrospective: i1, i2, i8 and i10 done; F210, F213-F216 carded; i3 and
 i7 skipped and tracked. Zero metered seconds. Records:
 `SPRINT_34_PLAN.md`, `SPRINT_34_VALIDATION.md`,
-`SPRINT_34_DECISIONS.md`, `SPRINT_34_RETROSPECTIVE.md`; the summary is
-written at Sprint 35 refinement.
+`SPRINT_34_DECISIONS.md`, `SPRINT_34_RETROSPECTIVE.md`,
+`SPRINT_34_SUMMARY.md` (written 2026-11-25, at Sprint 35 refinement).
+Main PR #144.
 
 ### Sprint 33: The Phase 2 Preregistration, Ready to File (Nov 16 - Nov
 18, 2026; PR #122). Delivered **F13 and F102** (the PoC plan restated
@@ -416,6 +418,20 @@ F199, F198, F13, F197 and F157 are ranked, and every other open card
 keeps its priority and is held out. Selection: Sprint 34 D1
 (`docs/sprints/SPRINT_34_DECISIONS.md`).
 
+**Sprint 35 refinement (2026-11-25).** Pass 1: Sprint 34 rolled
+(`SPRINT_34_SUMMARY.md`); F198, F200, F201 and F202 shipped and are
+pruned; F197's entry part shipped and its run remains (D6); F102's lock
+shipped and only the venue remains, so it is HOLD on the team lead's
+answer. Pass 2: the team lead's Sprint 34 answers assign work to Sprint
+35 directly: F217 first (D9), F25 with its emulator arm (D8, D10),
+Experiment 5b (F197, D6), F203 ("for next sprint"), and F210 and F213
+(retrospective i1 and i4). Together about 9.5 hours, so F25 is split
+(F218 carries the device part) and those cards are ranked 10 to 26 in
+dependency order; F214-F216 follow at 30-34. The submission scope of
+2026-11-16 is kept for every other open card, which keeps its priority
+and is held out. Selection: Sprint 35 D1
+(`docs/sprints/SPRINT_35_DECISIONS.md`).
+
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
 (F1 classical evidence campaign and F18 Dirac-3 notes mining: COMPLETED in Sprint 3, merged via PR #13; history in SPRINT_3_SUMMARY.md. Removed from candidates per convention. F1 residual -- the section-6 CVQBoost proxy tuning -- continues as F22.)
@@ -750,7 +766,8 @@ value. Removed from candidates.)
 
 (F129 rank-1 device pilot, energy_steel with leaf regularization on Dirac-3: CLOSED 2026-10-13 by the team lead at Sprint 25 Manual Validation, on F139's recommendation (`docs/phase2/F139_RERUN_REVIEW.md`). F142's B4 verify twin answers its fidelity question on Dirac-3S, on a resolvable Hamiltonian with Dirac-3 rows already on record. No metered seconds were spent on it. Removed from candidates; F121's hold condition, which waited for it, needs a new one at the next refinement.)
 
-**F102. Phase 2 preregistration framework (~3h [no-history], zero metered) Priority 20**
+**F102. Phase 2 preregistration framework (~10m remaining, zero metered) Priority HOLD (the filing venue, team lead)**
+- **Pass 1 (2026-11-25)**: Sprint 34 Tasks C and D shipped the rest of section 7's filing steps: the amendments file (P2-A1 to P2-A8), the sent text kept as `experiments/phase2/PREREGISTRATION_SUBMITTED_2026-11-18.md`, `experiments/src/test_phase2_prereg_filed.py` hashing the three copies, and the tag `phase2-prereg-filed` at b8e2c0e. The one open item is the venue (Q1: "not known yet"): when the team lead names it, a dated amendment entry records it (about 10 minutes). HOLD until then
 - **Pass 1 and 2 (2026-11-19)**: Sprint 33 made the draft ready to file; it was marked FINAL and submitted for filing 2026-11-18 (team lead), and copied to `experiments/phase2/PREREGISTRATION_FINAL.md`. What remains is section 7's filing steps: record the venue, then the lock step (a tag at the filing commit, `experiments/src/test_phase2_prereg_filed.py` hashing both copies above a "## Amendments" heading placed after the revision log, with a proof, and the document-of-record hook), about 60 minutes. Priority 30 to 20. **Blocked on the venue**: section 7 runs the lock after the venue is recorded
 - **Pass 2 (2026-11-16)**: priority 30 unchanged, under the submission scope. The report cites each experiment's entry; the open item is the filing date, which is the team lead's
 - **Pass 1 (2026-10-25)**: Sprint 28 wrote section 6 entries for Experiments 2, 3, 4 and 6 (F152, F153, F111, F110), and for F154 and F162. Experiment 5 has no entry; its transfer half is F121, on HOLD. The filing date is still open (team lead)
@@ -907,7 +924,8 @@ value. Removed from candidates.)
 - Acceptance: the cause named with the evidence, or "not found" with what was checked; the page's sentence replaced by the finding; no result file rewritten
 - Depends on: nothing
 
-**F197. Experiment 5 re-entry: a segment measure that does not saturate (~60m entry draft [no-history], zero metered) Priority 60**
+**F197. Experiment 5 re-entry: a segment measure that does not saturate (~75m for the remaining part, zero metered) Priority 22**
+- **Pass 1 (2026-11-25)**: the entry part shipped in Sprint 34 Task G: amendment P2-A3 (average precision within each ProductCD segment) and its saturation check, P2-A5 (room on every segment; W still has no matched control). **Remaining part, approved by the team lead (Sprint 34 D6 option 1)**: build and run Experiment 5b, a router module with the new measure, its per-term tests and proofs (about 60 minutes), the run on stored scores only (under 10), a short document (about 10). Acceptance for this part: the result file with provenance, outcome blocks with the 0.1% and 5% budgets (F217), W reported as not scored, and the verdict as a dated amendment entry
 - **Pass 2 (2026-11-19)**: priority 40 to 60, below F198, which feeds the filed Experiment 3
 - **Pass 2 (2026-11-16)**: priority 70 to 40, under the submission scope. Experiment 5 is a committed experiment; the report can state F121's result as it stands, so this re-entry adds a reading rather than closing a gap
 - Phase: Phase 2, Experiment 5 (added 2026-11-08, Pass 1, from F121's close)
@@ -915,16 +933,6 @@ value. Removed from candidates.)
 - F121 (Sprint 31) accepted no ProductCD segment, and on C, R and S recall at the 0.5% budget saturates, so the measure could not show an edge (`docs/phase2/EXP5_ROUTER.md`). A re-entry needs a measure with room above the classical champion (for example, a smaller budget per segment or AUPRC inside the segment), written as a new experiment entry before any run
 - Acceptance: a new entry naming the measure, with a check on the recorded F121 scores that the measure does not saturate for the champion; no run until the entry is approved
 - Depends on: nothing
-
-**F198. F188 extended: other ridge weights and finer resolution (~30m [no-history], zero metered) Priority 40**
-- **Pass 2 (2026-11-19)**: priority 12 to 40. F200 tests the filed release rule first; F198 explores other settings, which need a dated amendment (Sprint 33 D6)
-- Phase: Phase 2, Experiment 3 (added 2026-11-13, Sprint 32 D4 option 3)
-- Platform: IEEE-CIS, local only
-- F188 (Sprint 32) found the rounded problem's answer worse than greedy on all six instances at R = 200, but only at F176's recorded ridge multiplier; the rounding step is the same on every instance, likely set by the ridge diagonal, and at R = 400 one instance (43/free) delivers a gain (`docs/phase2/F188_ROUNDING.md`)
-- Scope: F188's two readings (registered and delivered) on the same six instances, with F176's ridge multiplier at 0.1, 1 and 10 times its recorded value, and R = 800 and 1,600 beside 100, 200 and 400; an entry amendment first, before any run
-- Acceptance: a result file with provenance; for each multiplier and R, each instance's delivered gain against greedy; the check (gain lost at a coarse R) fired first; a short document
-- Depends on: nothing. Bears on F25's "Depends on" (D4)
-- **Pass 2 (2026-11-16)**: priority 10 to 12, to sprint with F199. It feeds the PoC report's Experiment 3 section: whether any device run on F25's formulation can show a result
 
 **F199. PoC report skeleton: one section per commitment, its sources and its gaps (~60m [no-history], zero metered) Priority 30**
 - **Pass 2 (2026-11-19)**: priority 10 to 30. Deferred from Sprint 33 (D3); the filed preregistration is now its main source. Its "Depends on" stays: which documents are submitted is not yet known (Sprint 33 D3, Q2)
@@ -934,29 +942,6 @@ value. Removed from candidates.)
 - This enables: every later sprint picks its card from a named gap in the report. This prevents: a write-up stage that finds its gaps in week 12
 - Acceptance: the file has the eight sections; every figure resolves to a tracked result file (`test_phase2_figures_resolve.py` reads `docs/phase2/`); `scripts/outward_readability.py` run and its hits fixed or listed; the assumptions it rests on cite the PoC draft's register ([A1] to [A8])
 - Depends on: Sprint 33 D1 (which documents are to be submitted). Informs: F13
-
-**F200. Experiment 3's release rule computed, the filing's first test (~45m [no-history], zero metered) Priority 10**
-- Phase: Phase 2, Experiment 3 (added 2026-11-19, Pass 1, from Sprint 33 D12 option 2; the team lead moved it to Sprint 34 at Sprint 33's close)
-- Platform: IEEE-CIS, local only
-- The rule, filed in Experiment 3 (Sprint 33 D6): on F176's six instances at R = 200, the rounded problem's pick delivers a gain of more than 1e-6 against greedy's own selection solved the same way (weights solved on the rounded problem, scored on the real one), on at least one instance. `f188_rounding_delivered.json` compares against greedy solved on the unrounded problem, the old rule. On three instances the pick is greedy's selection, so only the other three can pass
-- Scope: a new option in `experiments/phase2/src/f188_rounding.py` that solves greedy's selection on the rounded problem and scores it on the real one; a new result file, `f188_release_rule.json`, with provenance; a check fired first that the new comparison gives zero gain where the pick is greedy's selection
-- This enables: the PoC plan and report can say whether F25's device arm is open. This prevents: a rule that could be called tuned to a known result (it is run after it is filed)
-- Acceptance: the result file; each instance's delivered gain against greedy's own selection; the rule's verdict (pass on at least one, or fail); the result recorded as a dated note under Experiment 3, below "## Amendments" once F102's lock is in place; F25's HOLD note updated
-- Depends on: the filing (2026-11-18, done). Its dated note's place depends on F102's lock: if the venue is not yet set, the result goes in its own document and the note waits for the lock
-
-**F201. The 0.1% alert budget in the outcome block (~45m [no-history], zero metered) Priority 12**
-- Phase: Phase 2, reporting (added 2026-11-19, Pass 1, from Sprint 33 D10 option 2 and the preregistration's section 7)
-- Platform: N/A (code: `experiments/phase2/src/outcome_record.py`)
-- From filing on, recall at the 0.1% budget is reported beside the 0.5% figure for every scored result; results recorded before filing are not recomputed (section 2). The outcome block records the 0.5% budget only
-- Acceptance: the block records confusion counts and recall at the 0.1% budget beside the 0.5% ones; `test_outcome_record_required.py` fails a result file dated after filing without them, with a red proof; existing result files unchanged (`test_evidence_immutability.py`)
-- Depends on: nothing. Must ship before the first scored result after filing
-
-**F202. The pre-push gate resolves `--base` before deciding it is a task run (~15m, zero metered) Priority 14**
-- Phase: tooling (added 2026-11-19, Pass 1, from the short review of Sprint 33's improvement commits)
-- Platform: N/A (`scripts/select_proofs.py`)
-- Sprint 33 Task J lets `--base HEAD` run on a dirty tree, by string. `--base @` and `--base HEAD~0` name the same commit and are refused. A false refusal, not a missed one; the message names `--base HEAD`
-- Acceptance: the base compared by `git rev-parse` with HEAD; a test for `@`; the existing red proof still fires
-- Depends on: nothing
 
 **F204. F157 part: CVQBoost on Dirac-3S, ULB, ten seeds (~90m plus device time; 210-310 metered s) Priority 80**
 - Phase: Phase 2, F157 device lane (split from F157 at Sprint 34 Task H, 2026-11-22)
@@ -996,7 +981,7 @@ value. Removed from candidates.)
 - Acceptance: as F204
 - Depends on: F207 (whether the lane can score above B5's 0.212 mean AUPRC on the emulator); per-block approval (Criterion H)
 
-**F203. Every question, decision and improvement stored in full, and re-asked in full (~45m [no-history], zero metered) Priority 10, for Sprint 35**
+**F203. Every question, decision and improvement stored in full, and re-asked in full (~45m [no-history], zero metered) Priority 12, for Sprint 35**
 - Phase: process (added 2026-11-22 by the team lead during Sprint 34, verbatim: "Add to backlog for next sprint: please store all quesitons, decisions and Improvement in full. If you still need an answer to one and it has scrolled off the screen, always re-ask with the full contents every time (it is to hard to scroll back to find them).")
 - Platform: N/A (process documents and a check)
 - Today CLAUDE.md requires decisions (D#) to be written in full to `docs/sprints/SPRINT_n_DECISIONS.md` before they are asked. Questions (Q#) are written there in practice, but the rule does not name them; retrospective improvements (i#) are in the retrospective document, and nothing requires the same full form there. The re-ask rule says "pasted from the file unchanged" for decisions only. On 2026-11-19 a context compaction cut off a slate and the team lead had to ask for it again
@@ -1004,7 +989,23 @@ value. Removed from candidates.)
 - Acceptance: the three documents say so; a test fails a decisions or retrospective file whose Q, D or i entry lacks its required fields (What, Why it matters, Kind, Cost, Recommendation and Options for D and i; What and Options for Q), each field term proven red
 - Depends on: nothing
 
-**F210. A refusal check at each task's end: `select_proofs.py --refusals` (~60m [no-history], zero metered) Priority 11, for Sprint 35**
+**F217. The 5% alert budget in the outcome block, required from filing amendment P2-A10 on (~45m, zero metered) Priority 10, for Sprint 35, first task**
+- Phase: Phase 2 reporting (Sprint 34 D9 option 1, team lead, 2026-11-25)
+- Platform: N/A (`experiments/phase2/src/outcome_record.py`, `experiments/src/test_outcome_record_required.py`)
+- The team lead's reason, verbatim: "many fraud teams have other tools that may rule out some of the 5% or to rank them in different order based on customer or account or transaction type... So this gives the team more to work with and a better means to prioritize on a wider scale." Recall at 5% measures how much fraud the candidate pool holds before a team's own filters and re-ranking
+- Scope: amendment P2-A10 in `experiments/phase2/PREREGISTRATION_AMENDMENTS.md` first (the 5% budget reported beside 0.5% and 0.1% from that commit on, with the reason); then `outcome_record.record` writes the 5% block as F201 did for 0.1%, and the guard gains the term. Results already recorded are not rewritten. On ULB (test fraud rate about 0.17%) most models will catch nearly all fraud at 5%; the result documents say so where it applies
+- Estimate basis: F201, the same change at 0.1%, planned 45 minutes, measured 48. Test impact: suite about +1-2 s (best guess)
+- Acceptance: P2-A10 committed before the code; a new result without the 5% block fails the guard, proven red; F25's and Experiment 5b's results carry it
+- Depends on: nothing. Runs before F25 and Experiment 5b
+
+**F218. F25 part 2: the device run on Dirac-3S, after its gate and cost probes (~150m [no-history] plus device time; probes about 195 s extrapolated from Dirac-3) Priority 20**
+- Phase: Phase 2, Experiment 3 device run (split from F25 at Pass 2, 2026-11-25; released by the team lead 2026-11-24, D8 option 1)
+- Platform: Dirac-3S, integer solver
+- Scope, in D8's order: an idempotent runner with a ledger and its tests (about 60-90 minutes [no-history]); F104's gate (`device_resolution.resolution_gate`) on the P2-A9 Hamiltonians (about 15); the allocation balance re-read (about 5); the two cost probes, `probe_mid_hi` and `probe_high` (2 calls, about 195 s, extrapolated from Dirac-3 rates, approved in advance); then the first F25 run, its call count and seconds stated with their provenance after the probes and started only if within P2-A9's seconds cap (approved in advance); the result beside greedy and the emulator (F25), and a short document (about 30)
+- Acceptance: every response stored (`device_store`); the result file with provenance and outcome blocks (0.1% and 5%); the verdict against P2-A9's metric and margin as a dated amendment entry; a later block shown for its own approval (Criterion H)
+- Depends on: F25 (P2-A9 reviewed, the emulator arm run); F217
+
+**F210. A refusal check at each task's end: `select_proofs.py --refusals` (~60m [no-history], zero metered) Priority 24**
 - Phase: tooling (Sprint 34 retrospective i1, option a, 2026-11-24)
 - Platform: N/A (`scripts/select_proofs.py`, `scripts/refusal_coverage.py`)
 - Today only CI runs branch coverage and `refusal_coverage.py`, so an untested refusal is found after the push. Sprint 34 shipped three (CI on 76c740b, one red round, about 40 minutes). The design rule (`SPRINT_CHECKLIST.md` Phase 4, `SPRINT_PLANNING.md`) prevents most; this card is the orchestrator's check at each task's end
@@ -1013,7 +1014,7 @@ value. Removed from candidates.)
 - Acceptance: a test that a task diff with an untested refusal is refused and one with a tested refusal passes, each proven red; the Phase 4 checklist line names the command
 - Depends on: nothing
 
-**F213. The figure check reads the amendments file (~30m [no-history], zero metered) Priority 11, for Sprint 35**
+**F213. The figure check reads the amendments file (~30m [no-history], zero metered) Priority 26**
 - Phase: tooling (Sprint 34 retrospective i4, option a, 2026-11-24)
 - Platform: N/A (`experiments/src/test_phase2_figures_resolve.py`)
 - P2-A6 quoted two figures from an unrecorded scratch check; P2-A8 had to withdraw them (about 20 minutes, Sprint 34 review finding 3)
@@ -1022,7 +1023,7 @@ value. Removed from candidates.)
 - Acceptance: a figure in an entry that is absent from its named result fails the test, proven red; existing entries pass or are listed as known with a reason
 - Depends on: nothing
 
-**F214. The inventory check compares the test counts (~30m [no-history], zero metered) Priority 13**
+**F214. The inventory check compares the test counts (~30m [no-history], zero metered) Priority 34**
 - Phase: tooling (Sprint 34 retrospective i5, option a, 2026-11-24)
 - Platform: N/A (`experiments/src/test_test_inventory.py`)
 - `docs/testing/F180_TEST_INVENTORY.md` says "do not edit by hand" and was edited by hand in Sprint 34; two of its Tests counts are stale and nothing detected it
@@ -1031,7 +1032,7 @@ value. Removed from candidates.)
 - Acceptance: a wrong count fails the test, proven red
 - Depends on: the inventory regenerated (Sprint 35 minor item)
 
-**F215. Every commit for a task needs that task's timer running (~30m [no-history], zero metered) Priority 12**
+**F215. Every commit for a task needs that task's timer running (~30m [no-history], zero metered) Priority 30**
 - Phase: tooling (Sprint 34 retrospective i6, option b, 2026-11-24)
 - Platform: N/A (`.githooks/commit-msg`, `scripts/check_commit_issue.py`)
 - Today the hook requires a running timer for `feat:` and `fix:` commits only. Sprint 34 timed G at 9 of 60 planned minutes and H at 2 of 45, because their `docs:` commits ran with no timer or under another task's
@@ -1040,7 +1041,7 @@ value. Removed from candidates.)
 - Acceptance: a `docs:` commit naming an issue whose task is not timed is refused, proven red; one with the timer passes
 - Depends on: nothing
 
-**F216. The tag hook reads the command word by word (~60m [no-history], zero metered) Priority 12**
+**F216. The tag hook reads the command word by word (~60m [no-history], zero metered) Priority 32**
 - Phase: tooling (Sprint 34 retrospective i9, option a, 2026-11-24; D7 option 3)
 - Platform: N/A (`.claude/hooks/block_frozen_history_rewrite.py`)
 - Sprint 34's code review found 4 delete shapes the pattern match missed, and the security review 5 more ways past it: git global options, grouped flags such as `-fd`, quoted refspecs, `update-ref --stdin` and `push --mirror`
@@ -1052,6 +1053,8 @@ value. Removed from candidates.)
 ### Paper (Stages 4-6)
 
 ### Finalize (Stages 7-8)
+
+(F198 F188 extended, F200 Experiment 3's release rule, F201 the 0.1% alert budget, F202 the push gate's `--base` check: ALL COMPLETED in Sprint 34, merged via PR #134 (main PR #144); history in SPRINT_34_SUMMARY.md. Removed from candidates per convention.)
 
 (F35 interpretation-layer tests, F41 mechanism correction (A20), F42 review findings, F43 IEEE-CIS AUC-ROC, F44 figure resolution, F45 evidence guard, F46 QCi grant and ceiling probe (A21), F47 metered-call wrapper: ALL COMPLETED in Sprint 11, merged via PR #66 (main PR #70); history in SPRINT_11_SUMMARY.md. Removed from candidates per convention.)
 
@@ -1095,8 +1098,10 @@ not a sweep correction.
   **The four records are reconciled in `docs/SPECTRA_BLOCK_RECONCILIATION.md` (F93, 2026-10-02), which also records that QCi was SENT 30 fits at 91-136 variables for 270 s. The configuration choice is open and is the team lead's.**
 - Depends on: QCi grant; F2 approval pattern
 
-**F25. Non-convex CVQBoost: cardinality-constrained weak-learner selection on Dirac-3 (~4h investigation + hardware) Priority RELEASED (2026-11-24)**
+**F25. Non-convex CVQBoost: cardinality-constrained weak-learner selection on Dirac-3S, part 1: the amendment and the emulator arm (~105m [no-history], zero metered) Priority 14**
+- **Split 2026-11-25 (Pass 2)**: released 2026-11-24 and too large for one sprint, so the device part is carded as F218. This card is now the zero-metered part: amendment P2-A9 for the team lead's review (filed commitment 2: the setting, the instances, the metric and margin, the family, the call count and the seconds cap, and the emulator comparison and its metric; about 30 minutes, basis P2-A3, an entry of the same kind written in Sprint 34 Task G) and the emulator arm below (about 60-90 minutes). Acceptance: P2-A9 committed and shown for review; the integer mode's tests (an exact integer solve on small cases), each refusal and term proven red; the emulator result per instance with provenance and outcome blocks (0.1% and 5%, F217); the first instance timed. Depends on: F217 (the 5% block). The card stays in this section until refinement moves it, with its history below
 - **Released by the team lead (2026-11-24, Sprint 34 Manual Validation)**: "i give my approval to release and run F25 on Dirac-3S". When and how it runs is D8 in `docs/sprints/SPRINT_34_DECISIONS.md`. Before any device call it still needs the dated amendment, F104's gate, the integer cost probes and per-block approval (Criterion H), as below. **D8 answered option 1 (2026-11-24)**: planned for Sprint 35 beside 5b (F197). Approved in advance: the two cost probes (2 calls, about 195 s extrapolated from Dirac-3) and the first F25 run, whose call count and seconds are stated after the probes and must fit the amendment's cap; later blocks need their own approval
+- **Emulator arm added (2026-11-25, Sprint 34 D10 option 1)**: before the probe block, an integer-level mode in `experiments/phase2/src/dirac3_emulator.py` (16 levels per variable, the 200:1 resolution, 8 samples), tested against an exact integer solve on small cases; each instance P2-A9 names is run on it with the device block's settings; the F25 result reports greedy, the emulator and Dirac-3S per instance, and P2-A9 names the comparison and its metric. About 60-90 minutes [no-history], zero metered seconds; the first instance timed. The results also carry the 5% alert block (F217, first)
 - **Release rule met (2026-11-23, Sprint 34 Task E, F200)**: on 42/mid only, by 5.018e-06 against the filed 1e-6 (an unrecorded exact re-solve agreed; P2-A8); the other five instances do not pass (`experiments/phase2/PREREGISTRATION_AMENDMENTS.md` P2-A6, `experiments/phase2/results/f188_release_rule.json`). The gain is about 6 parts per million of the objective, and F198 shows gains of that size come and go with the ridge weight and R. The rule compares the pick with greedy's selection with both sets of weights rounded; against greedy solved classically on the real problem, the same 42/mid pick loses by 0.000056 (F188's delivered reading, `docs/phase2/F188_ROUNDING.md`), so the pass does not show the device's answer beating the best classical answer. The card stays HOLD until refinement: leaving HOLD needs the dated amendment filed commitment 2 requires (the setting, instances, metric and margin, family, call count and seconds cap) and per-block approval (Criterion H). Whether a gain this size justifies device seconds is a refinement question for the team lead
 - **QCi answer (2026-10-20, A4)**: 16 levels per variable, values 0 to 15 (hedged: "I assume"); the sum-of-levels budget was not answered directly
 - **F138 and F139 re-check (2026-10-13)**: the Dirac-3S guide gives 16 or 17 integer levels per variable (it contradicts itself), and a total-levels limit with no number. The integer cost model was measured on Dirac-3; F139 recommends re-measuring it with 2 of the 2026-09-23 probes (`probe_mid_hi`, `probe_high`; about 195 s at Dirac-3 rates) as this card's first step. The quantum fluctuation coefficient and mean photon number, never set here, belong in this card's design: on a non-convex problem they may matter. F94 (Sprint 25) supplies the controls

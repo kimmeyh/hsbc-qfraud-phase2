@@ -633,3 +633,21 @@ Asked 2026-11-25, after Manual Validation.
 2. No new emulator mode: P2-A9 names F188's and F198's exact rounded
    readings at R = 200 as the simulated reference, and the F25 result
    reports them beside the device.
+
+## Answers to D9 and D10 (team lead, 2026-11-25)
+
+Verbatim: "d9. 1 Note that the reason I would like a larger % budget as
+many fraud teams have other tools that may rule out some of the 5% or to
+rank them in different order based on customer or account or transaction
+type... So this gives the team more to work with and a better means to
+prioritize on a wider scale. d10. 1"
+
+- **D9, option 1**: card F217, priority 10, the first task of Sprint 35,
+  before F25 and Experiment 5b. Amendment P2-A10 states the team lead's
+  reason: the 5% list is the candidate pool a fraud team filters and
+  re-ranks with its own tools (by customer, account or transaction
+  type), so recall at 5% measures how much fraud that pool holds.
+- **D10, option 1**: F25 gains an emulator arm in Sprint 35: an integer
+  mode in `dirac3_emulator.py`, each P2-A9 instance run on it before the
+  probe block, and greedy, the emulator and Dirac-3S reported per
+  instance.
