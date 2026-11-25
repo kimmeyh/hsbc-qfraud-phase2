@@ -534,3 +534,102 @@ F25 is planned in Sprint 35 beside 5b, in the order of option 1.
   runs, so they will be stated with their provenance after the probes,
   and the block starts only if they are within the amendment's
   seconds cap. A later block needs its own approval.
+
+## Manual Validation complete (team lead, 2026-11-25)
+
+"Manual Validation complete". Asked with it, 2026-11-25, verbatim:
+"How would we add a 5% of transactions flagged? backlog item, attach to
+something in the next sprint? The filing should require from now on. |
+Would like ensure the F25 run has a direct comparison to the simulator -
+if not run already can we run the Dirac-3 simularter in F25 as well"
+[sic]. These are D9 and D10.
+
+## D9. When is the 5% alert budget added, and how?
+
+Asked 2026-11-25, after Manual Validation.
+
+- **What**: report the confusion counts and recall when 5% of test
+  transactions are flagged, beside the 0.5% and 0.1% budgets, and make
+  it required from now on. The filed text is locked, so the requirement
+  is a dated entry in `experiments/phase2/PREREGISTRATION_AMENDMENTS.md`
+  (filed commitment 3), as P2-A1 requires for post-filing text. The code
+  is the same change F201 made for 0.1%: `outcome_record.record` writes
+  one more budget block, and `test_outcome_record_required.py` gains the
+  term, so a new result file without it fails.
+- **Why it matters**: the 5% figure is read at the operating point a
+  larger review team would use. Caution: on ULB the test fraud rate is
+  about 0.17% (`docs/phase2/F114_REAL_CEILING.md`), so a 5% budget flags
+  about 30 times the fraud count and most models will catch nearly all
+  fraud there; it will separate methods little on ULB and more on
+  IEEE-CIS, whose fraud rate is higher (about 3.5%, the dataset's
+  commonly cited rate; not read from this repository's split). If it
+  is added after F25 and 5b run, their results lack it.
+- **Kind**: options 1 and 2 are Prevention (the guard fails a new result
+  without the block); option 3 is a Workaround (it records the intent
+  with nothing that enforces it).
+- **Cost** (basis: F201, the same change at 0.1%, planned 45 minutes,
+  measured 48; test impact a best guess):
+  - option 1: about 45 minutes, about 4 files (the amendment, the
+    module, its test, the guard); suite about +1-2 s.
+  - option 2: the same, in a later sprint.
+  - option 3: about 10 minutes, 1 file; 0 s.
+- **Recommendation**: option 1. F25 and 5b both run in Sprint 35; done
+  first, their results carry the 5% block with no rerun.
+- **Options**:
+
+1. New card F217, priority 10, as the FIRST task of Sprint 35, before
+   F25 and Experiment 5b: the dated amendment P2-A10 (the 5% budget
+   reported beside 0.5% and 0.1% from that commit on; F25's amendment
+   keeps P2-A9 as D8 named it), then the code and the guard term, each
+   term proven red. Result files already recorded are not rewritten.
+2. New card F217, priority 20, backlog, selected at a later refinement.
+   F25 and 5b results will not carry the 5% block.
+3. The amendment only, in Sprint 35, with no code or guard: each result
+   document computes the 5% figure by hand.
+
+## D10. Does F25 compare the device with the Dirac-3 emulator?
+
+Asked 2026-11-25, after Manual Validation.
+
+- **What**: the F25 card does not name a simulator or emulator arm
+  (checked 2026-11-25). This repository has
+  `experiments/phase2/src/dirac3_emulator.py` (F17): it models the
+  device's 200:1 coefficient resolution, its sample spread and its cost,
+  fitted, not measured, outside its anchors. It solves the continuous
+  simplex problem (FISTA); it has no integer-level mode, and F25 uses
+  the integer solver (16 levels per variable, the QCi answer A4). So the
+  emulator cannot run F25's problem as it stands. F188 and F198 already
+  give the exact rounded-problem reading at R = 200 (the resolution
+  effect alone), but not the device's sampling behavior.
+- **Why it matters**: with an emulator arm, each F25 instance has three
+  answers side by side: classical greedy and search, the emulated
+  device, and Dirac-3S. A device answer that differs from the emulator
+  shows behavior the model does not capture; one that matches says the
+  device adds nothing the model does not predict. Without it, a device
+  result can be compared only with classical solvers.
+- **Kind**: option 1 Prevention (the comparison is planned before the
+  device call, in the same amendment); option 2 Workaround (an existing
+  reading stands in for the emulator, and is not like for like).
+- **Cost** (best guesses, no history for an integer mode):
+  - option 1: about 60-90 minutes, 2-3 files (an integer mode in the
+    emulator, its tests, the arm in F25's runner); zero metered
+    seconds; run time a few minutes for the six instances (best guess
+    from F198's 90 solves in about 15 minutes), the first instance
+    timed; suite about +3-5 s.
+  - option 2: about 15 minutes, 1 file (the amendment names F188 and
+    F198 as the reference); 0 s.
+- **Recommendation**: option 1. It is the direct comparison asked for,
+  it costs no metered seconds, and it is planned in the amendment
+  before any device call.
+- **Options**:
+
+1. Add an emulator arm to F25 in Sprint 35: an integer-level mode in
+   `dirac3_emulator.py` (16 levels per variable, the 200:1 resolution,
+   8 samples), tested against an exact integer solve on small cases;
+   then each instance the amendment P2-A9 names is run on the emulator
+   before the probe block, with the same settings as the device block;
+   the F25 result reports greedy, the emulator and Dirac-3S per
+   instance. P2-A9 names the comparison and its metric.
+2. No new emulator mode: P2-A9 names F188's and F198's exact rounded
+   readings at R = 200 as the simulated reference, and the F25 result
+   reports them beside the device.
