@@ -118,20 +118,21 @@ were read-only, zero metered, not evidence.
 | D | F203 | CLAUDE.md, invariant 11 and `SPRINT_RETROSPECTIVE.md` step 5 name Q, D and i; the check above | 45 | - | - |
 | E | F178 | Each document's next version and change list; F217's rule and F25's emulator result where the documents describe them | 45 | - | A, C |
 | F | minor | Regenerate `F180_TEST_INVENTORY.md` from a full local report (10); read the allocation balance with `--record` (5) | 15 | - | - |
+| G | F219 | Added 2026-11-29 by the team lead and executed before approval, as permitted: CLAUDE.md, the checklist (Phase 3) and the workflow (invariant 11, 3.7) say the plan is presented on the screen for approval and every open Q, D and i is re-asked in full before its answer is asked | 15 | - | - |
 
-**Derived total: 280 minutes of work**, the sum of the task estimates
-(45 + 30 + 100 + 45 + 45 + 15). Each is its card's estimate except C:
+**Derived total: 295 minutes of work**, the sum of the task estimates
+(45 + 30 + 100 + 45 + 45 + 15 + 15). Each is its card's estimate except C:
 F25's emulator arm is 75 (the middle of 60-90) plus D2 option 1's 25.
 `[no-history]`: B, C and D. F217's basis is F201 (planned 45, measured
 48). Phase 3, the reviews and the retrospective are not in these
 figures.
 
-**The sprint is about 4.7 hours against the 1-2 hour target.** The team
+**The sprint is about 4.9 hours against the 1-2 hour target.** The team
 lead chose this scope knowing it was over (D1). D and F do not depend
 on the others, so the elapsed time is less than the sum.
 
 **Effect of D2 option 2**: C is 75 minutes and scores nothing; B and
-F25's card say Experiment 3 holds no test score. Total 255.
+F25's card say Experiment 3 holds no test score. Total 270.
 
 ### Task order
 
@@ -177,5 +178,5 @@ F25's card say Experiment 3 holds no test score. Total 255.
   against the emulator.
 - **Results seen before the amendment.** P2-A9 is committed before C
   runs; git records the order.
-- **Sprint length.** About 4.7 hours of work. If time runs short, the
+- **Sprint length.** About 4.9 hours of work. If time runs short, the
   team lead decides what moves (Class 3).

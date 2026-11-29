@@ -992,6 +992,14 @@ value. Removed from candidates.)
 - Acceptance: the three documents say so; a test fails a decisions or retrospective file whose Q, D or i entry lacks its required fields (What, Why it matters, Kind, Cost, Recommendation and Options for D and i; What and Options for Q), each field term proven red
 - Depends on: nothing
 
+**F219. The plan presented for approval, and open items re-asked in full (~15m, zero metered) Priority 11, Sprint 35, executed 2026-11-29**
+- Phase: process (team lead, 2026-11-29, verbatim: "Remember and add to sprint exedution documents as needed (ok to write a sprint card, then exedute the sprint card) 1) always present the sprint plan for approval 2) always re-ask the full questions/decisions/improvements before asking for their answers")
+- Platform: N/A (CLAUDE.md, `docs/SPRINT_CHECKLIST.md` Phase 3, `docs/SPRINT_EXECUTION_WORKFLOW.md` invariant 11 and 3.7)
+- Cause: on 2026-11-28 the Sprint 35 plan was asked for approval by its path only, and D2 was re-asked as a two-line summary and a path
+- Scope: the three documents state both rules. F203 keeps the check that fails a Q, D or i entry missing a field
+- Acceptance: the three documents say so; added to Sprint 35 as Task G
+- Depends on: nothing
+
 **F217. The 5% alert budget in the outcome block, required from filing amendment P2-A10 on (~45m, zero metered) Priority 10, for Sprint 35, first task**
 - Phase: Phase 2 reporting (Sprint 34 D9 option 1, team lead, 2026-11-25)
 - Platform: N/A (`experiments/phase2/src/outcome_record.py`, `experiments/src/test_outcome_record_required.py`)

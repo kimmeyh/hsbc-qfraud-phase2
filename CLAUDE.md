@@ -166,6 +166,20 @@ only in memory.
     2026-10-30, Sprint 29: a decision kept only in scrollback can be lost
     or shortened when it is asked again, and one asked without its value
     and kind cannot be answered well.)
+  - **And re-ask every open question (Q), decision (D) and improvement
+    (i) in full, in the same reply, before asking for its answer.** All
+    three are stored in full first (Q and D in the decisions file, i in
+    the retrospective). A reply that asks for an answer shows each open
+    item's full entry, pasted from the file; never a file path, a label
+    or "shown above" in its place. (Team lead, 2026-11-29, Sprint 35: a
+    reply asked for "d2. 1" or "d2. 2" with D2 cut to a summary and a
+    path. F219.)
+  - **And present the sprint plan itself for approval.** The approval
+    request shows on the screen the plan's objective, its tasks with
+    estimates and order, its acceptance criteria and its open decisions,
+    taken from `SPRINT_n_PLAN.md`, then asks for approval. A path to the
+    plan is the durable copy, not the request. (Team lead, 2026-11-29,
+    Sprint 35. F219.)
 
 - **Don't put two decisions in one question.** Each question gets one
   unambiguous answer form. Never write a question where "yes" maps to two
