@@ -18,7 +18,9 @@
       153
     ],
     "task_actuals": {},
-    "task_started": {},
+    "task_started": {
+      "A": "2026-11-29T18:12:51-05:00"
+    },
     "task_issues": {
       "A": [
         146
@@ -45,7 +47,10 @@
         153
       ]
     },
-    "review_task": null
+    "review_task": null,
+    "task_estimates": {
+      "A": 45
+    }
   },
   "last_completed_sprint": {
     "number": 34,

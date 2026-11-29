@@ -291,3 +291,32 @@ recorded result, so those two figures are withdrawn as evidence. The
 verdict does not rest on them: it rests on the recorded result alone,
 and the check fired before it (P2-A6's first bullet). That an
 unrecorded exact re-solve agreed is a note, not evidence.
+
+### P2-A9. 2026-11-29: Recall at the 5% alert budget, reported beside 0.5% and 0.1%
+
+- **Filed section**: 2, the reporting rule (the alert budgets)
+- **Kind**: amendment
+
+From this entry's commit on, every scored Phase 2 result reports the
+confusion counts and the recall at a **5% alert budget** beside the
+0.5% figure the filed text names and the 0.1% figure it adds from
+filing. The block key is `at_high_budget_on_test`, written by
+`experiments/phase2/src/outcome_record.py` the same way as the 0.1%
+entry (card F217; Sprint 34 D9 option 1, 2026-11-25).
+
+The reason, the team lead's words: "many fraud teams have other tools
+that may rule out some of the 5% or to rank them in different order
+based on customer or account or transaction type... So this gives the
+team more to work with and a better means to prioritize on a wider
+scale." Recall at 5% measures how much of the fraud the candidate pool
+holds before a team's own filters and re-ranking. It is a reported
+figure, not a new test: no hypothesis, falsifier or margin is attached
+to it, and it does not change any filed metric.
+
+Results recorded before this entry are not recomputed.
+`experiments/src/test_outcome_record_required.py` lists the 35 result
+files that held a block when this entry was written, a list that may
+only shrink, and fails any other result file whose block lacks the 5%
+figures. On ULB and IEEE-CIS the test fraud rate is far below 5%
+(about 0.17% on ULB), so most models flag nearly all fraud at this
+budget; a result document says so where it applies.

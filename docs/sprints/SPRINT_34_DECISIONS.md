@@ -651,3 +651,10 @@ prioritize on a wider scale. d10. 1"
   mode in `dirac3_emulator.py`, each P2-A9 instance run on it before the
   probe block, and greedy, the emulator and Dirac-3S reported per
   instance.
+
+**Changed since asked (2026-11-29, Sprint 35 Task A), D8, D9 and D10.**
+The amendment numbers named above are replaced by the order of writing,
+because the amendments file's form check requires numbers with no gap:
+the 5% budget entry (D9, named P2-A10 above) is **P2-A9**; Sprint 35's
+run-rule entry (F220) is **P2-A10**; F25's amendment (D8 and D10, named
+P2-A9 above) is **P2-A11**. The content of each is unchanged.

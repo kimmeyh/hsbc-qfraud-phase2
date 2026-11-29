@@ -7,7 +7,7 @@ any comments I provided), proceed with execution."). Draft PR #145.
 Issues: A #146, H #147, B #148, C #149, D #150, F #151, E #152, G #153
 (closed, done in 73a22b0).
 **Scope** (team lead, 2026-11-28, D1 option 1): F217, F203, F25 part 1
-(amendment P2-A9 and the emulator arm), the F178 update, and the two
+(amendment P2-A11 and the emulator arm), the F178 update, and the two
 minor items. Added 2026-11-29: F219 (executed) and F220 (Q1 option 1).
 **Metered seconds**: 0. No task calls a device or a paid service. The
 allocation read (Task F) is an HTTP GET that submits no job
@@ -31,13 +31,13 @@ run ready for the team lead's review.**
   decisions".
 
 Work:
-- F217: amendment P2-A10, then the 5% block in `outcome_record.record`
+- F217: amendment P2-A9, then the 5% block in `outcome_record.record`
   and the guard's term.
-- F220: amendment P2-A11 and the rule documents: an experiment runs
+- F220: amendment P2-A10 and the rule documents: an experiment runs
   for what it can teach; an unmet release rule labels a run
   exploratory instead of blocking it; every experiment that can score
   rows is scored.
-- F25 part 1: amendment P2-A9 under P2-A11, and an integer-level
+- F25 part 1: amendment P2-A11 under P2-A10, and an integer-level
   emulator run on each instance, measured against exact and greedy and
   scored on the next fold (D2 option 1).
 - F203: every question, decision and improvement stored in full, with
@@ -78,7 +78,7 @@ evidence.
 - **F220: confirmed.** The submitted text says "The device arm (F25)
   does not run until this release rule is met" (Experiment 3) and that
   a design that fails means "no device quote is carried forward". It
-  defines exploratory work (section 1). P2-A11 changes how these rules
+  defines exploratory work (section 1). P2-A10 changes how these rules
   apply; the submitted text is not edited.
 - **F25: confirmed, one finding (D2, answered).** `dirac3_emulator.py`
   has `exact` and `emulate` modes, continuous only. Experiment 3's
@@ -90,8 +90,13 @@ evidence.
 - **Minor items: confirmed.** `scripts/test_inventory.py`;
   `check_allocation.py --record`.
 
-Amendment order in the file: P2-A10 (A), P2-A11 (H), P2-A9 (B). The
-numbers follow the order they were assigned; the file says so.
+Amendment order in the file: P2-A9 (A), P2-A10 (H), P2-A11 (B).
+**Renumbered 2026-11-29 at Task A's start**: the amendments file's form
+check (`test_phase2_prereg_amendments.py`) requires numbers with no gap
+in the order written, so the earlier labels (F25's amendment as P2-A9,
+the 5% entry as P2-A10, the run rule as P2-A11) could not be kept. Each
+entry's content is unchanged; only its number follows the order of
+writing. The decisions files carry a dated note.
 
 ### Show each rule can fire (Sprint 25 IMP-2, Sprint 28 IMP-5)
 
@@ -115,9 +120,9 @@ numbers follow the order they were assigned; the file says so.
 
 | Task | Card | What | Est | Runtime | Depends on |
 |---|---|---|---|---|---|
-| A | F217 | P2-A10 first; then `outcome_record.record` writes the 5% block; the guard gains the term with its filing list; no result rewritten | 45 | - | - |
-| H | F220 | P2-A11 (the run rule, the exploratory label, the learning question, scoring everywhere); CLAUDE.md, `SPRINT_PLANNING.md` and `BACKLOG_REFINEMENT.md` say the same, and that the Phase 1 and 2 rules are now chosen defaults raised as decisions | 45 | - | A |
-| B | F25 | P2-A9 under P2-A11: the learning questions (emulator against exact, greedy and later Dirac-3S, and what each gap would change), the instances, the metric and margin, F218's calls and seconds cap, the emulator measures, and the test score on the next fold; shown for review | 30 | - | H |
+| A | F217 | P2-A9 first; then `outcome_record.record` writes the 5% block; the guard gains the term with its filing list; no result rewritten | 45 | - | - |
+| H | F220 | P2-A10 (the run rule, the exploratory label, the learning question, scoring everywhere); CLAUDE.md, `SPRINT_PLANNING.md` and `BACKLOG_REFINEMENT.md` say the same, and that the Phase 1 and 2 rules are now chosen defaults raised as decisions | 45 | - | A |
+| B | F25 | P2-A11 under P2-A10: the learning questions (emulator against exact, greedy and later Dirac-3S, and what each gap would change), the instances, the metric and margin, F218's calls and seconds cap, the emulator measures, and the test score on the next fold; shown for review | 30 | - | H |
 | C | F25 | The integer-level mode (16 levels, 200:1, 8 samples), tested against exact enumeration; each instance run; per instance, the objective gap to exact, learners shared and sample spread for exact, greedy and the emulator; greedy's and the emulator's selections scored on the next fold with the block at 0.5%, 0.1% and 5%; a result file with provenance | 110 | first instance timed; cap 15 minutes for all six, else stop and report | A, B |
 | D | F203 | The check above | 45 | - | - |
 | F | minor | Regenerate the inventory from the Phase 5 full run (10); one allocation read with `--record` (5) | 15 | - | - |
@@ -138,7 +143,7 @@ depend on the others.
 
 1. **A** (F217).
 2. **H** (F220): the new rules before the amendment written under them.
-3. **B** (P2-A9): before the emulator runs; git records the order.
+3. **B** (P2-A11): before the emulator runs; git records the order.
 4. **C** (the emulator arm).
 5. **D** (F203).
 6. Phase 5: the suite by risk, **F** (the inventory from that run, the
@@ -148,13 +153,13 @@ depend on the others.
 
 ## Acceptance criteria
 
-- P2-A10 is committed before the code; a new scored file without the
+- P2-A9 is committed before the code; a new scored file without the
   5% block fails the guard, proven red; no existing result rewritten.
-- P2-A11 is committed before P2-A9; CLAUDE.md, `SPRINT_PLANNING.md` and
+- P2-A10 is committed before P2-A11; CLAUDE.md, `SPRINT_PLANNING.md` and
   `BACKLOG_REFINEMENT.md` state the run rule, the exploratory label,
   scoring everywhere and the chosen-defaults rule; the submitted text's
   hash test is green.
-- P2-A9 is committed before C's first run, states its learning
+- P2-A11 is committed before C's first run, states its learning
   questions and every field of filed commitment 2, and is listed for the
   team lead's review at Manual Validation.
 - The integer mode matches exact enumeration on every small case; each
@@ -177,8 +182,8 @@ depend on the others.
   found (SCIP within its cap, or greedy), a bound and not a proven
   optimum; the result says which.
 - **The emulator is not the device.** It models the 16-level grid and
-  the 200:1 resolution, not the device's physics. P2-A9 says so.
-- **Exploratory results read as claims.** P2-A11 requires each
+  the 200:1 resolution, not the device's physics. P2-A11 says so.
+- **Exploratory results read as claims.** P2-A10 requires each
   exploratory result to carry the label wherever it is cited.
 - **Sprint length.** About 5.8 hours. If time runs short, the team lead
   decides what moves (Class 3).

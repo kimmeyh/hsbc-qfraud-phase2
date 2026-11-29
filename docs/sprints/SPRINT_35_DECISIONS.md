@@ -227,3 +227,9 @@ may make decisions that don't agree with phase 1/2 rules..."
 **D2 recorded as option 1** (Q1 option 1 says so): Experiment 3's
 selections are scored on the next IEEE-CIS fold with the outcome block
 at 0.5%, 0.1% and 5%, now as one case of the general rule in F220.
+
+**Changed since asked (2026-11-29, Task A), D1, D2 and Q1.** The
+amendment numbers are now in the order of writing, as the amendments
+file's form check requires: P2-A9 is the 5% budget (F217), P2-A10 the
+run rule (F220), P2-A11 F25's amendment. Where D1, D2 and Q1 say
+"P2-A9" they mean F25's amendment, now P2-A11.
