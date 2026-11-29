@@ -136,3 +136,94 @@ next to the device run it prepares.
 2. No test score: F25's acceptance line and P2-A9 say Experiment 3's
    results hold no test score, so they carry no outcome block; F217
    applies to Experiment 5b and later scored results.
+
+**Response to D2 (team lead, 2026-11-29), not a digit; D2 stays open
+until Q1 is answered.** Verbatim: "D2. I think we need to change the
+approach to why or why not run an experiment.  We are experimenting to
+help understand what is benefitial and what is not and I would like to
+run experiments even if they cannot prove successful (better
+predictions) because we can learn something from it. In this case the
+emulator - how close is the emulator to actual on the Dirac-3S hardware
+and how does it compare to the ? (non-emulator exact match tool) and
+what can we learn from it to improve the emulator algorithm(s). per
+""" Can you help me update all the rules, If Experiment 3 stays
+unscored, F217 reaches only Experiment 5b, and your reason for 5% (a
+wider candidate pool for fraud teams to re-rank) is not tested on
+Experiment 3's selections.""" This is Q&A so how do you understand what
+I asked and can you improve on it before making a plan to implement"
+
+## Q1. Is this the right reading of the D2 response, with these improvements?
+
+Asked 2026-11-29, in reply to the D2 response above.
+
+**What.** The reading, in four parts:
+
+1. **Why an experiment runs.** Today a run needs a chance to show a
+   benefit. The filed text says "The device arm (F25) does not run
+   until this release rule is met" (submitted preregistration, Experiment
+   3), and a design falsifier that fires means "no device quote is
+   carried forward". The new rule: an experiment runs when what it can
+   teach is worth its cost, whether or not it can show better
+   predictions. A null or negative result is a finding.
+2. **The emulator question for F25.** Three questions, each a
+   measurement: (a) how close is the emulator to Dirac-3S on the same
+   instances; (b) how close is each to the exact answer (exact
+   enumeration on small cases, the emulator's `exact` mode, and the
+   best classical answer, SCIP or greedy, on the six instances); (c)
+   what the gaps say about how to change the emulator.
+3. **"Update all the rules."** Every rule that blocks a run only
+   because it cannot show a benefit is changed: the planning rules
+   (`SPRINT_PLANNING.md`, premise falsifiers), the refinement rules
+   (`BACKLOG_REFINEMENT.md`), CLAUDE.md, and, by a dated amendment,
+   the filed text's release rule and design falsifier. The filed text
+   itself is never edited.
+4. **D2.** Experiment 3's selections are scored on held-out rows with
+   the outcome block (0.5%, 0.1%, 5%), so the 5% question is asked of
+   Experiment 3 too. That is D2 option 1, made the general rule: any
+   experiment whose output can score rows is scored, and a result that
+   cannot says why.
+
+**Proposed improvements.**
+
+- **Keep two labels.** A run that does not meet its filed rule runs as
+  **exploratory**, a label the filed text already defines ("Phase 2
+  work that ran with no entry ... is exploratory"). Its result is
+  reported in full but never claimed as evidence of benefit. This keeps
+  the preregistration's credibility while removing the block.
+- **Each entry states its learning question first.** Before any run:
+  the question, what each outcome (better, same, worse) would teach,
+  and which decision it changes. A run with no answer to "what would
+  we do differently" is not worth its cost.
+- **Device seconds stay gated.** Criterion H, per-block approval, is
+  unchanged. A learning run spends the same finite allocation, so each
+  block still states its calls and seconds.
+- **One device block, two uses.** F218's calls serve Experiment 3
+  (against greedy) and the emulator's calibration (against the
+  emulator) at once, at no extra device cost.
+- **Measure the emulator in fixed terms.** Per instance: objective gap
+  to exact, selection overlap (shared learners), and the spread over
+  the 8 samples, for exact, greedy, the emulator and Dirac-3S.
+- **Hold out instances when improving the emulator.** Changes are
+  fitted on some instances and checked on others, so an "improvement"
+  is not the emulator memorizing the device's answers.
+
+**Options.**
+
+1. Yes, as written: the reading and all the improvements. I write a
+   card for the rules change (the four parts above), place it in Sprint
+   35 before Task B so P2-A9 is written under the new rules, re-present
+   the changed plan in full, and D2 is recorded as option 1.
+2. Yes to the reading, without the exploratory label: a run that does
+   not meet its filed rule is reported the same as one that does.
+3. Not right: the team lead says what to change.
+
+**Answer to Q1 (team lead, 2026-11-29):** "q1 1". With it, verbatim:
+"Also note: we were not accepted into phase 2, so while I would
+generally like to keep to what we think the restrictions would be, we
+are not absolutely restricted to them and will adjust as needed -
+please bring up situations like this for decisions, but understand we
+may make decisions that don't agree with phase 1/2 rules..."
+
+**D2 recorded as option 1** (Q1 option 1 says so): Experiment 3's
+selections are scored on the next IEEE-CIS fold with the outcome block
+at 0.5%, 0.1% and 5%, now as one case of the general rule in F220.

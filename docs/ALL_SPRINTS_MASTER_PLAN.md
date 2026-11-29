@@ -433,7 +433,10 @@ and is held out. Selection: Sprint 35 D1
 (`docs/sprints/SPRINT_35_DECISIONS.md`). **Selected 2026-11-28, D1 option 1**:
 F217, F203, F25 part 1 (P2-A9 and the emulator arm), the F178 update
 and the two minor items. Next: Sprint 36 F218, F197 and F210; Sprint
-37 F213, F215, F216 and F214.
+37 F213, F215, F216 and F214. **Added 2026-11-29**: F219 (executed) and
+F220 (Q1 option 1); F221 follows F218. The team lead reports the project
+was not accepted into Phase 2 (Q1's note); the Phase 1 and 2 rules are
+now chosen defaults (F220).
 
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
@@ -1000,6 +1003,21 @@ value. Removed from candidates.)
 - Acceptance: the three documents say so; added to Sprint 35 as Task G
 - Depends on: nothing
 
+**F220. Experiments run for what they teach: the run rule, the exploratory label and scoring everywhere (~45m [no-history], zero metered) Priority 11, Sprint 35, before F25's amendment**
+- Phase: process and preregistration (team lead, 2026-11-29, Sprint 35 Q1 option 1; full text in `docs/sprints/SPRINT_35_DECISIONS.md`, D2's response and Q1)
+- Platform: N/A (`experiments/phase2/PREREGISTRATION_AMENDMENTS.md`, `CLAUDE.md`, `docs/SPRINT_PLANNING.md`, `docs/BACKLOG_REFINEMENT.md`)
+- The team lead, verbatim: "I would like to run experiments even if they cannot prove successful (better predictions) because we can learn something from it." Also: "we were not accepted into phase 2, so while I would generally like to keep to what we think the restrictions would be, we are not absolutely restricted to them and will adjust as needed - please bring up situations like this for decisions"
+- Scope: amendment P2-A11: an experiment runs when what it can teach is worth its cost; a release rule or design falsifier that is not met no longer blocks a run, it labels the run exploratory (reported in full, never claimed as evidence of benefit); each entry states its learning question, what each outcome (better, same, worse) would teach and which decision it changes; any experiment whose output can score rows is scored with the outcome block, and one that cannot says why. CLAUDE.md, `SPRINT_PLANNING.md` and `BACKLOG_REFINEMENT.md` say the same, and say that the Phase 1 and 2 rules are now chosen defaults: a rule that blocks useful work is raised as a decision, and the answer may depart from it. Unchanged: Criterion H and per-block approval, the documents of record never edited
+- Acceptance: P2-A11 committed before P2-A9; the three documents say so; the filed text untouched (its hash test green)
+- Depends on: nothing. Runs before F25's P2-A9
+
+**F221. The emulator improved from the device comparison, on held-out instances (~90m [no-history], zero metered) Priority 21**
+- Phase: Phase 2 tooling (Sprint 35 Q1 option 1, 2026-11-29: "what can we learn from it to improve the emulator algorithm(s)")
+- Platform: N/A (`experiments/phase2/src/dirac3_emulator.py`)
+- Scope: after F218, read the per-instance gaps between exact, greedy, the emulator and Dirac-3S (objective gap to exact, learners shared, spread over the 8 samples); propose emulator changes; fit them on some instances and check them on the others, so an improvement is not the emulator copying the device's answers
+- Acceptance: each change reported with its held-out gap before and after; no change kept that does not reduce the held-out gap
+- Depends on: F218 (the device results)
+
 **F217. The 5% alert budget in the outcome block, required from filing amendment P2-A10 on (~45m, zero metered) Priority 10, for Sprint 35, first task**
 - Phase: Phase 2 reporting (Sprint 34 D9 option 1, team lead, 2026-11-25)
 - Platform: N/A (`experiments/phase2/src/outcome_record.py`, `experiments/src/test_outcome_record_required.py`)
@@ -1012,7 +1030,7 @@ value. Removed from candidates.)
 **F218. F25 part 2: the device run on Dirac-3S, after its gate and cost probes (~150m [no-history] plus device time; probes about 195 s extrapolated from Dirac-3) Priority 20**
 - Phase: Phase 2, Experiment 3 device run (split from F25 at Pass 2, 2026-11-25; released by the team lead 2026-11-24, D8 option 1)
 - Platform: Dirac-3S, integer solver
-- Scope, in D8's order: an idempotent runner with a ledger and its tests (about 60-90 minutes [no-history]); F104's gate (`device_resolution.resolution_gate`) on the P2-A9 Hamiltonians (about 15); the allocation balance re-read (about 5); the two cost probes, `probe_mid_hi` and `probe_high` (2 calls, about 195 s, extrapolated from Dirac-3 rates, approved in advance); then the first F25 run, its call count and seconds stated with their provenance after the probes and started only if within P2-A9's seconds cap (approved in advance); the result beside greedy and the emulator (F25), and a short document (about 30)
+- Scope, in D8's order: an idempotent runner with a ledger and its tests (about 60-90 minutes [no-history]); F104's gate (`device_resolution.resolution_gate`) on the P2-A9 Hamiltonians (about 15); the allocation balance re-read (about 5); the two cost probes, `probe_mid_hi` and `probe_high` (2 calls, about 195 s, extrapolated from Dirac-3 rates, approved in advance); then the first F25 run, its call count and seconds stated with their provenance after the probes and started only if within P2-A9's seconds cap (approved in advance); the result beside greedy and the emulator (F25), with the emulator measures per instance (objective gap to exact, learners shared, spread over the 8 samples; Sprint 35 Q1 option 1), so the same calls also measure the emulator against the device, and a short document (about 30)
 - Acceptance: every response stored (`device_store`); the result file with provenance and outcome blocks (0.1% and 5%); the verdict against P2-A9's metric and margin as a dated amendment entry; a later block shown for its own approval (Criterion H)
 - Depends on: F25 (P2-A9 reviewed, the emulator arm run); F217
 
