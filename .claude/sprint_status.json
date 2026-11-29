@@ -3,14 +3,48 @@
     "number": 35,
     "name": "The 5% Alert Budget and Experiment 3's Amendment",
     "branch": "feature/20261125_Sprint_35",
-    "status": "phase_2_pre_kickoff",
+    "status": "phase_4_execution",
     "plan_doc": "docs/sprints/SPRINT_35_PLAN.md",
     "pr": 145,
-    "plan_approved": false,
-    "github_issues": [],
+    "plan_approved": true,
+    "github_issues": [
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153
+    ],
     "task_actuals": {},
     "task_started": {},
-    "task_issues": {},
+    "task_issues": {
+      "A": [
+        146
+      ],
+      "H": [
+        147
+      ],
+      "B": [
+        148
+      ],
+      "C": [
+        149
+      ],
+      "D": [
+        150
+      ],
+      "F": [
+        151
+      ],
+      "E": [
+        152
+      ],
+      "G": [
+        153
+      ]
+    },
     "review_task": null
   },
   "last_completed_sprint": {
@@ -24,5 +58,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
 }

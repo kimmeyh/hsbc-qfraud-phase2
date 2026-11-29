@@ -2,7 +2,10 @@
 
 **Sprint**: 35 | **Branch**: `feature/20261125_Sprint_35`
 **Planned**: 2026-11-28, revised 2026-11-29 (F219, F220) | **Status**:
-DRAFT, for the team lead's approval. Draft PR #145.
+APPROVED 2026-11-29 (team lead: "Sprint plan approved as amended (with
+any comments I provided), proceed with execution."). Draft PR #145.
+Issues: A #146, H #147, B #148, C #149, D #150, F #151, E #152, G #153
+(closed, done in 73a22b0).
 **Scope** (team lead, 2026-11-28, D1 option 1): F217, F203, F25 part 1
 (amendment P2-A9 and the emulator arm), the F178 update, and the two
 minor items. Added 2026-11-29: F219 (executed) and F220 (Q1 option 1).
