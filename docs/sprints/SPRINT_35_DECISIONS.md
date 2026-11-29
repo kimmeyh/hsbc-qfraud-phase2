@@ -72,3 +72,67 @@ refinement.
    moves to Sprint 36 at priority 20 (beside F218).
 3. Every card assigned to Sprint 35: F217, F203, F25 part 1, F218, F197,
    F210, F213, the F178 update, and the two minor items.
+
+**Answer (team lead, 2026-11-28):** "d1. 1"
+
+Option 1: F217, F203, F25 part 1 (amendment P2-A9 and the emulator
+arm), the F178 update, and the two minor items.
+
+## D2. Do F25's emulator results get a test score, so they carry the outcome block?
+
+Asked 2026-11-28 with the Sprint 35 plan (Phase 3.2.2.1, plan-to-branch-state
+verification).
+
+**What.** F25's card says its emulator results carry the outcome block
+at 0.1% and 5% (F217). They cannot as built. Experiment 3's results
+(`f176_below_greedy.json`, `f188_release_rule.json`) hold objective
+values and selections, not test scores, so
+`test_outcome_record_required.py` (`holds_score`) asks them for no
+block. The Hamiltonian is built from the learners' predictions on the
+IEEE-CIS fold's evaluation month (`f160_room_ieee.py`, `ieee_fold`), so
+those rows chose the selection and cannot also test it. A clean test
+score needs rows the selection never saw: the next fold's evaluation
+month (`ih.folds_for(df)[1]`).
+
+**Why it matters.**
+- D9 asks for the 5% block on new scored results "from now on". If
+  Experiment 3 stays unscored, F217 reaches Experiment 5b only, and
+  the team lead's reason (a wider pool for fraud teams to rank) is not
+  tested on Experiment 3's selections.
+- A test score says whether a selection that wins on the objective
+  also flags more fraud. The filed metric (objective against greedy)
+  cannot say that.
+- Adding a score is a new measure, so it goes in P2-A9 before any run
+  (filed commitment 2). It does not change the filed metric.
+
+**Kind per option.**
+- Option 1: Prevention. Every Experiment 3 result from P2-A9 on holds
+  a test score, so the guard requires the block and no later result
+  can skip it.
+- Option 2: Workaround. The card's acceptance line is corrected, and
+  Experiment 3 stays outside the outcome rule.
+
+**Cost per option.**
+- Option 1: about 25 more minutes in Task C (load the next fold, score
+  greedy's, the emulator's and later the device's selections with their
+  weights, write the block through `outcome_record.record`); zero
+  metered; 2 more files (a test and the module). Whether the next
+  fold's learners' predictions can be built in that time is
+  unverified; Task C checks it first and, if not, stops and reports.
+- Option 2: about 5 minutes (one line in F25's card and in P2-A9);
+  zero metered; 1 file.
+
+**Recommendation: 1.** It makes the card's acceptance line true and
+answers D9's question on Experiment 3 as well as 5b. Its cost is small
+next to the device run it prepares.
+
+**Options.**
+
+1. P2-A9 adds a test score: each selection (greedy, the emulator and
+   later Dirac-3S), with its weights, scores the next IEEE-CIS fold's
+   evaluation month (`ih.folds_for(df)[1]`), and each result carries
+   the outcome block at 0.5%, 0.1% and 5%. The filed metric is
+   unchanged.
+2. No test score: F25's acceptance line and P2-A9 say Experiment 3's
+   results hold no test score, so they carry no outcome block; F217
+   applies to Experiment 5b and later scored results.

@@ -430,7 +430,10 @@ Experiment 5b (F197, D6), F203 ("for next sprint"), and F210 and F213
 dependency order; F214-F216 follow at 30-34. The submission scope of
 2026-11-16 is kept for every other open card, which keeps its priority
 and is held out. Selection: Sprint 35 D1
-(`docs/sprints/SPRINT_35_DECISIONS.md`).
+(`docs/sprints/SPRINT_35_DECISIONS.md`). **Selected 2026-11-28, D1 option 1**:
+F217, F203, F25 part 1 (P2-A9 and the emulator arm), the F178 update
+and the two minor items. Next: Sprint 36 F218, F197 and F210; Sprint
+37 F213, F215, F216 and F214.
 
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
