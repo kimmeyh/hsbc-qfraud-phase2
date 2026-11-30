@@ -4,6 +4,11 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-11-29
+
+- **feat**: The 5% alert budget in every new outcome block (F217, Sprint 35 Task A, #146). Amendment P2-A9 states it, committed first (f84e916); `outcome_record.record` writes `at_high_budget_on_test` beside the 0.5% and 0.1% entries, and `test_outcome_record_required.py` fails a result written after P2-A9 without it. The 35 files that held a block when P2-A9 was written are listed and are not recomputed. The amendment numbers now follow the order written (P2-A9 the 5% budget, P2-A10 the run rule, P2-A11 F25's amendment), as the amendments file's form check requires.
+- **docs**: Sprint 35 planning. D1 option 1 (scope), Q1 option 1 and D2 option 1 (experiments run for what they teach; Experiment 3 scored on the next fold), F219 (the plan presented for approval; open items re-asked in full), cards F220 and F221, plan approved 2026-11-29, issues #146-#153. The team lead reports the project was not accepted into Phase 2; its rules become chosen defaults (F220).
+
 ### 2026-11-25
 
 - **docs**: Sprint 34 merged to develop (PR #134) and to main (PR #144). Manual Validation recorded complete. D9 option 1: card F217, priority 10, the first task of Sprint 35, adds the 5% alert budget beside 0.5% and 0.1%, required from amendment P2-A10 on, with the team lead's reason (the 5% list is the pool a fraud team filters and re-ranks with its own tools). D10 option 1: F25 gains an emulator arm, an integer-level mode in `dirac3_emulator.py` run on the same instances before the device block, so greedy, the emulator and Dirac-3S are reported side by side.
