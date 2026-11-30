@@ -233,3 +233,112 @@ amendment numbers are now in the order of writing, as the amendments
 file's form check requires: P2-A9 is the 5% budget (F217), P2-A10 the
 run rule (F220), P2-A11 F25's amendment. Where D1, D2 and Q1 say
 "P2-A9" they mean F25's amendment, now P2-A11.
+
+## D3. How does the outcome block report a budget that ties make it miss?
+
+Written 2026-11-29 at Task C (F25's emulator result); asked at Manual
+Validation.
+
+**What.** `outcome_record` flags every row whose score is at or above
+the cut, so tied rows are flagged together (F154). In F25's emulator
+result, 93-98% of test rows score exactly 0, so in 10 of 24 selections
+the 5% budget flags all 86,524 rows and recall reads 1.0. At 0.1% and
+0.5% the flagged counts also differ by method (97-158 against 87;
+433-647 against 433). A reader who sees "recall 1.0 at 5%" without
+`n_flagged` is misled. Whether rows tie can turn on rounding noise
+(5.55e-17 against 0.0).
+
+**Why it matters.** The 5% figure exists so a fraud team can see how
+much fraud the candidate pool holds (D9). A pool of every row holds all
+the fraud and means nothing. Each budget figure is only comparable
+across methods when each flags about its budget.
+
+**Kind per option.**
+- Option 1: Prevention. Each budget entry records whether the budget
+  was met (`budget_met`: `n_flagged` at most 1.1 times `n_budget`) and
+  its precision; the guard fails a new block without them; write-ups
+  read `budget_met` first.
+- Option 2: Prevention, a different rule. Ties at the cut are broken by
+  a fixed random order (seeded), so exactly `n_budget` rows are flagged.
+  This changes F154's rule for new results; old blocks are not
+  recomputed.
+- Option 3: Workaround. No code change; every write-up states
+  `n_flagged` beside each recall.
+
+**Cost per option.**
+- Option 1: about 40 minutes, a new card F222 at priority 19 (before
+  F218 and 5b); 2 files and their tests; zero metered; suite about +1 s
+  (best guess).
+- Option 2: about 40 minutes, card F222 at priority 19; 2 files; zero
+  metered; suite about +1 s (best guess).
+- Option 3: about 0 minutes now, about 5 per write-up.
+
+**Recommendation: 1.** It keeps F154's rule (no row is placed above an
+identical row by chance) and makes the miss visible in the block and
+to the guard. Option 2 hides the tie by choosing rows at random, which
+is a different flag list on another seed.
+
+**Options.**
+
+1. Card F222, priority 19, Sprint 36: each budget entry records
+   `budget_met` (n_flagged at most 1.1 x n_budget) and precision; the
+   guard requires them on new blocks; existing blocks not recomputed.
+2. Card F222, priority 19, Sprint 36: ties at the cut broken by a
+   seeded random order so exactly n_budget rows are flagged; existing
+   blocks not recomputed.
+3. No change; each write-up states n_flagged beside every recall.
+
+## D4. What does F218 send to Dirac-3S, given the emulator result?
+
+Written 2026-11-29 at Task C; asked at Manual Validation.
+
+**What.** P2-A11 set F218's block: six instances, the integer problem
+with `T = 8m`, at a level count the device accepts. The emulator result
+(P2-A12) found: at 6 levels (the only `mid` count that fits 949), 25
+learners cannot reach `T = 200`, so the energy's minimum is never a
+25-learner point; at 16 levels, `mid` does not fit 949 at all and its
+readings held fewer than 25 learners; and on every instance the
+emulator's selections are worse than greedy's, with no way yet to tell
+the formulation's cost from the search's (greedy was not scored on the
+same grid). F218's calls are approved in advance (D8) within P2-A11's
+600 s cap.
+
+**Why it matters.** Sent as written, the `mid` half of F218 spends
+device seconds on a problem whose answer the cut decides, so it teaches
+little about the device (P2-A10: a run is worth what it can teach).
+The `free` instances at 15 levels are well formed.
+
+**Kind per option.**
+- Option 1: Prevention. Fix the formulation first and check it on the
+  emulator, then send: `T` set so m learners can reach it (`T = m U /
+  2`, half the top level each), greedy's selection scored on the same
+  grid, and the emulator rerun; amendment P2-A13 before F218.
+- Option 2: Workaround. Send only the three `free` instances at U = 14
+  (900 levels) as P2-A11 states; `mid` waits for a fix.
+- Option 3: Send as P2-A11 states, all six, U = 14 and U = 5.
+
+**Cost per option.**
+- Option 1: about 45 minutes (P2-A13, the change, an emulator rerun of
+  about 11 minutes), card F223, priority 19, Sprint 36, before F218;
+  zero metered. F218 then sends 6 calls within 600 s as approved.
+- Option 2: 0 minutes now; F218 sends 3 calls (about 85 s at Dirac-3
+  rates, inferred) after the 2 probes.
+- Option 3: 0 minutes now; F218 sends 6 calls, about 500 s at Dirac-3
+  rates (inferred), within the 600 s cap.
+
+**Recommendation: 1.** Every device second then tests a well-formed
+problem, and greedy on the same grid tells the formulation from the
+search on the emulator first, at no device cost. Option 2 is the choice
+if the device run cannot wait for the fix.
+
+**Options.**
+
+1. Card F223, priority 19, Sprint 36, before F218: P2-A13 sets `T = m U
+   / 2`, scores greedy's selection on the same grid, reruns the emulator
+   at U = 14 (`free`) and U = 5 (`mid`); F218 then sends those settings
+   (6 calls, 600 s cap, approved in D8).
+2. F218 sends only the three `free` instances at U = 14 as P2-A11
+   states (3 calls after the 2 probes); `mid` waits for card F223 at
+   priority 19.
+3. F218 sends all six as P2-A11 states (U = 14 `free`, U = 5 `mid`, 6
+   calls, 600 s cap).

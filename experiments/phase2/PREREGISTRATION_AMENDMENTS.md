@@ -471,3 +471,43 @@ instance, 6 calls, 8 samples each. Expected about 500 s at Dirac-3 rates
 inferred, to be replaced by the probes' Dirac-3S figures). **Cap: 600
 s.** If the probes re-price the block above 600 s, the block is not sent
 and goes back to the team lead (Criterion H).
+
+### P2-A12. 2026-11-29: Experiment 3's emulator arm, result; correction to P2-A9
+
+- **Filed section**: 6, Experiment 3 (F153, F25); 2, the reporting rule
+- **Kind**: result note
+- **Result file**: `experiments/phase2/results/f25_emulator.json`
+
+The run P2-A11 governs (25d9533, clean tree, zero metered seconds,
+645 s), **exploratory**, reviewed fresh-eyes before this note (P2-A10).
+Write-up: `docs/phase2/F25_EMULATOR.md`.
+
+- **Question 1** (search): the best of 8 samples reached the exact
+  integer optimum on all 20 small cases. Those cases are random
+  problems of 4-5 variables without the penalty term, so the check does
+  not show the search reaches the optimum on the instances (60 and 136
+  variables), where the 8 samples spread widely.
+- **Question 2** (formulation): **worse** on all six instances at every
+  level count: the emulator's reading is above greedy's objective by
+  0.009-0.050 at 16 levels and 0.004-0.014 at the counts that fit 949
+  levels. The file does not hold greedy's selection scored on the same
+  integer grid, so it cannot separate the formulation's cost from the
+  search's.
+- **A design error in P2-A11, found by the result.** With `T = 8m` and
+  `U = 5` (the only `mid` setting that fits 949 levels), 25 learners
+  can sum to at most 125 of the 200 required, so the energy's minimum
+  is never a 25-learner point: every sample used 29-41 learners and the
+  cut chose the last of them. At 16 levels on `mid`, the readings held
+  17-23 learners, fewer than the 25 asked. F218 is not sent with these
+  settings until the team lead decides (Sprint 35 D4).
+- **Question 4** (fraud caught): no finding. At 5%, 10 of the 24 scored
+  selections flag every test row, because 93-98% of rows score exactly
+  0 and the tie rule flags tied rows together; their 5% recall of 1.0
+  means nothing. At 0.1% and 0.5% the flagged counts also differ by
+  method (97-158 against 87; 433-647 against 433). One test month, no
+  interval. How the block reports such ties is Sprint 35 D3.
+
+**Correction to P2-A9.** P2-A9 says the test fraud rate on ULB and
+IEEE-CIS is "far below 5%". On ULB it is about 0.17%; on the IEEE-CIS
+test month used here it is 3.4% (2,943 of 86,524 rows), below 5% but
+not far below.
