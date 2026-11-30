@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **feat**: Sprint 35 retrospective improvements done now (task I, #158). i1: `scripts/update_sprint_status.py --reopen-task X` restarts a finished task's timer; its actual is carried and added at the next `--finish-task`, and its earlier pauses are not subtracted again; a reopen while another task is timed needs `--parallel`; with tests and red proofs. i5: CLAUDE.md's re-ask rule covers any reply that names an open item, status replies included. i6: `SPRINT_PLANNING.md` requires a formulation's constraints to be shown reachable before its run. Backlog cards F228, F229, F232 and F233; F223 notes i11 (record and warn on what rounding kept, no refusal). Answers recorded; i3's revised options, i9 and the new i13 are open.
+
 - **docs**: Sprint 35 D5 answered, option 4 (added in a dated note after the team lead's answer that no option matched): F223 grows to about 120 minutes and chooses the formulation Dirac-3S accepts that keeps the most data, runs the emulator on exactly what F218 sends, and records the device-against-emulator comparison in P2-A13; F218 is never blocked by a floor. Decisions and retrospective entries drop the blank line after the title line.
 
 - **test**: `f25_rounding.py` is named by a test that checks its recorded result is complete, unmetered and has a row per instance (the pre-push gate's `test_phase2_scripts_tested.py` found the module untested).

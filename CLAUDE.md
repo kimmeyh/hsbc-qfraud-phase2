@@ -187,9 +187,10 @@ only in memory.
   - **And re-ask every open question (Q), decision (D) and improvement
     (i) in full, in the same reply, before asking for its answer.** All
     three are stored in full first (Q and D in the decisions file, i in
-    the retrospective). A reply that asks for an answer shows each open
-    item's full entry, pasted from the file; never a file path, a label
-    or "shown above" in its place. `test_decisions_stored_in_full.py`
+    the retrospective). Any reply that names an open item, a status
+    reply included, shows its full entry, pasted from the file, or does
+    not name it; never a file path, a label or "shown above" in its
+    place (team lead, 2026-11-29; Sprint 35 i5). `test_decisions_stored_in_full.py`
     fails a Q, D or i entry missing a required field (F203). (Team lead,
     2026-11-29, Sprint 35: a
     reply asked for "d2. 1" or "d2. 2" with D2 cut to a summary and a

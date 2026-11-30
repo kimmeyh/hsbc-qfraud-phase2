@@ -295,6 +295,37 @@ guesses unless marked measured.
   test impact about 0 s. e: 0.
   - a. Backlog F227, priority 18, Sprint 36. **(Recommendation)**
   - e. Skip, track.
+- **Revised 2026-11-30** at the team lead's request: "this does not seem
+  like preventing the issue from happening while allowing them to run
+  simultaneously. Can you determine other options." Option a stops a
+  second run instead of letting it run. Options b to d let proof runs
+  overlap because no run writes to the working tree; the recommendation
+  moves to b. Effort and test impact: b about 2 hours, 2 files and tests,
+  about +3-10 s setup per proof run (best guess: copying a few thousand
+  small source files), and it allows CI's full job to run proofs in
+  parallel; c about 90 minutes, about +1 s per proof run (best guess);
+  d about 2 hours, about +10-30 s per proof run (best guess: a git
+  checkout).
+  - b. Each proof run writes its mutation into a private copy of the
+    source tree, never the working tree: a temporary folder with a copy
+    of the tracked source files (`experiments/`, `scripts/`,
+    `.claude/hooks/`, the root `conftest.py`), the gitignored data
+    folders linked, not copied; `run_pytest` runs inside that copy and
+    the copy is deleted after. Backlog F227, priority 18, Sprint 36.
+    Pro: runs overlap freely and the working tree is never changed. Con:
+    a test that reads an absolute path outside the copy still sees the
+    real file; those are found and listed. **(Recommendation, revised)**
+  - c. In-memory mutation: the proof's pytest process starts with a
+    small import hook that patches the target module's source as it is
+    imported; no file is written. Backlog F227, priority 18, Sprint 36.
+    Pro: no copy, almost no setup time. Con: it covers only Python
+    modules imported by name; a proof that mutates a hook script, a
+    document or its own test file still writes the file.
+  - d. A git worktree per proof run, made from a temporary commit of
+    the current tree (`git stash create`), with the data linked.
+    Backlog F227, priority 18, Sprint 36. Pro: the exact tree,
+    uncommitted changes included. Con: the slowest setup, and a
+    worktree left behind after a crash.
 
 ### i4. The tests that fail only under parallel load are diagnosed
 - **What it is:** reproduce the two load-only failures
@@ -537,6 +568,58 @@ guesses unless marked measured.
     **(Recommendation)**
   - e. Skip, track.
 
+### i13. Tests that stay correct under parallel load
+- **What it is:** after F228 finds the two load-only causes (i4), every
+  test that starts a subprocess or uses a shared cache, temporary path,
+  lock or environment variable gets its own per-worker copy (a
+  worker-named temporary folder and cache, the environment passed to the
+  subprocess explicitly), so such files keep running in parallel
+  instead of moving to the serial run. CI's full job runs those files a
+  second time under `-n auto`, so a load-only failure shows on CI, not
+  at Phase 5.
+- **Source:** the team lead's answer to i4, 2026-11-30: "propose a
+  backlog item that prevents the issue from happening while allowing
+  them to run simultaneously".
+- **What it prevents:** a test that passes alone and fails under
+  parallel load, at the development stage (isolation by design), with
+  the CI repeat as the control.
+- **Prevention or control:** prevention, with a control.
+- **Extends:** the root `conftest.py` (`SERIAL_FILES`), CI's full job,
+  F228.
+- **Long-term value:** the suite stays parallel as it grows; each file
+  moved to the serial run costs its full time on every run.
+- **Evidence:** two load-only failures in Sprint 35's Phase 5 run.
+- **Pros and cons:** pro: parallel runs stay trustworthy and fast. Con:
+  the isolation rule must be followed in every new subprocess test.
+- **Effort:** a: about 90 minutes, 3 files and tests; test impact about
+  +1-2 minutes on CI's full job for the repeat run, 0 s locally (best
+  guess). e: 0.
+  - a. Backlog F235, priority 22, Sprint 37, after F228.
+    **(Recommendation)**
+  - e. Skip, track.
+
 ## Improvement Decisions
 
-Open.
+Answered 2026-11-30, verbatim: "i1. b", "i2. e", "i3. this does not
+seem like preventing the issue from happening while allowing them to
+run simultaneously. Can you determine other options.", "i4. a and then
+propose a backlog item that prevents the issue from happening while
+allowing them to run simultaneously", "i5. a", "i6. a", "i7. a",
+"i8. e", "i10. a", "i11. b", "i12. a". i9 was not answered; i3's revised
+options and i13 are open.
+
+| # (i1-in) | Title | Alternative taken (a-z) | Effort | Decision (now/backlog/skip) |
+|---|---|---|---|---|
+| i1 | A finished task can be reopened | b | 30 min | now (`--reopen-task`, task I, #158) |
+| i2 | Proof targets checked without running | e | 0 | skip, tracked |
+| i3 | Proof runs and the working tree | open | - | revised options b-d asked |
+| i4 | Load-only failures diagnosed | a | 45 min | backlog F228, P22, Sprint 37; i13 proposed |
+| i5 | Any reply naming an open item | a | 5 min | now (CLAUDE.md) |
+| i6 | Constraints shown reachable | a | 10 min | now (`SPRINT_PLANNING.md`) |
+| i7 | Dynamic range audit | a | 30 min | backlog F229, P19, Sprint 36, before F218 |
+| i8 | Continuous baseline, polish, rounding | e | 0 | skip, tracked |
+| i9 | Overlapping time windows | open | - | not answered |
+| i10 | Fraud-ring clique features | a | 150 min | backlog F232, P25, Sprint 38 |
+| i11 | What rounding kept, every problem | b | 45 min | folded into F223; records and warns, no refusal (D5 option 4) |
+| i12 | Review test-depth items | a | 60 min | backlog F233, P19, Sprint 36, with F223 |
+| i13 | Tests safe under parallel load | open | - | asked |

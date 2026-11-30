@@ -439,7 +439,10 @@ was not accepted into Phase 2 (Q1's note); the Phase 1 and 2 rules are
 now chosen defaults (F220). **Added 2026-11-29 at Manual Validation**:
 F222 (D3 option 1) and F223 (D4 option 1), both Sprint 36 before F218.
 **Added 2026-11-30 at Manual Validation**: F224 (the team lead's
-request, run for learning), Sprint 37.
+request, run for learning), Sprint 37. **Added 2026-11-30 at the
+retrospective**: F229 and F233 (Sprint 36, with F223 before F218),
+F228 (Sprint 37), F232 (Sprint 38); D5 option 4 and i11 option b
+rescope F223.
 
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
@@ -1037,6 +1040,7 @@ value. Removed from candidates.)
 - Acceptance: P2-A13 committed before the rerun; on every instance `m U >= T`, checked by a refusal with its test and red proof; the result reports greedy's integer energy beside the emulator's
 - Depends on: F222 (the rerun's blocks carry `budget_met`)
 - **Changed 2026-11-30 (Sprint 35 D5 option 4; ~120m [no-history])**: the PR #145 review found the 200:1 rounding erased the data from P2-A11's integer problem (`experiments/phase2/results/f25_rounding.json`; P2-A12's correction). The team lead: "it only matters that we run the best possible run on Dirac-3S and as exact as possible on the emulator so we can see how they are the same or different." F223 now: (a) reads QCi's documentation for the forms Dirac-3S accepts; (b) measures `f25_emulator.rounding_kept` on the six instances for each accepted form (P2-A11's integer form, `T = m U / 2`, the continuous form with the native sum constraint and no penalty) and chooses the one that keeps the most data, with no floor that blocks the run; (c) runs the emulator on exactly what F218 sends (same form, rounding, 8 samples, schedule and sum constraint), beside the exact optimum of the same rounded problem where enumeration fits, else F176's best classical answer labeled a bound; (d) P2-A13 records the choice and the per-instance comparison (objective, learners shared, sample spread, sample energies). F218 then sends that form (6 calls, 600 s cap, D8), its block shown for approval first
+- **Changed 2026-11-30 (Sprint 35 retrospective i11 option b; ~+15m)**: the measure is made general: `dirac3_emulator` and the device submit path record `rounding_kept` (and F229's dynamic range) for every problem they receive, and print a warning when the data's correlation with its unrounded values is under 0.99. They do not refuse: under D5 option 4 the device always runs
 
 **F224. Riemannian (measurement-free) QML trained on encoded IEEE-CIS rows, simulated classically, for learning (~2.5h [no-history], zero metered) Priority 27, Sprint 37**
 - Phase: Phase 2, run for learning (team lead, 2026-11-30, Sprint 35 Manual Validation: "can we use qiskit simulator? can we encode them first or can we simulate it classically. We are trying to learn from the experiment, so not worried about the 0.5%, 0.1% and 5% alert budget"; P2-A10)
@@ -1048,6 +1052,34 @@ value. Removed from candidates.)
 - Report: train and test loss by iteration, ROC AUC, average precision and balanced accuracy, beside F157's QNN and twins and a logistic regression on the same 8 features; the outcome block is recorded as the rule requires (CLAUDE.md, P2-A10), but the alert budgets are not this card's question; the label is exploratory
 - Acceptance: an amendment entry (P2-A14 or the next free number) with the learning question committed before the first run; part 1's update checked against exact enumeration on a 3-qubit case, and the loss shown to fall at each step (Theorem 2), each with a test and red proof; result file with provenance; part 2's fidelity and gate counts recorded; the learning documents get a dated entry
 - Depends on: nothing (F157's data path is reused, not edited)
+
+**F228. The two tests that fail only under parallel load, diagnosed (~45m [no-history], zero metered) Priority 22, Sprint 37**
+- Phase: test infrastructure (Sprint 35 retrospective i4 option a, 2026-11-30)
+- Scope: reproduce Sprint 35's Phase 5 load-only failures (`test_evidence_immutability.py`, a pygments regular-expression error; `test_closeout_plan_gate.py`, a module that would not import in a hook subprocess) under `-n auto`; find each cause; fix it, or move the file to `SERIAL_FILES` with the cause written beside it. Test impact: 0 s, or a few seconds if a file moves to the serial run (best guess)
+- Acceptance: each cause recorded; three consecutive parallel runs of both files pass
+- Depends on: nothing
+
+**F229. The dynamic range of every problem sent to Dirac-3 or Dirac-3S (~30m [no-history], zero metered) Priority 19, Sprint 36, with F223, before F218**
+- Phase: Phase 2 device evidence (Sprint 35 retrospective i7 option a, 2026-11-30)
+- Source: EvidenceBasedDB `dirac3-portfolio-optimal-dynamic-range-23db` (low; QCi: Dirac-3 is designed for problems under 23 dB) and `dirac3-portfolio-dynamic-range-definition` (high; largest to smallest coefficient, in decibels)
+- Learning question: were any of our device problems (B2, B4, F142, and F223's chosen form) outside the range QCi says the device is designed for? If yes, F218's form is rescaled first and the earlier device results carry the note; if no, range is ruled out as a cause
+- Scope: compute the dynamic range of each stored device problem (`device_store`) and of F223's candidate forms; record them in one result file with provenance. Test impact: about +1 s (best guess)
+- Acceptance: every stored device problem has its range recorded; F223's choice states its range beside `rounding_kept`
+- Depends on: nothing; read by F223
+
+**F232. Fraud-ring features from maximum cliques, classical first (~150m [no-history], zero metered) Priority 25, Sprint 38**
+- Phase: Phase 2, run for learning (Sprint 35 retrospective i10 option a, 2026-11-30)
+- Source: EvidenceBasedDB `wang-2026-motzkin-straus-optimization-entropy-computing`: `wang2026-motzkin-straus-theorem-statement` (low), `dirac3s-capacity-9980-variables` (low), `wang2026-spurious-maximisers` (low)
+- Learning question: does group structure (rows linked by shared identifiers) carry fraud signal our row features miss? If yes, a Dirac-3S version (Motzkin-Straus on its native sum constraint) is carded with its own Criterion H approval; if no, graph features are deprioritized
+- Scope: link IEEE-CIS rows that share card fields, address, email domain or device into a graph built from the training months only (no test months: leakage); find large cliques by the Motzkin-Straus program with projected gradient; add clique membership and size to HGB; score on the next month beside HGB without them, with the outcome block. Test impact: about +5 s (best guess)
+- Acceptance: an amendment entry with the learning question before the run; the graph's months checked by a refusal with its test and red proof; result with provenance, labeled exploratory
+- Depends on: nothing
+
+**F233. The PR #145 review's test-depth items (~60m [no-history], zero metered) Priority 19, Sprint 36, with F223**
+- Phase: test depth (Sprint 35 retrospective i12 option a, 2026-11-30)
+- Scope: `f25_emulator.run()` wiring tested with stubbed loaders (each refusal it calls, in order); direct tests of `emulator_arm` and `instance_row` (all samples empty, the gap signs, the U de-duplication); `test_decisions_stored_in_full.py` exempts (file, id) pairs instead of whole files, reads improvements in decisions files, and matches a field only as a bold label at a line start. Test impact: about +5 s per suite and about +3 minutes of proofs on CI's full job when these files change (best guess)
+- Acceptance: each new test has a red proof; the exempt list still only shrinks
+- Depends on: nothing; before F223's rerun
 
 **F217. The 5% alert budget in the outcome block, required from filing amendment P2-A9 on (~45m, zero metered) Priority 10, for Sprint 35, first task**
 - Phase: Phase 2 reporting (Sprint 34 D9 option 1, team lead, 2026-11-25)

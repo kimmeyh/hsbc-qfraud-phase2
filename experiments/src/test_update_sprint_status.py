@@ -189,6 +189,78 @@ def test_timer_guards_can_fail(tmp_path):
         importlib.reload(uss)
 
 
+def _reopen_behaves(path: Path) -> bool:
+    """Sprint 35 i1: a reopened task adds its new time to its old actual,
+    and a pause before the reopen is not subtracted a second time."""
+    path.write_text(json.dumps({"current_sprint": {
+        "number": 99, "task_actuals": {}}}), encoding="utf-8")
+    m = lambda a, t: uss.main(["--path", str(path)] + a,  # noqa: E731
+                              now=T0 + timedelta(minutes=t))
+    m(["--start-task", "A"], 0)
+    m(["--pause-task", "A"], 5)
+    m(["--resume-task", "A"], 35)
+    m(["--finish-task", "A"], 45)               # 15 min of work
+    try:
+        m(["--reopen-task", "B"], 50)           # never finished
+        return False
+    except SystemExit:
+        pass                                    # a clear refusal
+    except Exception:                           # noqa: BLE001
+        return False                            # a crash, not a refusal
+    m(["--reopen-task", "A"], 100)
+    if "A" in _cur(path)["task_actuals"]:
+        return False
+    m(["--finish-task", "A"], 110)              # 10 more
+    return _cur(path)["task_actuals"]["A"] == 25
+
+
+def test_a_finished_task_can_be_reopened(tmp_path):
+    assert _reopen_behaves(tmp_path / "s.json")
+
+
+def test_a_reopen_while_another_task_is_timed_needs_parallel(status):
+    uss.main(["--path", str(status), "--start-task", "A"], now=T0)
+    uss.main(["--path", str(status), "--finish-task", "A"],
+             now=T0 + timedelta(minutes=5))
+    uss.main(["--path", str(status), "--start-task", "B"],
+             now=T0 + timedelta(minutes=6))
+    with pytest.raises(SystemExit, match="still being timed"):
+        uss.main(["--path", str(status), "--reopen-task", "A"],
+                 now=T0 + timedelta(minutes=7))
+    uss.main(["--path", str(status), "--reopen-task", "A", "--parallel"],
+             now=T0 + timedelta(minutes=7))
+    assert _cur(status)["task_parallel"] == {"A": ["B"]}
+
+
+def test_reopen_guards_can_fail(tmp_path):
+    import importlib
+
+    from injection import Mutation, assert_can_fail
+    src = ROOT / "scripts" / "update_sprint_status.py"
+    target = tmp_path / "s.json"
+
+    def run() -> bool:
+        importlib.reload(uss)
+        return _reopen_behaves(target)
+
+    try:
+        assert_can_fail(
+            [Mutation(src, "        actuals[task] += carried\n",
+                      "        pass\n", expect_occurrences=1)],
+            run, "the earlier actual dropped at the reopened finish")
+        assert_can_fail(
+            [Mutation(src, '    for key in ("task_paused_s", '
+                      '"task_pause_spans", "task_elapsed"):\n',
+                      "    for key in ():\n", expect_occurrences=1)],
+            run, "an earlier pause subtracted again")
+        assert_can_fail(
+            [Mutation(src, "    if task not in actuals:\n",
+                      "    if False:\n", expect_occurrences=1)],
+            run, "an unfinished task reopened")
+    finally:
+        importlib.reload(uss)
+
+
 def test_the_clock_cannot_be_set_from_the_command_line():
     """`now` is for tests only. A flag that sets the clock would let an
     actual be typed in after all."""

@@ -218,6 +218,13 @@ predictions) because we can learn something from it." So:
 - Every experiment whose output can score held-out rows is scored with the
   outcome block (0.5%, 0.1%, 5%); a result that cannot be scored says why.
 - Device seconds keep per-block approval (Criterion H).
+- **A formulation's constraints are shown reachable before its run**
+  (Sprint 35 i6). An amendment that names a formulation's levels, limits
+  or targets shows, for every setting it names, that the constraints can
+  be met (for F25, `m U >= T`), and the module refuses a setting that
+  cannot, with its test. Sprint 35's P2-A11 named 6 levels at which 25
+  learners could not reach the sum target; the run found it, not the
+  plan.
 - The Phase 1 and Phase 2 rules are chosen defaults, since the project was
   not accepted into Phase 2. A rule that blocks useful work is raised as a
   decision naming the rule; the answer may depart from it.
