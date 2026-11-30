@@ -24,10 +24,10 @@ handover: a pointer to a file is not a handover.
   `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\sprints\SPRINT_35_DECISIONS.md`.
 - **A3. Answer D4: what F218 sends to Dirac-3S.** Full entry below,
   from the same file.
-- **A4. Judge the learning-document entries.** The 1.8 change-list entry
+- **A4. Judge the learning-document entries.** The newest change-list entry (2026-11-29)
   near the end of
   `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\learning\ML QML and QC Understandings about Quantum Advantage - Laymen terms.md`
-  and the 1.7 entries near the top of the two expert versions in the
+  and the newest entries near the top of the two expert versions in the
   same folder. Is each detailed enough for its reader?
 
 ## For information (no action needed)
@@ -74,7 +74,7 @@ handover: a pointer to a file is not a handover.
     learners shared and, per arm, the sample spread; every selection
     has its block at 0.5%, 0.1% and 5%.
   - F203's check: one case per field, each kind proven red (b06f8f2).
-  - Learning documents at 1.8, 1.7 and 1.7; `test_learning_docs.py`
+  - Learning documents at their next versions; `test_learning_docs.py`
     green (59f6845).
   - Inventory regenerated (98ce16b); allocation read recorded (b8433ab).
 - **Local suite (Phase 5, parallel and serial)**: four failures.
