@@ -605,21 +605,21 @@ seem like preventing the issue from happening while allowing them to
 run simultaneously. Can you determine other options.", "i4. a and then
 propose a backlog item that prevents the issue from happening while
 allowing them to run simultaneously", "i5. a", "i6. a", "i7. a",
-"i8. e", "i10. a", "i11. b", "i12. a". i9 was not answered; i3's revised
-options and i13 are open.
+"i8. e", "i10. a", "i11. b", "i12. a". Second round, verbatim:
+"i3. c i9. a i13. e". All items are answered.
 
 | # (i1-in) | Title | Alternative taken (a-z) | Effort | Decision (now/backlog/skip) |
 |---|---|---|---|---|
 | i1 | A finished task can be reopened | b | 30 min | now (`--reopen-task`, task I, #158) |
 | i2 | Proof targets checked without running | e | 0 | skip, tracked |
-| i3 | Proof runs and the working tree | open | - | revised options b-d asked |
+| i3 | Proof runs and the working tree | c | 90 min | backlog F227, P18, Sprint 36 (in-memory mutation) |
 | i4 | Load-only failures diagnosed | a | 45 min | backlog F228, P22, Sprint 37; i13 proposed |
 | i5 | Any reply naming an open item | a | 5 min | now (CLAUDE.md) |
 | i6 | Constraints shown reachable | a | 10 min | now (`SPRINT_PLANNING.md`) |
 | i7 | Dynamic range audit | a | 30 min | backlog F229, P19, Sprint 36, before F218 |
 | i8 | Continuous baseline, polish, rounding | e | 0 | skip, tracked |
-| i9 | Overlapping time windows | open | - | not answered |
+| i9 | Overlapping time windows | a | 90 min | backlog F231, P26, Sprint 38 |
 | i10 | Fraud-ring clique features | a | 150 min | backlog F232, P25, Sprint 38 |
 | i11 | What rounding kept, every problem | b | 45 min | folded into F223; records and warns, no refusal (D5 option 4) |
 | i12 | Review test-depth items | a | 60 min | backlog F233, P19, Sprint 36, with F223 |
-| i13 | Tests safe under parallel load | open | - | asked |
+| i13 | Tests safe under parallel load | e | 0 | skip, tracked |

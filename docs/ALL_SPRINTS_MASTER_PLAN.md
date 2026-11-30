@@ -441,8 +441,8 @@ F222 (D3 option 1) and F223 (D4 option 1), both Sprint 36 before F218.
 **Added 2026-11-30 at Manual Validation**: F224 (the team lead's
 request, run for learning), Sprint 37. **Added 2026-11-30 at the
 retrospective**: F229 and F233 (Sprint 36, with F223 before F218),
-F228 (Sprint 37), F232 (Sprint 38); D5 option 4 and i11 option b
-rescope F223.
+F227 (Sprint 36), F228 (Sprint 37), F231 and F232 (Sprint 38); D5
+option 4 and i11 option b rescope F223.
 
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
@@ -1080,6 +1080,20 @@ value. Removed from candidates.)
 - Scope: `f25_emulator.run()` wiring tested with stubbed loaders (each refusal it calls, in order); direct tests of `emulator_arm` and `instance_row` (all samples empty, the gap signs, the U de-duplication); `test_decisions_stored_in_full.py` exempts (file, id) pairs instead of whole files, reads improvements in decisions files, and matches a field only as a bold label at a line start. Test impact: about +5 s per suite and about +3 minutes of proofs on CI's full job when these files change (best guess)
 - Acceptance: each new test has a red proof; the exempt list still only shrinks
 - Depends on: nothing; before F223's rerun
+
+**F227. Proof mutations applied in memory, so proof runs can overlap (~90m [no-history], zero metered) Priority 18, Sprint 36**
+- Phase: test infrastructure (Sprint 35 retrospective i3 option c, 2026-11-30)
+- Scope: `injection.Mutation` on a Python module imported by name no longer writes the file. The proof's pytest process starts with a small import hook (a `-p` plugin or a `sitecustomize` on a temporary path) that reads the mutations from an environment variable and patches the module's source as it is imported. Two proof runs then never touch the working tree and can run at once. A mutation on a file that is not an imported module (a hook script, a document, the test file itself) still writes the file, and is listed. Test impact: about +1 s per proof run (best guess)
+- Acceptance: the existing proofs pass unchanged; a test shows the working tree byte-identical during an in-memory proof run; a red proof shows the hook is what applies the mutation; the list of file-writing mutations is printed
+- Depends on: nothing
+
+**F231. Learner selection built over overlapping time windows (~90m [no-history], zero metered) Priority 26, Sprint 38**
+- Phase: Phase 2, run for learning (Sprint 35 retrospective i9 option a, 2026-11-30)
+- Source: EvidenceBasedDB `qci-applications-portfolio-optimization-on-dirac-3`: `dirac3-portfolio-average-over-overlapping-periods` (high), `dirac3-portfolio-window-parameters` (high), `dirac3-portfolio-model-weight-constraints` (high)
+- Learning question: does a selection whose statistics are averaged over overlapping month windows of the training data hold up better on the next month than one built from a single window? If yes, the device formulation uses it; if no, single-window selection stays
+- Scope: F25's instance builder (F176) gains a windowed mode; exact, greedy and the emulator select from both forms; each selection is scored on the next month with the outcome block. IEEE-CIS has few months, so 2 or 3 windows. Test impact: about +3 s (best guess)
+- Acceptance: an amendment entry with the learning question before the run; the windows checked to end before the scored month, by a refusal with its test and red proof; result with provenance, labeled exploratory
+- Depends on: nothing
 
 **F217. The 5% alert budget in the outcome block, required from filing amendment P2-A9 on (~45m, zero metered) Priority 10, for Sprint 35, first task**
 - Phase: Phase 2 reporting (Sprint 34 D9 option 1, team lead, 2026-11-25)
