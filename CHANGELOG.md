@@ -6,6 +6,9 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **fix**: PR #145 review fixes (Sprint 35 task R, #157). `f25_emulator`: an emulator arm with no scored selection makes the result incomplete; a next fold whose numeric columns differ from the training fold's is refused; `rounding_kept` reports how much of the integer problem's data survives the 200:1 rounding; the summary, the tie-by-index cut and the level-fit boundary get tests and red proofs. `dirac3_emulator`: a NaN in J is refused as non-finite before the symmetry check. `test_decisions_stored_in_full.py`: improvements also need Prevention or control and Extends; a decisions file from Sprint 35 on with no entry read fails; the exempt count is asserted; its limits are stated. New `f25_rounding.py` records `rounding_kept` on F176's six instances.
+- **docs**: Corrections from the PR #145 review: the 5% tie share in `docs/phase2/F25_EMULATOR.md` and the machine learning expert entry; a dated correction under P2-A12 (the rounding finding, the tie share, an inference marked as such, the search described as coded). Decision D5 (what F223 and F218 do, given the rounding finding) written in full. Sprint 35 retrospective written (items i1 to i12).
+
 - **docs**: Sprint 35 Manual Validation complete: A1 ok (the F25 reading is fair) and A4 ok (the learning-document entries), recorded in `SPRINT_35_VALIDATION.md` with CI's green result on f22737a. Card F224 added at the team lead's request: the measurement-free Riemannian training of arXiv 2611.27815 on F157's encoded IEEE-CIS rows, simulated classically, with a small Qiskit cross-check of the compiled circuit, run for learning (Sprint 37, priority 27).
 
 ### 2026-11-29

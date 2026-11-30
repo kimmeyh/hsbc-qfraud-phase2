@@ -1,7 +1,7 @@
 """Every question, decision and improvement is stored in full (F203).
 
 Sprint 35 Task D (#150). The team lead, 2026-11-22: "please store all
-quesitons, decisions and Improvement in full. If you still need an answer
+quesitons [sic], decisions and Improvement in full. If you still need an answer
 to one and it has scrolled off the screen, always re-ask with the full
 contents every time". And 2026-11-29 (F219): "always re-ask the full
 questions/decisions/improvements before asking for their answers".
@@ -14,12 +14,21 @@ retrospective and fails an entry without its required fields:
   and Options (CLAUDE.md, the first "Things Claude Should NOT Do" entry);
 - a question `## Q<n>.`: What and Options;
 - an improvement `### i<n>.` in a retrospective: What it is, Source, What
-  it prevents (or catches), Long-term value, Evidence, Pros and cons,
-  Effort, lettered options, and one marked Recommendation
-  (`docs/SPRINT_RETROSPECTIVE.md` step 5).
+  it prevents (or catches), Prevention or control, Extends, Long-term
+  value, Evidence, Pros and cons, Effort, lettered options, and one marked
+  Recommendation (`docs/SPRINT_RETROSPECTIVE.md` step 5).
+
+From Sprint 35 on, a decisions file must hold at least one entry, so a
+file whose headings the pattern does not read (`## D1:`, `### D1.`)
+fails instead of passing with nothing checked (PR #145 review).
 
 Files written before the rule existed and missing a field are listed in
 `EXEMPT`, a list that may only shrink (hash and count).
+
+WHAT THIS DOES NOT CATCH: an exempt file is skipped whole, so an entry
+added to it later is not checked; an improvement outside a
+retrospective's `###` heading is not checked; and a field is matched as
+text, so a quoted field name satisfies it.
 """
 from __future__ import annotations
 
@@ -37,8 +46,11 @@ THIS = Path(__file__).relative_to(ROOT).as_posix()
 D_FIELDS = ("**What", "**Why it matters", "**Kind", "**Cost",
             "**Recommendation", "**Options")
 Q_FIELDS = ("**What", "**Options")
-I_FIELDS = ("**What it is", "**Source", "**Long-term value", "**Evidence",
+I_FIELDS = ("**What it is", "**Source", "**Prevention or control",
+            "**Extends", "**Long-term value", "**Evidence",
             "**Pros and cons", "**Effort", "(Recommendation)")
+FIRST_COUNTED_SPRINT = 35   # decisions files from here must hold an entry
+SPRINT_NO = re.compile(r"SPRINT_(\d+)_")
 I_PREVENTS = ("**What it prevents", "**What it catches")
 I_OPTION = re.compile(r"(?m)^\s*- a\. ")
 
@@ -81,11 +93,18 @@ def missing(kind: str, body: str) -> list[str]:
     return miss
 
 
+def counted(name: str) -> bool:
+    m = SPRINT_NO.match(name)
+    return bool(m) and int(m.group(1)) >= FIRST_COUNTED_SPRINT
+
+
 def file_problems(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     found = []
     if path.name.endswith("_DECISIONS.md"):
         found = entries(text, "##", "DQ")
+        if not found and counted(path.name):
+            return [f"{path.name}: no `## D<n>.` or `## Q<n>.` entry read"]
     elif path.name.endswith("_RETROSPECTIVE.md"):
         found = entries(text, "###", "i")
     return [f"{path.name} {eid}: missing {', '.join(miss)}"
@@ -110,6 +129,7 @@ def test_every_stored_entry_has_its_fields():
 
 
 def test_the_exempt_list_only_shrinks():
+    assert len(ORIGINAL_EXEMPT_2026_11_29) == 7
     assert not fl.check(EXEMPT, ORIGINAL_EXEMPT_2026_11_29,
                         ORIGINAL_EXEMPT_SHA256)
     for name in EXEMPT:
@@ -144,6 +164,8 @@ FULL_I = """### i1. An improvement
 - **What it is:** x
 - **Source:** x
 - **What it prevents:** x
+- **Prevention or control:** x
+- **Extends:** x
 - **Long-term value:** x
 - **Evidence:** x
 - **Pros and cons:** x
@@ -169,7 +191,7 @@ DROPS = ([("D", "**What.** x\n"), ("D", "**Why it matters.** x\n"),
          + [("Q", "**What.** x\n"), ("Q", "**Options.**\n")]
          + [("i", f"- {f}:** x\n") for f in (
              "**What it is", "**Source", "**What it prevents",
-             "**Long-term value", "**Evidence", "**Pros and cons", "**Effort")]
+             "**Prevention or control", "**Extends", "**Long-term value", "**Evidence", "**Pros and cons", "**Effort")]
          + [("i", " **(Recommendation)**"), ("i", "  - a. do it")])
 
 
@@ -190,6 +212,18 @@ def test_an_exempt_file_is_skipped(tmp_path):
     _write(tmp_path, "SPRINT_98_DECISIONS.md", "## D1. x\n\nnothing\n")
     assert violations(tmp_path, frozenset()) != []
     assert violations(tmp_path, frozenset({"SPRINT_98_DECISIONS.md"})) == []
+
+
+def test_a_decisions_file_with_no_entry_read_fails(tmp_path):
+    _write(tmp_path, "SPRINT_99_DECISIONS.md", "## D1: a choice\n\nx\n")
+    assert len(violations(tmp_path, frozenset())) == 1
+    _write(tmp_path, "SPRINT_99_DECISIONS.md", "## D1. x\n\nnothing\n")
+    assert "no `## D<n>.`" not in "".join(violations(tmp_path, frozenset()))
+
+
+def test_an_older_decisions_file_with_no_entry_is_not_counted(tmp_path):
+    _write(tmp_path, "SPRINT_20_DECISIONS.md", "### Decision 1\n\nx\n")
+    assert violations(tmp_path, frozenset()) == []
 
 
 def test_catches_what_it_should_catches_too(tmp_path):
@@ -217,6 +251,13 @@ def test_each_kind_can_fail():
             ('        miss.append("option a.")\n',
              '        pass\n', "options unchecked")):
         _proof(old, new, "test_each_dropped_field_is_caught", label)
+
+
+def test_the_entry_count_can_fail():
+    _proof("        if not found and counted(path.name):\n",
+           "        if False:\n",
+           "test_a_decisions_file_with_no_entry_read_fails",
+           "an empty decisions file passes")
 
 
 def test_the_exemption_can_fail():

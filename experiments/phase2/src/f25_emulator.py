@@ -75,6 +75,28 @@ def integer_problem(J, C, m: int, T: float | None = None,
     return Ji, Ci, P
 
 
+def rounding_kept(J, C, m: int) -> dict:
+    """How much of the data part of the integer problem survives the
+    emulator's 200:1 rounding (PR #145 review). The penalty adds the same
+    amount to every off-diagonal J and every C, so what tells learners
+    apart is each coefficient's spread; this reports that spread in
+    rounding steps, the distinct values left, and the correlation between
+    the rounded and the unrounded coefficients (0 when one value is left)."""
+    Ji, Ci, _ = integer_problem(J, C, m)
+    Jq, Cq, step = em.round_shared(Ji, Ci)
+    off = ~np.eye(len(Ci), dtype=bool)
+
+    def kept(a, q):
+        return float(np.corrcoef(a, q)[0, 1]) if len(np.unique(q)) > 1 else 0.0
+    return {"step": float(step),
+            "J_off_spread_in_steps": float(np.ptp(Ji[off]) / step),
+            "C_spread_in_steps": float(np.ptp(Ci) / step),
+            "J_off_distinct": int(len(np.unique(Jq[off]))),
+            "C_distinct": int(len(np.unique(Cq))),
+            "J_off_corr_kept": kept(Ji[off], Jq[off]),
+            "C_corr_kept": kept(Ci, Cq)}
+
+
 def fitting_upper(n: int, ceiling: int = LEVEL_CEILING,
                   cap: int = U_D10) -> int:
     """The largest U at most `cap` with n (U + 1) <= ceiling."""
@@ -136,10 +158,25 @@ def require_search_check(check: dict) -> None:
 
 
 def missing_rows(rows) -> list[str]:
-    """Each seed and instance P2-A11 names that has no row."""
+    """Each seed and instance P2-A11 names that has no row, and each
+    emulator arm of a row with no scored selection (every sample empty),
+    which would otherwise drop out of the summary (PR #145 review)."""
     have = {(r["seed"], r["instance"]) for r in rows}
-    return [f"{s}/{c}" for s in SEEDS for c in INSTANCES
+    out = [f"{s}/{c}" for s in SEEDS for c in INSTANCES
             if (s, c) not in have]
+    for r in rows:
+        out += [f"{r['seed']}/{r['instance']}/{k}" for k in r.get("emulator", {})
+                if k not in r.get("methods", {})]
+    return out
+
+
+def require_same_columns(got, want) -> None:
+    """The next fold's numeric columns are the training fold's; a column
+    lost to a dtype change would otherwise be filled with a median."""
+    lost, extra = set(want) - set(got), set(got) - set(want)
+    if lost or extra:
+        raise RuntimeError(f"the next fold's columns differ: missing "
+                           f"{sorted(lost)}, extra {sorted(extra)}")
 
 
 def require_within_cap(elapsed_s: float, cap_s: float = CAP_S) -> None:
@@ -188,8 +225,9 @@ def load_folds():
     p1 = ieee_splits.split_xy(df, folds[1])
     require_unseen_rows(folds[1].eval_idx,
                         list(folds[0].train_idx) + list(folds[0].eval_idx))
-    Xnx = ih.numeric(b["pipe"].transform(p1["X_eval"])).reindex(
-        columns=b["X_train"].columns).fillna(med).fillna(0.0)
+    nx = ih.numeric(b["pipe"].transform(p1["X_eval"]))
+    require_same_columns(nx.columns, b["X_train"].columns)
+    Xnx = nx.reindex(columns=b["X_train"].columns).fillna(med).fillna(0.0)
     ynx = p1["y_eval"].to_numpy().astype(int)
     return {"Xtr": Xtr, "ytr": ytr, "Xev": Xev, "yev": yev,
             "Xnx": Xnx, "ynx": ynx, "eval_month": int(folds[0].eval_month),
@@ -311,6 +349,21 @@ def result_doc(check, rows, eval_month, test_month, seconds) -> dict:
                                 "num_samples": NUM_SAMPLES},
             "tol": TOL, "check": check, "rows": rows,
             "summary": summary(rows), "seconds": seconds, "complete": True}
+
+
+def result_doc_rounding(rows, seconds) -> dict:
+    """`f25_rounding`'s result, complete only when every instance has a
+    row."""
+    lacking = missing_rows(rows)
+    if lacking:
+        raise RuntimeError(f"no row for {lacking}; the result is not complete")
+    return {"card": "F25", "sprint": 35, "phase": 2, "evidence_tag": "SIM",
+            "metered_seconds": 0, "dataset": "ieee_cis", "label": "exploratory",
+            "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A12",
+            "about": "the data part of P2-A11's integer problem after the "
+                     "emulator's 200:1 rounding (PR #145 review, #157)",
+            "integer_problem": {"T": "8m", "P": PENALTY, "R": em.INTEGER_R},
+            "rows": rows, "seconds": seconds, "complete": True}
 
 
 def run() -> None:

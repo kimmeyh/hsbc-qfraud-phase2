@@ -134,6 +134,10 @@ def test_a_non_finite_coefficient_is_refused():
     with pytest.raises(ValueError, match="non-finite"):
         em.require_integer_problem(np.eye(3), np.array([1.0, np.nan, 1.0]),
                                    np.full(3, 3))
+    J = np.eye(3)
+    J[0, 0] = np.nan
+    with pytest.raises(ValueError, match="non-finite"):
+        em.require_integer_problem(J, np.ones(3), np.full(3, 3))
 
 
 def test_zero_samples_are_refused():

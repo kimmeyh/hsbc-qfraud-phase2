@@ -511,3 +511,29 @@ Write-up: `docs/phase2/F25_EMULATOR.md`.
 IEEE-CIS is "far below 5%". On ULB it is about 0.17%; on the IEEE-CIS
 test month used here it is 3.4% (2,943 of 86,524 rows), below 5% but
 not far below.
+
+**Correction, 2026-11-30 (PR #145 review; the text above is kept as
+written).**
+
+- **The rounding kept almost none of the data.** Recorded in
+  `experiments/phase2/results/f25_rounding.json`, which rebuilds the
+  six instances as the run did. The penalty's linear term `-2P/T` is
+  the largest coefficient, so it sets the 200:1 step. The data part of
+  J's off-diagonal spans under 0.01 of a step on every instance, so it
+  rounds to 1 value on the three `free` instances and 2 on the three
+  `mid`; C spans under 2 steps and keeps 1 or 2 values. The emulator
+  therefore searched little more than the penalty. This explains
+  Question 2's "worse on all six instances" better than the search or
+  the level count, and it applies to F218 too: a device at the same
+  resolution would receive the same problem. What F223 and F218 do is
+  Sprint 35 D5.
+- **Question 4, the tie share.** In the 10 selections that flag every
+  row, the most common score covers about 96-99% of rows: exactly 0 in
+  8, and a value just above 0 from floating-point error in 2. The
+  "93-98% ... exactly 0" above came from selections that did not flag
+  every row. A tie rule for F222 must not test for exactly 0.
+- **"Never a 25-learner point" is inferred**, not measured: the global
+  minimum was not computed. Measured: every sample used 29-41 learners.
+- **P2-A11's search** ("one level up or down per variable") is, as
+  coded, the best single move of one level on one variable, repeated
+  until no move lowers the energy.

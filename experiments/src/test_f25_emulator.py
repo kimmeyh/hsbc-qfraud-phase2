@@ -35,15 +35,29 @@ def test_the_integer_problem_is_p2_a11s_energy():
         assert x @ Ji @ x + Ci @ x + const == pytest.approx(want)
 
 
+def test_rounding_kept_reports_data_lost_to_the_penalty():
+    rng = np.random.default_rng(0)
+    A = rng.uniform(-0.01, 0.01, (10, 10))
+    J = (A + A.T) / 2
+    C = rng.uniform(-0.01, 0.01, 10)
+    lost = f25.rounding_kept(J, C, 3)          # the penalty sets the step
+    assert lost["J_off_distinct"] == 1 and lost["J_off_corr_kept"] == 0.0
+    assert lost["J_off_spread_in_steps"] < 1
+    kept = f25.rounding_kept(J * 1e4, C * 1e2, 3)   # data spans many steps
+    assert kept["J_off_distinct"] > 20 and kept["J_off_corr_kept"] > 0.99
+    assert kept["C_corr_kept"] > 0.99
+
+
 def test_the_level_fit_matches_p2_a11():
     assert f25.fitting_upper(60) == 14 and 60 * 15 <= 949
     assert f25.fitting_upper(136) == 5 and 136 * 6 <= 949
     assert f25.fitting_upper(10) == 15         # capped at 16 levels
+    assert f25.fitting_upper(474) == 1         # 948 levels: the last fit
 
 
 def test_a_pool_too_large_for_two_levels_is_refused():
     with pytest.raises(ValueError, match="cannot fit"):
-        f25.fitting_upper(500)
+        f25.fitting_upper(475)                 # 950 levels
 
 
 def test_the_support_keeps_the_m_largest_with_ties_by_index():
@@ -51,6 +65,25 @@ def test_the_support_keeps_the_m_largest_with_ties_by_index():
     assert r == {"support": [1, 3], "nonzero_before_cut": 4}
     assert f25.support_from([0, 0, 1], 5) == {"support": [2],
                                               "nonzero_before_cut": 1}
+    assert f25.support_from([2, 2, 2], 2)["support"] == [0, 1]
+
+
+def test_the_summary_sorts_each_gap_by_tol():
+    rows = [{"seed": 42, "instance": "free", "methods": {
+        "a": {"gap_to_greedy": -1e-3}, "b": {"gap_to_greedy": 1e-3},
+        "c": {"gap_to_greedy": 1e-8}}}]
+    s = f25.summary(rows)
+    assert s["a"]["below_greedy"] == ["42/free"]
+    assert s["b"]["above_greedy"] == ["42/free"]
+    assert s["c"]["equal_greedy"] == ["42/free"]
+
+
+def test_next_fold_columns_that_differ_are_refused():
+    f25.require_same_columns(["b", "a"], ["a", "b"])
+    with pytest.raises(RuntimeError, match="columns differ"):
+        f25.require_same_columns(["a"], ["a", "b"])
+    with pytest.raises(RuntimeError, match="columns differ"):
+        f25.require_same_columns(["a", "b", "c"], ["a", "b"])
 
 
 def test_the_score_is_f94s():
@@ -70,7 +103,7 @@ def test_a_rebuilt_instance_that_differs_is_refused():
            "methods": {"greedy": {"objective": -0.7}}}
     f25.require_same_greedy(rec, -0.7)
     with pytest.raises(RuntimeError, match="not F176's instance"):
-        f25.require_same_greedy(rec, -0.7 + 1e-6)
+        f25.require_same_greedy(rec, -0.7 + 1e-8)
 
 
 def test_test_rows_that_built_the_selection_are_refused():
@@ -99,6 +132,9 @@ def test_a_run_missing_an_instance_is_not_complete():
     assert f25.missing_rows(rows) == []
     assert f25.missing_rows(rows[1:]) == ["42/free"]
     assert len(f25.missing_rows([])) == 6
+    rows[0] = {**rows[0], "emulator": {"emulator_U15": {}},
+               "methods": {"greedy": {}}}
+    assert f25.missing_rows(rows) == ["42/free/emulator_U15"]
 
 
 def test_a_result_missing_an_instance_is_refused():
@@ -107,6 +143,20 @@ def test_a_result_missing_an_instance_is_refused():
     assert f25.result_doc({}, rows, 4, 5, 1.0)["complete"] is True
     with pytest.raises(RuntimeError, match="not complete"):
         f25.result_doc({}, rows[1:], 4, 5, 1.0)
+
+
+def test_a_rounding_result_missing_an_instance_is_refused():
+    rows = [{"seed": s, "instance": c} for s in f25.SEEDS
+            for c in f25.INSTANCES]
+    assert f25.result_doc_rounding(rows, 1.0)["complete"] is True
+    with pytest.raises(RuntimeError, match="not complete"):
+        f25.result_doc_rounding(rows[1:], 1.0)
+
+
+def test_the_rounding_result_refusal_can_fail():
+    _proof("    if lacking:\n", "    if False:\n",
+           "test_a_rounding_result_missing_an_instance_is_refused",
+           "a rounding result missing an instance written complete")
 
 
 def _proof(old: str, new: str, node: str, label: str) -> None:
@@ -135,7 +185,22 @@ def test_each_refusal_can_fail():
              "test_a_missed_search_check_stops_the_run",
              "a missed search check"),
             ("    if elapsed_s > cap_s:\n", "    if False:\n",
-             "test_a_run_over_its_cap_is_stopped", "a run over its cap")):
+             "test_a_run_over_its_cap_is_stopped", "a run over its cap"),
+            ("    if lost or extra:\n", "    if False:\n",
+             "test_next_fold_columns_that_differ_are_refused",
+             "next-fold columns that differ"),
+            ("                if k not in r.get(\"methods\", {})]\n",
+             "                if False]\n",
+             "test_a_run_missing_an_instance_is_not_complete",
+             "an emulator arm with no selection"),
+            ('            key = ("below_greedy" if v["gap_to_greedy"] < -TOL else\n',
+             '            key = ("below_greedy" if v["gap_to_greedy"] < TOL else\n',
+             "test_the_summary_sorts_each_gap_by_tol",
+             "an equal result read as below greedy"),
+            ("    keep = sorted(nz, key=lambda i: (-x[i], i))[:m]\n",
+             "    keep = sorted(nz, key=lambda i: (-x[i], -i))[:m]\n",
+             "test_the_support_keeps_the_m_largest_with_ties_by_index",
+             "ties broken by the higher index")):
         _proof(old, new, node, label)
 
 

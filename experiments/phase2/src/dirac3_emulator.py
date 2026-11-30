@@ -173,7 +173,8 @@ class Dirac3Emulator:
 # mode models two observable limits, the integer grid and the 200:1
 # coefficient resolution, and returns 8 samples like the device. It does
 # not model the device's physics: each sample is a randomized integer local
-# search (one level up or down per variable) from a random start, run on
+# search (the best single move, one level on one variable, repeated until
+# no move lowers the energy) from a random start, run on
 # the rounded problem, with its energy reported on the true problem.
 # `exact_integer` enumerates the grid, the check it is tested against.
 
@@ -193,10 +194,12 @@ def require_integer_problem(J, C, upper) -> tuple:
         raise ValueError(f"upper is {U.shape}, expected ({n},)")
     if not np.all(U == np.round(U)) or int(U.min()) < 1:
         raise ValueError("every upper bound must be an integer of at least 1")
-    if not np.allclose(J, J.T):
-        raise ValueError("J is not symmetric")
+    # Finite first: np.allclose is False on a NaN, which would be refused
+    # as "not symmetric" (PR #145 review).
     if not (np.isfinite(J).all() and np.isfinite(C).all()):
         raise ValueError("J or C holds a non-finite value")
+    if not np.allclose(J, J.T):
+        raise ValueError("J is not symmetric")
     return J, C, U.astype(np.int64)
 
 

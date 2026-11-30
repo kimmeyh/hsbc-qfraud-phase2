@@ -21,7 +21,7 @@ clean tree) | **Metered seconds**: 0 | **Label**: exploratory (P2-A10)
   emulator's search: greedy's selection was not scored on the same
   integer grid.
 - **Measured.** The 5% alert budget gives no reading here: in 10 of 24
-  scored selections, most test rows score exactly 0, the tie rule flags
+  scored selections, most test rows tie at the score floor, the tie rule flags
   every row, and recall reads 1.0.
 - **What changes.** F218's device block is not sent with P2-A11's
   settings until the team lead decides (Sprint 35 D4). How the outcome
@@ -95,8 +95,12 @@ affected.
 
 - **Measured.** No usable reading at 5%. In 10 of the 24 scored
   selections `n_flagged` is 86,524 (every row) against a budget of
-  4,327: 93-98% of rows score exactly 0 (`clip((w'H + 1)/2, 0, 1)`),
-  and the tie rule flags tied rows together.
+  4,327: in each, about 96-99% of rows tie at the score floor of
+  `clip((w'H + 1)/2, 0, 1)` (exactly 0 in 8 of the 10; in 2, a value
+  just above 0 from floating-point error), and the tie rule flags tied
+  rows together. (Corrected 2026-11-30, PR #145 review: this line said
+  "93-98% of rows score exactly 0"; those lower shares came from
+  selections that did not flag every row.)
 - **Measured.** At 0.1% and 0.5% the flagged counts also differ by
   method (97-158 against 87; 433-647 against 433), so recalls differ
   partly by how many rows were flagged.

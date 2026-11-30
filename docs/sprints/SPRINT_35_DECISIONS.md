@@ -352,3 +352,76 @@ entries were shown in full:
 - **D4: option 1.** Card F223, priority 19, Sprint 36, before F218:
   P2-A13 sets `T = m U / 2`, scores greedy's selection on the same
   grid and reruns the emulator; F218 then sends those settings.
+
+## D5. What do F223 and F218 do, now that the 200:1 rounding erased F25's data?
+
+Written 2026-11-30 at the Phase 6 review of PR #145 (silent-failure
+review, confirmed on the six instances).
+
+**What.** In P2-A11's integer problem the penalty's linear term
+(`-2P/T`, with `P = 10`) is the largest coefficient, so it sets the
+emulator's 200:1 rounding step (F188's rule, the device resolution we
+assume). The data part of each coefficient spans less than one step.
+Measured on F176's six instances
+(`experiments/phase2/results/f25_rounding.json`): the off-diagonal
+coefficients of J span well under one step and round to 1 value on
+the three `free` instances and 2 on the three `mid`; C keeps 1 or 2
+values. So the emulator searched an almost data-free problem: little
+more than the penalty. P2-A12's "worse than greedy on all six" is
+explained by this, not by the search or the level count. F223's `T =
+m U / 2` changes T only slightly, so it does not fix this: the data
+part of J sits about a factor T below C, and both sit far below the
+penalty. A device run at the same resolution would receive the same
+problem. D4 was answered before this was known.
+
+**Why it matters.** F218 spends device seconds (6 calls, up to 600 s,
+approved in D8). Sent on this formulation, it measures how Dirac-3S
+solves a penalty, not learner selection, so it teaches almost nothing
+(P2-A10). Choosing a formulation that keeps the data costs no device
+time.
+
+**Kind per option.**
+- Option 1: Prevention. F223 measures what rounding keeps for each
+  candidate formulation before any rerun or device call, and a refusal
+  stops a run on a formulation that does not keep the data.
+- Option 2: Workaround. F223 as D4 decided; each emulator and device
+  result records what rounding kept, with no refusal.
+- Option 3: Workaround. F218 is held; F223 is done as decided; the
+  formulation question waits for a later card.
+
+**Cost per option.**
+- Option 1: F223 grows from about 45 to about 105 minutes, zero
+  metered: `rounding_kept` (already in `f25_emulator.py`) is run on the
+  six instances for three formulations: P2-A11's, `T = m U / 2`, and
+  the continuous form with the device's sum constraint and no penalty
+  (Dirac-3S). The kept floor is J's off-diagonal and C's correlation
+  with their unrounded values of at least 0.99. P2-A13 records the
+  choice. F218 is sent only on a formulation at or above the floor; if
+  none is, F218 is not sent and the result is a P2-A13 note.
+- Option 2: about 10 minutes in F223; F218's 6 calls go as approved,
+  each result labeled with what rounding kept.
+- Option 3: 0 minutes now; F218 is removed from Sprint 36; a new card
+  at priority 30.
+
+**Recommendation: 1.** It spends device seconds only on a problem
+that holds the data, and it uses no device time to find out. The
+continuous form is the one the Motzkin-Straus paper uses (sum
+constraint native to Dirac-3S, no penalty), so it is a good candidate.
+Whether Dirac-3S takes that form for this problem is **unverified**;
+F223 reads QCi's documentation first. Option 2 is the choice if the
+device run is wanted as soon as possible, whatever it teaches.
+
+**Options.**
+
+1. F223 grows to about 105 minutes (priority 19, Sprint 36, before
+   F218): P2-A13 measures `rounding_kept` on the six instances for
+   P2-A11's form, `T = m U / 2`, and the continuous form with the
+   device's sum constraint and no penalty; a refusal stops any run
+   below a correlation of 0.99 for J's off-diagonal and C; F218 sends
+   only a formulation at or above it (6 calls, 600 s cap, D8), or is
+   not sent and P2-A13 says why.
+2. F223 as D4 decided (about 55 minutes with the record); F218 sends
+   its 6 calls as approved; every emulator and device result records
+   `rounding_kept`, with no refusal.
+3. F218 is removed from Sprint 36; F223 runs as D4 decided; a new card,
+   priority 30, takes the formulation question.

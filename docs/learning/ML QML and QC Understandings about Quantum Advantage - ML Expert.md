@@ -21,8 +21,9 @@ card (F...) and sprint beside it point to the full record.
   instead of blocking it. The learner-selection experiment's device
   formulation ran on the emulator and its selections were scored on
   the next [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis) month for the first time. The emulator's picks are
-  worse than greedy's in the objective; at 5%, most rows tie at a score
-  of 0 and every row is flagged, so that budget gave no reading
+  worse than greedy's in the objective; at 5%, in 10 of 24 selections
+  most rows tie at the score floor and every row is flagged, so that
+  budget gave no reading
   (section 7). (Budget F217, rule F220, emulator arm F25; Sprint 35.)
 - **1.6, 2026-11-23**: three pieces of work after filing, none needing
   device time. Experiment 5 had found no segment worth routing to the
@@ -692,7 +693,7 @@ emulator arm.** Zero metered seconds; entries P2-A9 to P2-A12 in
   scored on the next month for the first time.
   - Result, 2026-11-29: worse than greedy in the objective on all six
     instances. Scores of the form clip((w'H + 1)/2) put most test rows
-    at exactly 0, so at 5% the tie rule flags every row in 10 of 24
+    at the floor of 0 (or just above it), so at 5% the tie rule flags every row in 10 of 24
     selections, and flagged counts differ by method at 0.1% and 0.5%.
     One month, no interval: no detection finding
     (`docs/phase2/F25_EMULATOR.md`). How the block reports such ties is
