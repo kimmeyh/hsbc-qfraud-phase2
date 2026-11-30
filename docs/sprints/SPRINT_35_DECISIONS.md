@@ -342,3 +342,13 @@ if the device run cannot wait for the fix.
    priority 19.
 3. F218 sends all six as P2-A11 states (U = 14 `free`, U = 5 `mid`, 6
    calls, 600 s cap).
+
+**Answers (team lead, 2026-11-29, "d3. 1 d4. 1")**, given after both
+entries were shown in full:
+
+- **D3: option 1.** Card F222, priority 19, Sprint 36: each budget
+  entry records `budget_met` and precision; the guard requires them on
+  new blocks; existing blocks not recomputed.
+- **D4: option 1.** Card F223, priority 19, Sprint 36, before F218:
+  P2-A13 sets `T = m U / 2`, scores greedy's selection on the same
+  grid and reruns the emulator; F218 then sends those settings.

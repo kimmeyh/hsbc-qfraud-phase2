@@ -30,6 +30,13 @@ handover: a pointer to a file is not a handover.
   and the newest entries near the top of the two expert versions in the
   same folder. Is each detailed enough for its reader?
 
+## Answers (team lead, 2026-11-29)
+
+- **A2, D3: option 1.** Card F222 (Sprint 36, priority 19).
+- **A3, D4: option 1.** Card F223 (Sprint 36, priority 19, before
+  F218); F218 now depends on it.
+- A1 and A4: open.
+
 ## For information (no action needed)
 
 ## V1. Results

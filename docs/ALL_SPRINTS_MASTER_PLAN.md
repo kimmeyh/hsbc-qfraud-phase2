@@ -436,7 +436,8 @@ and the two minor items. Next: Sprint 36 F218, F197 and F210; Sprint
 37 F213, F215, F216 and F214. **Added 2026-11-29**: F219 (executed) and
 F220 (Q1 option 1); F221 follows F218. The team lead reports the project
 was not accepted into Phase 2 (Q1's note); the Phase 1 and 2 rules are
-now chosen defaults (F220).
+now chosen defaults (F220). **Added 2026-11-29 at Manual Validation**:
+F222 (D3 option 1) and F223 (D4 option 1), both Sprint 36 before F218.
 
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
@@ -1018,6 +1019,22 @@ value. Removed from candidates.)
 - Acceptance: each change reported with its held-out gap before and after; no change kept that does not reduce the held-out gap
 - Depends on: F218 (the device results)
 
+**F222. The outcome block says when a budget was not met (~40m [no-history], zero metered) Priority 19, Sprint 36, before F218 and Experiment 5b**
+- Phase: Phase 2 reporting (team lead, 2026-11-29, Sprint 35 D3 option 1; full entry in `docs/sprints/SPRINT_35_DECISIONS.md`)
+- Platform: N/A (`experiments/phase2/src/outcome_record.py`, `experiments/src/test_outcome_record_required.py`)
+- Cause: in F25's emulator result most test rows score exactly 0, so ties made the 5% budget flag every row in 10 of 24 selections and recall read 1.0; at 0.1% and 0.5% the flagged counts also differ by method
+- Scope: each budget entry records `budget_met` (`n_flagged` at most 1.1 times `n_budget`) and precision; F154's tie rule is kept; the guard requires both fields on new blocks; existing blocks are not recomputed; write-ups read `budget_met` before a recall. Test impact: suite about +1 s (best guess)
+- Acceptance: a new block without either field fails the guard, each proven red; a block whose ties exceed 1.1 times its budget records `budget_met` false
+- Depends on: nothing
+
+**F223. Experiment 3's device formulation fixed and checked on the emulator before F218 (~45m [no-history], zero metered) Priority 19, Sprint 36, before F218**
+- Phase: Phase 2, Experiment 3 (team lead, 2026-11-29, Sprint 35 D4 option 1; full entry in `docs/sprints/SPRINT_35_DECISIONS.md`)
+- Platform: N/A (`experiments/phase2/src/f25_emulator.py`, `experiments/phase2/PREREGISTRATION_AMENDMENTS.md`)
+- Cause: P2-A12. With `T = 8m` and U = 5 (the only `mid` level count that fits 949), 25 learners cannot reach the sum target, so the cut, not the energy, chose the learners; and greedy was not scored on the integer grid, so the formulation's cost and the search's cannot be told apart
+- Scope: amendment P2-A13 first: `T = m U / 2` (half the top level each); greedy's selection scored on the same integer grid; the emulator rerun at U = 14 (`free`) and U = 5 (`mid`), with the outcome blocks. F218 then sends those settings (6 calls, 600 s cap, approved in advance in Sprint 34 D8)
+- Acceptance: P2-A13 committed before the rerun; on every instance `m U >= T`, checked by a refusal with its test and red proof; the result reports greedy's integer energy beside the emulator's
+- Depends on: F222 (the rerun's blocks carry `budget_met`)
+
 **F217. The 5% alert budget in the outcome block, required from filing amendment P2-A9 on (~45m, zero metered) Priority 10, for Sprint 35, first task**
 - Phase: Phase 2 reporting (Sprint 34 D9 option 1, team lead, 2026-11-25)
 - Platform: N/A (`experiments/phase2/src/outcome_record.py`, `experiments/src/test_outcome_record_required.py`)
@@ -1032,7 +1049,7 @@ value. Removed from candidates.)
 - Platform: Dirac-3S, integer solver
 - Scope, in D8's order: an idempotent runner with a ledger and its tests (about 60-90 minutes [no-history]); F104's gate (`device_resolution.resolution_gate`) on the P2-A11 Hamiltonians (about 15); the allocation balance re-read (about 5); the two cost probes, `probe_mid_hi` and `probe_high` (2 calls, about 195 s, extrapolated from Dirac-3 rates, approved in advance); then the first F25 run, its call count and seconds stated with their provenance after the probes and started only if within P2-A11's seconds cap (approved in advance); the result beside greedy and the emulator (F25), with the emulator measures per instance (objective gap to exact, learners shared, spread over the 8 samples; Sprint 35 Q1 option 1), so the same calls also measure the emulator against the device, and a short document (about 30)
 - Acceptance: every response stored (`device_store`); the result file with provenance and outcome blocks (0.1% and 5%); the verdict against P2-A11's metric and margin as a dated amendment entry; a later block shown for its own approval (Criterion H)
-- Depends on: F25 (P2-A11 reviewed, the emulator arm run); F217
+- Depends on: F25 (P2-A11 reviewed, the emulator arm run); F217; F223 (the formulation fixed first, Sprint 35 D4 option 1)
 
 **F210. A refusal check at each task's end: `select_proofs.py --refusals` (~60m [no-history], zero metered) Priority 24**
 - Phase: tooling (Sprint 34 retrospective i1, option a, 2026-11-24)
