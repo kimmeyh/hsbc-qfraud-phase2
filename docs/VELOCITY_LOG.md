@@ -199,7 +199,7 @@
 | 35 | Task C2 fix to C | tooling | 10m | 1m | 0.10 | measured, active; same as A2 |
 | 35 | Task C3 fix to C | tooling | 10m | 1m | 0.10 | measured, active; no activity logged; same as A2 |
 | 35 | Task R PR 145 review fixes and the F25 rounding check | tooling | - | 128m | - | measured, active; not planned as a task |
-| 35 | Task I retrospective improvements (i1, i5, i6) and the review fix | tooling | - | 77m | - | measured, active, 68m before a `--reopen-task` and 9m after; not planned as a task |
+| 35 | Task I retrospective improvements (i1, i5, i6), the review fix and close-out | tooling | - | 109m | - | measured, active, over four timed runs joined by `--reopen-task` (68m, 9m, 32m, then this commit's few minutes; the final figure is `task_actuals.I` in `.claude/sprint_status.json`); not planned as a task |
 
 **Measured and judged rows (F136, Sprint 24).** From Sprint 24 on, every
 task's actual is computed from a recorded start

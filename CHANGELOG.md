@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **docs**: Sprint 35 close-out: task I's velocity row covers its four timed runs; the status file records the sprint's task actuals.
+
 - **docs**: Sprint 35 completion updates. Master plan "Last Completed Sprint" is Sprint 35; `CHECKLIST-Phase2.md` records P2-A9 to P2-A12, F25 part 1's result, the rounding finding and D5 option 4; `VELOCITY_LOG.md` gains one row per Sprint 35 task.
 
 - **fix**: PR 145 short review of the improvement commits. `--reopen-task` no longer counts the earlier time twice on a second reopen (the finished actual already holds the carry, so it replaces the prior); the earlier start stamp and parallel record move to `task_started_prior` and `task_parallel_prior` instead of being overwritten. Test and red proof for a second reopen.
