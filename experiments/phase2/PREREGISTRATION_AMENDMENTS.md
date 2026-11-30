@@ -368,3 +368,106 @@ situations like this for decisions". From this entry on:
   work, the case goes to the team lead as a decision naming the rule,
   and the answer may depart from it; the departure is a dated entry
   here.
+
+### P2-A11. 2026-11-29: Experiment 3's device arm (F25, F218) and its emulator arm, under P2-A10
+
+- **Filed section**: 6, Experiment 3 (F153, F25), the device arm: "the
+  device arm's family is set in F25's amendment to this entry before its
+  run"
+- **Kind**: amendment
+
+Written before the emulator's integer mode exists and before any device
+call (card F25 part 1, Sprint 35 Task B; Sprint 34 D8 and D10; Sprint
+35 D2 and Q1, each option 1). Under P2-A10, the release rule decides the
+label: it was met on one of six instances (P2-A6), so the device arm on
+that instance is **confirmatory** and on the other five **exploratory**.
+The emulator arm is **exploratory** throughout; it makes no claim.
+
+**Learning questions, before any run (P2-A10).**
+
+1. **Is the emulator's search a fair stand-in?** On small cases where
+   the integer grid can be enumerated, how often does the emulator's best
+   of 8 samples reach the exact integer optimum, and by how much does it
+   miss? If it misses, its search is changed and the check rerun before
+   any instance result is read; if it does not, the instance results
+   below measure the formulation, not the search.
+2. **What does the integer formulation find on the six instances?**
+   Against greedy and the best classical answer recorded by F176 (swap
+   search, simulated annealing, SCIP at 1,200 s): better says the
+   formulation reaches selections greedy misses, and the device run
+   tests whether the device does too; the same says the device run
+   measures fidelity only; worse measures what the 16-level grid and the
+   200:1 resolution cost, and changes F218's settings before its calls.
+3. **How close is the emulator to Dirac-3S** (F218, later)? The same
+   measures on the same instances. The gaps are the input to F221 (the
+   emulator improved on held-out instances).
+4. **Does a better objective flag more fraud?** Each selection, with
+   its weights, scored on rows it never saw, with the outcome block at
+   0.5%, 0.1% and 5% (P2-A9, P2-A10). If the objective's order and the
+   fraud caught disagree, the objective is the wrong target for a fraud
+   team, whatever a device does with it.
+
+**Instances.** F176's six IEEE-CIS instances, unchanged: seeds 42-44;
+`free` (the first 60 learners, choose 10) and `mid` (136 learners,
+choose 25); the F160 build (`f160_room_ieee.ieee_instances`, fold 0,
+the evaluation month's predictions); ridge `lam_mult = 2.0` (F160's
+chosen value, as recorded in `f176_below_greedy.json`).
+
+**The integer problem.** Variables `x_i` in `{0, ..., U}`, weights
+`w = x / T` with `T = 8m` (80 for `free`, 200 for `mid`). The device's
+integer solver takes upper bounds and no sum constraint, so the energy
+is `E(x) = x'Jx / T^2 + C'x / T + P (1'x / T - 1)^2` with `P = 10`,
+every coefficient then rounded to the device's 200:1 resolution (F188's
+`rounded`, R = 200). `relaxation_schedule` 2 and `num_samples` 8, the
+probes' frozen settings. **The reading is the support**: the learners
+with `x_i > 0`; if more than m, the m with the largest `x_i` (ties by
+index), with the count before the cut reported. Weights are solved again
+on that support for the real problem (`exp3_controls.solve_on_support`),
+F188's delivered reading, so the penalty's strength affects which
+learners are picked, not the scored weights.
+
+**Levels, a finding recorded before the run.** Sixteen levels per
+variable (D10; QCi's answer A4) needs `16 n` total levels: 960 for
+`free` and 2,176 for `mid`, against the 949 documented for Dirac-3
+(`integer_path.DEVICE_LEVEL_CEILING`; the Dirac-3S guide states a limit
+with no number). The emulator has no ceiling, so it runs **both**:
+`U = 15` (16 levels, as D10 asked) and the largest level count that fits
+949, `U = 14` for `free` (900) and `U = 5` for `mid` (816). Which F218
+sends is asked at Sprint 35 Manual Validation, with these results.
+
+**The emulator** (`dirac3_emulator.py`, a new `integer` mode):
+quantization at R = 200, then 8 samples, each a randomized integer local
+search from a random start (one level up or down per variable, until no
+move lowers `E`). It models the grid and the resolution, not the
+device's physics. Its exact check: enumeration of the grid on small
+cases (n up to 5 at U = 3, and n up to 4 at U = 15).
+
+**Measures per instance and method** (exact where enumerable, greedy,
+F176's best classical, the emulator at each U, later Dirac-3S): the
+objective on the real problem; its gap to the best classical answer;
+learners shared with greedy's and with the best classical selection;
+for the emulator and the device, the spread of the 8 samples'
+objectives (min, median, max) and how many reach the best. On the six
+instances "exact" is not known: the best classical answer is a bound
+from above, and the result says so.
+
+**The test score (D2 option 1).** The pool's learners are applied to the
+**next fold's evaluation month** (`ih.folds_for(df)[1]`, the raw rows
+transformed by fold 0's fitted feature pipeline and fold 0's medians).
+Those rows built and chose nothing. Score `clip((w'H + 1) / 2, 0, 1)`,
+recorded with `outcome_record.record`.
+
+**The confirmatory test (F218 only).** The filed form: Dirac-3S's
+reading beats greedy's selection solved on the real problem by more than
+1e-6 of the objective on 42/mid (the instance where the release rule was
+met). One test; no alpha, since the objective is deterministic given the
+returned samples. The other five instances are reported, exploratory.
+
+**F218's calls and seconds cap.** After the two cost probes (2 calls,
+about 195 s at Dirac-3 rates, approved in advance, D8): one call per
+instance, 6 calls, 8 samples each. Expected about 500 s at Dirac-3 rates
+(`docs/INTEGER_PROBE_RESULT.md`: 60 variables cost 28 s and 150 cost
+165 s, so about 28 s per `free` and about 140 s per `mid` instance;
+inferred, to be replaced by the probes' Dirac-3S figures). **Cap: 600
+s.** If the probes re-price the block above 600 s, the block is not sent
+and goes back to the team lead (Criterion H).
