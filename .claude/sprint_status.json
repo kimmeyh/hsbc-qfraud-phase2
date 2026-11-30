@@ -22,7 +22,8 @@
       "A": 52,
       "A2": 1,
       "H": 16,
-      "B": 6
+      "B": 6,
+      "D": 17
     },
     "task_started": {
       "A": "2026-11-29T18:12:51-05:00",
@@ -85,13 +86,15 @@
       "A": "gaps over 30 min and pauses subtracted",
       "A2": "gaps over 30 min and pauses subtracted",
       "H": "gaps over 30 min and pauses subtracted",
-      "B": "gaps over 30 min and pauses subtracted"
+      "B": "gaps over 30 min and pauses subtracted",
+      "D": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 52,
       "A2": 1,
       "H": 16,
-      "B": 6
+      "B": 6,
+      "D": 17
     }
   },
   "last_completed_sprint": {

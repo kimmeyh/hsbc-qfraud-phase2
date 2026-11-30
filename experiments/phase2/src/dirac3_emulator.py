@@ -166,6 +166,117 @@ class Dirac3Emulator:
                              "cost_estimate_s": self.last_cost_estimate_s}}
 
 
+# ------------------------------------------------------------- integer mode
+# F25 part 1 (Sprint 35 Task C, #149; amendment P2-A11). The device's
+# integer solver minimizes x'Jx + C'x over integers 0 <= x_i <= upper_i,
+# with no sum constraint (`Dirac3IntegerCloudSolver`; `integer_path`). This
+# mode models two observable limits, the integer grid and the 200:1
+# coefficient resolution, and returns 8 samples like the device. It does
+# not model the device's physics: each sample is a randomized integer local
+# search (one level up or down per variable) from a random start, run on
+# the rounded problem, with its energy reported on the true problem.
+# `exact_integer` enumerates the grid, the check it is tested against.
+
+INTEGER_R = 200.0            # P2-A11; F188's `rounded` at R = 200
+MAX_GRID = 2_000_000         # enumeration refuses a larger grid
+
+
+def require_integer_problem(J, C, upper) -> tuple:
+    """The problem as arrays, or a refusal naming what is wrong."""
+    J = np.asarray(J, dtype=np.float64)
+    C = np.asarray(C, dtype=np.float64).reshape(-1)
+    U = np.asarray(upper)
+    n = C.shape[0]
+    if J.shape != (n, n):
+        raise ValueError(f"J is {J.shape}, expected ({n}, {n})")
+    if U.shape != (n,):
+        raise ValueError(f"upper is {U.shape}, expected ({n},)")
+    if not np.all(U == np.round(U)) or int(U.min()) < 1:
+        raise ValueError("every upper bound must be an integer of at least 1")
+    if not np.allclose(J, J.T):
+        raise ValueError("J is not symmetric")
+    if not (np.isfinite(J).all() and np.isfinite(C).all()):
+        raise ValueError("J or C holds a non-finite value")
+    return J, C, U.astype(np.int64)
+
+
+def round_shared(J, C, R: float = INTEGER_R):
+    """Every coefficient rounded to the nearest multiple of
+    max(|J|, |C|) / R: the rule of `f188_rounding.rounded` and
+    `device_resolution`, one step for J and C together."""
+    step = float(max(np.abs(J).max(), np.abs(C).max())) / R
+    if not step > 0:
+        raise ValueError("every coefficient is zero; nothing to round")
+    return np.round(J / step) * step, np.round(C / step) * step, step
+
+
+def integer_energy(J, C, x) -> float:
+    x = np.asarray(x, dtype=np.float64)
+    return float(x @ J @ x + C @ x)
+
+
+def integer_local_search(J, C, upper, rng) -> np.ndarray:
+    """One sample: a random start on the grid, then the best single-level
+    move (up or down one level on one variable) while any lowers the
+    energy. The change of moving x_i by d is d*g_i + d*d*J_ii, with
+    g = 2Jx + C kept up to date."""
+    x = rng.integers(0, upper + 1).astype(np.float64)
+    g = 2.0 * (J @ x) + C
+    diag = np.diag(J)
+    while True:
+        up = np.where(x < upper, g + diag, np.inf)
+        down = np.where(x > 0, -g + diag, np.inf)
+        i_up, i_dn = int(np.argmin(up)), int(np.argmin(down))
+        if up[i_up] <= down[i_dn]:
+            i, d, delta = i_up, 1.0, up[i_up]
+        else:
+            i, d, delta = i_dn, -1.0, down[i_dn]
+        if not delta < -1e-15:
+            return x.astype(np.int64)
+        x[i] += d
+        g += 2.0 * d * J[:, i]
+
+
+def solve_integer(J, C, upper, num_samples: int = 8, R: float = INTEGER_R,
+                  seed: int = 0) -> dict:
+    """The integer mode: `num_samples` local searches on the problem
+    rounded at R, each sample's energy on the true and on the rounded
+    problem."""
+    J, C, U = require_integer_problem(J, C, upper)
+    if int(num_samples) < 1:
+        raise ValueError("num_samples must be at least 1")
+    Jq, Cq, step = round_shared(J, C, R)
+    rng = np.random.default_rng(seed)
+    sols = [integer_local_search(Jq, Cq, U, rng) for _ in range(int(num_samples))]
+    return {"solutions": [s.tolist() for s in sols],
+            "energies": [integer_energy(J, C, s) for s in sols],
+            "energies_rounded": [integer_energy(Jq, Cq, s) for s in sols],
+            "emulated": {"mode": "integer", "R": R, "step": step,
+                         "num_samples": int(num_samples), "seed": seed,
+                         "level_budget": int((U + 1).sum())}}
+
+
+def require_enumerable(upper) -> int:
+    size = int(np.prod(np.asarray(upper, dtype=np.float64) + 1))
+    if size > MAX_GRID:
+        raise ValueError(f"the grid has {size} points, over {MAX_GRID}; "
+                         "enumeration is refused")
+    return size
+
+
+def exact_integer(J, C, upper) -> dict:
+    """The exact integer optimum by enumeration of the whole grid."""
+    J, C, U = require_integer_problem(J, C, upper)
+    require_enumerable(U)
+    import itertools
+    best, best_x = np.inf, None
+    for x in itertools.product(*(range(int(u) + 1) for u in U)):
+        e = integer_energy(J, C, x)
+        if e < best:
+            best, best_x = e, x
+    return {"x": [int(v) for v in best_x], "energy": float(best)}
+
+
 @contextmanager
 def emulated_solver(mode: str = "emulate", **kwargs):
     """Swap the emulator in for the ONE network object, like
