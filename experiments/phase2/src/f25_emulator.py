@@ -297,6 +297,22 @@ def summary(rows) -> dict:
     return out
 
 
+def result_doc(check, rows, eval_month, test_month, seconds) -> dict:
+    """The result, marked complete only when every instance has a row."""
+    missing = missing_rows(rows)
+    if missing:
+        raise RuntimeError(f"no row for {missing}; the result is not complete")
+    return {"card": "F25", "sprint": 35, "phase": 2, "evidence_tag": "SIM",
+            "metered_seconds": 0, "dataset": "ieee_cis", "label": "exploratory",
+            "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A11",
+            "instances_from": "experiments/phase2/results/f176_below_greedy.json",
+            "eval_month": eval_month, "test_month": test_month,
+            "integer_problem": {"T": "8m", "P": PENALTY, "R": em.INTEGER_R,
+                                "num_samples": NUM_SAMPLES},
+            "tol": TOL, "check": check, "rows": rows,
+            "summary": summary(rows), "seconds": seconds, "complete": True}
+
+
 def run() -> None:
     import provenance
     f176_doc = json.loads(F176_OUT.read_text(encoding="utf-8"))
@@ -319,19 +335,8 @@ def run() -> None:
             {k: round(v["gap_to_greedy"], 8) for k, v in rows[-1]["methods"].items()}),
             f"{round(time.perf_counter() - t0)} s", flush=True)
         require_within_cap(time.perf_counter() - t0)
-    missing = missing_rows(rows)
-    if missing:
-        raise RuntimeError(f"no row for {missing}; the result is not complete")
-    doc = {"card": "F25", "sprint": 35, "phase": 2, "evidence_tag": "SIM",
-           "metered_seconds": 0, "dataset": "ieee_cis", "label": "exploratory",
-           "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A11",
-           "instances_from": "experiments/phase2/results/f176_below_greedy.json",
-           "eval_month": f["eval_month"], "test_month": f["next_month"],
-           "integer_problem": {"T": "8m", "P": PENALTY, "R": em.INTEGER_R,
-                               "num_samples": NUM_SAMPLES},
-           "tol": TOL, "check": check, "rows": rows,
-           "summary": summary(rows),
-           "seconds": round(time.perf_counter() - t0, 1), "complete": True}
+    doc = result_doc(check, rows, f["eval_month"], f["next_month"],
+                     round(time.perf_counter() - t0, 1))
     provenance.write_result(OUT, doc, __file__, list(SEEDS), rid)
     print("complete", flush=True)
 

@@ -17,7 +17,8 @@
       152,
       153,
       154,
-      155
+      155,
+      156
     ],
     "task_actuals": {
       "A": 52,
@@ -27,7 +28,8 @@
       "D": 17,
       "E": 9,
       "C": 112,
-      "C2": 1
+      "C2": 1,
+      "F": 30
     },
     "task_started": {
       "A": "2026-11-29T18:12:51-05:00",
@@ -38,7 +40,8 @@
       "D": "2026-11-29T19:23:14-05:00",
       "F": "2026-11-29T20:04:46-05:00",
       "E": "2026-11-29T20:23:05-05:00",
-      "C2": "2026-11-29T21:44:07-05:00"
+      "C2": "2026-11-29T21:44:07-05:00",
+      "C3": "2026-11-29T22:22:21-05:00"
     },
     "task_issues": {
       "A": [
@@ -70,6 +73,9 @@
       ],
       "C2": [
         155
+      ],
+      "C3": [
+        156
       ]
     },
     "review_task": null,
@@ -82,7 +88,8 @@
       "D": 45,
       "F": 15,
       "E": 45,
-      "C2": 10
+      "C2": 10,
+      "C3": 10
     },
     "task_parallel": {
       "H": [
@@ -109,7 +116,8 @@
       "D": "gaps over 30 min and pauses subtracted",
       "E": "gaps over 30 min and pauses subtracted",
       "C": "gaps over 30 min and pauses subtracted",
-      "C2": "gaps over 30 min and pauses subtracted; under a fifth of its 10-minute estimate: check the timer, the parallel tasks and the activity log before using it"
+      "C2": "gaps over 30 min and pauses subtracted; under a fifth of its 10-minute estimate: check the timer, the parallel tasks and the activity log before using it",
+      "F": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 52,
@@ -119,7 +127,8 @@
       "D": 17,
       "E": 9,
       "C": 112,
-      "C2": 1
+      "C2": 1,
+      "F": 129
     },
     "task_paused": {},
     "task_paused_s": {

@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-29
 
+- **fix**: `f25_emulator.result_doc` builds the result and holds the completeness refusal, so a test reaches it (CI's refusal coverage, run 46345523616, found the raise in `run()` untested); with its test and red proof.
 - **fix**: `f25_emulator.run` refuses to mark its result complete when any seed and instance P2-A11 names has no row (`missing_rows`, with its test and red proof). Found by `test_complete_checked.py` in the Phase 5 suite. The recorded result (83b3335) has all six rows, so it is not rerun.
 - **docs**: The three learning documents' next versions (F178, Sprint 35 Task E, #152): plain terms 1.8, machine learning expert 1.7, quantum computing expert 1.7. Each records the 5% budget (F217), the run-for-learning rule (F220) and F25's emulator result; the quantum computing version adds the emulator arm as a tagged claim in section 3.
 - **docs**: F25's emulator arm, result (P2-A12, `docs/phase2/F25_EMULATOR.md`; exploratory; fresh-eyes reviewed before the write-up). The emulator's integer answer is worse than greedy's on all six instances; P2-A11's sum target cannot be met by 25 learners at the 6 levels that fit the device; at 5%, ties flag every row in 10 of 24 selections. P2-A12 also corrects P2-A9's "far below 5%" (IEEE-CIS test month: 3.4%). Decisions D3 (how the block reports a budget ties make it miss) and D4 (what F218 sends) written for Manual Validation.

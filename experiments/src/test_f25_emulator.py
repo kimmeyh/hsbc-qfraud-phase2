@@ -101,6 +101,14 @@ def test_a_run_missing_an_instance_is_not_complete():
     assert len(f25.missing_rows([])) == 6
 
 
+def test_a_result_missing_an_instance_is_refused():
+    rows = [{"seed": s, "instance": c, "methods": {}} for s in f25.SEEDS
+            for c in f25.INSTANCES]
+    assert f25.result_doc({}, rows, 4, 5, 1.0)["complete"] is True
+    with pytest.raises(RuntimeError, match="not complete"):
+        f25.result_doc({}, rows[1:], 4, 5, 1.0)
+
+
 def _proof(old: str, new: str, node: str, label: str) -> None:
     from injection import Mutation, assert_can_fail, run_pytest
     assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
@@ -135,6 +143,12 @@ def test_the_completeness_check_can_fail():
     _proof("            if (s, c) not in have]\n", "            if False]\n",
            "test_a_run_missing_an_instance_is_not_complete",
            "a run missing an instance marked complete")
+
+
+def test_the_result_refusal_can_fail():
+    _proof("    if missing:\n", "    if False:\n",
+           "test_a_result_missing_an_instance_is_refused",
+           "a result missing an instance written complete")
 
 
 def test_the_support_cut_can_fail():
