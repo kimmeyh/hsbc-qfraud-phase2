@@ -62,6 +62,24 @@ The one field filled from memory was the one that was wrong.)
   alert budget (and at the validation-chosen and own thresholds where they
   exist) and the per-row test scores with their SHA-256.
   `test_outcome_record_required.py` fails a new result file without one.
+  Each block also gives the counts and recall at 0.1% (from filing, F201)
+  and at 5% (from amendment P2-A9, F217: the pool a fraud team filters and
+  re-ranks with its own tools), and the guard fails a new block without
+  them.
+- **Experiments run for what they teach** (team lead, 2026-11-29, F220,
+  amendment P2-A10): "I would like to run experiments even if they cannot
+  prove successful (better predictions) because we can learn something
+  from it." Each experiment states its learning question first (what each
+  outcome would teach, and which decision it changes). An unmet release
+  rule or a fired falsifier labels a run **exploratory**; it does not block
+  it, and an exploratory result is never claimed as evidence of benefit.
+  Every experiment whose output can score held-out rows is scored with the
+  outcome block. Criterion H is unchanged.
+- **The Phase 1 and Phase 2 rules are chosen defaults** (team lead,
+  2026-11-29): the project was not accepted into Phase 2. Keep to them by
+  default; when one blocks useful work, raise it as a decision naming the
+  rule, and accept that the answer may depart from it. The documents of
+  record are still never edited; a departure is a dated amendment.
 - **Every experiment records its provenance** (team lead, 2026-10-23,
   Sprint 28 D4). Every new top-level file in `experiments/phase2/results/`,
   of every run type, scored or not, carries the block from

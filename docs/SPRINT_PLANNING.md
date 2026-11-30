@@ -197,8 +197,30 @@ Rules:
 
 If a card's rationale rests on a measurement, the card states a **Premise
 falsifier**: the specific observation that would show the premise is wrong. If
-no such observation can be named, the premise is unverified and the card does
-not start.
+no such observation can be named, the premise is unverified: the card does
+not start as a claim of benefit, and it may still start as an exploratory run
+if it states a learning question (below).
+
+### Experiments run for what they teach (team lead, 2026-11-29, F220, P2-A10)
+
+"I would like to run experiments even if they cannot prove successful (better
+predictions) because we can learn something from it." So:
+
+- An experiment card states its **learning question** first: the question,
+  what each outcome (better, the same, worse) would teach, and which decision
+  or next step each outcome changes. That, against the cost, is why it runs.
+  A card where no outcome would change what is done next does not run.
+- A falsifier that fires, or a release rule that is not met, **labels** the
+  run exploratory; it does not block it. An exploratory result is reported in
+  full, carries the label wherever it is cited, and is never claimed as
+  evidence of benefit. Falsifiers are still written first and still shown to
+  fire (below): they decide the label and the claim.
+- Every experiment whose output can score held-out rows is scored with the
+  outcome block (0.5%, 0.1%, 5%); a result that cannot be scored says why.
+- Device seconds keep per-block approval (Criterion H).
+- The Phase 1 and Phase 2 rules are chosen defaults, since the project was
+  not accepted into Phase 2. A rule that blocks useful work is raised as a
+  decision naming the rule; the answer may depart from it.
 
 F36 is the worked counter-example, and it cost a full card. Its premise was that
 the appendix wasted page space to table break-waste. Its dry run removed all

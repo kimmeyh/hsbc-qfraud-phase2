@@ -320,3 +320,51 @@ only shrink, and fails any other result file whose block lacks the 5%
 figures. On ULB and IEEE-CIS the test fraud rate is far below 5%
 (about 0.17% on ULB), so most models flag nearly all fraud at this
 budget; a result document says so where it applies.
+
+### P2-A10. 2026-11-29: Experiments run for what they teach; an unmet rule labels a run exploratory
+
+- **Filed section**: 1, the per-experiment template; 6, Experiment 3's
+  release rule and design falsifier, and every entry's falsifier
+- **Kind**: procedure
+
+The team lead, 2026-11-29 (Sprint 35 Q1 option 1): "We are
+experimenting to help understand what is benefitial and what is not and
+I would like to run experiments even if they cannot prove successful
+(better predictions) because we can learn something from it." And: "we
+were not accepted into phase 2, so while I would generally like to keep
+to what we think the restrictions would be, we are not absolutely
+restricted to them and will adjust as needed - please bring up
+situations like this for decisions". From this entry on:
+
+- **Why a run happens.** An experiment runs when what it can teach is
+  worth its cost, whether or not it can show a better prediction. A
+  null or negative result is a finding and is reported in full.
+- **An unmet rule labels, it does not block.** Where the filed text
+  says a run does not happen until a rule is met (Experiment 3: "The
+  device arm (F25) does not run until this release rule is met"; a
+  design falsifier that fires means "no device quote is carried forward
+  as ready"), a run whose rule is not met may still run, labeled
+  **exploratory**, the label section 1 already defines. An exploratory
+  result carries the label wherever it is cited and is never claimed as
+  evidence of benefit. A run whose rule is met is confirmatory, as
+  filed. The filed rules, metrics and margins are unchanged; they now
+  decide the label.
+- **The learning question comes first.** Every new entry, confirmatory
+  or exploratory, states before its run: the question; what each
+  outcome (better, the same, worse) would teach; and which decision or
+  next step each outcome changes. A run with no outcome that would
+  change what is done next is not worth its cost.
+- **Score wherever rows can be scored.** An experiment whose output can
+  score held-out rows (a model, or a selection of learners with its
+  weights) is scored, and its result carries the outcome block
+  (`outcome_record.record`: 0.5%, 0.1% and 5%, P2-A9). Rows used to
+  build or choose the output do not test it. A result that cannot be
+  scored says why.
+- **Unchanged.** Device seconds still need per-block approval with the
+  call count and expected seconds (Criterion H); the locked filed text
+  is never edited; an entry is committed before the run it governs.
+- **The Phase 1 and Phase 2 rules are chosen defaults.** The project was
+  not accepted into Phase 2. Where one of these rules blocks useful
+  work, the case goes to the team lead as a decision naming the rule,
+  and the answer may depart from it; the departure is a dated entry
+  here.
