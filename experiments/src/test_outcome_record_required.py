@@ -788,8 +788,8 @@ def test_the_writer_records_the_low_budget_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     src = ROOT / "experiments" / "phase2" / "src" / "outcome_record.py"
     assert_can_fail([Mutation(
-        src, "           LOW_BUDGET_KEY: at_budget_on_test(y, p, LOW_BUDGET)}\n",
-        "           }\n", expect_occurrences=1)],
+        src, "           LOW_BUDGET_KEY: at_budget_on_test(y, p, LOW_BUDGET),\n",
+        "", expect_occurrences=1)],
         lambda: run_pytest(
             f"{THIS}::test_a_new_block_records_the_low_budget_and_recall", ROOT),
         "the writer leaves out the 0.1% budget")
