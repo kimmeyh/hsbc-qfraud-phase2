@@ -153,6 +153,19 @@ def test_a_rounding_result_missing_an_instance_is_refused():
         f25.result_doc_rounding(rows[1:], 1.0)
 
 
+def test_f25_rounding_writes_one_complete_row_per_instance():
+    import json
+    import f25_rounding
+    assert f25_rounding.LONG_RUN is False
+    assert f25_rounding.OUT.name == "f25_rounding.json"
+    if not f25_rounding.OUT.exists():
+        pytest.skip("result not recorded in this checkout")
+    doc = json.loads(f25_rounding.OUT.read_text(encoding="utf-8"))
+    assert doc["complete"] is True and doc["metered_seconds"] == 0
+    assert f25.missing_rows(doc["rows"]) == []
+    assert doc["provenance"]["generator"].endswith("f25_rounding.py")
+
+
 def test_the_rounding_result_refusal_can_fail():
     _proof("    if lacking:\n", "    if False:\n",
            "test_a_rounding_result_missing_an_instance_is_refused",
