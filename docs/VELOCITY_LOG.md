@@ -187,6 +187,19 @@
 | 34 | Task H (F157, D4) the split into cards | docs | 45m | 2m | 0.04 | measured, active, 2m elapsed; understated: work ran with no timer or under another task's (retrospective i6, F215) |
 | 34 | Task I (F178) learning documents | docs | 105m | 29m | 0.28 | measured, active, 29m elapsed |
 | 34 | Task P5 Phase 5 fixes (gate, CI refusal coverage, PR 134 review) | tooling | 45m | 38m | 0.84 | measured, active, 38m elapsed; not planned as a task |
+| 35 | Task A (F217) 5% budget in the outcome block | tooling | 45m | 52m | 1.16 | measured, active |
+| 35 | Task H (F220) experiments run for what they teach | docs | 45m | 16m | 0.36 | measured, active |
+| 35 | Task B (F25) amendment P2-A11 | docs | 30m | 6m | 0.20 | measured, active |
+| 35 | Task C (F25) integer-level emulator arm | analysis | 110m | 112m | 1.02 | measured, active |
+| 35 | Task D (F203) Q, D and i stored in full | tooling | 45m | 17m | 0.38 | measured, active |
+| 35 | Task F minor: inventory and allocation read | tooling | 15m | 30m | 2.00 | measured, active, 129m elapsed |
+| 35 | Task E (F178) learning documents | docs | 45m | 9m | 0.20 | measured, active |
+| 35 | Task G (F219) the plan shown for approval | docs | 15m | - | - | done 2026-11-29 (73a22b0) with no timer |
+| 35 | Task A2 fix to A | tooling | 5m | 1m | 0.20 | measured, active; a new task opened for a timer (retrospective i1, `--reopen-task`) |
+| 35 | Task C2 fix to C | tooling | 10m | 1m | 0.10 | measured, active; same as A2 |
+| 35 | Task C3 fix to C | tooling | 10m | 1m | 0.10 | measured, active; no activity logged; same as A2 |
+| 35 | Task R PR 145 review fixes and the F25 rounding check | tooling | - | 128m | - | measured, active; not planned as a task |
+| 35 | Task I retrospective improvements (i1, i5, i6) and the review fix | tooling | - | 77m | - | measured, active, 68m before a `--reopen-task` and 9m after; not planned as a task |
 
 **Measured and judged rows (F136, Sprint 24).** From Sprint 24 on, every
 task's actual is computed from a recorded start

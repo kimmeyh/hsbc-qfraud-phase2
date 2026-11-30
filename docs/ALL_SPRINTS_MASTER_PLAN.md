@@ -51,7 +51,26 @@ Adapted 2026-08-30 from spamfilter-multi's ALL_SPRINTS_MASTER_PLAN.md structure.
 
 ## Last Completed Sprint
 
-**Sprint 34: After Filing, the Filed Text Kept and First Tested** (Nov
+**Sprint 35: The 5% Alert Budget and Experiment 3's Amendment** (Nov 25
+- Nov 30, 2026; PR #145). Delivered **F217** (the 5% alert budget in
+the outcome block, P2-A9), **F220** (experiments run for what they
+teach, P2-A10; the Phase 1 and 2 rules are chosen defaults), **F25 part
+1** (P2-A11 and the integer-level emulator arm: worse than greedy on all
+six instances, P2-A12; the rounding check found the 200:1 rounding kept
+1 or 2 distinct off-diagonal values, `f25_rounding.json`, with a dated
+correction under P2-A12), **F203** (Q, D and i stored in full, with a
+guard), **F219** (the plan shown for approval), and **the F178
+update**. Manual Validation: A1 and A4 ok; F224 carded (QML simulated
+classically, for learning). Decisions: D3 option 1 (F222), D4 option 1
+and D5 option 4 (F223: the best possible Dirac-3S run and the emulator
+on exactly the same problem). Retrospective: i1 (`--reopen-task`), i5
+and i6 done; F227-F229 and F231-F233 carded; i11 folded into F223; i2,
+i8 and i13 skipped and tracked. Zero metered seconds. Records:
+`SPRINT_35_PLAN.md`, `SPRINT_35_VALIDATION.md`,
+`SPRINT_35_DECISIONS.md`, `SPRINT_35_RETROSPECTIVE.md`;
+`SPRINT_35_SUMMARY.md` is written at Sprint 36 refinement.
+
+### Sprint 34: After Filing, the Filed Text Kept and First Tested (Nov
 22 - Nov 24, 2026; PR #134). Delivered **F201** (the 0.1% alert budget
 in the outcome block), **F202** (`--base` compared by commit), **F102**
 (the dated amendments file, entries P2-A1 to P2-A8; the sent text
