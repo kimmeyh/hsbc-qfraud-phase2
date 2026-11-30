@@ -21,13 +21,16 @@
     "task_actuals": {
       "A": 52,
       "A2": 1,
-      "H": 16
+      "H": 16,
+      "B": 6
     },
     "task_started": {
       "A": "2026-11-29T18:12:51-05:00",
       "H": "2026-11-29T18:53:15-05:00",
       "A2": "2026-11-29T19:05:59-05:00",
-      "B": "2026-11-29T19:09:02-05:00"
+      "B": "2026-11-29T19:09:02-05:00",
+      "C": "2026-11-29T19:15:13-05:00",
+      "D": "2026-11-29T19:23:14-05:00"
     },
     "task_issues": {
       "A": [
@@ -63,7 +66,9 @@
       "A": 45,
       "H": 45,
       "A2": 5,
-      "B": 30
+      "B": 30,
+      "C": 110,
+      "D": 45
     },
     "task_parallel": {
       "H": [
@@ -71,17 +76,22 @@
       ],
       "A2": [
         "H"
+      ],
+      "D": [
+        "C"
       ]
     },
     "task_actual_method": {
       "A": "gaps over 30 min and pauses subtracted",
       "A2": "gaps over 30 min and pauses subtracted",
-      "H": "gaps over 30 min and pauses subtracted"
+      "H": "gaps over 30 min and pauses subtracted",
+      "B": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 52,
       "A2": 1,
-      "H": 16
+      "H": 16,
+      "B": 6
     }
   },
   "last_completed_sprint": {
