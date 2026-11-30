@@ -250,8 +250,11 @@ def reopen_task(doc: dict, task: str, now: datetime,
             f"Task(s) {', '.join(others)} are still being timed. Finish or "
             f"--pause-task them first, or pass --parallel.")
     prior = cur.setdefault("task_prior_actuals", {})
-    prior[task] = prior.get(task, 0) + actuals.pop(task)
-    for key in ("task_paused_s", "task_pause_spans", "task_elapsed"):
+    # The finished actual already includes any earlier carry, so it
+    # replaces the prior rather than adding to it (PR 145 review).
+    prior[task] = actuals.pop(task)
+    for key in ("task_paused_s", "task_pause_spans", "task_elapsed",
+                "task_started", "task_parallel"):
         if task in cur.get(key, {}):
             cur.setdefault(f"{key}_prior", {}).setdefault(task, []).append(
                 cur[key].pop(task))

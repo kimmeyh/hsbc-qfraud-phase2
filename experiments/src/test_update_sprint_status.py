@@ -211,7 +211,13 @@ def _reopen_behaves(path: Path) -> bool:
     if "A" in _cur(path)["task_actuals"]:
         return False
     m(["--finish-task", "A"], 110)              # 10 more
-    return _cur(path)["task_actuals"]["A"] == 25
+    if _cur(path)["task_actuals"]["A"] != 25:
+        return False
+    m(["--reopen-task", "A"], 120)              # a second reopen
+    m(["--finish-task", "A"], 125)              # 5 more
+    cur = _cur(path)
+    return (cur["task_actuals"]["A"] == 30
+            and len(cur["task_started_prior"]["A"]) == 2)
 
 
 def test_a_finished_task_can_be_reopened(tmp_path):
@@ -250,9 +256,14 @@ def test_reopen_guards_can_fail(tmp_path):
             run, "the earlier actual dropped at the reopened finish")
         assert_can_fail(
             [Mutation(src, '    for key in ("task_paused_s", '
-                      '"task_pause_spans", "task_elapsed"):\n',
-                      "    for key in ():\n", expect_occurrences=1)],
+                      '"task_pause_spans", "task_elapsed",\n',
+                      "    for key in ((),\n", expect_occurrences=1)],
             run, "an earlier pause subtracted again")
+        assert_can_fail(
+            [Mutation(src, "    prior[task] = actuals.pop(task)\n",
+                      "    prior[task] = prior.get(task, 0) + "
+                      "actuals.pop(task)\n", expect_occurrences=1)],
+            run, "a second reopen counts the earlier time twice")
         assert_can_fail(
             [Mutation(src, "    if task not in actuals:\n",
                       "    if False:\n", expect_occurrences=1)],

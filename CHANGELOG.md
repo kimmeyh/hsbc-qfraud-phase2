@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **fix**: PR 145 short review of the improvement commits. `--reopen-task` no longer counts the earlier time twice on a second reopen (the finished actual already holds the carry, so it replaces the prior); the earlier start stamp and parallel record move to `task_started_prior` and `task_parallel_prior` instead of being overwritten. Test and red proof for a second reopen.
+
 - **docs**: Sprint 35 retrospective second round answered ("i3. c i9. a i13. e"). Backlog cards F227 (proof mutations applied in memory, so proof runs can overlap) and F231 (learner selection over overlapping time windows); i13 skipped and tracked. All retrospective items are answered.
 
 - **feat**: Sprint 35 retrospective improvements done now (task I, #158). i1: `scripts/update_sprint_status.py --reopen-task X` restarts a finished task's timer; its actual is carried and added at the next `--finish-task`, and its earlier pauses are not subtracted again; a reopen while another task is timed needs `--parallel`; with tests and red proofs. i5: CLAUDE.md's re-ask rule covers any reply that names an open item, status replies included. i6: `SPRINT_PLANNING.md` requires a formulation's constraints to be shown reachable before its run. Backlog cards F228, F229, F232 and F233; F223 notes i11 (record and warn on what rounding kept, no refusal). Answers recorded; i3's revised options, i9 and the new i13 are open.
