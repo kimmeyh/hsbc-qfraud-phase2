@@ -93,6 +93,14 @@ def test_a_run_over_its_cap_is_stopped():
         f25.require_within_cap(901.0)
 
 
+def test_a_run_missing_an_instance_is_not_complete():
+    rows = [{"seed": s, "instance": c} for s in f25.SEEDS
+            for c in f25.INSTANCES]
+    assert f25.missing_rows(rows) == []
+    assert f25.missing_rows(rows[1:]) == ["42/free"]
+    assert len(f25.missing_rows([])) == 6
+
+
 def _proof(old: str, new: str, node: str, label: str) -> None:
     from injection import Mutation, assert_can_fail, run_pytest
     assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
@@ -121,6 +129,12 @@ def test_each_refusal_can_fail():
             ("    if elapsed_s > cap_s:\n", "    if False:\n",
              "test_a_run_over_its_cap_is_stopped", "a run over its cap")):
         _proof(old, new, node, label)
+
+
+def test_the_completeness_check_can_fail():
+    _proof("            if (s, c) not in have]\n", "            if False]\n",
+           "test_a_run_missing_an_instance_is_not_complete",
+           "a run missing an instance marked complete")
 
 
 def test_the_support_cut_can_fail():

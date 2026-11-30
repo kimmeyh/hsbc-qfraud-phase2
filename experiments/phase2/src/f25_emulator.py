@@ -135,6 +135,13 @@ def require_search_check(check: dict) -> None:
                            "search and rerun the check first (P2-A11)")
 
 
+def missing_rows(rows) -> list[str]:
+    """Each seed and instance P2-A11 names that has no row."""
+    have = {(r["seed"], r["instance"]) for r in rows}
+    return [f"{s}/{c}" for s in SEEDS for c in INSTANCES
+            if (s, c) not in have]
+
+
 def require_within_cap(elapsed_s: float, cap_s: float = CAP_S) -> None:
     if elapsed_s > cap_s:
         raise RuntimeError(f"{round(elapsed_s)} s, over the {cap_s} s cap; "
@@ -312,6 +319,9 @@ def run() -> None:
             {k: round(v["gap_to_greedy"], 8) for k, v in rows[-1]["methods"].items()}),
             f"{round(time.perf_counter() - t0)} s", flush=True)
         require_within_cap(time.perf_counter() - t0)
+    missing = missing_rows(rows)
+    if missing:
+        raise RuntimeError(f"no row for {missing}; the result is not complete")
     doc = {"card": "F25", "sprint": 35, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "dataset": "ieee_cis", "label": "exploratory",
            "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A11",
