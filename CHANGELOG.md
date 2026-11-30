@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **docs**: Sprint 35 D5 answered, option 4 (added in a dated note after the team lead's answer that no option matched): F223 grows to about 120 minutes and chooses the formulation Dirac-3S accepts that keeps the most data, runs the emulator on exactly what F218 sends, and records the device-against-emulator comparison in P2-A13; F218 is never blocked by a floor. Decisions and retrospective entries drop the blank line after the title line.
+
 - **test**: `f25_rounding.py` is named by a test that checks its recorded result is complete, unmetered and has a row per instance (the pre-push gate's `test_phase2_scripts_tested.py` found the module untested).
 
 - **fix**: PR #145 review fixes (Sprint 35 task R, #157). `f25_emulator`: an emulator arm with no scored selection makes the result incomplete; a next fold whose numeric columns differ from the training fold's is refused; `rounding_kept` reports how much of the integer problem's data survives the 200:1 rounding; the summary, the tie-by-index cut and the level-fit boundary get tests and red proofs. `dirac3_emulator`: a NaN in J is refused as non-finite before the symmetry check. `test_decisions_stored_in_full.py`: improvements also need Prevention or control and Extends; a decisions file from Sprint 35 on with no entry read fails; the exempt count is asserted; its limits are stated. New `f25_rounding.py` records `rounding_kept` on F176's six instances.

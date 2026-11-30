@@ -4,7 +4,6 @@ Every decision is written here in full before it is asked (CLAUDE.md,
 "Things Claude Should NOT Do", first entry).
 
 ## D1. Which cards make up Sprint 35?
-
 Asked 2026-11-25 at backlog refinement Pass 2 (Phase 8.4).
 
 **What.** Sprint 35's scope, from the 2026-11-25 slate in
@@ -79,7 +78,6 @@ Option 1: F217, F203, F25 part 1 (amendment P2-A9 and the emulator
 arm), the F178 update, and the two minor items.
 
 ## D2. Do F25's emulator results get a test score, so they carry the outcome block?
-
 Asked 2026-11-28 with the Sprint 35 plan (Phase 3.2.2.1, plan-to-branch-state
 verification).
 
@@ -153,7 +151,6 @@ Experiment 3's selections.""" This is Q&A so how do you understand what
 I asked and can you improve on it before making a plan to implement"
 
 ## Q1. Is this the right reading of the D2 response, with these improvements?
-
 Asked 2026-11-29, in reply to the D2 response above.
 
 **What.** The reading, in four parts:
@@ -235,7 +232,6 @@ run rule (F220), P2-A11 F25's amendment. Where D1, D2 and Q1 say
 "P2-A9" they mean F25's amendment, now P2-A11.
 
 ## D3. How does the outcome block report a budget that ties make it miss?
-
 Written 2026-11-29 at Task C (F25's emulator result); asked at Manual
 Validation.
 
@@ -289,7 +285,6 @@ is a different flag list on another seed.
 3. No change; each write-up states n_flagged beside every recall.
 
 ## D4. What does F218 send to Dirac-3S, given the emulator result?
-
 Written 2026-11-29 at Task C; asked at Manual Validation.
 
 **What.** P2-A11 set F218's block: six instances, the integer problem
@@ -354,7 +349,6 @@ entries were shown in full:
   grid and reruns the emulator; F218 then sends those settings.
 
 ## D5. What do F223 and F218 do, now that the 200:1 rounding erased F25's data?
-
 Written 2026-11-30 at the Phase 6 review of PR #145 (silent-failure
 review, confirmed on the six instances).
 
@@ -425,3 +419,44 @@ device run is wanted as soon as possible, whatever it teaches.
    `rounding_kept`, with no refusal.
 3. F218 is removed from Sprint 36; F223 runs as D4 decided; a new card,
    priority 30, takes the formulation question.
+
+**Changed since asked (2026-11-30).** The team lead answered: "It does
+not matter if running on Dirac-3S can prove better, it only matters
+that we run the best possible run on Dirac-3S and as exact as possible
+on the emulator so we can see how they are the same or different. I am
+not sure which option does this as I did not see one that matched." No
+option matched: options 1 and 3 can stop the device run, and option 2
+sends a formulation known to have lost its data. Option 4 is added; the
+options above are unchanged.
+
+- **Kind, option 4:** Prevention. The device always runs, on the best
+  formulation it accepts, and the emulator mirrors it exactly, so a
+  difference between them is the device's, not the setup's.
+- **Cost, option 4:** F223 grows from about 45 to about 120 minutes,
+  zero metered. F218 keeps its 6 calls and 600 s cap (D8); its block
+  is still shown for approval before it is sent (Criterion H), naming
+  the chosen formulation.
+- **Recommendation: 4.** It is the only option that runs the device
+  whatever the outcome and makes the emulator a like-for-like twin.
+
+4. F223 grows to about 120 minutes (priority 19, Sprint 36, before
+   F218). (a) Read QCi's documentation for the forms Dirac-3S accepts
+   (unverified today: the continuous form with its native sum
+   constraint and no penalty, and the integer form). (b) Measure
+   `rounding_kept` on the six instances for each accepted form
+   (P2-A11's integer form, `T = m U / 2`, and the continuous form) and
+   choose the one that keeps the most data; no floor blocks the run.
+   (c) Run the emulator on exactly what F218 sends: the same form, the
+   same rounding at the device's resolution, 8 samples, the same
+   relaxation schedule and sum constraint (the emulator's existing
+   continuous mode, or its integer mode); beside it, the exact optimum
+   of the same rounded problem where enumeration fits, else F176's best
+   classical answer, labeled a bound. (d) P2-A13 records the choice and
+   the comparison: per instance, the device's and the emulator's
+   objective, learners shared, sample spread and sample energies side by
+   side. F218 then sends that form (6 calls, 600 s cap, D8).
+
+**Answer (team lead, 2026-11-30, "d5. 4")**, given after the entry and
+its note were shown in full: **option 4.** Card F223 grows to about
+120 minutes (priority 19, Sprint 36, before F218), with steps (a) to
+(d) above.

@@ -236,7 +236,6 @@ Format: `docs/SPRINT_RETROSPECTIVE.md` step 5. Test impacts are best
 guesses unless marked measured.
 
 ### i1. A finished task can be reopened
-
 - **What it is:** `scripts/update_sprint_status.py --reopen-task X`
   restarts a finished task's timer and adds to its actual, so a fix to
   a finished task's code is timed under that task and its issue.
@@ -258,7 +257,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i2. Every proof's target is checked to exist, without running the proof
-
 - **What it is:** a fast non-proof test reads each `Mutation(path, old,
   new, expect_occurrences=n)` in the proof files and checks that `old`
   occurs `n` times in `path` today. It runs in the gate and the suite.
@@ -280,7 +278,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i3. Proof runs cannot overlap
-
 - **What it is:** `injection.Mutation` takes a gitignored lock file
   for the run and refuses to start while another run holds it.
 - **Source:** category 2 and 10 (Claude).
@@ -300,7 +297,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i4. The tests that fail only under parallel load are diagnosed
-
 - **What it is:** reproduce the two load-only failures
   (`test_evidence_immutability.py`, a pygments regular-expression
   error; `test_closeout_plan_gate.py`, a module that would not import
@@ -321,7 +317,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i5. Any reply that names an open item shows its full entry
-
 - **What it is:** CLAUDE.md's re-ask rule changes from "a reply that
   asks for an answer" to "a reply that names an open Q, D or i",
   status replies included: show the full entry or do not name it.
@@ -339,7 +334,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i6. A formulation's constraints are checked reachable before its run
-
 - **What it is:** a `SPRINT_PLANNING.md` line: an amendment that names
   a formulation's levels or limits shows, for every setting it names,
   that the constraints can be met (for F25, `m U >= T`), and the module
@@ -359,7 +353,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i7. The dynamic range of every Hamiltonian sent to Dirac-3 or Dirac-3S
-
 - **What it is:** a zero-metered audit. For each problem we sent (B2,
   B4, F142) and the ones F223 will send, compute the dynamic range as
   QCi defines it (largest to smallest coefficient, in decibels) and
@@ -389,7 +382,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i8. A tuned classical continuous baseline, polish and rounding for F25
-
 - **What it is:** three zero-metered additions to Experiment 3, from
   the Motzkin-Straus paper's method. (1) Armijo projected gradient
   descent on the sum-constrained problem with 100 Dirichlet restarts
@@ -427,7 +419,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i9. Learner selection built over overlapping time windows
-
 - **What it is:** the portfolio study's guard against overfitting,
   applied to learner selection: build the selection problem's
   statistics averaged over overlapping month windows of the training
@@ -455,7 +446,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i10. Fraud-ring features from maximum cliques
-
 - **What it is:** link IEEE-CIS rows that share identifiers (card
   fields, address, email domain, device) into a graph built from the
   training months only; find large cliques by the Motzkin-Straus
@@ -485,7 +475,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i11. Every problem sent to the emulator or a device records what rounding kept
-
 - **What it is:** `dirac3_emulator.solve_integer` and the device
   submit path record, for each problem, the data's spread in rounding
   steps and the correlation between rounded and unrounded coefficients
@@ -521,7 +510,6 @@ guesses unless marked measured.
   - e. Skip, track.
 
 ### i12. The review's test-depth items for F25 and the decisions guard
-
 - **What it is:** the PR #145 review items not fixed in task R:
   `f25_emulator.run()` wiring tested with stubbed loaders (each
   refusal it calls, in order); direct tests of `emulator_arm` and
