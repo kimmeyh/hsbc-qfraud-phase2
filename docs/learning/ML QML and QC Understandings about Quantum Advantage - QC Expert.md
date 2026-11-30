@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Quantum Computing Expert Version
 
-**Version 1.6**, 2026-11-23 (Sprint 34, card F178). For readers with
+**Version 1.7**, 2026-11-29 (Sprint 35, card F178). For readers with
 undergraduate-or-above or professional quantum computing experience,
 not necessarily in machine learning. Acronyms and common terms link to
 the [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md);
@@ -13,6 +13,18 @@ The appendix here holds only what neither defines.
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.7, 2026-11-29**: the [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) arm's formulation was run on the
+  emulator first, with no device time. Integer variables of 16 levels
+  (and of the largest count that fits [Dirac-3](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3)'s documented 949 levels),
+  a sum penalty, and 200:1 rounding: on all six [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis) selection
+  instances the emulator's pick is worse than greedy's. The result also
+  found a design error: at the 6 levels that fit the device on the
+  25-learner instances, 25 learners cannot reach the weight total, so
+  the cut, not the energy, chose the learners. Section 3 gives the
+  tagged claims; section 6 says what the device run waits on. Every
+  experiment now runs for what it teaches, and a failed release rule
+  marks a run exploratory instead of blocking it. (Emulator arm F25,
+  rule F220; Sprint 35.)
 - **1.6, 2026-11-23**: the release rule for the [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) arm was computed
   after filing, with no device time. It passes on one instance of six,
   by about 6 parts per million of the objective. It compares two
@@ -328,6 +340,18 @@ design has room, but the best classical gain below greedy is under
   disappearing as R grows; the largest gain is 0.000024. Three instances
   never pass. F176's supports were reused, not searched again at each
   weight (`docs/phase2/F198_EXTENDED.md`).
+- [SIM] Emulator arm of F25 (Sprint 35, exploratory): integer
+  variables `x` in 0..U with weights `x / 8m`, a sum penalty, every
+  coefficient rounded at 200:1, 8 local-search samples; each sample's
+  m largest entries read as the selection and re-solved on the real
+  problem. The best of 8 reached the exact optimum on 20 of 20 small
+  enumerable cases, but on the instances the samples spread widely.
+  Against greedy the pick is worse on all six instances: by
+  0.009-0.050 at 16 levels and by 0.004-0.014 at the counts that fit
+  949 levels. At 6 levels on the 25-learner instances, 25 learners can
+  sum to at most 125 of the 200 required, so every sample used 29-41
+  learners. Greedy was not scored on the same grid, so the formulation's
+  cost and the search's cannot be told apart (`docs/phase2/F25_EMULATOR.md`).
 
 ### What outside research says
 
@@ -562,6 +586,16 @@ run; the filed text is locked byte for byte, and the text sent on
   learning expert version.
   - Saturation check, 2026-11-22: the new measure has room on every
     segment. The run waits for the team lead's approval of the entry.
+
+**Sprint 35 (2026-11-29): the device arm's formulation, on the
+emulator.** Zero metered seconds. Entry P2-A11 set the formulation and
+the device block; P2-A12 records the result (section 3).
+
+- **F25's emulator arm**: worse than greedy on every instance, and a
+  formulation that cannot reach its own sum target at 6 levels.
+  - What the device run waits on: the team lead's choice of what it
+    sends, the formulation fixed first or the well-formed half only
+    (Sprint 35 D4, `docs/sprints/SPRINT_35_DECISIONS.md`).
 
 ## 7. Experiments not yet planned
 
