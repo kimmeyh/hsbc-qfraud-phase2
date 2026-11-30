@@ -3,7 +3,7 @@
     "number": 35,
     "name": "The 5% Alert Budget and Experiment 3's Amendment",
     "branch": "feature/20261125_Sprint_35",
-    "status": "phase_4_execution",
+    "status": "phase_5_validation",
     "plan_doc": "docs/sprints/SPRINT_35_PLAN.md",
     "pr": 145,
     "plan_approved": true,
@@ -23,7 +23,9 @@
       "A2": 1,
       "H": 16,
       "B": 6,
-      "D": 17
+      "D": 17,
+      "E": 9,
+      "C": 112
     },
     "task_started": {
       "A": "2026-11-29T18:12:51-05:00",
@@ -32,7 +34,8 @@
       "B": "2026-11-29T19:09:02-05:00",
       "C": "2026-11-29T19:15:13-05:00",
       "D": "2026-11-29T19:23:14-05:00",
-      "F": "2026-11-29T20:04:46-05:00"
+      "F": "2026-11-29T20:04:46-05:00",
+      "E": "2026-11-29T20:23:05-05:00"
     },
     "task_issues": {
       "A": [
@@ -71,7 +74,8 @@
       "B": 30,
       "C": 110,
       "D": 45,
-      "F": 15
+      "F": 15,
+      "E": 45
     },
     "task_parallel": {
       "H": [
@@ -85,6 +89,9 @@
       ],
       "F": [
         "C"
+      ],
+      "E": [
+        "C"
       ]
     },
     "task_actual_method": {
@@ -92,14 +99,18 @@
       "A2": "gaps over 30 min and pauses subtracted",
       "H": "gaps over 30 min and pauses subtracted",
       "B": "gaps over 30 min and pauses subtracted",
-      "D": "gaps over 30 min and pauses subtracted"
+      "D": "gaps over 30 min and pauses subtracted",
+      "E": "gaps over 30 min and pauses subtracted",
+      "C": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 52,
       "A2": 1,
       "H": 16,
       "B": 6,
-      "D": 17
+      "D": 17,
+      "E": 9,
+      "C": 112
     },
     "task_paused": {
       "F": "2026-11-29T20:06:55-05:00"
