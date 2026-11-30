@@ -26,7 +26,8 @@
       "B": 6,
       "D": 17,
       "E": 9,
-      "C": 112
+      "C": 112,
+      "C2": 1
     },
     "task_started": {
       "A": "2026-11-29T18:12:51-05:00",
@@ -107,7 +108,8 @@
       "B": "gaps over 30 min and pauses subtracted",
       "D": "gaps over 30 min and pauses subtracted",
       "E": "gaps over 30 min and pauses subtracted",
-      "C": "gaps over 30 min and pauses subtracted"
+      "C": "gaps over 30 min and pauses subtracted",
+      "C2": "gaps over 30 min and pauses subtracted; under a fifth of its 10-minute estimate: check the timer, the parallel tasks and the activity log before using it"
     },
     "task_elapsed": {
       "A": 52,
@@ -116,10 +118,20 @@
       "B": 6,
       "D": 17,
       "E": 9,
-      "C": 112
+      "C": 112,
+      "C2": 1
     },
-    "task_paused": {
-      "F": "2026-11-29T20:06:55-05:00"
+    "task_paused": {},
+    "task_paused_s": {
+      "F": 5925
+    },
+    "task_pause_spans": {
+      "F": [
+        [
+          "2026-11-29T20:06:55-05:00",
+          "2026-11-29T21:45:40-05:00"
+        ]
+      ]
     }
   },
   "last_completed_sprint": {
