@@ -97,8 +97,10 @@ handover: a pointer to a file is not a handover.
   98ce16b passed, and the branch is pushed.
 - **CI**: red on 98ce16b (run 46345523616). Refusal coverage found
   e7108e2's raise inside `run()`, which no test can call; fixed in
-  a9df221 (`result_doc`, with a test and red proof). The full job was
-  skipped because the push job failed; it is rerun on the final HEAD.
+  a9df221 (`result_doc`, with a test and red proof). On 8fa4283 the
+  push job passed and the full job failed one red proof: Task A's 5%
+  line moved the 0.1% writer proof's target, and the injection refused
+  (fixed in d5de888). The full job is rerun on the final HEAD.
 - **Fresh-eyes review of the F25 result**: 21 observations, each
   reflected in P2-A12 and the write-up, before the write-up.
 
