@@ -35,7 +35,11 @@ handover: a pointer to a file is not a handover.
 - **A2, D3: option 1.** Card F222 (Sprint 36, priority 19).
 - **A3, D4: option 1.** Card F223 (Sprint 36, priority 19, before
   F218); F218 now depends on it.
-- A1 and A4: open.
+- **A1: ok** (2026-11-30, "a1. ok"). The reading of P2-A11, P2-A12
+  and the F25 write-up is accepted as fair.
+- **A4: ok** (2026-11-30, "a4. ok"). The three learning-document
+  entries are accepted.
+- Manual Validation complete (team lead, 2026-11-30).
 
 ## For information (no action needed)
 
@@ -100,7 +104,7 @@ handover: a pointer to a file is not a handover.
   a9df221 (`result_doc`, with a test and red proof). On 8fa4283 the
   push job passed and the full job failed one red proof: Task A's 5%
   line moved the 0.1% writer proof's target, and the injection refused
-  (fixed in d5de888). The full job is rerun on the final HEAD.
+  (fixed in d5de888). On f22737a CI is green, the full job included.
 - **Fresh-eyes review of the F25 result**: 21 observations, each
   reflected in P2-A12 and the write-up, before the write-up.
 

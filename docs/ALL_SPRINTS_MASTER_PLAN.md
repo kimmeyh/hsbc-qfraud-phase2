@@ -438,6 +438,8 @@ F220 (Q1 option 1); F221 follows F218. The team lead reports the project
 was not accepted into Phase 2 (Q1's note); the Phase 1 and 2 rules are
 now chosen defaults (F220). **Added 2026-11-29 at Manual Validation**:
 F222 (D3 option 1) and F223 (D4 option 1), both Sprint 36 before F218.
+**Added 2026-11-30 at Manual Validation**: F224 (the team lead's
+request, run for learning), Sprint 37.
 
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
@@ -1034,6 +1036,17 @@ value. Removed from candidates.)
 - Scope: amendment P2-A13 first: `T = m U / 2` (half the top level each); greedy's selection scored on the same integer grid; the emulator rerun at U = 14 (`free`) and U = 5 (`mid`), with the outcome blocks. F218 then sends those settings (6 calls, 600 s cap, approved in advance in Sprint 34 D8)
 - Acceptance: P2-A13 committed before the rerun; on every instance `m U >= T`, checked by a refusal with its test and red proof; the result reports greedy's integer energy beside the emulator's
 - Depends on: F222 (the rerun's blocks carry `budget_met`)
+
+**F224. Riemannian (measurement-free) QML trained on encoded IEEE-CIS rows, simulated classically, for learning (~2.5h [no-history], zero metered) Priority 27, Sprint 37**
+- Phase: Phase 2, run for learning (team lead, 2026-11-30, Sprint 35 Manual Validation: "can we use qiskit simulator? can we encode them first or can we simulate it classically. We are trying to learn from the experiment, so not worried about the 0.5%, 0.1% and 5% alert budget"; P2-A10)
+- Source: Srimahajariyapong et al., "Autonomous quantum machine learning via Riemannian gradient-based optimization," arXiv 2611.27815 (2026-11-20), main text read 2026-11-30. The model is trained by steps `U <- exp(-s G) U` over the whole unitary group, with no parameterized circuit; with a loss linear in the class probabilities (Theorem 1), each step is a fixed circuit and needs no measurement. The authors simulated it exactly (state vector, 10 qubits, no shot noise)
+- Platform: N/A (CPU simulation; a new module beside `experiments/phase2/src/f157_qnn_ieee.py`)
+- Learning question (first, P2-A10): on the same 8 features and the same training rows as Sprint 31's QNN (F157: IEEE-CIS month 4, 295 positives and 6,000 negatives per seed), does training over the whole unitary group, with no circuit shape chosen, learn more than F106's circuit and its classical twins? If it does, the circuit shape limited the QNN, and a shape-free quantum model is worth a device-independent lane. If it does not, the limit is the 8 encoded features, and further quantum-classifier lanes on these features are deprioritized. The compiled-circuit part answers a second question: how fast the depth grows on our data (Theorem 3), so we know whether the method could ever run on gate hardware at our data size
+- Scope, part 1 (classical simulation, the main path): encode each row as a product state, `RY(pi x_j)` on 8 qubits from the min-max scaled features, plus one label qubit in an equal superposition (the paper's ancilla, two classes), so 9 qubits and dimension 512; a second encoding adds one ZZ layer, as a contrast. Train with the paper's linear loss and class weights `c_i` set by the class (allowed by Theorem 1), step sizes inside Theorem 2's bound, 20 to 100 iterations, by direct matrix updates in NumPy and SciPy (`expm` of a 512 by 512 matrix per step; the gradient is one 512 by N product). The states are pure, so `exp(-i t rho)` has a closed form. Seeds 42-46
+- Scope, part 2 (Qiskit cross-check, small): add `qiskit` and `qiskit-aer` (a dependency bump with its dated lock-header line); compile the update for k = 1 and 2 on a mini-batch of 4 to 8 rows from the oracles `exp(-i t O)` and `exp(-i t rho_i)` by the paper's product formula; check the state against part 1's (fidelity), and record gate count and depth against k and batch size. One finite-shot pass on Aer shows how shot noise moves the scores
+- Report: train and test loss by iteration, ROC AUC, average precision and balanced accuracy, beside F157's QNN and twins and a logistic regression on the same 8 features; the outcome block is recorded as the rule requires (CLAUDE.md, P2-A10), but the alert budgets are not this card's question; the label is exploratory
+- Acceptance: an amendment entry (P2-A14 or the next free number) with the learning question committed before the first run; part 1's update checked against exact enumeration on a 3-qubit case, and the loss shown to fall at each step (Theorem 2), each with a test and red proof; result file with provenance; part 2's fidelity and gate counts recorded; the learning documents get a dated entry
+- Depends on: nothing (F157's data path is reused, not edited)
 
 **F217. The 5% alert budget in the outcome block, required from filing amendment P2-A9 on (~45m, zero metered) Priority 10, for Sprint 35, first task**
 - Phase: Phase 2 reporting (Sprint 34 D9 option 1, team lead, 2026-11-25)

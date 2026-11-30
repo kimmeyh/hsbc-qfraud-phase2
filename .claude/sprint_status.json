@@ -3,7 +3,7 @@
     "number": 35,
     "name": "The 5% Alert Budget and Experiment 3's Amendment",
     "branch": "feature/20261125_Sprint_35",
-    "status": "phase_5_validation",
+    "status": "phase_6_push",
     "plan_doc": "docs/sprints/SPRINT_35_PLAN.md",
     "pr": 145,
     "plan_approved": true,
@@ -157,5 +157,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-11-29"
+  "updated": "2026-11-30"
 }

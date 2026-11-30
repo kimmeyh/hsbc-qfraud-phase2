@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-11-30
+
+- **docs**: Sprint 35 Manual Validation complete: A1 ok (the F25 reading is fair) and A4 ok (the learning-document entries), recorded in `SPRINT_35_VALIDATION.md` with CI's green result on f22737a. Card F224 added at the team lead's request: the measurement-free Riemannian training of arXiv 2611.27815 on F157's encoded IEEE-CIS rows, simulated classically, with a small Qiskit cross-check of the compiled circuit, run for learning (Sprint 37, priority 27).
+
 ### 2026-11-29
 
 - **test**: The 0.1% writer proof in `test_outcome_record_required.py` targets its line as Task A left it (the 5% line now closes the block). CI's full job (run 46349253100) found the target gone; the injection refused instead of passing vacuously.
