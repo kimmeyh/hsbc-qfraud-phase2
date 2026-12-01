@@ -104,6 +104,17 @@ def test_the_dry_run_sends_the_problem_to_dirac3s_offline():
     assert rec[0]["rounding_kept"] == dres.rounding_kept(J, C)
 
 
+def test_a_dry_run_that_records_too_few_bodies_is_refused(monkeypatch):
+    """The real offline solver, recording into a list the run never sees:
+    one problem fitted, no body kept, so the count check must refuse."""
+    real = f218.eqc_submit.offline_solver
+    monkeypatch.setattr(f218.eqc_submit, "offline_solver",
+                        lambda rec, **kw: real([], **kw))
+    J, C = _problem()
+    with pytest.raises(RuntimeError, match="0 dry-run bodies for 1 problems"):
+        f218.dry_run([{"J": J, "C": C}])
+
+
 # ------------------------------------------------------------ the run order
 
 def _stubs(tmp_path, monkeypatch, status="ok", balance=1000):
@@ -195,6 +206,9 @@ def test_each_refusal_can_fail():
              "        if False:\n",
              "test_a_recorded_unit_is_never_sent_again",
              "a recorded unit paid again"),
+            ("    if len(rec) != len(probs):\n", "    if False:\n",
+             "test_a_dry_run_that_records_too_few_bodies_is_refused",
+             "a missing dry-run body"),
             ('    return {"instance": "42/mid", "greedy_objective": g,\n'
              '            "device_objective": dev["best"]["objective"],\n'
              '            "margin": margin, "beat_by": BEAT_BY, "met": bool(margin > BEAT_BY)}\n',
