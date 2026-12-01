@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **docs**: Sprint 36 plan drafted (`docs/sprints/SPRINT_36_PLAN.md`) for the scope the team lead set in D1: F222, F229, F233, F223, F218, F227, F197, F210 and F236, with F178 as a standing step (Q1). F13 closed as complete. Decisions file: D1's answer, Q1 (F178) and i1 (a hook that refuses recursive grep, raised at the team lead's request). F236 corrected: the GPU builds are Linux-only, so it runs on the CPU.
+
 - **docs**: card F236 (the team lead's request): gate-based experiments on three free simulators, PennyLane, Qiskit Aer and the in-house NumPy statevector, as a three-way check; F116's ablation and F117's noise sweep move from paid Braket simulators to F236's free local harness (F117's hardware step stays HOLD).
 
 - **docs**: Sprint 36 D2 answered (option 2): the 2026-11-16 submission scope is retired; every open card is ranked at the Sprint 37 refinement by what it can teach against its cost (P2-A10).

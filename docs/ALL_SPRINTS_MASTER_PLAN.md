@@ -477,7 +477,10 @@ under the 2026-11-16 scope, which D2 asks about. Selection: Sprint 36
 D1 and D2 (`docs/sprints/SPRINT_36_DECISIONS.md`). **D2 answered
 2026-11-30, option 2**: the 2026-11-16 scope is retired; at the Sprint
 37 refinement every open card, F199 and F13 included, is ranked by what
-it can teach against its cost (P2-A10).
+it can teach against its cost (P2-A10). **D1 answered 2026-11-30, the
+scope as written**: F222, F229, F233, F223, F218, F227, F197, F210 and
+F236; F178 becomes a standing step and its card closes (Q1); F13 closed
+as complete. Plan: `docs/sprints/SPRINT_36_PLAN.md`.
 
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
@@ -864,18 +867,6 @@ value. Removed from candidates.)
 - Depends on: per-block approval (Criterion H); the run condition above
 - **Pass 1 (2026-10-25)**: F162 (Sprint 28) found the proxy not reliably above HGB or XGBoost inside the pocket on any cell, and its card said a null justifies no device block (`docs/phase2/F162_IN_POCKET.md`). Run condition (1) is judged against that result
 
-**F13. Phase 2 PoC sprint planning (~75m timebox for the skeleton) Priority 50**
-- **Pass 2 (2026-11-19)**: priority 20 to 50. Sprint 33 Task A restated the draft on assumptions A1-A12, confirmed by the team lead 2026-11-17. What remains needs the brief, which is not in this repository
-- **Pass 2 (2026-11-16)**: priority 180 to 20, under the submission scope. The plan's assumptions [A1]-[A8] decide what the PoC report may say; replacing them needs the brief's terms, which are not in this repository (whether we were selected is not recorded here)
-- **2026-11-05 (Sprint 31 Task L)**: `docs/phase2/PHASE2_POC_PLAN_DRAFT.md` takes every Sprint 31 result (F114, F155, F157 SPECTRA and QNN parts, Experiment 5, F95); the cards above carry Pass 3 notes from them. Priority 180 unchanged: the content still waits on notification
-- **2026-10-22 (Sprint 28 Task J, #56)**: skeleton written, `docs/phase2/PHASE2_POC_PLAN.md`. Dates now sourced: program roadmap page, team lead's screenshot of 2026-10-22 (PoC 17 Nov 2026 - 28 Feb 2027; Review and Close 1 Mar - 30 Apr 2027). The content after notification stays open
-- Phase: Phase 2 (Nov 17 - Feb 28, if selected)
-- Platform: All
-- Braket hardware validation, IEEE-CIS at scale, calibrated deployment per the routing architecture; plan built on acceptance
-- **OFF HOLD 2026-10-05 (team lead): waiting is no longer a HOLD reason for Phase 2 work.** Scored 180, last in the numeric set, because the *content* of the plan still depends on finalist notification --- but the card is now schedulable rather than parked, and much of the preparation it names is already carded (F102 preregistration framework, F6 Braket, F105 IEEE-CIS at scale, F118-F120 deployment)
-- Depends on: nothing to start the skeleton; the dataset-specific content needs finalist notification
-- **Pass 1 (2026-10-30)**: F167 (Sprint 29) wrote the full plan on labeled assumptions, `docs/phase2/PHASE2_POC_PLAN_DRAFT.md`. On notification this card replaces those assumptions with the brief's terms; the skeleton is unchanged
-
 **F178. Three learning documents, versioned and updated every sprint (~180m first versions [no-history], then ~30-60m per sprint, zero metered) Priority 16, ONGOING**
 - **Pass 2 (2026-11-19)**: priority 14 to 16, to sprint with F200: its update states the release rule's result
 - **Pass 1 (2026-11-08)**: the first versions shipped in Sprint 31 (`docs/learning/`, `test_learning_docs.py`), and the update step is in `SPRINT_CHECKLIST.md` Phase 5. What remains is the per-sprint update, about 30-60 minutes. **Pass 2 (2026-11-08)**: priority 12 to 14, to sprint with F188 and F181
@@ -988,7 +979,7 @@ value. Removed from candidates.)
 - The PoC report is stage 3 of `docs/phase2/PHASE2_POC_PLAN_DRAFT.md` and has no file yet. A skeleton now shows, before the PoC's runs, what the report can already say and what is missing. New file `docs/phase2/POC_REPORT_DRAFT.md`: one section per commitment in the filed proposal, Experiments 1-6 (section 5) and the gate-based arm and router acceptance (section 7). Each section names its preregistration entry, its result files and documents, its state (measured, null, held or not started), and its gaps, each gap naming the card that closes it or "no card"
 - This enables: every later sprint picks its card from a named gap in the report. This prevents: a write-up stage that finds its gaps in week 12
 - Acceptance: the file has the eight sections; every figure resolves to a tracked result file (`test_phase2_figures_resolve.py` reads `docs/phase2/`); `scripts/outward_readability.py` run and its hits fixed or listed; the assumptions it rests on cite the PoC draft's register ([A1] to [A8])
-- Depends on: Sprint 33 D1 (which documents are to be submitted). Informs: F13
+- Depends on: Sprint 33 D1 (which documents are to be submitted). F13 closed as complete 2026-11-30 (team lead, Sprint 36 planning)
 
 **F204. F157 part: CVQBoost on Dirac-3S, ULB, ten seeds (~90m plus device time; 210-310 metered s) Priority 80**
 - Phase: Phase 2, F157 device lane (split from F157 at Sprint 34 Task H, 2026-11-22)
@@ -1066,13 +1057,13 @@ value. Removed from candidates.)
 
 **F236. Gate-based (full-gate) experiments on three free simulators: PennyLane, Qiskit Aer and the in-house NumPy statevector (~4h in two parts [no-history], zero metered) Priority 42, ranked at the Sprint 37 refinement**
 - Phase: Phase 2, gate-based arm, run for learning (team lead, 2026-11-30: "would like to do full-gate experiments on pennylane simulator and qiskit simulators"; P2-A10). F234 and F235 are skipped as numbers: the Sprint 35 retrospective named them for options that were not taken
-- Platform: CPU, and the laptop's NVIDIA RTX 4070 (8 GB) for PennyLane `lightning.gpu` or Aer's GPU method above about 24 qubits; ULB, IEEE-CIS month 4
+- Platform: CPU (PennyLane `default.qubit` and `lightning.qubit`, Qiskit Aer's CPU build); ULB, IEEE-CIS month 4. **Corrected 2026-11-30 at Sprint 36 planning**: the GPU builds (`pennylane-lightning-gpu`, `qiskit-aer-gpu`) ship for Linux only (cuQuantum has no Windows support), so the laptop's RTX 4070 is not usable without WSL. CPU is enough for this card: a 20-qubit statevector is about 16 MB
 - Why three: an exact statevector simulator computes superposition, entanglement and interference exactly; only its cost (memory doubling per qubit, about 28 qubits in double precision on 8 GB) separates it from a device. Two independent libraries plus F106's own NumPy simulator give a three-way check, so a result that differs between them is a bug, not physics. PennyLane brings differentiable training (adjoint gradients); Qiskit Aer brings shot sampling and noise models, including ones built from IBM device calibration data
 - Learning question: does F106's circuit, and F187's larger circuit, score the same on all three simulators (it must, for exact states), and how do shot noise and gate noise change the ranking against the classical twins? If noise helps (F117's question), noise-aware training is carded; if it only hurts, the gate-based arm's device case is weaker
-- Part 1 (~90m): add `pennylane` and `qiskit`, `qiskit-aer` (a dependency bump with its dated lock-header line; F224 part 2 uses the same); rebuild F106's 8-qubit circuit in both; check each state against the NumPy reference (fidelity at least 1 - 1e-10) and F106's recorded test scores reproduced; record time per fit for each simulator, CPU and GPU
+- Part 1 (~90m): add `pennylane` and `qiskit`, `qiskit-aer` (a dependency bump with its dated lock-header line; F224 part 2 uses the same); rebuild F106's 8-qubit circuit in both; check each state against the NumPy reference (fidelity at least 1 - 1e-10) and F106's recorded test scores reproduced; record time per fit for each simulator on the CPU
 - Part 2 (~150m): F187's circuit (8 to 20 qubits, many non-Clifford gates) on all three, exact and with shots (1,024 and 8,192); then the F116 ablation and F117's noise sweep on top of this harness
 - Acceptance: an amendment entry with the learning question before the first run; the fidelity check as a test with a red proof; every arm scored with the outcome block; result files with provenance; a short page under `docs/phase2/` with the timing table, labeled simulated, not device evidence
-- Not chosen (2026-11-30): Cirq with qsim (Apache-2.0, a third independent codebase, but the NumPy reference already gives the independent check), NVIDIA CUDA-Q (fast on the GPU, but PennyLane and Aer both have GPU methods), and Braket's local simulator (worth adding only if a Braket device run is planned, because the same program would then run on SV1, DM1 or hardware)
+- Not chosen (2026-11-30): Cirq with qsim (Apache-2.0, a third independent codebase, but the NumPy reference already gives the independent check), NVIDIA CUDA-Q (fast on an NVIDIA GPU, but on Windows only through WSL, and the CPU is enough at 20 qubits), and Braket's local simulator (worth adding only if a Braket device run is planned, because the same program would then run on SV1, DM1 or hardware)
 - Depends on: nothing. Feeds F116, F117, F187 and F224 part 2
 
 **F228. The two tests that fail only under parallel load, diagnosed (~45m [no-history], zero metered) Priority 22, Sprint 37**

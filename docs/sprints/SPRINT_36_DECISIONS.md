@@ -61,6 +61,82 @@ and F232, each sized again at its refinement.
 3. Every card assigned to Sprint 36: F222, F229, F233, F223, F218,
    F227, F197, F210, and the F178 update.
 
+**Answer (team lead, 2026-11-30), none of the three options; the scope
+as written, verbatim:** "Sprint 36 Scope should include the below
+items. Please complete sprint planning (/docs/sprint_planning.md) for
+the below items and present for approval." F222, F229, F218, F233,
+F223, F227, F197, F210 and F236. "This (F178) should now be part of
+every sprint while tests on improvements line changes are in process.
+then then F178 can be closed with appropriate closing comment". "Close
+as complete - F13. Phase 2 PoC sprint planning".
+
+That is option 3 plus F236, with F178 handled as Q1 below and F13
+closed as complete.
+
+## Q1. How is F178 handled from now on?
+Asked 2026-11-30 at Sprint 36 planning (Phase 3).
+**What.** The team lead wrote: "This (F178) should now be part of every
+sprint while tests on improvements line changes are in process. then
+then F178 can be closed with appropriate closing comment". Read as: the
+learning documents' update becomes a standing step of every sprint, in
+the sprint process documents, beside the tests and the improvements;
+the F178 backlog card is then closed with a comment saying where the
+step now lives. `SPRINT_CHECKLIST.md` Phase 5 already has a line for
+the update; nothing else names it as a standing step.
+**Options.**
+
+1. As read: the step is written into `SPRINT_CHECKLIST.md` Phase 5 and
+   `SPRINT_EXECUTION_WORKFLOW.md` as a standing task of every sprint,
+   timed as its own task (Sprint 36 Task J, 45 minutes); the F178 card
+   is removed from the master plan with a closing note naming those
+   lines. **(Recommendation)**
+2. Another reading: the team lead states it, and Task J's scope is set
+   from that answer before Task J starts.
+
+## i1. A hook refuses recursive grep before it runs
+Raised 2026-11-30 at Sprint 36 planning, at the team lead's request;
+carried into the Sprint 36 retrospective.
+- **What it is:** a PreToolUse hook on the Bash and PowerShell tools,
+  `.claude/hooks/block_recursive_grep.py`, that refuses a command which
+  searches the working tree recursively with grep, and names the
+  allowed forms in its message: `git grep` (skips gitignored folders)
+  or the Grep tool on a narrow path. Forms refused: `grep -r`, `-R`,
+  `--recursive`, grouped flags (`-rn`, `-Rl`, `-irn`), the flag after
+  other options (`grep -E -r`), `egrep`/`fgrep -r`, `find ... -exec
+  grep` and `find ... | xargs grep`, and PowerShell's
+  `Get-ChildItem -Recurse ... | Select-String`. Allowed look-alikes:
+  `git grep`, grep on named files, and the text "grep -r" inside a
+  quoted commit message or heredoc body.
+- **Source:** the team lead, 2026-11-30: "this has not worked 100+
+  times, why is it still being tried. Suggest somthing [sic] in
+  retrospective to prevennt [sic] it from trying to use it in the
+  future."
+- **What it prevents:** a recursive search reading the gitignored
+  private folders (`docs/qci_package/`) or stalling on the data
+  folders, at the moment the command is written, before it runs.
+- **Prevention or control:** prevention.
+- **Extends:** the CLAUDE.md rule (Sprint 33 i2), which stays; the
+  existing PreToolUse hooks (`block_heredoc_escape_loss.py`,
+  `block_shell_metachar_expansion.py`), whose pattern it follows;
+  `.claude/settings.json`.
+- **Long-term value:** the rule stops depending on recall. The prose
+  rule has not held; the hook-enforced rules in this repository have.
+- **Evidence:** 2026-11-30, a `grep -rln` during Sprint 36 planning
+  verification (stopped, no output used); Sprint 33 i2 (a match in
+  `docs/qci_package/`). The team lead reports it has happened 100+
+  times; that count is not recorded in the repository.
+- **Pros and cons:** pro: mechanical, cannot be forgotten; con: a
+  command-text parser can miss a new form, so each form gets its own
+  test, and a false refusal costs one retry with `git grep`.
+- **Effort:** a: about 40 minutes, 3 files (the hook, its test with
+  one case per form and per allowed look-alike, each refusal proven
+  red; the settings entry); test impact about +2 s per suite (best
+  guess). b: the same in Sprint 37. e: 0.
+  - a. Now, in Sprint 36, as Task K, first (before any other task's
+    searches). **(Recommendation)**
+  - b. Backlog F237, priority 10, Sprint 37.
+  - e. Skip, track.
+
 ## D2. Does the 2026-11-16 submission scope still hold cards out of selection?
 Asked 2026-11-30 at backlog refinement Pass 2 (Phase 8.4).
 **What.** On 2026-11-16 (Sprint 33 refinement) you set the scope:

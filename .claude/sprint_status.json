@@ -1,9 +1,9 @@
 {
   "current_sprint": {
     "number": 36,
-    "name": "TBD at selection",
+    "name": "The Dirac-3S Run Beside the Emulator, and Three Gate Simulators",
     "branch": "feature/20261130_Sprint_36",
-    "status": "phase_1_backlog_refinement",
+    "status": "phase_3_planning",
     "plan_doc": "docs/sprints/SPRINT_36_PLAN.md",
     "pr": null,
     "plan_approved": false,
