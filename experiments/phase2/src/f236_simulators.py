@@ -185,6 +185,14 @@ def seed_row(df, rec: dict) -> dict:
 
 
 def result_doc(rows, seconds) -> dict:
+    """The result, marked complete only if every F106 seed is present
+    once with every simulator (Sprint 31 i2)."""
+    seeds = sorted(r["seed"] for r in rows)
+    if seeds != sorted(g.SEEDS) or any(s not in r for r in rows
+                                       for s in SIMULATORS):
+        raise RuntimeError(f"REFUSING: the run is not complete: seeds "
+                           f"{seeds} against {sorted(g.SEEDS)}, or a "
+                           "simulator is missing; nothing written")
     sims = {s: {"min_fidelity": min(r[s]["min_fidelity"] for r in rows),
                 "max_score_diff": max(r[s]["max_score_diff"] for r in rows),
                 "median_seconds_per_row": float(np.median(

@@ -116,11 +116,24 @@ def run(y=None, seg_col=None) -> dict:
     return doc
 
 
+def mark_complete(doc: dict) -> dict:
+    """Mark the run complete only if every lane it scored holds every
+    segment and every seed (Sprint 31 i2)."""
+    lanes = ["reference"] + ([] if "stopped" in doc else ["proxy"])
+    gaps = [f"{lane}/{s}" for lane in lanes for s in e5.SEGMENTS
+            if len(doc.get(lane, {}).get(s, {}).get("per_seed", []))
+            != len(e5.SEEDS)]
+    if gaps:
+        raise SystemExit(f"REFUSING: the run is not complete, missing "
+                         f"segments or seeds in {gaps}; nothing written")
+    doc["complete"] = True
+    return doc
+
+
 def main() -> int:
     import provenance
     rid, _ = provenance.start(OUT, resumable=False)
-    doc = run()
-    doc["complete"] = True
+    doc = mark_complete(run())
     provenance.write_result(OUT, doc, __file__, list(e5.SEEDS), rid)
     print({k: doc.get(k) for k in ("not_scored", "stopped",
                                    "accepted_segments")})

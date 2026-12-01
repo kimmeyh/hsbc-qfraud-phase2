@@ -70,6 +70,22 @@ def test_scores_that_differ_from_the_stored_ones_are_refused():
         f.require_stored(42, a, np.zeros(3))
 
 
+def _row(seed):
+    sim = {"min_fidelity": 1.0, "max_score_diff": 0.0,
+           "seconds_per_row": 0.01}
+    return {"seed": seed, **{s: dict(sim) for s in f.SIMULATORS}}
+
+
+def test_an_incomplete_run_is_not_marked_complete():
+    rows = [_row(s) for s in g.SEEDS]
+    assert f.result_doc(rows, 1.0)["complete"] is True
+    missing_sim = [_row(s) for s in g.SEEDS]
+    del missing_sim[0]["qiskit_aer"]
+    for bad in (rows[:-1], rows + [_row(g.SEEDS[0])], missing_sim):
+        with pytest.raises(RuntimeError, match="REFUSING: the run is not"):
+            f.result_doc(bad, 1.0)
+
+
 def test_each_rule_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     for old, new, node, label in (
@@ -89,6 +105,10 @@ def test_each_rule_can_fail():
              "stored scores not reproduced"),
             ("    if p.shape != stored.shape:\n", "    if False:\n",
              "test_scores_that_differ_from_the_stored_ones_are_refused",
-             "a shape mismatch passed")):
+             "a shape mismatch passed"),
+            ("    if seeds != sorted(g.SEEDS) or any(s not in r for r in rows\n",
+             "    if False and any(s not in r for r in rows\n",
+             "test_an_incomplete_run_is_not_marked_complete",
+             "an incomplete run marked complete")):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda: run_pytest(f"{THIS}::{node}", ROOT), label)

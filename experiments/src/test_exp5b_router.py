@@ -101,6 +101,21 @@ def test_an_accepted_reference_stops_before_the_proxy(monkeypatch):
     assert doc["label"] == "exploratory"
 
 
+def test_an_incomplete_run_is_not_marked_complete(monkeypatch):
+    monkeypatch.setattr(e5, "SEEDS", (42, 43))
+    full = {s: {"per_seed": [{}, {}]} for s in e5.SEGMENTS}
+    assert e5b.mark_complete({"reference": full, "proxy": full})["complete"]
+    assert e5b.mark_complete({"reference": full, "stopped": "x"})["complete"]
+    short = dict(full, S={"per_seed": [{}]})
+    for doc in ({"reference": full, "proxy": short},
+                {"reference": full},
+                {"reference": {k: v for k, v in full.items() if k != "W"},
+                 "stopped": "x"}):
+        with pytest.raises(SystemExit, match="REFUSING: the run is not"):
+            e5b.mark_complete(doc)
+        assert "complete" not in doc
+
+
 def test_each_rule_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     for old, new, node, label in (
@@ -116,6 +131,10 @@ def test_each_rule_can_fail():
              "mismatched labels written"),
             ("    if hit:\n", "    if False:\n",
              "test_an_accepted_reference_stops_before_the_proxy",
-             "the proxy scored past an accepted reference")):
+             "the proxy scored past an accepted reference"),
+            ("    if gaps:\n        raise SystemExit(f\"REFUSING: the run is not",
+             "    if False:\n        raise SystemExit(f\"REFUSING: the run is not",
+             "test_an_incomplete_run_is_not_marked_complete",
+             "an incomplete run marked complete")):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda: run_pytest(f"{THIS}::{node}", ROOT), label)
