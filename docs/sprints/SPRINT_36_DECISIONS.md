@@ -188,3 +188,149 @@ submitted.
 Option 2: retire the 2026-11-16 scope. At the Sprint 37 refinement
 every open card is ranked by what it can teach against its cost
 (P2-A10); F199 and F13 are ranked with the rest.
+
+## D3. Is F218's device block approved (Criterion H)?
+Asked 2026-12-01 in Sprint 36 Task E, after the runner, its tests and its zero-metered dry run.
+**What.** F223 chose the continuous form with the native sum constraint
+(`experiments/phase2/results/f223_forms.json`: its worst instance keeps
+correlation 0.880 after the 200:1 rounding; both integer forms keep 0).
+F218 sends exactly that problem to Dirac-3S through the send path already
+proven there (F142, F95, F155): `sum_constraint` 1,
+`relaxation_schedule` 2, `num_samples` 8. P2-A11's integer cost probes
+no longer apply (P2-A13). The block:
+- Calls: 6, one per instance, in this order: 42/mid (P2-A11's
+  confirmatory instance), 42/free, 43/free, 43/mid, 44/free, 44/mid. One
+  attempt each; a failed call stops the block and is not retried.
+- Sizes: `free` 60 variables (3 calls), `mid` 136 variables (3 calls).
+  The dry run matched all six to F223's record, and F104's resolution
+  gate passes on all six.
+- Expected seconds: 40.8 in total; 6.0 s per `free` call (the floor
+  F142 measured) and 7.6 s per `mid` call (the line through F142's
+  measured Dirac-3S fits: 91 variables 6 s, 560 variables 21-22 s, 833
+  variables 31 s, 8 samples, schedule 2). High estimate (expected plus
+  50%): 60.9 s. Inferred, not measured at these sizes.
+- Cap: 120 s over the block, checked before each call against that
+  call's high estimate; P2-A11's 600 s cap is the outer limit. The
+  runner refuses when the balance cannot be read or is below 120 s.
+- Queue time: unknown; unverified for today.
+- Evidence kept: every response through `device_store`; the result
+  `experiments/phase2/results/f218_device.json` with provenance, the
+  readings beside F223's per instance, the outcome blocks, and P2-A11's
+  confirmatory test (the device's reading beats greedy's by more than
+  1e-6 on 42/mid). The verdict goes in a dated amendment entry.
+**Why it matters.** This is the measurement F25 and F218 exist for:
+Dirac-3S and the emulator on the same problem, so their sameness or
+difference is seen (D5, 2026-11-30). On this form F223's emulator
+reached the rounded problem's exact optimum on all six instances, so the
+device run measures the device against the rounding, not against a weak
+search. Not running it leaves the device half of Experiment 3
+unmeasured.
+**Kind per option.**
+- Option 1: Prevention (the cap and the tested refusals bound the spend
+  before each call).
+- Option 2: Workaround (holds the measurement to a later sprint).
+**Cost per option.**
+- Option 1: about 41 metered seconds expected, at most 120; about 20
+  minutes of wall time with queue (unverified) and 15 minutes of
+  reading; 2 files written (the result, the amendment entry).
+- Option 2: 0 metered seconds; Task E ends at its runner and dry run.
+**Recommendation: 1.** The sizes and settings are ones Dirac-3S has
+already run, the spend is small against the cap, and every refusal is
+tested and proven red.
+**Options.**
+
+1. Approve the block: 6 calls, about 41 s expected, cap 120 s over the
+   block; run as soon as the answer arrives.
+2. Do not run it in Sprint 36; Task E ends at its runner and dry run,
+   and the block is asked again in Sprint 37 with the same figures.
+
+## D4. How is F236 part 2 sized, after the 20-qubit timing?
+Asked 2026-12-01 in Sprint 36 Task I, after part 1's module and the timing the plan requires.
+**What.** The plan sized part 2 (F187's circuit, 8 to 20 qubits, exact
+and with 1,024 and 8,192 shots) only after one 20-qubit fit was timed.
+Measured 2026-12-01 on this laptop's CPU, one row of F106's 3-layer
+architecture (scratch script
+`C:\Users\kimme\AppData\Local\Temp\claude\2fcd2cbd0553c57a\633d17a9-e662-4d77-b4f8-e75410d90041\scratchpad\time20.py`):
+at 20 qubits Qiskit Aer 0.17 s, `lightning.qubit` 0.45 s,
+`default.qubit` 3.2 s; at 12 qubits 0.074 s, 0.0074 s and 0.021 s. All
+three agree at every width (fidelity 1.0). One F106-style fit (750
+steps of 512 rows) at 20 qubits is therefore about 17.7 hours of forward
+passes on the fastest simulator, before any gradient; part 2's cap is 60
+minutes. F187's circuit (many non-Clifford gates) is also not designed
+yet.
+**Why it matters.** Part 2 as planned cannot run in this sprint. What
+can run cheaply is the shot-noise half of the learning question (how
+shot noise changes F106's ranking against its twins), on F106's stored
+8-qubit circuits, with no training.
+**Kind per option.**
+- Option 1: Prevention (F187 is sized from a measurement before it is
+  built, so an unaffordable run is never started).
+- Option 2: Prevention, as option 1, plus the shot-noise measurement now.
+- Option 3: Workaround (ends the card without the noise question).
+**Cost per option.**
+- Option 1: about 10 minutes (F236 closed at part 1; F187 re-estimated
+  with the timing in the master plan); 1 file.
+- Option 2: about 70 minutes: a dated entry P2-A15 first; F106's stored
+  circuits on all 8 seeds, every test row's exact Z-probabilities sampled
+  with 1,024 and 8,192 shots (multinomial, `default_rng(seed)`), scored
+  with the outcome block against the exact scores; Qiskit Aer's own shot
+  sampler checked on 32 rows per seed against the same distribution;
+  cap 60 minutes of runs; plus option 1's re-estimate. 4 files.
+- Option 3: 5 minutes; F236 closed at part 1 with no re-estimate.
+**Recommendation: 2.** It answers the part of the learning question
+that fits the sprint (does shot noise change who wins), and it sizes
+F187 from the measurement instead of a guess.
+**Options.**
+
+1. Close F236 at part 1; F187 is re-estimated with the timing and ranked
+   at the Sprint 37 refinement.
+2. Run the shot-noise measurement on F106's stored circuits now (entry
+   P2-A15 first, cap 60 minutes), then option 1's re-estimate of F187.
+3. Close F236 at part 1 with no further work.
+
+## D5. Is Experiment 5b's result labeled exploratory or confirmatory?
+Asked 2026-12-01 in Sprint 36 Task G, after the result and an independent review of it.
+**What.** Experiment 5b (F197, entry P2-A3, zero metered) accepted the
+proxy on segment S: mean in-segment AUPRC edge +0.183 over LightGBM,
+99% interval of edge minus control [0.248, 0.341]; no other segment;
+HGB nowhere; W not scored. P2-A3 predicted no accepted segment, so its
+falsifier fired. The module labels the run "confirmatory". CLAUDE.md
+says "an unmet release rule or a fired falsifier labels a run
+exploratory"; P2-A10's text ties the label to rules that gate a run.
+The independent review (2026-12-01) recomputed every figure with zero
+difference and found no defect that changes a verdict, and found three
+facts that make "S accepted" misleading if reported alone:
+- The control half of the rule does not discriminate: HGB's edge minus
+  control interval is wholly above 0 on C, R and H, and HGB failed there
+  only on the mean-edge half. S's acceptance rests on the mean edge.
+- The 10 seeds score the same test rows, so the interval covers model
+  variance only. S has 86 frauds in 26 card and address clusters; the
+  reviewer's cluster bootstrap (outside P2-A3, an inference) gives a 99%
+  interval of [-0.0013, 0.39].
+- The gain is below the operating budget's top ranks: in S's top 10 both
+  lanes are all frauds; at the top 43 the proxy's precision is 0.96
+  against 0.65.
+**Why it matters.** The label decides whether this result may be cited
+as evidence that routing S to the proxy helps. The caveats are reported
+under either label.
+**Kind per option.**
+- Option 1: Prevention (no claim of benefit rests on a fired falsifier
+  until a held-out check confirms it).
+- Option 2: Workaround (reports the preregistered verdict as it stands).
+**Cost per option.**
+- Option 1: about 15 minutes: the module's label rule changed (a fired
+  falsifier labels the run exploratory), the result regenerated with
+  its reason stated, the write-up `docs/phase2/EXP5B_ROUTER.md` and the
+  verdict entry, and a backlog card F238 (S on a later month with a
+  cluster bootstrap) at the Sprint 37 refinement. 5 files.
+- Option 2: about 10 minutes: the write-up and verdict entry, with the
+  three caveats. 2 files.
+**Recommendation: 1.** CLAUDE.md's rule reads literally on this case,
+and the review shows the acceptance rests on one half of the rule and
+on shared test rows.
+**Options.**
+
+1. Exploratory: the label rule and result changed as above, the
+   write-up with the caveats, and card F238 for a held-out check.
+2. Confirmatory: the result stands as written; the write-up reports S
+   accepted under P2-A3 with the three caveats.
