@@ -263,6 +263,16 @@ Nothing in this stage is time-bound. Schedule on value.
         form Dirac-3S accepts that keeps the most data, and the emulator
         runs on exactly that form; then F218 (6 calls, 600 s cap, its
         block approved first). Zero metered seconds this sprint
+      - **Progress 2026-12-01** (Sprint 36, F229): every one of the 32
+        responses in the device store has the dynamic range its runner
+        recorded at send time
+        (`experiments/phase2/results/f229_dynamic_range.json`). The
+        CVQBoost problems (B4, F142, F95, F155) are 4.8-9.6 dB, inside the
+        23 dB QCi says Dirac-3 is designed for, so range is ruled out as a
+        cause of their results (F104's resolution gate remains the known
+        limit). Phase 1's B5 QSVM problems are 20.8-42.3 dB: 11 of 12 are
+        above 23 dB, and B5's device results carry that note. F223 records
+        its chosen form's range beside `rounding_kept`
 - [ ] **C**: 4. Replication under source protocol -- H1a reproduces Loke et al.
       under their split and comparator, target AUC-PR 0.80, then re-evaluates
       under ours

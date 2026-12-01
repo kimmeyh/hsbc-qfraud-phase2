@@ -1079,6 +1079,7 @@ value. Removed from candidates.)
 - Scope: compute the dynamic range of each stored device problem (`device_store`) and of F223's candidate forms; record them in one result file with provenance. Test impact: about +1 s (best guess)
 - Acceptance: every stored device problem has its range recorded; F223's choice states its range beside `rounding_kept`
 - Depends on: nothing; read by F223
+- **Done 2026-12-01 (Sprint 36 Task B, #161)**: all 32 stored responses ranged from their send-time records (`experiments/phase2/results/f229_dynamic_range.json`); no rebuild was needed, so the 30-to-60 re-estimate was not used. CVQBoost problems 4.8-9.6 dB; B5 QSVM 20.8-42.3 dB, 11 of 12 over 23 dB. F223's candidate forms are ranged in Task D with `f229_dynamic_range.dynamic_range_db`
 
 **F232. Fraud-ring features from maximum cliques, classical first (~150m [no-history], zero metered) Priority 25, Sprint 38**
 - Phase: Phase 2, run for learning (Sprint 35 retrospective i10 option a, 2026-11-30)
