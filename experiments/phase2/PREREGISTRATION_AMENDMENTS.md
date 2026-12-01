@@ -632,3 +632,49 @@ sends it through the continuous send path already proven on Dirac-3S
 apply: the block shown for approval is re-priced for that form before
 any call (Criterion H). If an integer form is chosen, P2-A11's probes
 and cap stand.
+
+### P2-A14. 2026-12-01: the gate-based arm on three exact simulators (F236)
+
+- **Filed section**: 7, the gate-based arm (F106, F187), run for learning
+  under P2-A10
+- **Kind**: new entry
+
+Written before any F236 run (Sprint 36 Task I, #168). The team lead,
+2026-11-30: "would like to do full-gate experiments on pennylane
+simulator and qiskit simulators". Simulated throughout; nothing here is
+device evidence. Zero metered seconds.
+
+**Learning questions, before any run (P2-A10).**
+
+1. **Do three independent exact simulators give F106's circuit the same
+   state and the same scores?** PennyLane (`default.qubit`,
+   `lightning.qubit`), Qiskit Aer (`statevector`) and F106's own NumPy
+   simulator. An exact statevector simulator has no physics to differ
+   on, so a difference is a bug in one of them or in the circuit's
+   translation. Same: F106's recorded result stands on a checked
+   simulator and the harness can carry F187, F116 and F117. Different:
+   F106's scores are reopened before anything is built on them.
+2. **What does each simulator cost per row on this CPU?** It sizes part 2
+   (F187 at 8-20 qubits) and says whether PennyLane's differentiable
+   training is affordable here.
+
+**Part 1, fixed now.** For each of F106's eight seeds (42-49), the
+circuit is rebuilt from the stored `params_flat` in
+`experiments/phase2/results/f106_dequant.json`. NumPy's scores are
+recomputed on every test row and must equal the stored ones
+(`predictions/f106_circuit_<seed>.npz`) within 1e-12. On 32 test rows
+per seed, chosen by `default_rng(seed)`, each library's state must reach
+fidelity at least 1 - 1e-10 with NumPy's, and its score must be within
+1e-9 of NumPy's. Any miss stops the run. Time per row is recorded for
+each simulator, and the forward-pass cost of one F106 fit (750 steps of
+512 rows) is extrapolated from it and labeled extrapolated. Module
+`experiments/phase2/src/f236_simulators.py`; result
+`experiments/phase2/results/f236_simulators.json`. The test score is
+F106's, so no new outcome block is computed; F106's recorded blocks
+apply unchanged.
+
+**Part 2 gets its own dated entry.** F187's circuit (8 to 20 qubits,
+many non-Clifford gates, exact and with 1,024 and 8,192 shots) is not
+built yet. One 20-qubit fit is timed first (the plan's rule); part 2's
+entry, with its arms, outcome blocks and a cap of 60 minutes of runs,
+is written after that timing and before part 2's first run.

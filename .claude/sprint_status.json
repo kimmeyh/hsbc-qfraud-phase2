@@ -25,7 +25,8 @@
       "B": 10,
       "D": 52,
       "F": 30,
-      "H": 12
+      "H": 12,
+      "G": 10
     },
     "task_started": {
       "A": "2026-12-01T11:50:07-05:00",
@@ -35,7 +36,8 @@
       "F": "2026-12-01T13:16:20-05:00",
       "E": "2026-12-01T13:45:29-05:00",
       "H": "2026-12-01T14:22:20-05:00",
-      "G": "2026-12-01T14:26:46-05:00"
+      "G": "2026-12-01T14:26:46-05:00",
+      "I": "2026-12-01T14:35:27-05:00"
     },
     "task_issues": {
       "A": [
@@ -76,7 +78,8 @@
       "C": "gaps over 30 min and pauses subtracted",
       "D": "gaps over 30 min and pauses subtracted",
       "F": "gaps over 30 min and pauses subtracted",
-      "H": "gaps over 30 min and pauses subtracted"
+      "H": "gaps over 30 min and pauses subtracted",
+      "G": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 31,
@@ -84,7 +87,8 @@
       "B": 1,
       "D": 52,
       "F": 30,
-      "H": 12
+      "H": 12,
+      "G": 10
     },
     "task_prior_actuals": {
       "B": 9
@@ -112,6 +116,10 @@
       "G": [
         "E",
         "H"
+      ],
+      "I": [
+        "E",
+        "G"
       ]
     }
   },
