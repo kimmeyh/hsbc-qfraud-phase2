@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-01
+
+- **docs**: the master plan cites the allocation balance's owner again (`experiments/results/allocation_reads.json`, on F206). The Sprint 36 refinement pruned the card that held the only citation.
+
 ### 2026-11-30
 
 - **docs**: Sprint 36 plan drafted (`docs/sprints/SPRINT_36_PLAN.md`) for the scope the team lead set in D1: F222, F229, F233, F223, F218, F227, F197, F210 and F236, with F178 as a standing step (Q1). F13 closed as complete. Decisions file: D1's answer, Q1 (F178) and i1 (a hook that refuses recursive grep, raised at the team lead's request). F236 corrected: the GPU builds are Linux-only, so it runs on the CPU.

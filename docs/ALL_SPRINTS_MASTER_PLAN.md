@@ -1003,7 +1003,7 @@ value. Removed from candidates.)
 - The F157 SPECTRA part's proxy configuration per dataset, ten seeds each (42-51), on label `target`
 - Cost: 40 fits at 21-31 s each (`qpu_cost_model.quote` for 560 to 833 variables), 840-1,240 s. Overlaps F161 (B4 re-run on Dirac-3S, two of these datasets); refinement decides whether one card replaces the other
 - Acceptance: as F204, per dataset
-- Depends on: per-block approval (Criterion H); the allocation balance at the time
+- Depends on: per-block approval (Criterion H); the allocation balance at the time (owner: `experiments/results/allocation_reads.json`)
 
 **F207. F157 part: QSVM on the emulator, ULB (~150m [no-history], zero metered) Priority 75**
 - Phase: Phase 2, F157 QSVM lane (split from F157 at Sprint 34 Task H)
