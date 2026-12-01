@@ -54,17 +54,17 @@ def test_only_a_complete_continuous_choice_is_sent():
 
 
 def test_a_call_that_would_pass_the_cap_is_refused():
-    f218.require_within_cap(500.0, 100.0)
-    with pytest.raises(RuntimeError, match="passes the 600 s cap"):
-        f218.require_within_cap(500.0, 100.1)
+    f218.require_within_cap(100.0, 20.0)
+    with pytest.raises(RuntimeError, match="passes the 120 s cap"):
+        f218.require_within_cap(100.0, 20.1)
 
 
 def test_an_unreadable_or_short_balance_is_refused():
-    f218.require_balance(600)
+    f218.require_balance(120)
     with pytest.raises(RuntimeError, match="cannot be read"):
         f218.require_balance(None)
     with pytest.raises(RuntimeError, match="below the cap"):
-        f218.require_balance(599)
+        f218.require_balance(119)
 
 
 # --------------------------------------------------------- price, reading
@@ -74,7 +74,7 @@ def test_the_price_follows_f142_with_a_floor():
     p = f218.price(833)
     assert 28 <= p["expected_s"] <= 34 and p["high_s"] >= p["expected_s"] * 1.49
     b = f218.block([{"unit": "a", "n": 60}, {"unit": "b", "n": 136}])
-    assert b["calls"] == 2 and b["cap_s"] == 600.0
+    assert b["calls"] == 2 and b["cap_s"] == 120.0
     assert b["high_s"] < b["cap_s"]
 
 

@@ -51,7 +51,7 @@ ORDER = ((42, "mid"), (42, "free"), (43, "free"), (43, "mid"),
          (44, "free"), (44, "mid"))
 CONFIRMATORY = (42, "mid")
 BEAT_BY = 1e-6                   # P2-A11: beats greedy by more than this
-CAP_S = 600.0                    # P2-A11's seconds cap, kept by P2-A13
+CAP_S = 120.0                    # the block cap asked in D3; P2-A11 caps 600
 KEPT_TOL = 1e-12
 
 
@@ -343,6 +343,8 @@ def run_metered(make_client=None, fit=None, balance=None, build=None) -> int:
         print(f"  {p['unit']}: {row['metered_seconds']} s, job {row['job_id']}",
               flush=True)
     save(complete=len(rows) == len(ORDER))
+    if len(rows) == len(ORDER):
+        print("complete", flush=True)
     return 0
 
 
