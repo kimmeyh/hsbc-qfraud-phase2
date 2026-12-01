@@ -20,11 +20,13 @@
       169
     ],
     "task_actuals": {
-      "A": 31
+      "A": 31,
+      "B": 9
     },
     "task_started": {
       "A": "2026-12-01T11:50:07-05:00",
-      "B": "2026-12-01T12:20:48-05:00"
+      "B": "2026-12-01T12:20:48-05:00",
+      "C": "2026-12-01T12:29:15-05:00"
     },
     "task_issues": {
       "A": [
@@ -60,10 +62,12 @@
     },
     "review_task": null,
     "task_actual_method": {
-      "A": "gaps over 30 min and pauses subtracted"
+      "A": "gaps over 30 min and pauses subtracted",
+      "B": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
-      "A": 31
+      "A": 31,
+      "B": 9
     }
   },
   "last_completed_sprint": {

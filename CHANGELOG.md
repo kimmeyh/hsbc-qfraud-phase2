@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **test**: F233 (Sprint 36 Task C, #162), the PR #145 review's test-depth items. `test_f25_emulator.py`: `run()` with stubbed loaders calls its steps in order and stops at each refusal (incomplete F176 record before starting, a missed search check before any data, the cap after the row that passed it, an arm with no selection before writing); `emulator_arm` with every sample empty and with ties; `instance_row`'s gap signs and its single run when both U values are 15; each with a red proof. `test_decisions_stored_in_full.py`: exempts 42 (file, id) pairs instead of 7 whole files, so a new entry in an old file is checked; reads `## i<n>.` improvements in decisions files; counts a field only as a bold label at a line start; each change proven red.
+
 - **docs**: F229's result (`experiments/phase2/results/f229_dynamic_range.json`): all 32 stored device responses ranged; CVQBoost problems 4.8-9.6 dB (inside QCi's 23 dB), Phase 1 B5 QSVM problems 20.8-42.3 dB (11 of 12 over). Recorded in `CHECKLIST-Phase2.md` and on the F229 card.
 
 - **feat**: F229 (Sprint 36 Task B, #161). `experiments/phase2/src/f229_dynamic_range.py` reads the dynamic range each runner recorded at send time for every response in the device store, matched by job id, and compares it with the 23 dB QCi says Dirac-3 is designed for; it rebuilds nothing and lists any unmatched response. `dynamic_range_db(J, C)` gives the library's figure for any problem (F223's integer form). Tests and red proofs in `test_f229_dynamic_range.py`.
