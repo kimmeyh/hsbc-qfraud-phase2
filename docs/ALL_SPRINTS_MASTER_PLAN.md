@@ -48,6 +48,7 @@ Adapted 2026-08-30 from spamfilter-multi's ALL_SPRINTS_MASTER_PLAN.md structure.
 | 32 | docs/sprints/SPRINT_32_SUMMARY.md | [OK] Complete | ~9 days (Nov 8 - Nov 16, 2026) |
 | 33 | docs/sprints/SPRINT_33_SUMMARY.md | [OK] Complete | ~3 days (Nov 16 - Nov 18, 2026) |
 | 34 | docs/sprints/SPRINT_34_SUMMARY.md | [OK] Complete | ~5 days (Nov 21 - Nov 25, 2026) |
+| 35 | docs/sprints/SPRINT_35_SUMMARY.md | [OK] Complete | ~3 days (Nov 28 - Nov 30, 2026) |
 
 ## Last Completed Sprint
 
@@ -68,7 +69,7 @@ and i6 done; F227-F229 and F231-F233 carded; i11 folded into F223; i2,
 i8 and i13 skipped and tracked. Zero metered seconds. Records:
 `SPRINT_35_PLAN.md`, `SPRINT_35_VALIDATION.md`,
 `SPRINT_35_DECISIONS.md`, `SPRINT_35_RETROSPECTIVE.md`;
-`SPRINT_35_SUMMARY.md` is written at Sprint 36 refinement.
+`SPRINT_35_SUMMARY.md` (written 2026-11-30, at Sprint 36 refinement).
 
 ### Sprint 34: After Filing, the Filed Text Kept and First Tested (Nov
 22 - Nov 24, 2026; PR #134). Delivered **F201** (the 0.1% alert budget
@@ -467,7 +468,7 @@ option 4 and i11 option b rescope F223.
 develop (PR #145) and main (PR #159); every Sprint 35 issue closed;
 Last Completed Sprint rolled; F217, F203, F219, F220 and F25 (part 1)
 shipped and are pruned (F218 carries Experiment 3's device part);
-`SPRINT_35_SUMMARY.md` is written at Sprint 36 planning (Phase 3).
+`SPRINT_35_SUMMARY.md` written.
 Pass 2: the slate ranks the cards Sprint 35's answers assigned, in
 dependency order: Sprint 36 F222, F229, F233, F223, F218 and F178;
 Sprint 37 F227, F197, F210, F228, F221 and F224; Sprint 38 F213, F215,
