@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **feat**: F222 (Sprint 36 Task A, #160). Each budget entry of an outcome block (0.5%, 0.1% and 5%) records `budget_met` (flagged at most 1.1 times the budget; false when ties at the cut flag more) and the precision. `test_outcome_record_required.py` requires both on every block written after F222 and checks `budget_met` against the counts, each term proven red; the 36 files that held blocks before F222 are listed in a frozen list that may only shrink and are not recomputed. `STATISTICAL_REVIEW_CHECKLIST.md`: read `budget_met` before a budget figure.
+
 - **docs**: Sprint 36 plan approved (team lead, 2026-12-01, "approved as amended"); i1 answered b, so Task K is out and card F237 (a hook that refuses recursive grep, Sprint 37) is added. Issues #160-#169, one per task A-J. Q1 (how F178 is handled) stays open until Task J.
 
 - **docs**: Sprint 36 Q1 note: Task J is estimated at 30 minutes, from Sprint 35's measured 9 against 45.

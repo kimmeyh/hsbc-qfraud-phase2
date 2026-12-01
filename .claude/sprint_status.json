@@ -5,7 +5,7 @@
     "branch": "feature/20261130_Sprint_36",
     "status": "phase_4_execution",
     "plan_doc": "docs/sprints/SPRINT_36_PLAN.md",
-    "pr": null,
+    "pr": 170,
     "plan_approved": true,
     "github_issues": [
       160,
@@ -20,7 +20,9 @@
       169
     ],
     "task_actuals": {},
-    "task_started": {},
+    "task_started": {
+      "A": "2026-12-01T11:50:07-05:00"
+    },
     "task_issues": {
       "A": [
         160
