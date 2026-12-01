@@ -62,6 +62,24 @@ The one field filled from memory was the one that was wrong.)
   alert budget (and at the validation-chosen and own thresholds where they
   exist) and the per-row test scores with their SHA-256.
   `test_outcome_record_required.py` fails a new result file without one.
+  Each block also gives the counts and recall at 0.1% (from filing, F201)
+  and at 5% (from amendment P2-A9, F217: the pool a fraud team filters and
+  re-ranks with its own tools), and the guard fails a new block without
+  them.
+- **Experiments run for what they teach** (team lead, 2026-11-29, F220,
+  amendment P2-A10): "I would like to run experiments even if they cannot
+  prove successful (better predictions) because we can learn something
+  from it." Each experiment states its learning question first (what each
+  outcome would teach, and which decision it changes). An unmet release
+  rule or a fired falsifier labels a run **exploratory**; it does not block
+  it, and an exploratory result is never claimed as evidence of benefit.
+  Every experiment whose output can score held-out rows is scored with the
+  outcome block. Criterion H is unchanged.
+- **The Phase 1 and Phase 2 rules are chosen defaults** (team lead,
+  2026-11-29): the project was not accepted into Phase 2. Keep to them by
+  default; when one blocks useful work, raise it as a decision naming the
+  rule, and accept that the answer may depart from it. The documents of
+  record are still never edited; a departure is a dated amendment.
 - **Every experiment records its provenance** (team lead, 2026-10-23,
   Sprint 28 D4). Every new top-level file in `experiments/phase2/results/`,
   of every run type, scored or not, carries the block from
@@ -166,6 +184,23 @@ only in memory.
     2026-10-30, Sprint 29: a decision kept only in scrollback can be lost
     or shortened when it is asked again, and one asked without its value
     and kind cannot be answered well.)
+  - **And re-ask every open question (Q), decision (D) and improvement
+    (i) in full, in the same reply, before asking for its answer.** All
+    three are stored in full first (Q and D in the decisions file, i in
+    the retrospective). Any reply that names an open item, a status
+    reply included, shows its full entry, pasted from the file, or does
+    not name it; never a file path, a label or "shown above" in its
+    place (team lead, 2026-11-29; Sprint 35 i5). `test_decisions_stored_in_full.py`
+    fails a Q, D or i entry missing a required field (F203). (Team lead,
+    2026-11-29, Sprint 35: a
+    reply asked for "d2. 1" or "d2. 2" with D2 cut to a summary and a
+    path. F219.)
+  - **And present the sprint plan itself for approval.** The approval
+    request shows on the screen the plan's objective, its tasks with
+    estimates and order, its acceptance criteria and its open decisions,
+    taken from `SPRINT_n_PLAN.md`, then asks for approval. A path to the
+    plan is the durable copy, not the request. (Team lead, 2026-11-29,
+    Sprint 35. F219.)
 
 - **Don't put two decisions in one question.** Each question gets one
   unambiguous answer form. Never write a question where "yes" maps to two

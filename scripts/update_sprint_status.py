@@ -230,6 +230,41 @@ def resume_task(doc: dict, task: str, now: datetime) -> str:
             "in all")
 
 
+def reopen_task(doc: dict, task: str, now: datetime,
+                parallel: bool = False) -> str:
+    """Restart a finished task's clock, so a later fix to its code is timed
+    under it and its issue instead of a new task opened only for a timer
+    (Sprint 35 i1: A2, C2 and C3). The finished actual moves to
+    `task_prior_actuals` and `--finish-task` adds it back; the task's
+    pauses so far are kept apart, so they are not subtracted again. The
+    GitHub issue is not reopened here. A reopen while another task is
+    timed is refused unless `parallel`, as `--start-task` does."""
+    cur = doc["current_sprint"]
+    actuals = cur.get("task_actuals", {})
+    if task not in actuals:
+        raise SystemExit(f"Task {task} is not finished; there is nothing to "
+                         "reopen.")
+    others = open_tasks(cur)
+    if others and not parallel:
+        raise SystemExit(
+            f"Task(s) {', '.join(others)} are still being timed. Finish or "
+            f"--pause-task them first, or pass --parallel.")
+    prior = cur.setdefault("task_prior_actuals", {})
+    # The finished actual already includes any earlier carry, so it
+    # replaces the prior rather than adding to it (PR 145 review).
+    prior[task] = actuals.pop(task)
+    for key in ("task_paused_s", "task_pause_spans", "task_elapsed",
+                "task_started", "task_parallel"):
+        if task in cur.get(key, {}):
+            cur.setdefault(f"{key}_prior", {}).setdefault(task, []).append(
+                cur[key].pop(task))
+    cur["task_started"][task] = now.isoformat(timespec="seconds")
+    if others:
+        cur.setdefault("task_parallel", {}).update({task: others})
+    return (f"  current_sprint.task_started.{task}: {cur['task_started'][task]}"
+            f" (reopened; {prior[task]} min carried)")
+
+
 IDLE_GAP_S = 30 * 60
 
 
@@ -318,6 +353,10 @@ def finish_task(doc: dict, task: str, now: datetime,
     if err is not None and err.exists() and err.read_text(encoding="utf-8").strip():
         how += f"; the activity hook recorded errors in {err.name}"
     actuals[task] = max(1, math.ceil((elapsed - idle) / 60))
+    carried = cur.get("task_prior_actuals", {}).get(task, 0)
+    if carried:
+        actuals[task] += carried
+        how += f"; {carried} min carried from before a --reopen-task"
     est = cur.get("task_estimates", {}).get(task)
     if est and actuals[task] * 5 < est:
         # Sprint 30 A-C read 10, 11 and 15 against 45, 60 and 240, and were
@@ -389,6 +428,9 @@ def main(argv: list[str] | None = None,
                     help="stop the task's clock (an approval wait)")
     ap.add_argument("--resume-task", default="", metavar="TASK",
                     help="restart a paused task's clock")
+    ap.add_argument("--reopen-task", default="", metavar="TASK",
+                    help="restart a finished task's clock; its actual is "
+                         "carried and added at the next --finish-task")
     ap.add_argument("--add-issue", type=int, action="append", default=[],
                     metavar="N", help="append an issue number; repeatable")
     ap.add_argument("--task", default="", metavar="TASK",
@@ -472,6 +514,8 @@ def _apply(path: Path, args: argparse.Namespace,
         changes.append(pause_task(doc, args.pause_task, clock))
     if args.resume_task:
         changes.append(resume_task(doc, args.resume_task, clock))
+    if args.reopen_task:
+        changes.append(reopen_task(doc, args.reopen_task, clock, args.parallel))
     if args.start_task:
         changes.append(start_task(doc, args.start_task, clock, args.parallel))
     if args.finish_task:

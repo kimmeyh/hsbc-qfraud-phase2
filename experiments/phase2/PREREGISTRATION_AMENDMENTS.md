@@ -291,3 +291,249 @@ recorded result, so those two figures are withdrawn as evidence. The
 verdict does not rest on them: it rests on the recorded result alone,
 and the check fired before it (P2-A6's first bullet). That an
 unrecorded exact re-solve agreed is a note, not evidence.
+
+### P2-A9. 2026-11-29: Recall at the 5% alert budget, reported beside 0.5% and 0.1%
+
+- **Filed section**: 2, the reporting rule (the alert budgets)
+- **Kind**: amendment
+
+From this entry's commit on, every scored Phase 2 result reports the
+confusion counts and the recall at a **5% alert budget** beside the
+0.5% figure the filed text names and the 0.1% figure it adds from
+filing. The block key is `at_high_budget_on_test`, written by
+`experiments/phase2/src/outcome_record.py` the same way as the 0.1%
+entry (card F217; Sprint 34 D9 option 1, 2026-11-25).
+
+The reason, the team lead's words: "many fraud teams have other tools
+that may rule out some of the 5% or to rank them in different order
+based on customer or account or transaction type... So this gives the
+team more to work with and a better means to prioritize on a wider
+scale." Recall at 5% measures how much of the fraud the candidate pool
+holds before a team's own filters and re-ranking. It is a reported
+figure, not a new test: no hypothesis, falsifier or margin is attached
+to it, and it does not change any filed metric.
+
+Results recorded before this entry are not recomputed.
+`experiments/src/test_outcome_record_required.py` lists the 35 result
+files that held a block when this entry was written, a list that may
+only shrink, and fails any other result file whose block lacks the 5%
+figures. On ULB and IEEE-CIS the test fraud rate is far below 5%
+(about 0.17% on ULB), so most models flag nearly all fraud at this
+budget; a result document says so where it applies.
+
+### P2-A10. 2026-11-29: Experiments run for what they teach; an unmet rule labels a run exploratory
+
+- **Filed section**: 1, the per-experiment template; 6, Experiment 3's
+  release rule and design falsifier, and every entry's falsifier
+- **Kind**: procedure
+
+The team lead, 2026-11-29 (Sprint 35 Q1 option 1): "We are
+experimenting to help understand what is benefitial and what is not and
+I would like to run experiments even if they cannot prove successful
+(better predictions) because we can learn something from it." And: "we
+were not accepted into phase 2, so while I would generally like to keep
+to what we think the restrictions would be, we are not absolutely
+restricted to them and will adjust as needed - please bring up
+situations like this for decisions". From this entry on:
+
+- **Why a run happens.** An experiment runs when what it can teach is
+  worth its cost, whether or not it can show a better prediction. A
+  null or negative result is a finding and is reported in full.
+- **An unmet rule labels, it does not block.** Where the filed text
+  says a run does not happen until a rule is met (Experiment 3: "The
+  device arm (F25) does not run until this release rule is met"; a
+  design falsifier that fires means "no device quote is carried forward
+  as ready"), a run whose rule is not met may still run, labeled
+  **exploratory**, the label section 1 already defines. An exploratory
+  result carries the label wherever it is cited and is never claimed as
+  evidence of benefit. A run whose rule is met is confirmatory, as
+  filed. The filed rules, metrics and margins are unchanged; they now
+  decide the label.
+- **The learning question comes first.** Every new entry, confirmatory
+  or exploratory, states before its run: the question; what each
+  outcome (better, the same, worse) would teach; and which decision or
+  next step each outcome changes. A run with no outcome that would
+  change what is done next is not worth its cost.
+- **Score wherever rows can be scored.** An experiment whose output can
+  score held-out rows (a model, or a selection of learners with its
+  weights) is scored, and its result carries the outcome block
+  (`outcome_record.record`: 0.5%, 0.1% and 5%, P2-A9). Rows used to
+  build or choose the output do not test it. A result that cannot be
+  scored says why.
+- **Unchanged.** Device seconds still need per-block approval with the
+  call count and expected seconds (Criterion H); the locked filed text
+  is never edited; an entry is committed before the run it governs.
+- **The Phase 1 and Phase 2 rules are chosen defaults.** The project was
+  not accepted into Phase 2. Where one of these rules blocks useful
+  work, the case goes to the team lead as a decision naming the rule,
+  and the answer may depart from it; the departure is a dated entry
+  here.
+
+### P2-A11. 2026-11-29: Experiment 3's device arm (F25, F218) and its emulator arm, under P2-A10
+
+- **Filed section**: 6, Experiment 3 (F153, F25), the device arm: "the
+  device arm's family is set in F25's amendment to this entry before its
+  run"
+- **Kind**: amendment
+
+Written before the emulator's integer mode exists and before any device
+call (card F25 part 1, Sprint 35 Task B; Sprint 34 D8 and D10; Sprint
+35 D2 and Q1, each option 1). Under P2-A10, the release rule decides the
+label: it was met on one of six instances (P2-A6), so the device arm on
+that instance is **confirmatory** and on the other five **exploratory**.
+The emulator arm is **exploratory** throughout; it makes no claim.
+
+**Learning questions, before any run (P2-A10).**
+
+1. **Is the emulator's search a fair stand-in?** On small cases where
+   the integer grid can be enumerated, how often does the emulator's best
+   of 8 samples reach the exact integer optimum, and by how much does it
+   miss? If it misses, its search is changed and the check rerun before
+   any instance result is read; if it does not, the instance results
+   below measure the formulation, not the search.
+2. **What does the integer formulation find on the six instances?**
+   Against greedy and the best classical answer recorded by F176 (swap
+   search, simulated annealing, SCIP at 1,200 s): better says the
+   formulation reaches selections greedy misses, and the device run
+   tests whether the device does too; the same says the device run
+   measures fidelity only; worse measures what the 16-level grid and the
+   200:1 resolution cost, and changes F218's settings before its calls.
+3. **How close is the emulator to Dirac-3S** (F218, later)? The same
+   measures on the same instances. The gaps are the input to F221 (the
+   emulator improved on held-out instances).
+4. **Does a better objective flag more fraud?** Each selection, with
+   its weights, scored on rows it never saw, with the outcome block at
+   0.5%, 0.1% and 5% (P2-A9, P2-A10). If the objective's order and the
+   fraud caught disagree, the objective is the wrong target for a fraud
+   team, whatever a device does with it.
+
+**Instances.** F176's six IEEE-CIS instances, unchanged: seeds 42-44;
+`free` (the first 60 learners, choose 10) and `mid` (136 learners,
+choose 25); the F160 build (`f160_room_ieee.ieee_instances`, fold 0,
+the evaluation month's predictions); ridge `lam_mult = 2.0` (F160's
+chosen value, as recorded in `f176_below_greedy.json`).
+
+**The integer problem.** Variables `x_i` in `{0, ..., U}`, weights
+`w = x / T` with `T = 8m` (80 for `free`, 200 for `mid`). The device's
+integer solver takes upper bounds and no sum constraint, so the energy
+is `E(x) = x'Jx / T^2 + C'x / T + P (1'x / T - 1)^2` with `P = 10`,
+every coefficient then rounded to the device's 200:1 resolution (F188's
+`rounded`, R = 200). `relaxation_schedule` 2 and `num_samples` 8, the
+probes' frozen settings. **The reading is the support**: the learners
+with `x_i > 0`; if more than m, the m with the largest `x_i` (ties by
+index), with the count before the cut reported. Weights are solved again
+on that support for the real problem (`exp3_controls.solve_on_support`),
+F188's delivered reading, so the penalty's strength affects which
+learners are picked, not the scored weights.
+
+**Levels, a finding recorded before the run.** Sixteen levels per
+variable (D10; QCi's answer A4) needs `16 n` total levels: 960 for
+`free` and 2,176 for `mid`, against the 949 documented for Dirac-3
+(`integer_path.DEVICE_LEVEL_CEILING`; the Dirac-3S guide states a limit
+with no number). The emulator has no ceiling, so it runs **both**:
+`U = 15` (16 levels, as D10 asked) and the largest level count that fits
+949, `U = 14` for `free` (900) and `U = 5` for `mid` (816). Which F218
+sends is asked at Sprint 35 Manual Validation, with these results.
+
+**The emulator** (`dirac3_emulator.py`, a new `integer` mode):
+quantization at R = 200, then 8 samples, each a randomized integer local
+search from a random start (one level up or down per variable, until no
+move lowers `E`). It models the grid and the resolution, not the
+device's physics. Its exact check: enumeration of the grid on small
+cases (n up to 5 at U = 3, and n up to 4 at U = 15).
+
+**Measures per instance and method** (exact where enumerable, greedy,
+F176's best classical, the emulator at each U, later Dirac-3S): the
+objective on the real problem; its gap to the best classical answer;
+learners shared with greedy's and with the best classical selection;
+for the emulator and the device, the spread of the 8 samples'
+objectives (min, median, max) and how many reach the best. On the six
+instances "exact" is not known: the best classical answer is a bound
+from above, and the result says so.
+
+**The test score (D2 option 1).** The pool's learners are applied to the
+**next fold's evaluation month** (`ih.folds_for(df)[1]`, the raw rows
+transformed by fold 0's fitted feature pipeline and fold 0's medians).
+Those rows built and chose nothing. Score `clip((w'H + 1) / 2, 0, 1)`,
+recorded with `outcome_record.record`.
+
+**The confirmatory test (F218 only).** The filed form: Dirac-3S's
+reading beats greedy's selection solved on the real problem by more than
+1e-6 of the objective on 42/mid (the instance where the release rule was
+met). One test; no alpha, since the objective is deterministic given the
+returned samples. The other five instances are reported, exploratory.
+
+**F218's calls and seconds cap.** After the two cost probes (2 calls,
+about 195 s at Dirac-3 rates, approved in advance, D8): one call per
+instance, 6 calls, 8 samples each. Expected about 500 s at Dirac-3 rates
+(`docs/INTEGER_PROBE_RESULT.md`: 60 variables cost 28 s and 150 cost
+165 s, so about 28 s per `free` and about 140 s per `mid` instance;
+inferred, to be replaced by the probes' Dirac-3S figures). **Cap: 600
+s.** If the probes re-price the block above 600 s, the block is not sent
+and goes back to the team lead (Criterion H).
+
+### P2-A12. 2026-11-29: Experiment 3's emulator arm, result; correction to P2-A9
+
+- **Filed section**: 6, Experiment 3 (F153, F25); 2, the reporting rule
+- **Kind**: result note
+- **Result file**: `experiments/phase2/results/f25_emulator.json`
+
+The run P2-A11 governs (25d9533, clean tree, zero metered seconds,
+645 s), **exploratory**, reviewed fresh-eyes before this note (P2-A10).
+Write-up: `docs/phase2/F25_EMULATOR.md`.
+
+- **Question 1** (search): the best of 8 samples reached the exact
+  integer optimum on all 20 small cases. Those cases are random
+  problems of 4-5 variables without the penalty term, so the check does
+  not show the search reaches the optimum on the instances (60 and 136
+  variables), where the 8 samples spread widely.
+- **Question 2** (formulation): **worse** on all six instances at every
+  level count: the emulator's reading is above greedy's objective by
+  0.009-0.050 at 16 levels and 0.004-0.014 at the counts that fit 949
+  levels. The file does not hold greedy's selection scored on the same
+  integer grid, so it cannot separate the formulation's cost from the
+  search's.
+- **A design error in P2-A11, found by the result.** With `T = 8m` and
+  `U = 5` (the only `mid` setting that fits 949 levels), 25 learners
+  can sum to at most 125 of the 200 required, so the energy's minimum
+  is never a 25-learner point: every sample used 29-41 learners and the
+  cut chose the last of them. At 16 levels on `mid`, the readings held
+  17-23 learners, fewer than the 25 asked. F218 is not sent with these
+  settings until the team lead decides (Sprint 35 D4).
+- **Question 4** (fraud caught): no finding. At 5%, 10 of the 24 scored
+  selections flag every test row, because 93-98% of rows score exactly
+  0 and the tie rule flags tied rows together; their 5% recall of 1.0
+  means nothing. At 0.1% and 0.5% the flagged counts also differ by
+  method (97-158 against 87; 433-647 against 433). One test month, no
+  interval. How the block reports such ties is Sprint 35 D3.
+
+**Correction to P2-A9.** P2-A9 says the test fraud rate on ULB and
+IEEE-CIS is "far below 5%". On ULB it is about 0.17%; on the IEEE-CIS
+test month used here it is 3.4% (2,943 of 86,524 rows), below 5% but
+not far below.
+
+**Correction, 2026-11-30 (PR #145 review; the text above is kept as
+written).**
+
+- **The rounding kept almost none of the data.** Recorded in
+  `experiments/phase2/results/f25_rounding.json`, which rebuilds the
+  six instances as the run did. The penalty's linear term `-2P/T` is
+  the largest coefficient, so it sets the 200:1 step. The data part of
+  J's off-diagonal spans under 0.01 of a step on every instance, so it
+  rounds to 1 value on the three `free` instances and 2 on the three
+  `mid`; C spans under 2 steps and keeps 1 or 2 values. The emulator
+  therefore searched little more than the penalty. This explains
+  Question 2's "worse on all six instances" better than the search or
+  the level count, and it applies to F218 too: a device at the same
+  resolution would receive the same problem. What F223 and F218 do is
+  Sprint 35 D5.
+- **Question 4, the tie share.** In the 10 selections that flag every
+  row, the most common score covers about 96-99% of rows: exactly 0 in
+  8, and a value just above 0 from floating-point error in 2. The
+  "93-98% ... exactly 0" above came from selections that did not flag
+  every row. A tie rule for F222 must not test for exactly 0.
+- **"Never a 25-learner point" is inferred**, not measured: the global
+  minimum was not computed. Measured: every sample used 29-41 learners.
+- **P2-A11's search** ("one level up or down per variable") is, as
+  coded, the best single move of one level on one variable, repeated
+  until no move lowers the energy.

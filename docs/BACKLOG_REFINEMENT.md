@@ -56,6 +56,8 @@ Every item carries a real registered ID: **F#** for features/process/tech-debt i
 
 Clear scope, quantifiable acceptance criteria, minute-based estimate, no unresolved blockers, clear priority. Not-ready states: Needs Clarification / Needs Research / Blocked / Too Large (split it).
 
+**An experiment card is ready when it states its learning question** (team lead, 2026-11-29, F220, amendment P2-A10): the question, what each outcome (better, the same, worse) would teach, and which decision each outcome changes. A card is not held because it cannot show a benefit: an unmet release rule or a fired falsifier makes the run exploratory, not blocked. Rank experiment cards by what they can teach against their cost. A Phase 1 or Phase 2 rule that holds a card back is raised as a decision naming the rule, because those rules are now chosen defaults (the project was not accepted into Phase 2), and the answer may depart from them.
+
 ## Anti-patterns
 
 Analysis paralysis (timebox); premature detail on far-future items (title + priority only); stale backlog (review anything 3+ sprints old); missing value statements (every item answers "this enables / this prevents"); uncalibrated estimates; scope creep during refinement (defer new ideas to the add step, sized, not designed).

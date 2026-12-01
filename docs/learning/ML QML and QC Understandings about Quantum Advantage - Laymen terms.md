@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection, in Plain Terms
 
-**Version 1.7**, 2026-11-23 (Sprint 34, card F178). Written for readers
+**Version 1.8**, 2026-11-29 (Sprint 35, card F178). Written for readers
 who know some math, science, computing, machine learning and quantum
 computing, and are expert in none of them.
 
@@ -943,6 +943,20 @@ written there before it runs.
   - Check, 2026-11-22: the new measure has room on every kind of
     purchase. The experiment itself waits for the team lead's approval.
 
+**Sprint 35 (2026-11-29): the emulator before the device.** No device
+time.
+
+- **The device's version of the learner-selection problem, on the
+  emulator.** The emulator's picks were worse than the simple method's
+  on all six practice problems. It also showed that the design asked
+  for a total the picks could not reach on the larger problems at the
+  number of levels the device accepts. The team lead decides what the
+  device run sends (`docs/phase2/F25_EMULATOR.md`).
+- **The 5% list gave no reading here.** Most transactions got a score
+  of exactly zero, so "the top 5%" was every transaction, and every
+  fraud was "caught". A list of everything finds all the fraud and
+  helps no one.
+
 ## 8. Experiments not yet planned
 
 **In short:** these are ideas, not scheduled work. The first group comes
@@ -1037,6 +1051,20 @@ Each entry says what the work did and what it found or changed. The
 card number (F...) and sprint beside it let a reader find the full
 record.
 
+- **1.8, 2026-11-29**: no device time. Two rules changed. First, every
+  scored result now also counts the fraud caught when the top 5% of
+  transactions are flagged, the wider list a fraud team sorts with its
+  own tools. Second, we run an experiment for what it can teach, even
+  when it cannot show better predictions; a run whose entry test fails
+  is labeled exploratory, and its result is never claimed as a benefit.
+  Under the new rule, the device's version of the learner-selection
+  problem was run on our emulator, a program that imitates the device.
+  Its picks were worse than the simple method's on all six practice
+  problems, and the run found a mistake in the design before any
+  device time was spent: on the larger problems, at the number of
+  levels the device accepts, the picks could not add up to the total
+  the design asked for (section 7). (5% list F217, rule F220, emulator
+  run F25; Sprint 35.)
 - **1.7, 2026-11-23**: the first work after the Phase 2 plan was filed,
   with no device time. First, the written test for the device
   experiment was run. It passed on one of six practice problems, but by

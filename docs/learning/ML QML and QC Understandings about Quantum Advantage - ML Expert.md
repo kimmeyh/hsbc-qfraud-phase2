@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Machine Learning Expert Version
 
-**Version 1.6**, 2026-11-23 (Sprint 34, card F178). For readers with
+**Version 1.7**, 2026-11-29 (Sprint 35, card F178). For readers with
 undergraduate-or-above or professional machine learning and data-science
 experience. Acronyms and common terms link to the
 [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md),
@@ -13,6 +13,18 @@ covers the [devices](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Ad
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.7, 2026-11-29**: two rule changes and one run, no device time.
+  Every new scored result also records [recall](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-recall) at a 5% [alert budget](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-alert-budget): the
+  wider pool a fraud team filters and re-ranks with its own tools.
+  Experiments now run for what they teach: each states its learning
+  question first, and a failed release rule marks a run exploratory
+  instead of blocking it. The learner-selection experiment's device
+  formulation ran on the emulator and its selections were scored on
+  the next [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis) month for the first time. The emulator's picks are
+  worse than greedy's in the objective; at 5%, in 10 of 24 selections
+  most rows tie at the score floor and every row is flagged, so that
+  budget gave no reading
+  (section 7). (Budget F217, rule F220, emulator arm F25; Sprint 35.)
 - **1.6, 2026-11-23**: three pieces of work after filing, none needing
   device time. Experiment 5 had found no segment worth routing to the
   [quantum-inspired](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-quantum-inspired) model, but its measure ([recall](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-recall) at the budget within
@@ -667,6 +679,25 @@ as `experiments/phase2/PREREGISTRATION_SUBMITTED_2026-11-18.md`.
   rule is met on one instance by a difference of about 6 parts per
   million between two rounded solutions, and the device arm stays on
   hold (detail in the quantum computing expert version).
+
+**Sprint 35 (2026-11-29): the 5% budget, the learning rule and the
+emulator arm.** Zero metered seconds; entries P2-A9 to P2-A12 in
+`experiments/phase2/PREREGISTRATION_AMENDMENTS.md`.
+
+- **A 5% budget in every outcome block** (P2-A9): the candidate pool a
+  fraud team re-ranks, beside 0.5% and 0.1%.
+- **Experiments run for what they teach** (P2-A10): a learning question
+  first; an unmet rule labels a run exploratory, and an exploratory
+  result is never claimed as a benefit.
+- **F25's emulator arm** (P2-A11, result P2-A12): each selection
+  scored on the next month for the first time.
+  - Result, 2026-11-29: worse than greedy in the objective on all six
+    instances. Scores of the form clip((w'H + 1)/2) put most test rows
+    at the floor of 0 (or just above it), so at 5% the tie rule flags every row in 10 of 24
+    selections, and flagged counts differ by method at 0.1% and 0.5%.
+    One month, no interval: no detection finding
+    (`docs/phase2/F25_EMULATOR.md`). How the block reports such ties is
+    Sprint 35 D3.
 
 ## 8. Experiments not yet planned
 
