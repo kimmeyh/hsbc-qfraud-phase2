@@ -1,186 +1,23 @@
 {
   "current_sprint": {
-    "number": 35,
-    "name": "The 5% Alert Budget and Experiment 3's Amendment",
-    "branch": "feature/20261125_Sprint_35",
-    "status": "phase_7_retrospective",
-    "plan_doc": "docs/sprints/SPRINT_35_PLAN.md",
-    "pr": 145,
-    "plan_approved": true,
-    "github_issues": [
-      146,
-      147,
-      148,
-      149,
-      150,
-      151,
-      152,
-      153,
-      154,
-      155,
-      156,
-      157,
-      158
-    ],
-    "task_actuals": {
-      "A": 52,
-      "A2": 1,
-      "H": 16,
-      "B": 6,
-      "D": 17,
-      "E": 9,
-      "C": 112,
-      "C2": 1,
-      "F": 30,
-      "C3": 1,
-      "R": 128
-    },
-    "task_started": {
-      "A": "2026-11-29T18:12:51-05:00",
-      "H": "2026-11-29T18:53:15-05:00",
-      "A2": "2026-11-29T19:05:59-05:00",
-      "B": "2026-11-29T19:09:02-05:00",
-      "C": "2026-11-29T19:15:13-05:00",
-      "D": "2026-11-29T19:23:14-05:00",
-      "F": "2026-11-29T20:04:46-05:00",
-      "E": "2026-11-29T20:23:05-05:00",
-      "C2": "2026-11-29T21:44:07-05:00",
-      "C3": "2026-11-29T22:22:21-05:00",
-      "R": "2026-11-30T10:26:31-05:00",
-      "I": "2026-11-30T17:03:57-05:00"
-    },
-    "task_issues": {
-      "A": [
-        146
-      ],
-      "H": [
-        147
-      ],
-      "B": [
-        148
-      ],
-      "C": [
-        149
-      ],
-      "D": [
-        150
-      ],
-      "F": [
-        151
-      ],
-      "E": [
-        152
-      ],
-      "G": [
-        153
-      ],
-      "A2": [
-        154
-      ],
-      "C2": [
-        155
-      ],
-      "C3": [
-        156
-      ],
-      "R": [
-        157
-      ],
-      "I": [
-        158
-      ]
-    },
-    "review_task": "I",
-    "task_estimates": {
-      "A": 45,
-      "H": 45,
-      "A2": 5,
-      "B": 30,
-      "C": 110,
-      "D": 45,
-      "F": 15,
-      "E": 45,
-      "C2": 10,
-      "C3": 10
-    },
-    "task_parallel": {
-      "H": [
-        "A"
-      ],
-      "A2": [
-        "H"
-      ],
-      "D": [
-        "C"
-      ],
-      "F": [
-        "C"
-      ],
-      "E": [
-        "C"
-      ]
-    },
-    "task_actual_method": {
-      "A": "gaps over 30 min and pauses subtracted",
-      "A2": "gaps over 30 min and pauses subtracted",
-      "H": "gaps over 30 min and pauses subtracted",
-      "B": "gaps over 30 min and pauses subtracted",
-      "D": "gaps over 30 min and pauses subtracted",
-      "E": "gaps over 30 min and pauses subtracted",
-      "C": "gaps over 30 min and pauses subtracted",
-      "C2": "gaps over 30 min and pauses subtracted; under a fifth of its 10-minute estimate: check the timer, the parallel tasks and the activity log before using it",
-      "F": "gaps over 30 min and pauses subtracted",
-      "C3": "no activity logged during the task: elapsed less pauses; check the activity hook; under a fifth of its 10-minute estimate: check the timer, the parallel tasks and the activity log before using it",
-      "R": "gaps over 30 min and pauses subtracted",
-      "I": "gaps over 30 min and pauses subtracted; 77 min carried from before a --reopen-task"
-    },
-    "task_elapsed": {
-      "A": 52,
-      "A2": 1,
-      "H": 16,
-      "B": 6,
-      "D": 17,
-      "E": 9,
-      "C": 112,
-      "C2": 1,
-      "F": 129,
-      "C3": 1,
-      "R": 128
-    },
-    "task_paused": {},
-    "task_paused_s": {
-      "F": 5925
-    },
-    "task_pause_spans": {
-      "F": [
-        [
-          "2026-11-29T20:06:55-05:00",
-          "2026-11-29T21:45:40-05:00"
-        ]
-      ]
-    },
-    "task_prior_actuals": {
-      "I": 109
-    },
-    "task_elapsed_prior": {
-      "I": [
-        124,
-        9,
-        32
-      ]
-    },
-    "task_started_prior": {
-      "I": [
-        "2026-11-30T16:18:19-05:00",
-        "2026-11-30T16:31:45-05:00"
-      ]
-    }
+    "number": 36,
+    "name": "TBD at selection",
+    "branch": "feature/20261130_Sprint_36",
+    "status": "phase_1_backlog_refinement",
+    "plan_doc": "docs/sprints/SPRINT_36_PLAN.md",
+    "pr": null,
+    "plan_approved": false,
+    "github_issues": [],
+    "task_actuals": {},
+    "task_started": {},
+    "task_issues": {},
+    "review_task": null
   },
   "last_completed_sprint": {
-    "number": 34,
-    "merged_pr": 134,
-    "main_merge_pr": 144,
-    "docs_triad_complete": true
+    "number": 35,
+    "merged_pr": 145,
+    "main_merge_pr": null,
+    "docs_triad_complete": false
   },
   "prereg": {
     "status": "FROZEN",

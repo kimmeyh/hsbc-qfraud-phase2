@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **docs**: Sprint 36 backlog refinement. Pass 1: Sprint 35 merged (PR #145, main PR #159); shipped cards F217, F203, F219, F220 and F25 part 1 pruned from the master plan; F218's dependencies updated; status rolled to Sprint 36 on `feature/20261130_Sprint_36`. Pass 2: the slate and `docs/sprints/SPRINT_36_DECISIONS.md` (D1 the Sprint 36 scope, D2 the 2026-11-16 submission scope). CHANGELOG reconciled: 2026-11-21 and 2026-11-28 entries added.
+
 - **docs**: Sprint 35 close-out: task I's velocity row covers its four timed runs; the status file records the sprint's task actuals.
 
 - **docs**: Sprint 35 completion updates. Master plan "Last Completed Sprint" is Sprint 35; `CHECKLIST-Phase2.md` records P2-A9 to P2-A12, F25 part 1's result, the rounding finding and D5 option 4; `VELOCITY_LOG.md` gains one row per Sprint 35 task.
@@ -38,6 +40,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 - **docs**: Experiments run for what they teach (F220, Sprint 35 Task H, #147). Amendment P2-A10: an experiment runs when what it can teach is worth its cost; an unmet release rule or a fired falsifier labels a run exploratory instead of blocking it, and an exploratory result is never claimed as evidence of benefit; each entry states its learning question first; every experiment whose output can score held-out rows is scored with the outcome block; Criterion H unchanged. CLAUDE.md, `SPRINT_PLANNING.md` and `BACKLOG_REFINEMENT.md` say the same, and that the Phase 1 and 2 rules are chosen defaults raised as decisions (the project was not accepted into Phase 2). CLAUDE.md's outcome rule names the 0.1% and 5% budgets.
 - **feat**: The 5% alert budget in every new outcome block (F217, Sprint 35 Task A, #146). Amendment P2-A9 states it, committed first (f84e916); `outcome_record.record` writes `at_high_budget_on_test` beside the 0.5% and 0.1% entries, and `test_outcome_record_required.py` fails a result written after P2-A9 without it. The 35 files that held a block when P2-A9 was written are listed and are not recomputed. The amendment numbers now follow the order written (P2-A9 the 5% budget, P2-A10 the run rule, P2-A11 F25's amendment), as the amendments file's form check requires.
 - **docs**: Sprint 35 planning. D1 option 1 (scope), Q1 option 1 and D2 option 1 (experiments run for what they teach; Experiment 3 scored on the next fold), F219 (the plan presented for approval; open items re-asked in full), cards F220 and F221, plan approved 2026-11-29, issues #146-#153. The team lead reports the project was not accepted into Phase 2; its rules become chosen defaults (F220).
+
+### 2026-11-28
+
+- **docs**: Sprint 35 plan drafted; D1 answered (option 1) and D2 written (8cc1613). Added 2026-11-30 at the Phase 8 reconciliation; the work is described in the 2026-11-29 entry.
 
 ### 2026-11-25
 
@@ -74,6 +80,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 - **feat**: Sprint 34 Task C (F102, #137, D2 option 1): `experiments/phase2/PREREGISTRATION_AMENDMENTS.md`, where every change after filing is written as a dated entry; the filed text is never edited (team lead: the Phase 1 model, the protocol locked then amendments written as the work goes). Entries P2-A1 (the departure from section 7's "appended below that heading" and the lock before the venue) and P2-A2 (which text was sent, and why FINAL differs). `experiments/src/test_phase2_prereg_amendments.py` checks each entry's numbering, date, order, filed section and kind, one test per term, proven red.
 - **fix**: Sprint 34 Task B (F202, #136): `scripts/select_proofs.py --tests` decides that a run is a task run by resolving `--base` with `git rev-parse` and comparing it with HEAD's commit, not by the string "HEAD". `@`, `HEAD~0` and HEAD's hash are no longer refused on a dirty tree; any other base still is, and a base git cannot resolve stops the run. Tests for each, and two red proofs beside the existing one.
 - **docs**: F203 carded for Sprint 35 (team lead): every question, decision and improvement stored in full, and any unanswered one re-asked in full.
+
+### 2026-11-21
+
+- **docs**: Sprint 34 plan drafted; Q1 and D1 answered; Q2 and D2-D4 written (58a4ba3). Added 2026-11-30 at the Phase 8 reconciliation; the decisions are in `docs/sprints/SPRINT_34_DECISIONS.md`.
 
 ### 2026-11-18
 
