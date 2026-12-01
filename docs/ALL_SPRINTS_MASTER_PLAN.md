@@ -1064,6 +1064,17 @@ value. Removed from candidates.)
 - Acceptance: an amendment entry (P2-A14 or the next free number) with the learning question committed before the first run; part 1's update checked against exact enumeration on a 3-qubit case, and the loss shown to fall at each step (Theorem 2), each with a test and red proof; result file with provenance; part 2's fidelity and gate counts recorded; the learning documents get a dated entry
 - Depends on: nothing (F157's data path is reused, not edited)
 
+**F236. Gate-based (full-gate) experiments on three free simulators: PennyLane, Qiskit Aer and the in-house NumPy statevector (~4h in two parts [no-history], zero metered) Priority 42, ranked at the Sprint 37 refinement**
+- Phase: Phase 2, gate-based arm, run for learning (team lead, 2026-11-30: "would like to do full-gate experiments on pennylane simulator and qiskit simulators"; P2-A10). F234 and F235 are skipped as numbers: the Sprint 35 retrospective named them for options that were not taken
+- Platform: CPU, and the laptop's NVIDIA RTX 4070 (8 GB) for PennyLane `lightning.gpu` or Aer's GPU method above about 24 qubits; ULB, IEEE-CIS month 4
+- Why three: an exact statevector simulator computes superposition, entanglement and interference exactly; only its cost (memory doubling per qubit, about 28 qubits in double precision on 8 GB) separates it from a device. Two independent libraries plus F106's own NumPy simulator give a three-way check, so a result that differs between them is a bug, not physics. PennyLane brings differentiable training (adjoint gradients); Qiskit Aer brings shot sampling and noise models, including ones built from IBM device calibration data
+- Learning question: does F106's circuit, and F187's larger circuit, score the same on all three simulators (it must, for exact states), and how do shot noise and gate noise change the ranking against the classical twins? If noise helps (F117's question), noise-aware training is carded; if it only hurts, the gate-based arm's device case is weaker
+- Part 1 (~90m): add `pennylane` and `qiskit`, `qiskit-aer` (a dependency bump with its dated lock-header line; F224 part 2 uses the same); rebuild F106's 8-qubit circuit in both; check each state against the NumPy reference (fidelity at least 1 - 1e-10) and F106's recorded test scores reproduced; record time per fit for each simulator, CPU and GPU
+- Part 2 (~150m): F187's circuit (8 to 20 qubits, many non-Clifford gates) on all three, exact and with shots (1,024 and 8,192); then the F116 ablation and F117's noise sweep on top of this harness
+- Acceptance: an amendment entry with the learning question before the first run; the fidelity check as a test with a red proof; every arm scored with the outcome block; result files with provenance; a short page under `docs/phase2/` with the timing table, labeled simulated, not device evidence
+- Not chosen (2026-11-30): Cirq with qsim (Apache-2.0, a third independent codebase, but the NumPy reference already gives the independent check), NVIDIA CUDA-Q (fast on the GPU, but PennyLane and Aer both have GPU methods), and Braket's local simulator (worth adding only if a Braket device run is planned, because the same program would then run on SV1, DM1 or hardware)
+- Depends on: nothing. Feeds F116, F117, F187 and F224 part 2
+
 **F228. The two tests that fail only under parallel load, diagnosed (~45m [no-history], zero metered) Priority 22, Sprint 37**
 - Phase: test infrastructure (Sprint 35 retrospective i4 option a, 2026-11-30)
 - Scope: reproduce Sprint 35's Phase 5 load-only failures (`test_evidence_immutability.py`, a pygments regular-expression error; `test_closeout_plan_gate.py`, a module that would not import in a hook subprocess) under `-n auto`; find each cause; fix it, or move the file to `SERIAL_FILES` with the cause written beside it. Test impact: 0 s, or a few seconds if a file moves to the serial run (best guess)
@@ -1227,10 +1238,12 @@ not a sweep correction.
 **F116. G2 entanglement ablation on the SV1 simulator (~3h [no-history]) Priority HOLD**
 - Phase: Phase 2, gate-based arm (added 2026-10-03). Joint entangling terms ON against OFF, all else identical, with a paired bootstrap CI on the gap
 - HOLD until F106 shows the circuit is not dequantized. **2026-10-19 (Pass 1): F106 reported inconclusive in Sprint 27** (not shown dequantized, and level with GAM, GA2M and HGB inside wide intervals), so the hold condition is neither met nor ruled out. Whether a larger test fold should settle F106 first is a Pass 2 scope question
+- **Changed 2026-11-30 (team lead: "full-gate experiments on pennylane simulator and qiskit simulators")**: the ablation runs on free local simulators through F236 (PennyLane, Qiskit Aer and the NumPy reference), not on SV1, so it needs no paid Braket time. Under P2-A10 an inconclusive F106 no longer holds it: the run is labeled exploratory. Its priority is set at the Sprint 37 refinement (Sprint 36 D2 option 2). Depends on: F236 part 1
 
 **F117. G4 noise as regularizer: DM1 simulator, then the cheapest hardware (~4h + paid Braket time) Priority HOLD**
 - Phase: Phase 2, gate-based arm (added 2026-10-03). Per-gate error rates 0.000 to 0.015; the published prediction for a tuned baseline is degradation
 - HOLD: Phase 2, needs paid Braket time and F116
+- **Changed 2026-11-30 (same request as F116)**: the simulator part runs free and locally through F236: the per-gate error sweep (0.000 to 0.015) as depolarizing noise on Qiskit Aer's density-matrix method and PennyLane's `default.mixed`, the two checked against each other at a few rates. Only the "cheapest hardware" step still needs paid Braket time and stays HOLD. Priority of the simulator part set at the Sprint 37 refinement. Depends on: F236 part 1; F116
 
 **F118. Latency benchmark p50/p95/p99 against the 100-300 ms envelope (D10) (~unknown) Priority HOLD**
 - Phase: Phase 2, resourcing (added 2026-10-03, from the checklist). Phase 1 states the envelope as a target, not a measurement

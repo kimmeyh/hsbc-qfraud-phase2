@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **docs**: card F236 (the team lead's request): gate-based experiments on three free simulators, PennyLane, Qiskit Aer and the in-house NumPy statevector, as a three-way check; F116's ablation and F117's noise sweep move from paid Braket simulators to F236's free local harness (F117's hardware step stays HOLD).
+
 - **docs**: Sprint 36 D2 answered (option 2): the 2026-11-16 submission scope is retired; every open card is ranked at the Sprint 37 refinement by what it can teach against its cost (P2-A10).
 
 - **docs**: `docs/sprints/SPRINT_35_SUMMARY.md` written (three-doc rule, 3.2.1), from the plan, validation, decisions and retrospective files, git history and PR #145; linked in the master plan.
