@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-11-30
 
+- **docs**: Sprint 36 D2 answered (option 2): the 2026-11-16 submission scope is retired; every open card is ranked at the Sprint 37 refinement by what it can teach against its cost (P2-A10).
+
 - **docs**: `docs/sprints/SPRINT_35_SUMMARY.md` written (three-doc rule, 3.2.1), from the plan, validation, decisions and retrospective files, git history and PR #145; linked in the master plan.
 
 - **docs**: Sprint 36 backlog refinement. Pass 1: Sprint 35 merged (PR #145, main PR #159); shipped cards F217, F203, F219, F220 and F25 part 1 pruned from the master plan; F218's dependencies updated; status rolled to Sprint 36 on `feature/20261130_Sprint_36`. Pass 2: the slate and `docs/sprints/SPRINT_36_DECISIONS.md` (D1 the Sprint 36 scope, D2 the 2026-11-16 submission scope). CHANGELOG reconciled: 2026-11-21 and 2026-11-28 entries added.

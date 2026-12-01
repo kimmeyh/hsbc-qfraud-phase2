@@ -474,7 +474,10 @@ dependency order: Sprint 36 F222, F229, F233, F223, F218 and F178;
 Sprint 37 F227, F197, F210, F228, F221 and F224; Sprint 38 F213, F215,
 F216, F214, F231 and F232. Every other open card keeps its priority
 under the 2026-11-16 scope, which D2 asks about. Selection: Sprint 36
-D1 and D2 (`docs/sprints/SPRINT_36_DECISIONS.md`).
+D1 and D2 (`docs/sprints/SPRINT_36_DECISIONS.md`). **D2 answered
+2026-11-30, option 2**: the 2026-11-16 scope is retired; at the Sprint
+37 refinement every open card, F199 and F13 included, is ranked by what
+it can teach against its cost (P2-A10).
 
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 

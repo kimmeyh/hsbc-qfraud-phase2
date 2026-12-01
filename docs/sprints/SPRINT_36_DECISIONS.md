@@ -99,3 +99,9 @@ submitted.
 2. Retire it. At the Sprint 37 refinement every open card is ranked by
    what it can teach against its cost (P2-A10); F199 and F13 are ranked
    with the rest.
+
+**Answer (team lead, 2026-11-30):** "d2. 2"
+
+Option 2: retire the 2026-11-16 scope. At the Sprint 37 refinement
+every open card is ranked by what it can teach against its cost
+(P2-A10); F199 and F13 are ranked with the rest.
