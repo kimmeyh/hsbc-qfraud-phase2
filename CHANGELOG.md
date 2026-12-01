@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **test**: the 2 refusal lines CI's diff-coverage step found untested on 6296e42 now each have a test and a red proof: `select_proofs.refusals` refusing a failed git step (an unknown base branch, `test_select_refusals.py`), and `f236_simulators.seed_row` refusing features that differ from F106's (`test_f236_simulators.py`). No source module changed.
+
 - **fix**: the pre-push gate's `test_complete_checked.py` found `exp5b_router.main` and `f236_simulators.result_doc` setting `"complete": True` with no check before it (Sprint 31 i2). `exp5b_router.mark_complete` now refuses unless every lane it scored holds every segment and every seed; `f236_simulators.result_doc` refuses unless each of F106's eight seeds is present once with every simulator. Each refusal has a test and a red proof. Both recorded results already meet the new checks, so neither was regenerated.
 
 - **docs**: F236 part 1's result (`experiments/phase2/results/f236_simulators.json`, #168, simulated, zero metered). On all 8 of F106's seeds the NumPy simulator reproduces the stored test scores exactly (largest difference 0.0); on 32 test rows per seed PennyLane `default.qubit`, `lightning.qubit` and Qiskit Aer reach fidelity at least 1 - 6.4e-15 with NumPy's state and scores within 1.2e-15. Median time per row: `default.qubit` 0.010 s, `lightning.qubit` 0.017 s, Aer 0.072 s at 8 qubits (per-call overhead dominates at this width). P2-A14's learning question 1 is answered: same states, same scores.

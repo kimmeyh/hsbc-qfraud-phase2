@@ -81,6 +81,12 @@ def test_no_changed_module_has_nothing_to_check(tmp_path):
     assert sp.refusals("base", root=repo) == 0
 
 
+def test_an_unknown_base_is_refused(tmp_path):
+    repo = _repo(tmp_path, tested=True)
+    with pytest.raises(SystemExit, match="git merge-base .* failed"):
+        sp.refusals("no_such_branch", root=repo)
+
+
 def test_refusals_takes_no_other_mode():
     assert sp.main(["--refusals", "--tests"]) == 2
 
@@ -92,6 +98,9 @@ def test_refusals_takes_no_other_mode():
     ("    changed = set(g(\"diff\", \"--name-only\", merge))\n",
      "    changed = set()\n",
      "test_an_untested_refusal_is_refused", "the task's diff is not read"),
+    ("        if out.returncode != 0:\n            raise SystemExit(f\"git",
+     "        if False:\n            raise SystemExit(f\"git",
+     "test_an_unknown_base_is_refused", "a failed git step passed"),
 ])
 def test_the_refusal_check_can_fail(old, new, node, label):
     from injection import Mutation, assert_can_fail, run_pytest
