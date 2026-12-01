@@ -537,3 +537,98 @@ written).**
 - **P2-A11's search** ("one level up or down per variable") is, as
   coded, the best single move of one level on one variable, repeated
   until no move lowers the energy.
+
+### P2-A13. 2026-12-01: Experiment 3's device form, chosen by the data it keeps (F223, F218)
+
+- **Filed section**: 6, Experiment 3 (F153, F25, F218), the device arm
+- **Kind**: amendment
+
+Written before any form is measured and before any device call (card
+F223, Sprint 36 Task D, #163; Sprint 35 D5 option 4 and retrospective
+i11 option b). It replaces P2-A11's integer problem for F218 and for the
+emulator arm that runs beside it. Everything else in P2-A11 stands: the
+six instances, the reading by support, the weights solved again on the
+real problem, the next fold's test month and the outcome blocks. Under
+P2-A10 the labels are P2-A11's.
+
+The team lead (D5, 2026-11-30): "it only matters that we run the best
+possible run on Dirac-3S and as exact as possible on the emulator so we
+can see how they are the same or different."
+
+**Learning questions, before any run (P2-A10).**
+
+1. **Which form that Dirac-3S accepts keeps the most of the problem's
+   data after the device's 23 dB (200:1) resolution?** P2-A12's
+   correction found P2-A11's form kept almost none. If one form keeps
+   the data, F218 measures the device on our problem; if none does, F218
+   still runs the best of them (D5 option 4) and the result says how
+   little reached the device.
+2. **On exactly that form, how does the emulator's best of 8 compare
+   with the exact optimum of the same rounded problem, with greedy, and
+   with F176's best classical answer?** This is the reference F218's
+   Dirac-3S samples are read against (P2-A11 question 3).
+3. P2-A11 question 4 (fraud caught on the next month), unchanged, with
+   F222's `budget_met` read before each recall.
+
+**Forms Dirac-3S accepts** (`docs/phase2/DIRAC_3S_RESEARCH.md`, from
+QCi's Dirac-3S guide and `qci-client` 5.0.3; the 23 dB limit is the
+guide's Table 3):
+
+- **Continuous, with the native sum constraint** (`sample-hamiltonian`;
+  `Dirac3ContinuousCloudSolver`, `sum_constraint` R in [1, 10000]).
+  Proven on Dirac-3S here: F142, F95 and F155 (device store). For
+  Experiment 3: `w'Jw + C'w` with `w >= 0`, `sum(w) = 1`, no penalty.
+  The data is all that is sent.
+- **Integer, with upper bounds and no sum constraint**
+  (`sample-hamiltonian-integer`; `Dirac3IntegerCloudSolver`). Accepted
+  for `dirac-3s` by `qci-client` 5.0.3; **never sent to Dirac-3S from
+  this repository, so acceptance is documented, not shown.** The sum
+  must be a penalty. Measured at two scalings: P2-A11's `T = 8m`, and
+  the card's `T = m U / 2` (U = 14 on `free`, U = 5 on `mid`, the
+  counts that fit 949 levels), each with `P = 10`.
+- **Not measured, with the reason.** `Dirac3BinaryStQPCloudSolver`
+  sends a surrogate with 2 states per learner and 4 per nonzero pair
+  (`stqp._get_stqp_hamiltonian`): with J dense, 7,200 variables for
+  `free` (60 learners) and 36,992 for `mid` (136), over the
+  base module's 949 (the expansion configuration's 9,980 is not known
+  to be served). `Dirac3MIPCloudSolver` adds binary-enforcement penalty
+  terms to the continuous form, the mechanism that erased the data in
+  P2-A11.
+
+**The measure, fixed before it is computed.** For each form and
+instance, the arrays the device would receive are rounded with one
+shared step, max(|J|, |C|) / 200 (F188's `rounded`, F104's gate,
+`dirac3_emulator.round_shared`). Kept data is the correlation between
+the rounded and unrounded off-diagonal J, and between the rounded and
+unrounded C (`rounding_kept`; 0 when one value is left). A form's score
+is the **smallest of those two correlations over the six instances**.
+The form with the highest score is chosen. **Ties** (scores within
+0.001): the form already proven on Dirac-3S, then the form with fewer
+variables. No floor blocks the run (D5 option 4). The choice, every
+score and each form's dynamic range (F229, `dynamic_range_db`) are
+recorded in `experiments/phase2/results/f223_forms.json`.
+
+**The emulator arm, on exactly what F218 sends.** The chosen form,
+rounded as the measure rounds it (one shared step; the emulator's
+continuous mode quantizes J and C separately, so F223 uses the shared
+rule for both the measure and the arm, and says so in the result), 8
+samples, each from a random start. For the continuous form, each sample
+is the proxy's projected gradient (`dirac3_emulator._fista`) from a
+random point on the simplex with a fixed budget of 200 iterations, the
+emulator's `emulate` setting; its energy is reported on the rounded and
+the true problem. The reference: if the rounded J is positive
+semidefinite the rounded problem is convex and its exact optimum is
+computed (projected gradient to tolerance 1e-10), on all six instances;
+otherwise F176's best classical answer, labeled a bound. Greedy's
+selection, solved on its support, is reported on the rounded problem
+too, so the form's cost and the search's can be told apart. Per
+instance: the objective of each reading on the real problem, the gaps
+to greedy and to the best classical answer, learners shared, the 8
+samples' spread and how many reach the best, and the outcome blocks.
+
+**F218 follows the choice.** If the continuous form is chosen, F218
+sends it through the continuous send path already proven on Dirac-3S
+(`run_dirac3s_units`), and the integer cost probes in D8 no longer
+apply: the block shown for approval is re-priced for that form before
+any call (Criterion H). If an integer form is chosen, P2-A11's probes
+and cap stand.

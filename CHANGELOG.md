@@ -6,6 +6,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: amendment P2-A13 (F223, Sprint 36 Task D, #163), written before any form is measured: Experiment 3's device form is the one Dirac-3S accepts that keeps the most data after one shared 200:1 rounding step (score: the smallest kept J off-diagonal or C correlation over the six instances; ties to the form proven on Dirac-3S). Forms measured: continuous with the native sum constraint, and integer at `T = 8m` and `T = m U / 2`; BinaryStQP and MIP recorded as not measured, with the reasons. The emulator runs on exactly the chosen form; F218 follows the choice and is re-priced for it before approval.
+
+- **docs**: `F180_TEST_INVENTORY.md` gains a row for `test_f229_dynamic_range.py` (counts from collection, times blank until the Phase 5 regeneration), as F198's row was added in Sprint 34.
+
 - **test**: F233 (Sprint 36 Task C, #162), the PR #145 review's test-depth items. `test_f25_emulator.py`: `run()` with stubbed loaders calls its steps in order and stops at each refusal (incomplete F176 record before starting, a missed search check before any data, the cap after the row that passed it, an arm with no selection before writing); `emulator_arm` with every sample empty and with ties; `instance_row`'s gap signs and its single run when both U values are 15; each with a red proof. `test_decisions_stored_in_full.py`: exempts 42 (file, id) pairs instead of 7 whole files, so a new entry in an old file is checked; reads `## i<n>.` improvements in decisions files; counts a field only as a bold label at a line start; each change proven red.
 
 - **docs**: F229's result (`experiments/phase2/results/f229_dynamic_range.json`): all 32 stored device responses ranged; CVQBoost problems 4.8-9.6 dB (inside QCi's 23 dB), Phase 1 B5 QSVM problems 20.8-42.3 dB (11 of 12 over). Recorded in `CHECKLIST-Phase2.md` and on the F229 card.
