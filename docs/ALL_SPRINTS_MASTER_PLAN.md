@@ -1088,6 +1088,12 @@ value. Removed from candidates.)
 - Acceptance: an amendment entry with the learning question before the run; the graph's months checked by a refusal with its test and red proof; result with provenance, labeled exploratory
 - Depends on: nothing
 
+**F237. A hook refuses recursive grep before it runs (~40m [no-history], zero metered) Priority 10, Sprint 37**
+- Phase: tooling (Sprint 36 i1 option b, team lead, 2026-12-01)
+- Scope: a PreToolUse hook on the Bash and PowerShell tools, `.claude/hooks/block_recursive_grep.py`, refuses a recursive grep of the working tree and names the allowed forms (`git grep`, or the Grep tool on a narrow path). Forms refused: `grep -r`, `-R`, `--recursive`, grouped flags (`-rn`, `-Rl`, `-irn`), the flag after other options (`grep -E -r`), `egrep`/`fgrep -r`, `find ... -exec grep`, `find ... | xargs grep`, and PowerShell's `Get-ChildItem -Recurse ... | Select-String`. Allowed look-alikes: `git grep`, grep on named files, and "grep -r" inside a quoted commit message or heredoc body. The settings entry. Test impact: about +2 s per suite (best guess)
+- Acceptance: one test per refused form and per allowed look-alike, each refusal proven red
+- Depends on: nothing
+
 **F233. The PR #145 review's test-depth items (~60m [no-history], zero metered) Priority 19, Sprint 36, with F223**
 - Phase: test depth (Sprint 35 retrospective i12 option a, 2026-11-30)
 - Scope: `f25_emulator.run()` wiring tested with stubbed loaders (each refusal it calls, in order); direct tests of `emulator_arm` and `instance_row` (all samples empty, the gap signs, the U de-duplication); `test_decisions_stored_in_full.py` exempts (file, id) pairs instead of whole files, reads improvements in decisions files, and matches a field only as a bold label at a line start. Test impact: about +5 s per suite and about +3 minutes of proofs on CI's full job when these files change (best guess)

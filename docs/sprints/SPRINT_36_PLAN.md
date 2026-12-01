@@ -1,12 +1,12 @@
 # Sprint 36 Plan: The Dirac-3S Run Beside the Emulator, and Three Gate Simulators
 
 **Sprint**: 36 | **Branch**: `feature/20261130_Sprint_36`
-**Planned**: 2026-11-30 | **Status**: DRAFT, for the team lead's
-approval.
+**Planned**: 2026-11-30 | **Status**: APPROVED 2026-12-01 (team lead:
+"Sprint plan approved as amended"; i1 answered b, so Task K is out).
 **Scope** (team lead, 2026-11-30, D1 as written): F222, F229, F218,
 F233, F223, F227, F197, F210 and F236; F178 as a standing step of every
 sprint, then its card closed (Q1); F13 closed as complete (done in this
-plan's commit). Task K is in scope only if i1 is answered a.
+plan's commit). Task K is out: i1 was answered b (card F237, Sprint 37).
 **Metered seconds**: up to about 795 s on Dirac-3S, in Task E only:
 the two cost probes (2 calls, about 195 s, extrapolated from Dirac-3)
 and the first run (6 calls, 600 s cap). Both were approved in advance
@@ -37,8 +37,8 @@ Work:
 - F236: PennyLane, Qiskit Aer and the NumPy reference, checked against
   each other on F106's circuit, then on F187's larger one.
 - Tooling: F227 (proof mutations in memory, so proof runs overlap) and
-  F210 (a refusal check at each task's end); Task K (i1, the
-  recursive-grep hook) if answered a.
+  F210 (a refusal check at each task's end). Task K (i1) moved to
+  F237, Sprint 37.
 - F178: the learning documents' update, now a standing step (Q1).
 
 ## Decisions and open items
@@ -46,7 +46,7 @@ Work:
 - **D1** (2026-11-30): the scope as written above.
 - **D2** (2026-11-30): option 2; the 2026-11-16 scope is retired.
 - **Q1** (open): how F178 is handled from now on.
-- **i1** (open): a hook that refuses recursive grep (Task K).
+- **i1** (2026-12-01): option b; card F237, Sprint 37. Task K is out.
 - Full text: `docs/sprints/SPRINT_36_DECISIONS.md`.
 
 ## Pre-kickoff (Phase 2)
@@ -132,7 +132,7 @@ Checked 2026-11-30. Read-only, zero metered, not evidence.
 
 | Task | Card | What | Est | Runtime | Depends on |
 |---|---|---|---|---|---|
-| K | i1 | (If i1 a.) `.claude/hooks/block_recursive_grep.py`: refuses each recursive-grep form, passes each look-alike; one test per form, each proven red; the settings entry | 40 | - | - |
+| K | i1 | OUT (i1 b; F237, Sprint 37). Was: `.claude/hooks/block_recursive_grep.py`: refuses each recursive-grep form, passes each look-alike; one test per form, each proven red; the settings entry | 40 | - | - |
 | A | F222 | `budget_met` and precision in every new budget entry; the guard requires both; no result rewritten | 40 | - | - |
 | B | F229 | Rebuild each stored device problem, match its hash, record its dynamic range (dB) in one result with provenance; F223's candidates too | 60 | one rebuild timed first; 5-minute cap per problem | - |
 | C | F233 | `run()` wiring with stubbed loaders, `emulator_arm`, `instance_row`; the decisions guard by (file, id) and bold labels | 60 | - | - |
@@ -144,8 +144,8 @@ Checked 2026-11-30. Read-only, zero metered, not evidence.
 | I | F236 | Part 1: the libraries added; F106's circuit in both, fidelity against the NumPy reference; times per fit. Part 2: an amendment entry, then F187's circuit (8-20 qubits) exact and with 1,024 and 8,192 shots on all three | 240 | one 20-qubit fit timed before part 2 is sized; cap 60 for part 2's runs | - |
 | J | F178 | Q1 as answered: the standing step written in; the documents' next versions; the F178 card closed | 30 | - | D, E, G, I |
 
-**Derived total: 1,010 minutes of work** (40 + 40 + 60 + 60 + 135 + 150
-+ 120 + 75 + 60 + 240 + 30), or 970 without K. B and F were
+**Derived total: 970 minutes of work** (40 + 60 + 60 + 135 + 150
++ 120 + 75 + 60 + 240 + 30); K is out (i1 b). B and F were
 re-estimated after verification (30 to 60, 90 to 120); J is 30, from
 Sprint 35's measured 9 against 45. `[no-history]`: all but A (basis
 F217, 45 planned, 52 measured) and J. The velocity log's last three
@@ -153,12 +153,12 @@ sprints run tooling near 1.0 of estimate and analysis near 1.9, so D,
 E, G and I may run long. Phase 3, the reviews and the retrospective are
 not in these figures.
 
-**About 16.8 hours against the 1-2 hour target.** F, H and I do not
+**About 16.2 hours against the 1-2 hour target.** F, H and I do not
 depend on the device chain and fill the wait for the block's approval.
 
 ### Task order
 
-1. **K** (if i1 a), before any other task's searches.
+1. **K**: out (i1 b).
 2. **A**, **B**, **C**: F223's inputs.
 3. **D** (F223): P2-A13, then the emulator run.
 4. **E** (F218): the runner and gate, then **stop for the block's
@@ -198,7 +198,7 @@ depend on the device chain and fill the wait for the block's approval.
   device evidence.
 - J: the learning documents at their next versions,
   `test_learning_docs.py` green; the F178 card closed as Q1 says.
-- K (if i1 a): each listed form refused and each look-alike passed, each
+- K: out (i1 b). Was: each listed form refused and each look-alike passed, each
   proven red.
 
 ## Risks

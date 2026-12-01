@@ -3,14 +3,56 @@
     "number": 36,
     "name": "The Dirac-3S Run Beside the Emulator, and Three Gate Simulators",
     "branch": "feature/20261130_Sprint_36",
-    "status": "phase_3_planning",
+    "status": "phase_4_execution",
     "plan_doc": "docs/sprints/SPRINT_36_PLAN.md",
     "pr": null,
-    "plan_approved": false,
-    "github_issues": [],
+    "plan_approved": true,
+    "github_issues": [
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169
+    ],
     "task_actuals": {},
     "task_started": {},
-    "task_issues": {},
+    "task_issues": {
+      "A": [
+        160
+      ],
+      "B": [
+        161
+      ],
+      "C": [
+        162
+      ],
+      "D": [
+        163
+      ],
+      "E": [
+        164
+      ],
+      "F": [
+        165
+      ],
+      "G": [
+        166
+      ],
+      "H": [
+        167
+      ],
+      "I": [
+        168
+      ],
+      "J": [
+        169
+      ]
+    },
     "review_task": null
   },
   "last_completed_sprint": {
@@ -24,5 +66,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

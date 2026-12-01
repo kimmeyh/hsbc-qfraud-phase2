@@ -141,6 +141,9 @@ carried into the Sprint 36 retrospective.
   - b. Backlog F237, priority 10, Sprint 37.
   - e. Skip, track.
 
+**Answer (team lead, 2026-12-01):** "i1 b". Backlog card F237, priority
+10, Sprint 37. Task K is out of Sprint 36.
+
 ## D2. Does the 2026-11-16 submission scope still hold cards out of selection?
 Asked 2026-11-30 at backlog refinement Pass 2 (Phase 8.4).
 **What.** On 2026-11-16 (Sprint 33 refinement) you set the scope:

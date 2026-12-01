@@ -6,6 +6,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: Sprint 36 plan approved (team lead, 2026-12-01, "approved as amended"); i1 answered b, so Task K is out and card F237 (a hook that refuses recursive grep, Sprint 37) is added. Issues #160-#169, one per task A-J. Q1 (how F178 is handled) stays open until Task J.
+
+- **docs**: Sprint 36 Q1 note: Task J is estimated at 30 minutes, from Sprint 35's measured 9 against 45.
+
 - **docs**: the master plan cites the allocation balance's owner again (`experiments/results/allocation_reads.json`, on F206). The Sprint 36 refinement pruned the card that held the only citation.
 
 ### 2026-11-30
