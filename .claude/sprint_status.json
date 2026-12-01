@@ -24,7 +24,8 @@
       "C": 12,
       "B": 10,
       "D": 52,
-      "F": 30
+      "F": 30,
+      "H": 12
     },
     "task_started": {
       "A": "2026-12-01T11:50:07-05:00",
@@ -74,14 +75,16 @@
       "B": "gaps over 30 min and pauses subtracted; 9 min carried from before a --reopen-task",
       "C": "gaps over 30 min and pauses subtracted",
       "D": "gaps over 30 min and pauses subtracted",
-      "F": "gaps over 30 min and pauses subtracted"
+      "F": "gaps over 30 min and pauses subtracted",
+      "H": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 31,
       "C": 12,
       "B": 1,
       "D": 52,
-      "F": 30
+      "F": 30,
+      "H": 12
     },
     "task_prior_actuals": {
       "B": 9

@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **feat**: F197 (Sprint 36 Task G, #166), Experiment 5b under P2-A3. `experiments/phase2/src/exp5b_router.py` runs Experiment 5's router criterion with average precision within each ProductCD segment: the alignment check, P2-A3's saturation check (a segment without room is not scored), the HGB reference first, then the proxy; W is reported as not scored when it has no feasible control. `exp5_router.edges` and `lane_result` take the measure as an optional argument, recall at the budget by default, so Experiment 5's result is unchanged. Tests and red proofs in `test_exp5b_router.py`.
+
 - **feat**: F210 (Sprint 36 Task H, #167). `scripts/select_proofs.py --refusals --base REF` runs the changed modules' own test files under branch coverage (data in a temporary folder), writes diff-cover's JSON against the merge base, and returns `refusal_coverage.py`'s exit code, so an untested refusal is found at a task's end, not in CI. End-to-end tests in a temporary repository: an untested refusal is refused, a tested one passes, each proven red. The Phase 4 checklist names the command.
 
 - **fix**: F218's runner prints the `complete` marker a `LONG_RUN` module needs (`test_long_run_resume.py`, found by the pre-push gate), and its cap is the 120 s block cap to be asked in D3, inside P2-A11's 600 s. The zero-metered dry run matched all six problems to F223's record, F104's gate passes on all six, and the block prices at 40.8 s expected, 60.9 s high (inferred from F142's fits).

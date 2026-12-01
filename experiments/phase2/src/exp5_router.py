@@ -107,7 +107,11 @@ def draw(rng, y: np.ndarray, pool: np.ndarray, p: int, n: int) -> np.ndarray:
                                    rng.choice(neg, n, replace=False)]))
 
 
-def edges(y, s_lane, s_champ, seg_mask, seed: int, seg_i: int) -> dict:
+def edges(y, s_lane, s_champ, seg_mask, seed: int, seg_i: int,
+          metric=None, name: str = "recall") -> dict:
+    """`metric(y, s, idx)` is recall at the budget by default; Experiment
+    5b (F197, P2-A3) passes average precision with `name` "auprc"."""
+    metric = metric or recall_at_budget
     seg = np.flatnonzero(seg_mask)
     comp = np.flatnonzero(~seg_mask)
     pair = matched_pair(int(y[seg].sum()), int((y[seg] == 0).sum()),
@@ -117,8 +121,7 @@ def edges(y, s_lane, s_champ, seg_mask, seed: int, seg_i: int) -> dict:
     rng = np.random.default_rng(1000 * seed + seg_i)
 
     def edge(idx):
-        return (recall_at_budget(y, s_lane, idx)
-                - recall_at_budget(y, s_champ, idx))
+        return metric(y, s_lane, idx) - metric(y, s_champ, idx)
     if pair["downsized"]:
         e = float(np.mean([edge(draw(rng, y, seg, pair["positives"],
                                      pair["negatives"]))
@@ -130,8 +133,8 @@ def edges(y, s_lane, s_champ, seg_mask, seed: int, seg_i: int) -> dict:
                        for _ in range(DRAWS)]))
     return {"pair": pair, "rows": int(len(seg)),
             "positives": int(y[seg].sum()),
-            "lane_recall": recall_at_budget(y, s_lane, seg),
-            "champion_recall": recall_at_budget(y, s_champ, seg),
+            f"lane_{name}": metric(y, s_lane, seg),
+            f"champion_{name}": metric(y, s_champ, seg),
             "edge": e, "control_edge": c}
 
 
@@ -160,7 +163,8 @@ def accept(per_seed: list[dict]) -> dict:
             "interval": [lo, hi], "level": 1 - ALPHA, "wilcoxon_p": p}
 
 
-def lane_result(lane: str, y: np.ndarray, seg_col: np.ndarray) -> dict:
+def lane_result(lane: str, y: np.ndarray, seg_col: np.ndarray,
+                metric=None, name: str = "recall") -> dict:
     per_seg = {}
     for i, seg in enumerate(SEGMENTS):
         mask = seg_col == seg
@@ -169,7 +173,8 @@ def lane_result(lane: str, y: np.ndarray, seg_col: np.ndarray) -> dict:
             _, s_lane, _ = scores(lane, seed)
             _, s_champ, _ = scores(CHAMPION, seed)
             rows.append({"seed": seed,
-                         **edges(y, s_lane, s_champ, mask, seed, i)})
+                         **edges(y, s_lane, s_champ, mask, seed, i,
+                                 metric, name)})
         per_seg[seg] = {"per_seed": rows, "criterion": accept(rows)}
     return per_seg
 
