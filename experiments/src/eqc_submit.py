@@ -310,6 +310,12 @@ def offline_solver(record: list, device_type: str = DIRAC_3):
                 dr = float(model.get_dynamic_range())
             except Exception:                    # noqa: BLE001
                 dr = None
+            # F223 / Sprint 35 i11: how much data survives the 200:1
+            # rounding, recorded for every dry run; a warning, never a
+            # refusal (Sprint 35 D5 option 4).
+            import device_resolution as dres
+            kept = dres.rounding_kept(J, C)
+            dres.warn_if_lost(kept, f"dry run, {n} variables")
             offline._n_variables = n
             # The library's own solve: upload, job body, process_job and
             # SolutionResults.from_cloud_response, as a real fit runs them.
@@ -329,6 +335,7 @@ def offline_solver(record: list, device_type: str = DIRAC_3):
                 "relaxation_schedule": cfg.get("relaxation_schedule"),
                 "sum_constraint": cfg.get("sum_constraint"),
                 "dynamic_range_db": dr,
+                "rounding_kept": kept,
                 "device_type": sent_device,
             })
             return resp

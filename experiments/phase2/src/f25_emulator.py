@@ -82,19 +82,11 @@ def rounding_kept(J, C, m: int) -> dict:
     apart is each coefficient's spread; this reports that spread in
     rounding steps, the distinct values left, and the correlation between
     the rounded and the unrounded coefficients (0 when one value is left)."""
+    import device_resolution as dres
     Ji, Ci, _ = integer_problem(J, C, m)
-    Jq, Cq, step = em.round_shared(Ji, Ci)
-    off = ~np.eye(len(Ci), dtype=bool)
-
-    def kept(a, q):
-        return float(np.corrcoef(a, q)[0, 1]) if len(np.unique(q)) > 1 else 0.0
-    return {"step": float(step),
-            "J_off_spread_in_steps": float(np.ptp(Ji[off]) / step),
-            "C_spread_in_steps": float(np.ptp(Ci) / step),
-            "J_off_distinct": int(len(np.unique(Jq[off]))),
-            "C_distinct": int(len(np.unique(Cq))),
-            "J_off_corr_kept": kept(Ji[off], Jq[off]),
-            "C_corr_kept": kept(Ci, Cq)}
+    k = dres.rounding_kept(Ji, Ci, em.INTEGER_R)   # F223: one shared measure
+    k.pop("min_corr_kept")                          # f25_rounding's keys
+    return k
 
 
 def fitting_upper(n: int, ceiling: int = LEVEL_CEILING,
