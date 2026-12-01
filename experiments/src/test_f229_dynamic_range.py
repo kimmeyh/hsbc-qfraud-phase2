@@ -73,7 +73,7 @@ def test_a_range_is_found_at_any_depth(tmp_path):
 
 def test_an_unmatched_job_is_listed_not_filled():
     rs = f229.rows([{"file": "a.json", "job_id": "j9", "card": "X",
-                     "unit": "u", "device_type": "dirac-3", "seed": 1}], {})
+                     "unit": "u", "device_type": "d", "seed": 1}], {})
     assert rs[0]["dynamic_range_db"] is None and "no range recorded" in rs[0]["reason"]
     assert f229.summary(rs)["unranged"] == ["a.json"]
 

@@ -1,5 +1,5 @@
 """F229 (Sprint 36 Task B, #161): the dynamic range of every problem in the
-device store, against the 23 dB QCi says Dirac-3 is designed for.
+device store, against the 23 dB QCi says the device is designed for.
 
 Learning question (card F229, Sprint 35 retrospective i7): were any of our
 device problems outside that range? If yes, F218's form is checked first
@@ -40,7 +40,8 @@ sys.path.insert(0, str(ROOT / "experiments" / "src"))
 
 OUT = ROOT / "experiments" / "phase2" / "results" / "f229_dynamic_range.json"
 STORE = ROOT / "experiments" / "phase2" / "results" / "device_samples"
-DESIGN_DB = 23.0                 # QCi: Dirac-3 is designed for under 23 dB
+LONG_RUN = False                 # seconds; reads files only
+DESIGN_DB = 23.0                 # QCi: the device is designed for under 23 dB
 RECORDS = (                      # the result files that recorded each send
     "experiments/results/b4_hardware.json",
     "experiments/results/b5_hardware.json",
@@ -108,7 +109,7 @@ def stored(store: Path = STORE) -> list[dict]:
                     "card": d.get("card") or d.get("block"),
                     "unit": d.get("unit") or
                     f"{d.get('dataset')}_{d.get('protocol')}_{d.get('seed')}",
-                    "device_type": d.get("device_type", "dirac-3"),
+                    "device_type": d.get("device_type"),  # None: Phase 1 file
                     "seed": problem_seed(d)})
     return out
 

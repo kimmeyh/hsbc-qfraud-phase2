@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **fix**: F229's module declares `LONG_RUN` (`test_long_run_resume.py`) and no longer names Dirac-3 as a default device type (`test_phase2_device_default.py`); a stored Phase 1 file without a device type records none. Both found by the pre-push gate. The result was removed and regenerated from the fixed module, before any push.
+
 - **docs**: amendment P2-A13 (F223, Sprint 36 Task D, #163), written before any form is measured: Experiment 3's device form is the one Dirac-3S accepts that keeps the most data after one shared 200:1 rounding step (score: the smallest kept J off-diagonal or C correlation over the six instances; ties to the form proven on Dirac-3S). Forms measured: continuous with the native sum constraint, and integer at `T = 8m` and `T = m U / 2`; BinaryStQP and MIP recorded as not measured, with the reasons. The emulator runs on exactly the chosen form; F218 follows the choice and is re-priced for it before approval.
 
 - **docs**: `F180_TEST_INVENTORY.md` gains a row for `test_f229_dynamic_range.py` (counts from collection, times blank until the Phase 5 regeneration), as F198's row was added in Sprint 34.
