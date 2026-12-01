@@ -788,8 +788,8 @@ def test_the_writer_records_the_low_budget_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     src = ROOT / "experiments" / "phase2" / "src" / "outcome_record.py"
     assert_can_fail([Mutation(
-        src, "           LOW_BUDGET_KEY: at_budget_on_test(y, p, LOW_BUDGET)}\n",
-        "           }\n", expect_occurrences=1)],
+        src, "           LOW_BUDGET_KEY: at_budget_on_test(y, p, LOW_BUDGET),\n",
+        "", expect_occurrences=1)],
         lambda: run_pytest(
             f"{THIS}::test_a_new_block_records_the_low_budget_and_recall", ROOT),
         "the writer leaves out the 0.1% budget")
@@ -801,3 +801,160 @@ def test_a_new_name_in_the_scored_before_filing_list_is_caught():
              'ORIGINAL_SCORED_BEFORE_FILING_SHA256')],
            "test_the_scored_before_filing_list_only_shrinks",
            "a name added to the scored-before-filing list")
+
+
+# ------------------------------------------------- the 5% budget (F217)
+# Sprint 35 Task A (#146). Amendment P2-A9 (2026-11-29; Sprint 34 D9
+# option 1): from P2-A9's commit on, every scored result reports the counts
+# and recall at the 5% alert budget beside 0.5% and 0.1%, written by
+# `outcome_record.record` as `at_high_budget_on_test`. Results recorded
+# before P2-A9 are not recomputed. Every result file that held a block when
+# P2-A9 was written is listed below: the 34 scored before filing and
+# `f197_saturation.json`. The list may only shrink.
+ORIGINAL_SCORED_BEFORE_P2_A9_2026_11_29 = frozenset(
+    ORIGINAL_SCORED_BEFORE_FILING_2026_11_18 | {"f197_saturation.json"})
+ORIGINAL_SCORED_BEFORE_P2_A9_SHA256 = (
+    "0c753c84dc3a2970d4d19a39191903309dd86b664d761f3645b641311725f654")
+SCORED_BEFORE_P2_A9_EXEMPT = ORIGINAL_SCORED_BEFORE_P2_A9_2026_11_29
+
+
+def high_budget_problem(block) -> str | None:
+    """Why a block lacks the 5% figures, or None when it has them."""
+    high = block.get(orec.HIGH_BUDGET_KEY)
+    if not isinstance(high, dict):
+        return f"no {orec.HIGH_BUDGET_KEY}"
+    if high.get("budget") != orec.HIGH_BUDGET:
+        return f"{orec.HIGH_BUDGET_KEY} at budget {high.get('budget')}"
+    if "confusion" not in high:
+        return f"{orec.HIGH_BUDGET_KEY} has no confusion counts"
+    if "recall" not in high:
+        return f"{orec.HIGH_BUDGET_KEY} has no recall"
+    return None
+
+
+def high_budget_violations(results_dir: Path = RESULTS,
+                           exempt: frozenset = SCORED_BEFORE_P2_A9_EXEMPT
+                           ) -> list[str]:
+    bad = []
+    for f in sorted(results_dir.rglob("*.json")):
+        rel = f.relative_to(results_dir).as_posix()
+        if rel in exempt:  # scored before P2-A9
+            continue
+        for b in _blocks(json.loads(f.read_text(encoding="utf-8"))):
+            why = high_budget_problem(b)
+            if why:
+                bad.append(f"{rel} ({b['name']} seed {b['seed']}: {why})")
+    return bad
+
+
+def test_every_scored_result_after_p2_a9_reports_the_high_budget():
+    bad = high_budget_violations()
+    assert not bad, (
+        "These Phase 2 result files, written after amendment P2-A9 "
+        "(2026-11-29), hold an outcome block without the 5% budget's counts "
+        "and recall (build blocks with outcome_record.record): "
+        + ", ".join(bad))
+
+
+def test_the_scored_before_p2_a9_list_only_shrinks():
+    bad = fl.check(SCORED_BEFORE_P2_A9_EXEMPT,
+                   ORIGINAL_SCORED_BEFORE_P2_A9_2026_11_29,
+                   ORIGINAL_SCORED_BEFORE_P2_A9_SHA256)
+    assert not bad, bad
+    assert len(ORIGINAL_SCORED_BEFORE_P2_A9_2026_11_29) == 35
+    for name in sorted(SCORED_BEFORE_P2_A9_EXEMPT):
+        assert (RESULTS / name).exists(), f"{name} is listed but does not exist"
+
+
+def test_a_new_block_records_the_high_budget_and_recall(tmp_path):
+    y = np.zeros(2000, dtype=int)
+    y[:40] = 1
+    p = np.linspace(0, 1, 2000)[::-1].copy()   # the first rows score highest
+    blk = orec.record("demo", 5, y, p, pred_dir=tmp_path)
+    high = blk[orec.HIGH_BUDGET_KEY]
+    assert high["budget"] == 0.05 and high["n_budget"] == 100
+    assert high["confusion"] == {"tn": 1900, "fp": 60, "fn": 0, "tp": 40}
+    assert high["recall"] == pytest.approx(1.0)
+    assert high_budget_problem(blk) is None
+
+
+def _high_doc(tmp_path, drop=None, **change):
+    blk = _block(tmp_path, 42)
+    high = blk[orec.HIGH_BUDGET_KEY]
+    high.update(change)
+    if drop:
+        high.pop(drop)
+    return {"rows": [{"seed": 42, "test_auprc": 0.8, "outcome": blk}]}
+
+
+def test_a_block_without_the_high_budget_is_caught(tmp_path):
+    doc = _high_doc(tmp_path)
+    del doc["rows"][0]["outcome"][orec.HIGH_BUDGET_KEY]
+    _write(tmp_path, "new.json", doc)
+    assert high_budget_violations(tmp_path, frozenset()) == [
+        f"new.json (demo seed 42: no {orec.HIGH_BUDGET_KEY})"]
+
+
+def test_a_high_budget_at_another_budget_is_caught(tmp_path):
+    _write(tmp_path, "new.json", _high_doc(tmp_path, budget=0.005))
+    assert high_budget_violations(tmp_path, frozenset()) == [
+        f"new.json (demo seed 42: {orec.HIGH_BUDGET_KEY} at budget 0.005)"]
+
+
+def test_a_high_budget_without_counts_is_caught(tmp_path):
+    _write(tmp_path, "new.json", _high_doc(tmp_path, drop="confusion"))
+    assert high_budget_violations(tmp_path, frozenset()) == [
+        f"new.json (demo seed 42: {orec.HIGH_BUDGET_KEY} has no confusion counts)"]
+
+
+def test_a_high_budget_without_recall_is_caught(tmp_path):
+    _write(tmp_path, "new.json", _high_doc(tmp_path, drop="recall"))
+    assert high_budget_violations(tmp_path, frozenset()) == [
+        f"new.json (demo seed 42: {orec.HIGH_BUDGET_KEY} has no recall)"]
+
+
+def test_a_complete_high_block_and_a_listed_file_pass(tmp_path):
+    _write(tmp_path, "new.json", _high_doc(tmp_path))
+    old = _high_doc(tmp_path)
+    del old["rows"][0]["outcome"][orec.HIGH_BUDGET_KEY]
+    _write(tmp_path, "old.json", old)
+    assert high_budget_violations(tmp_path, frozenset({"old.json"})) == []
+
+
+def test_each_high_budget_term_can_fail():
+    for old, new, node, label in (
+            ("    if not isinstance(high, dict):\n", "    if False:\n",
+             "test_a_block_without_the_high_budget_is_caught",
+             "a block with no 5% entry"),
+            ('    if high.get("budget") != orec.HIGH_BUDGET:\n', "    if False:\n",
+             "test_a_high_budget_at_another_budget_is_caught",
+             "a 5% entry at another budget"),
+            ('    if "confusion" not in high:\n', "    if False:\n",
+             "test_a_high_budget_without_counts_is_caught",
+             "a 5% entry with no counts"),
+            ('    if "recall" not in high:\n', "    if False:\n",
+             "test_a_high_budget_without_recall_is_caught",
+             "a 5% entry with no recall"),
+            ("        if rel in exempt:  # scored before P2-A9\n",
+             "        if False:\n",
+             "test_a_complete_high_block_and_a_listed_file_pass",
+             "a file scored before P2-A9 read as new")):
+        _proof([(old, new)], node, label)
+
+
+def test_the_writer_records_the_high_budget_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    src = ROOT / "experiments" / "phase2" / "src" / "outcome_record.py"
+    assert_can_fail([Mutation(
+        src, "           HIGH_BUDGET_KEY: at_budget_on_test(y, p, HIGH_BUDGET)}\n",
+        "           }\n", expect_occurrences=1)],
+        lambda: run_pytest(
+            f"{THIS}::test_a_new_block_records_the_high_budget_and_recall", ROOT),
+        "the writer leaves out the 5% budget")
+
+
+def test_a_new_name_in_the_scored_before_p2_a9_list_is_caught():
+    _proof([('frozenset(\n    ORIGINAL_SCORED_BEFORE_FILING_2026_11_18 | {',
+             'frozenset(\n    {"f217_new.json"} | ORIGINAL_SCORED_BEFORE_FILING_2026_11_18 | {')],
+           "test_the_scored_before_p2_a9_list_only_shrinks",
+           "a name added to the scored-before-P2-A9 list")

@@ -20,6 +20,7 @@ Consult at EVERY phase boundary (open this file in the same turn; walk lines wit
 - [ ] Branch exists (usually via prior 6.6 carry-forward); DRAFT PR created/updated (STAYS DRAFT until 7.7)
 - [ ] CI checked ~5 min after the draft PR exists (`scripts/check_ci_status.py --after 300`). If RED, hand the failure to a background agent and CONTINUE the sprint -- it does not block execution
 - [ ] One GitHub issue per task (`sprint` label) BEFORE first task file is touched; all OPEN; each recorded with its task (`update_sprint_status.py --add-issue N --task X`, F173)
+- [ ] The plan PRESENTED ON THE SCREEN for approval (objective, tasks with estimates and order, acceptance criteria, open decisions), with every open Q, D and i re-asked in full in the same reply; a path is the durable copy, not the request (team lead, 2026-11-29, F219)
 - [ ] Explicit team-lead approval obtained; PR body updated to approved plan
 
 ## Phase 4: Execution (auto-advance window: no permission-asking)

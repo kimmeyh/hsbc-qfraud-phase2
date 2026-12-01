@@ -117,6 +117,11 @@ Nothing in this stage is time-bound. Schedule on value.
         release rule met on one instance (P2-A6 to P2-A8); F25 released
         for Sprint 35 (D8). Experiment 5b entered (P2-A3, P2-A5). Open:
         the filing venue (team lead)
+      - **Progress 2026-11-30** (Sprint 35): amendments P2-A9 (the 5%
+        alert budget), P2-A10 (experiments run for what they teach; an
+        unmet rule labels a run exploratory), P2-A11 (F25's emulator
+        arm) and P2-A12 (its result, with a dated correction). Open: the
+        filing venue (team lead)
 - [x] **C**: F154 every saved test result's confusion counts, and where
       each model wins. Sprint 28: `docs/phase2/F154_WHERE_MODELS_WIN.md`;
       the standing rule that every result records its outcomes (CLAUDE.md),
@@ -249,6 +254,15 @@ Nothing in this stage is time-bound. Schedule on value.
         `experiments/phase2/results/f188_release_rule.json`); F198's
         extension is `docs/phase2/F198_EXTENDED.md`. F25 released by the
         team lead 2026-11-24, to run in Sprint 35 (D8 option 1)
+      - **Progress 2026-11-30** (Sprint 35, F25 part 1): P2-A11 and the
+        integer-level emulator arm; the emulator is worse than greedy on
+        all six instances (P2-A12, `docs/phase2/F25_EMULATOR.md`). The
+        200:1 rounding kept 1 or 2 distinct off-diagonal values per
+        instance (`experiments/phase2/results/f25_rounding.json`; dated
+        correction under P2-A12). D5 option 4: F223 (Sprint 36) picks the
+        form Dirac-3S accepts that keeps the most data, and the emulator
+        runs on exactly that form; then F218 (6 calls, 600 s cap, its
+        block approved first). Zero metered seconds this sprint
 - [ ] **C**: 4. Replication under source protocol -- H1a reproduces Loke et al.
       under their split and comparator, target AUC-PR 0.80, then re-evaluates
       under ours

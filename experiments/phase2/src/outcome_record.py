@@ -16,6 +16,10 @@ A block holds:
     section 2; Sprint 33 D10; card F201). Each budget's entry also gives
     its recall, TP / (TP + FN). Blocks recorded before filing are not
     recomputed; `test_outcome_record_required.py` lists their files;
+  - from amendment P2-A9 on (2026-11-29, card F217), the same at the 5%
+    budget, `at_high_budget_on_test`: how much fraud the candidate pool
+    holds before a fraud team's own filters and re-ranking. Blocks
+    recorded before P2-A9 are not recomputed; the guard lists their files;
   - when validation scores are given, the counts at the two Phase 1
     operating points chosen on validation (`metrics.summarize`'s max-F1 and
     alert-budget thresholds), through `metrics.evaluate_at`, not a copy;
@@ -45,6 +49,8 @@ PRED_DIR = ROOT / "experiments" / "phase2" / "predictions"
 ALERT_BUDGET = 0.005
 LOW_BUDGET = 0.001            # reported beside 0.5% from filing on (F201)
 LOW_BUDGET_KEY = "at_low_budget_on_test"
+HIGH_BUDGET = 0.05            # reported beside both from P2-A9 on (F217)
+HIGH_BUDGET_KEY = "at_high_budget_on_test"
 REQUIRED_KEYS = ("name", "seed", "n_test", "n_positives",
                  "at_budget_on_test", "test_scores")
 
@@ -145,7 +151,8 @@ def record(name: str, seed, y_test, p_test, *, y_val=None, p_val=None,
     out = {"name": name, "seed": seed, "n_test": int(len(y)),
            "n_positives": int(y.sum()),
            "at_budget_on_test": at_budget_on_test(y, p, budget),
-           LOW_BUDGET_KEY: at_budget_on_test(y, p, LOW_BUDGET)}
+           LOW_BUDGET_KEY: at_budget_on_test(y, p, LOW_BUDGET),
+           HIGH_BUDGET_KEY: at_budget_on_test(y, p, HIGH_BUDGET)}
     if (y_val is None) != (p_val is None):
         raise ValueError("pass both y_val and p_val, or neither")
     if p_val is not None:

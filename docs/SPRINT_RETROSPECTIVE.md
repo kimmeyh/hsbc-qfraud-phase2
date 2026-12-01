@@ -74,6 +74,7 @@ How the 7-step protocol below carries it out:
        - e. skip for this sprint, but track it, in case it recurs;
        - f. skip.
    - The team lead answers in one line, "i1. a i2. c i3. b", or "all as recommended". This answer form replaces the digit rule for retrospective items only. Each option must be executable the moment its letter arrives: card numbers and priorities are named in it.
+   - **Stored in full, re-asked in full** (team lead, 2026-11-22 and 2026-11-29, F203, F219): every item is written with all its fields before it is shown, and any item still unanswered is shown again with its full contents in every reply that asks for its answer, never by its title, a path or "above". `experiments/src/test_decisions_stored_in_full.py` fails an `### i<n>.` item, a `## D<n>.` decision or a `## Q<n>.` question that lacks a required field.
    - Write the items to the retrospective file before display. When an item is also a numbered decision (`SPRINT_n_DECISIONS.md`), the decision's "Changed since asked" note maps its options to the item's letters.
    - Checklist before display:
      - [ ] Every item has an `i` number, a title and every field above, in order.
