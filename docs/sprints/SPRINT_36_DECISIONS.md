@@ -93,6 +93,10 @@ the update; nothing else names it as a standing step.
 2. Another reading: the team lead states it, and Task J's scope is set
    from that answer before Task J starts.
 
+**Changed since written (2026-12-01).** The plan estimates Task J at 30
+minutes, not 45: Sprint 35 measured 9 minutes for the same update
+against 45 planned. Option 1 is otherwise unchanged.
+
 ## i1. A hook refuses recursive grep before it runs
 Raised 2026-11-30 at Sprint 36 planning, at the team lead's request;
 carried into the Sprint 36 retrospective.
