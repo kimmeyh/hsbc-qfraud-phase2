@@ -28,7 +28,8 @@
       "G": 41,
       "E": 188,
       "I": 159,
-      "J": 39
+      "J": 39,
+      "B": 12
     },
     "task_started": {
       "A": "2026-12-01T11:50:07-05:00",
@@ -77,7 +78,7 @@
     "review_task": null,
     "task_actual_method": {
       "A": "gaps over 30 min and pauses subtracted",
-      "B": "gaps over 30 min and pauses subtracted; 9 min carried from before a --reopen-task",
+      "B": "gaps over 30 min and pauses subtracted; 10 min carried from before a --reopen-task",
       "C": "gaps over 30 min and pauses subtracted",
       "D": "gaps over 30 min and pauses subtracted",
       "F": "gaps over 30 min and pauses subtracted",
@@ -96,7 +97,8 @@
       "G": 31,
       "E": 627,
       "I": 598,
-      "J": 13
+      "J": 13,
+      "B": 2
     },
     "task_prior_actuals": {
       "B": 10,

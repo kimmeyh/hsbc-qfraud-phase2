@@ -22,6 +22,7 @@
    "unit": "spectra_oilgas_gasturbine_stratified_42",
    "device_type": null,
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 8.317987737874036,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -33,6 +34,7 @@
    "unit": "spectra_oilgas_gasturbine_stratified_43",
    "device_type": null,
    "seed": 43,
+   "arrays_file": null,
    "dynamic_range_db": 8.317987737874036,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -44,6 +46,7 @@
    "unit": "spectra_oilgas_gasturbine_stratified_44",
    "device_type": null,
    "seed": 44,
+   "arrays_file": null,
    "dynamic_range_db": 8.317987737874036,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -55,6 +58,7 @@
    "unit": "spectra_oilgas_gasturbine_stratified_45",
    "device_type": null,
    "seed": 45,
+   "arrays_file": null,
    "dynamic_range_db": 8.317987737874036,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -66,6 +70,7 @@
    "unit": "spectra_oilgas_gasturbine_stratified_46",
    "device_type": null,
    "seed": 46,
+   "arrays_file": null,
    "dynamic_range_db": 8.317987737874036,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -77,6 +82,7 @@
    "unit": "spectra_telecom_churn_stratified_42",
    "device_type": null,
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 8.10088542986804,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -88,6 +94,7 @@
    "unit": "spectra_telecom_churn_stratified_43",
    "device_type": null,
    "seed": 43,
+   "arrays_file": null,
    "dynamic_range_db": 8.061493370058558,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -99,6 +106,7 @@
    "unit": "spectra_telecom_churn_stratified_44",
    "device_type": null,
    "seed": 44,
+   "arrays_file": null,
    "dynamic_range_db": 8.061493370058558,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -110,6 +118,7 @@
    "unit": "spectra_telecom_churn_stratified_45",
    "device_type": null,
    "seed": 45,
+   "arrays_file": null,
    "dynamic_range_db": 8.440270296517312,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -121,6 +130,7 @@
    "unit": "spectra_telecom_churn_stratified_46",
    "device_type": null,
    "seed": 46,
+   "arrays_file": null,
    "dynamic_range_db": 8.061493370058558,
    "source": "experiments/results/b4_hardware.json",
    "over_design": false
@@ -132,6 +142,7 @@
    "unit": "ulb_stratified_42",
    "device_type": null,
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 32.66185713469903,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -143,6 +154,7 @@
    "unit": "ulb_stratified_43",
    "device_type": null,
    "seed": 43,
+   "arrays_file": null,
    "dynamic_range_db": 31.707234510956972,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -154,6 +166,7 @@
    "unit": "ulb_stratified_44",
    "device_type": null,
    "seed": 44,
+   "arrays_file": null,
    "dynamic_range_db": 32.48108650233429,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -165,6 +178,7 @@
    "unit": "ulb_stratified_45",
    "device_type": null,
    "seed": 45,
+   "arrays_file": null,
    "dynamic_range_db": 35.83165025515921,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -176,6 +190,7 @@
    "unit": "ulb_stratified_46",
    "device_type": null,
    "seed": 46,
+   "arrays_file": null,
    "dynamic_range_db": 31.70340171264339,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -187,6 +202,7 @@
    "unit": "ulb_stratified_47",
    "device_type": null,
    "seed": 47,
+   "arrays_file": null,
    "dynamic_range_db": 33.99017622344369,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -198,6 +214,7 @@
    "unit": "ulb_stratified_48",
    "device_type": null,
    "seed": 48,
+   "arrays_file": null,
    "dynamic_range_db": 26.413972769354523,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -209,6 +226,7 @@
    "unit": "ulb_stratified_49",
    "device_type": null,
    "seed": 49,
+   "arrays_file": null,
    "dynamic_range_db": 31.728387252900966,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -220,6 +238,7 @@
    "unit": "ulb_stratified_50",
    "device_type": null,
    "seed": 50,
+   "arrays_file": null,
    "dynamic_range_db": 20.770782524097275,
    "source": "experiments/results/b5_hardware.json",
    "over_design": false
@@ -231,6 +250,7 @@
    "unit": "ulb_stratified_51",
    "device_type": null,
    "seed": 51,
+   "arrays_file": null,
    "dynamic_range_db": 42.2817244341751,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -242,6 +262,7 @@
    "unit": "ulb_stratified_repeat_42",
    "device_type": null,
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 32.66185713469903,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -253,6 +274,7 @@
    "unit": "ulb_temporal_None",
    "device_type": null,
    "seed": null,
+   "arrays_file": null,
    "dynamic_range_db": 31.698389809172276,
    "source": "experiments/results/b5_hardware.json",
    "over_design": true
@@ -264,6 +286,7 @@
    "unit": "b1_42",
    "device_type": "dirac-3s",
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 4.771518695607588,
    "source": "experiments/phase2/results/f142_dirac3s_verify.json",
    "over_design": false
@@ -275,6 +298,7 @@
    "unit": "b1_43",
    "device_type": "dirac-3s",
    "seed": 43,
+   "arrays_file": null,
    "dynamic_range_db": 4.771518695607588,
    "source": "experiments/phase2/results/f142_dirac3s_verify.json",
    "over_design": false
@@ -286,6 +310,7 @@
    "unit": "b2_42",
    "device_type": "dirac-3s",
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 4.772131057181338,
    "source": "experiments/phase2/results/f142_dirac3s_verify.json",
    "over_design": false
@@ -297,6 +322,7 @@
    "unit": "b4_oilgas_42",
    "device_type": "dirac-3s",
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 8.317987737874036,
    "source": "experiments/phase2/results/f142_dirac3s_verify.json",
    "over_design": false
@@ -308,6 +334,7 @@
    "unit": "b4_oilgas_43",
    "device_type": "dirac-3s",
    "seed": 43,
+   "arrays_file": null,
    "dynamic_range_db": 8.317987737874036,
    "source": "experiments/phase2/results/f142_dirac3s_verify.json",
    "over_design": false
@@ -319,8 +346,81 @@
    "unit": "pool_1350",
    "device_type": "dirac-3s",
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 4.779077196215677,
    "source": "experiments/phase2/results/f155_variable_ceiling.json",
+   "over_design": false
+  },
+  {
+   "file": "f218_42_free_6b0fa22070bfb1d63199b46c.json",
+   "job_id": "6b0fa22070bfb1d63199b46c",
+   "card": "F218",
+   "unit": "42_free",
+   "device_type": "dirac-3s",
+   "seed": null,
+   "arrays_file": "f218_42_free_6b0fa22070bfb1d63199b46c.npz",
+   "dynamic_range_db": 5.04447952438132,
+   "source": "device_samples/f218_42_free_6b0fa22070bfb1d63199b46c.npz (the stored problem arrays)",
+   "over_design": false
+  },
+  {
+   "file": "f218_42_mid_6b0fa20770bfb1d63199b46b.json",
+   "job_id": "6b0fa20770bfb1d63199b46b",
+   "card": "F218",
+   "unit": "42_mid",
+   "device_type": "dirac-3s",
+   "seed": null,
+   "arrays_file": "f218_42_mid_6b0fa20770bfb1d63199b46b.npz",
+   "dynamic_range_db": 5.058164259419411,
+   "source": "device_samples/f218_42_mid_6b0fa20770bfb1d63199b46b.npz (the stored problem arrays)",
+   "over_design": false
+  },
+  {
+   "file": "f218_43_free_6b0fa23970bfb1d63199b46d.json",
+   "job_id": "6b0fa23970bfb1d63199b46d",
+   "card": "F218",
+   "unit": "43_free",
+   "device_type": "dirac-3s",
+   "seed": null,
+   "arrays_file": "f218_43_free_6b0fa23970bfb1d63199b46d.npz",
+   "dynamic_range_db": 4.977442661436254,
+   "source": "device_samples/f218_43_free_6b0fa23970bfb1d63199b46d.npz (the stored problem arrays)",
+   "over_design": false
+  },
+  {
+   "file": "f218_43_mid_6b0fa25170bfb1d63199b46e.json",
+   "job_id": "6b0fa25170bfb1d63199b46e",
+   "card": "F218",
+   "unit": "43_mid",
+   "device_type": "dirac-3s",
+   "seed": null,
+   "arrays_file": "f218_43_mid_6b0fa25170bfb1d63199b46e.npz",
+   "dynamic_range_db": 5.403302215093419,
+   "source": "device_samples/f218_43_mid_6b0fa25170bfb1d63199b46e.npz (the stored problem arrays)",
+   "over_design": false
+  },
+  {
+   "file": "f218_44_free_6b0fa26870bfb1d63199b46f.json",
+   "job_id": "6b0fa26870bfb1d63199b46f",
+   "card": "F218",
+   "unit": "44_free",
+   "device_type": "dirac-3s",
+   "seed": null,
+   "arrays_file": "f218_44_free_6b0fa26870bfb1d63199b46f.npz",
+   "dynamic_range_db": 5.045564040511074,
+   "source": "device_samples/f218_44_free_6b0fa26870bfb1d63199b46f.npz (the stored problem arrays)",
+   "over_design": false
+  },
+  {
+   "file": "f218_44_mid_6b0fa27d70bfb1d63199b470.json",
+   "job_id": "6b0fa27d70bfb1d63199b470",
+   "card": "F218",
+   "unit": "44_mid",
+   "device_type": "dirac-3s",
+   "seed": null,
+   "arrays_file": "f218_44_mid_6b0fa27d70bfb1d63199b470.npz",
+   "dynamic_range_db": 5.058708194996068,
+   "source": "device_samples/f218_44_mid_6b0fa27d70bfb1d63199b470.npz (the stored problem arrays)",
    "over_design": false
   },
   {
@@ -330,6 +430,7 @@
    "unit": "b1_dct_42",
    "device_type": "dirac-3s",
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 4.771518695607588,
    "source": "experiments/phase2/results/f95_schedule4.json",
    "over_design": false
@@ -341,6 +442,7 @@
    "unit": "b1_dct_43",
    "device_type": "dirac-3s",
    "seed": 43,
+   "arrays_file": null,
    "dynamic_range_db": 4.771518695607588,
    "source": "experiments/phase2/results/f95_schedule4.json",
    "over_design": false
@@ -352,6 +454,7 @@
    "unit": "b1_lg_42",
    "device_type": "dirac-3s",
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 5.642223973865484,
    "source": "experiments/phase2/results/f95_schedule4.json",
    "over_design": false
@@ -363,6 +466,7 @@
    "unit": "g0b_3_42",
    "device_type": "dirac-3s",
    "seed": 42,
+   "arrays_file": null,
    "dynamic_range_db": 9.63393802934471,
    "source": "experiments/phase2/results/f95_schedule4.json",
    "over_design": false
@@ -370,8 +474,8 @@
  ],
  "summary": {
   "design_db": 23.0,
-  "n_stored": 32,
-  "n_with_range": 32,
+  "n_stored": 38,
+  "n_with_range": 38,
   "n_over_design": 11,
   "unranged": [],
   "by_card": {
@@ -399,6 +503,12 @@
     "max_db": 4.779077196215677,
     "n_over_design": 0
    },
+   "F218": {
+    "n": 6,
+    "min_db": 4.977442661436254,
+    "max_db": 5.403302215093419,
+    "n_over_design": 0
+   },
    "F95": {
     "n": 4,
     "min_db": 4.771518695607588,
@@ -409,7 +519,7 @@
  },
  "provenance": {
   "generator": "experiments/phase2/src/f229_dynamic_range.py",
-  "generator_commit": "c5db2089a660a1604b18a925caa73e44d939958f",
+  "generator_commit": "a9276bb6fcea4ba652ed53f9c3eea7b3580691d0",
   "generator_clean": true,
   "seeds": [
    42,
@@ -436,6 +546,10 @@
    "eqc-models": "0.22.1",
    "qci-client": "5.0.3"
   },
-  "run_id": "c33f78f309cd4055adb55dd9a252503a"
+  "run_id": "ec4342bf75b44ccda71c70f5105e1765",
+  "replaces": {
+   "reason": "a device run added stored responses; the result ranges every stored problem",
+   "previous_run_id": "c33f78f309cd4055adb55dd9a252503a"
+  }
  }
 }

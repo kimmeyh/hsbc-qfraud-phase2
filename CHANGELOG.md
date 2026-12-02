@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: F229's result regenerated after F218's device run (`experiments/phase2/results/f229_dynamic_range.json`, #161): 38 stored problems, none unranged; F218's six are 5.0-5.4 dB, ranged from their stored arrays, none over the 23 dB design figure.
+
 - **fix**: F229 ranges a stored problem from the (J, C) arrays `device_store` saved beside it when no send-time record holds its range (#161). F218's six responses had no record, so the Phase 5 suite's `test_the_result_ranges_every_stored_problem` failed after the device run. Each device run that adds stored responses is now followed by a regeneration with a stated replace reason. Test and red proofs in `test_f229_dynamic_range.py`.
 
 - **docs**: F236 closed (#168): part 2's section on `docs/phase2/F236_SIMULATORS.md` with the learning question first, the shot-noise claims in the QC expert (section 4) and plain-terms (section 5) learning documents, and F236's card marked done.
