@@ -890,6 +890,7 @@ value. Removed from candidates.)
 - Widths 8 to 20, non-Clifford count stepped past exact statevector cost; compared with the six F106 twins, HGB and a kernel surrogate. Gate-based hardware only if a circuit beats every twin, under its own approval. Related to F116 and F117 (HOLD)
 - Acceptance: an experiment entry written before any run; every arm scored at the 0.5% budget with outcome blocks; the twin comparison reported per dataset, including where no circuit beats a twin
 - Depends on: nothing
+- **Re-estimated 2026-12-02 (Sprint 36 D4 option 2, from F236's timing)**: one row of F106's 3-layer architecture costs, on this laptop's CPU, 0.17 s at 20 qubits on Qiskit Aer (0.45 s `lightning.qubit`, 3.2 s `default.qubit`) and 0.074 s at 12 qubits (0.0074 s `lightning.qubit`). One F106-style fit (750 steps of 512 rows) is therefore about 17.7 hours of forward passes at 20 qubits, before any gradient, and about 0.8 hours at 12 qubits on `lightning.qubit`. As scoped, F187 does not fit a sprint at 20 qubits on this machine. To rank at the Sprint 37 refinement: widths capped at 12-14 qubits, a smaller training sample, a GPU or cloud simulator, or a design that does not train by gradient on every row. The timing script is not in the repository; its figures are in `docs/sprints/SPRINT_36_DECISIONS.md` D4
 
 **F189. Solver sweep on the first design (~45m [no-history], zero metered) Priority 50**
 - Phase: Phase 2 research (added 2026-11-06, Sprint 31 D18 option 1, from EvidenceBasedDB's ranked memo)

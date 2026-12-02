@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **feat**: F236 part 2 (Sprint 36 Task I, #168, entry P2-A15, D4 option 2): `experiments/phase2/src/f236_shots.py` scores F106's eight stored circuits at 1,024 and 8,192 shots per row (a multinomial over each row's exact probabilities), with the outcome blocks and the circuit's rank by AUPRC among F106's six twins. Qiskit Aer's own sampler and this one are checked against the exact <Z> first; a miss, an incomplete run or a run over the 60-minute cap is refused. Tests and red proofs in `test_f236_shots.py`. Also: F236's page `docs/phase2/F236_SIMULATORS.md` (part 1, labeled simulated), and F187 re-estimated from the 20-qubit timing.
+
 - **docs**: F218's write-up `docs/phase2/F218_DEVICE.md` and result entry P2-A17 (#164), written after the fresh-eyes review of the metered result. P2-A11's confirmatory test is not met (42/mid: the device 3.84e-4 worse than greedy). The device solved the problem as sent, not the 200:1-rounded one F223 assumed, and that problem is strictly convex, so its reading was computable classically with zero metered seconds. F218's card marked done.
 
 - **docs**: Experiment 5b's write-up `docs/phase2/EXP5B_ROUTER.md` (#166): S accepted for the proxy and nowhere else, labeled exploratory, with the independent review's three caveats (the control half passes HGB on C, R and H; the 10 seeds share 86 S frauds; the gain lies below the budget's top ranks). Result entry P2-A16; F197's card marked done; new card F238 (S on a later month, with an interval over fraud clusters). Entry P2-A15 (F236 part 2, shot noise on F106's stored circuits) written before any shot-noise run, under D4 option 2.
