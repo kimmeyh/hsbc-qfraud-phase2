@@ -39,6 +39,11 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "experiments" / "src"))
 
 OUT = ROOT / "experiments" / "phase2" / "results" / "f229_dynamic_range.json"
+# The result must range every stored problem (its test), so each device run
+# that adds a stored response is followed by a regeneration that replaces
+# the recorded result for that reason.
+REPLACE = ("a device run added stored responses; the result ranges every "
+           "stored problem")
 STORE = ROOT / "experiments" / "phase2" / "results" / "device_samples"
 LONG_RUN = False                 # seconds; reads files only
 DESIGN_DB = 23.0                 # QCi: the device is designed for under 23 dB
@@ -110,7 +115,8 @@ def stored(store: Path = STORE) -> list[dict]:
                     "unit": d.get("unit") or
                     f"{d.get('dataset')}_{d.get('protocol')}_{d.get('seed')}",
                     "device_type": d.get("device_type"),  # None: Phase 1 file
-                    "seed": problem_seed(d)})
+                    "seed": problem_seed(d),
+                    "arrays_file": d.get("arrays_file")})
     return out
 
 
@@ -130,11 +136,27 @@ def require_job_id(name: str, d: dict) -> None:
         raise RuntimeError(f"{name} has no job id; it cannot be matched")
 
 
-def rows(stored_rows, rec, design_db: float = DESIGN_DB) -> list[dict]:
+def from_arrays(arrays_file, store: Path = STORE) -> dict | None:
+    """The range of a problem whose (J, C) device_store saved beside its
+    response (F218 on), when no send-time record holds it (Sprint 36:
+    F218's runner records the arrays, not the range)."""
+    if not arrays_file:
+        return None
+    z = np.load(store / arrays_file)
+    if len(z.files) != 2:
+        raise RuntimeError(f"REFUSING: {arrays_file} holds {len(z.files)} "
+                           "arrays, not (J, C); its range is not computed")
+    return {"dynamic_range_db": dynamic_range_db(z["arr_0"], z["arr_1"]),
+            "source": f"device_samples/{arrays_file} (the stored problem "
+                      "arrays)"}
+
+
+def rows(stored_rows, rec, design_db: float = DESIGN_DB,
+         store: Path = STORE) -> list[dict]:
     out = []
     for s in stored_rows:
         r = dict(s)
-        hit = rec.get(s["job_id"])
+        hit = rec.get(s["job_id"]) or from_arrays(s.get("arrays_file"), store)
         if hit is None:
             r.update(dynamic_range_db=None, over_design=None,
                      reason="no range recorded for this job id in "
@@ -182,11 +204,12 @@ def result_doc(rs) -> dict:
 
 def run() -> None:
     import provenance
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, _ = provenance.start(OUT, resumable=False, replace=REPLACE)
     rs = rows(stored(), recorded())
     doc = result_doc(rs)
     seeds = sorted({r["seed"] for r in rs if r["seed"] is not None})
-    provenance.write_result(OUT, doc, __file__, seeds, rid)   # read, not drawn
+    provenance.write_result(OUT, doc, __file__, seeds, rid,   # read, not drawn
+                            replace=REPLACE)
     print(json.dumps(doc["summary"], indent=1))
 
 

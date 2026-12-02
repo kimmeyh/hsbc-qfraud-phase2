@@ -94,6 +94,19 @@ def test_the_seed_comes_from_the_file_its_problem_or_its_unit():
     assert f229.problem_seed({"unit": "pool_1350"}) is None
 
 
+def test_a_problem_without_a_record_is_ranged_from_its_stored_arrays(tmp_path):
+    J, C = np.array([[1.0, -0.5], [-0.5, 2.0]]), np.array([0.25, -4.0])
+    np.savez_compressed(tmp_path / "p.npz", J, C)
+    got = f229.rows([{"job_id": "j", "arrays_file": "p.npz"}], {},
+                    store=tmp_path)[0]
+    assert got["dynamic_range_db"] == pytest.approx(f229.dynamic_range_db(J, C))
+    assert "p.npz" in got["source"]
+    assert f229.from_arrays(None, tmp_path) is None
+    np.savez_compressed(tmp_path / "h.npz", J)
+    with pytest.raises(RuntimeError, match="REFUSING: h.npz holds 1"):
+        f229.from_arrays("h.npz", tmp_path)
+
+
 def test_the_result_ranges_every_stored_problem():
     doc = json.loads(f229.OUT.read_text(encoding="utf-8"))
     files = sorted(p.name for p in f229.STORE.glob("*.json"))
@@ -124,5 +137,12 @@ def test_each_refusal_can_fail():
             ('over_design=hit["dynamic_range_db"] > design_db)',
              'over_design=hit["dynamic_range_db"] >= design_db)',
              "test_over_design_is_strictly_above_23_db",
-             "23 dB itself read as over")):
+             "23 dB itself read as over"),
+            ("    if len(z.files) != 2:\n", "    if False:\n",
+             "test_a_problem_without_a_record_is_ranged_from_its_stored_arrays",
+             "stored arrays that are not (J, C)"),
+            ('        hit = rec.get(s["job_id"]) or from_arrays(s.get("arrays_file"), store)\n',
+             '        hit = rec.get(s["job_id"])\n',
+             "test_a_problem_without_a_record_is_ranged_from_its_stored_arrays",
+             "the stored arrays not read")):
         _proof(old, new, node, label)
