@@ -39,6 +39,16 @@ handover: a pointer to a file is not a handover.
   and the newest entries near the top of the two expert versions in the
   same folder. Is each detailed enough for its reader?
 
+## Answers (team lead, 2026-12-02)
+
+- **A4, D6: option 2.** 29967ee rebuilt before the first push with the
+  six `stored` fields relative and a dated `corrected` note; the 13
+  commits after it replayed with no other change (the rebuilt line
+  differs from the old one only in `f218_device.json`); the guard
+  `test_no_absolute_paths_in_results.py` added with no allowance, its
+  three red proofs passing. A local branch `backup/sprint36-pre-d6`
+  keeps the old line and is never pushed.
+
 ## For information (no action needed)
 
 ## V1. Results

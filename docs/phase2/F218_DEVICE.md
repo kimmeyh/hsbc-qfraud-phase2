@@ -55,6 +55,13 @@ seconds.
   arrays and of its raw response. F223 records no problem hash; its
   `rounding_kept` record matches the arrays' exactly on all six, which is
   a weaker fingerprint.
+- **Corrected 2026-12-02 (Sprint 36 D6 option 2)**: the runner wrote each
+  row's `stored` field as an absolute local path. Before the first push
+  the recording commit was rebuilt with the six fields relative to
+  `experiments/phase2/results/`, and the result carries a dated
+  `corrected` note. No measured value changed.
+  `test_no_absolute_paths_in_results.py` now fails any tracked Phase 2
+  result that holds an absolute local path, with no allowance.
 
 ## Beside F223, per instance
 

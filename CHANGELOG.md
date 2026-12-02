@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **test**: Sprint 36 D6 option 2 (#164). F218's recording commit was rebuilt before the first push so the result's six `stored` fields are relative to `experiments/phase2/results/`, with a dated `corrected` note in the result; no measured value changed. New guard `test_no_absolute_paths_in_results.py` fails any tracked Phase 2 result holding an absolute local path (drive-letter or home-folder form), with no allowance; red proofs for the folder scan and for each path form. Note on F218's write-up; inventory row.
+
 - **test**: 38 figures in `F218_DEVICE.md`, `F236_SIMULATORS.md`, `EXP5B_ROUTER.md` and `SPRINT_36_VALIDATION.md` that the figure guard could not resolve are registered in `phase2_figure_registry.py`, each checked against its stored value first (mantissas of gaps and fidelities, queue times from the stored responses) or marked not recomputed where it came from the fresh-eyes reviews' scripts. The Sprint 36 validation file is added and names its result files.
 
 - **docs**: F229's result regenerated after F218's device run (`experiments/phase2/results/f229_dynamic_range.json`, #161): 38 stored problems, none unranged; F218's six are 5.0-5.4 dB, ranged from their stored arrays, none over the 23 dB design figure.
