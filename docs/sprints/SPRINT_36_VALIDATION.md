@@ -98,6 +98,10 @@ Result files: `f218_device.json`, `f223_forms.json`,
   - J (F178): learning documents at their next versions,
     `test_learning_docs.py` green; the F178 card closed (d7edc13,
     b26e956, 4b4d55f).
+- **Suite (local)**: `select_proofs.py --tests --base origin/develop`
+  on the committed tree at 125f6e3 exited 0 (log kept in the session
+  scratchpad). The first run failed and is the process note in V3. CI's
+  full job waits for the first push, which waits for D6.
 - **Refusals**: CI's diff-coverage step found 10 untested refusals over
   two pushes (f950670: 8; 6296e42: 2); each now has a test and a red
   proof (65ce6ae, b386c95). CI was green on b386c95.
