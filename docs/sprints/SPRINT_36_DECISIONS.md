@@ -353,3 +353,50 @@ on shared test rows.
 label rule and result are changed (a fired falsifier labels the run
 exploratory), the write-up carries the three caveats, and card F238 is
 added for a held-out check.
+
+## D6. Is F218's result published with the absolute local paths it was written with?
+Asked 2026-12-02 in Sprint 36 Phase 5, after the F218 fresh-eyes review (O9).
+**What.** The runner wrote each of F218's six rows with a `stored` field
+holding an absolute local Windows path to the saved response
+(`D:\Data\Harold\github\hsbc-qfraud-phase2\experiments\phase2\results\device_samples\...`).
+No other committed result holds an absolute path. The runner now
+records a path relative to the results folder (b2968b7), but the
+recorded file (29967ee) keeps the absolute paths. 29967ee and the six
+commits after it are not pushed yet; the repository is public, so a
+push publishes the paths in history for good. The paths name only the
+local folder layout and the team lead's first name, which the public
+commit author line already shows.
+**Why it matters.**
+- Publishing as written keeps the metered result's bytes exactly as the
+  runner wrote them, and leaks only a folder layout.
+- Rewriting the unpushed commit keeps the path out of the public
+  history, but changes six fields of a metered result after the fact,
+  and rewrites seven local commits.
+- Either way, nothing stops the next runner from doing the same.
+**Kind per option.**
+- Option 1: Prevention (a guard fails any result holding an absolute
+  local path, so this does not recur); the result is kept as written.
+- Option 2: Prevention (the same guard), plus the path removed from the
+  public history by rewriting local commits.
+- Option 3: Workaround (publish as written, no guard).
+**Cost per option.**
+- Option 1: about 20 minutes: a guard test over every tracked result
+  file in `experiments/phase2/results/` with an allowance naming
+  f218_device.json's six fields, its red proof, and a dated note in
+  F218's write-up; 2 files.
+- Option 2: about 35 minutes: option 1's guard with no allowance, plus
+  29967ee rebuilt by cherry-picking with the six fields made relative
+  and a dated `corrected` note in the result; seven commits rewritten
+  before the first push; 3 files.
+- Option 3: 0 minutes.
+**Recommendation: 1.** The evidence stays byte for byte as the device
+run wrote it, the disclosure is a folder layout and a first name that is
+already public, and the guard prevents the next case.
+**Options.**
+
+1. Publish as written, and add a guard that fails any result with an
+   absolute local path, allowing only f218_device.json's six fields.
+2. Rewrite 29967ee before the first push so the six fields hold relative
+   paths, with a dated note in the result, and add the guard with no
+   allowance.
+3. Publish as written, with no guard.
