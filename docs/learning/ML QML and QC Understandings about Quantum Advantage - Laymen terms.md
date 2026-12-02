@@ -713,6 +713,13 @@ same job as well and as fast. When a classical method can, the step is
   part in 10^15. A 20-qubit version would take about 17.7 hours per
   training run on this laptop, so the larger circuit was set aside for
   now (`docs/phase2/F236_SIMULATORS.md`).
+- [SIM] **A real quantum computer would add measurement noise, and that
+  noise is enough to reshuffle our circuit against its ordinary
+  rivals.** Reading each answer from 1,024 or 8,192 repeated
+  measurements, instead of exactly, hardly changes how much fraud is
+  caught (at most one fraud per test), but it changes the circuit's
+  place among six ordinary models on 4 of 8 versions at 1,024 and 2 of 8
+  at 8,192 (`docs/phase2/F236_SIMULATORS.md`).
 
 ### What outside research says
 

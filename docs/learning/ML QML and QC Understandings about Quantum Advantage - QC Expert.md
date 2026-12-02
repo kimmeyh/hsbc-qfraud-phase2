@@ -436,6 +436,14 @@ to simulate through many non-Clifford gates.
   Qiskit's qubit order is the reverse of F106's. At 20 qubits one row
   costs 0.17 s on Aer, so one F106-style fit is about 17.7 hours of
   forward passes on this laptop (`docs/phase2/F236_SIMULATORS.md`).
+- [SIM] F236 part 2 (Sprint 36, exploratory): F106's stored circuits
+  scored from sampled counts instead of exact expectations. At 1,024
+  shots per row the mean change in [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) is -0.0047 but single seeds
+  move by -0.028 to +0.039, and the circuit's rank among its six twins
+  changes on 4 of 8 seeds; at 8,192 shots the mean change is -0.0002
+  and the rank changes on 2 seeds. [Recall](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-recall) at the 0.5% budget moves by at
+  most one fraud per seed. Qiskit Aer's sampler agreed with the exact
+  values within 0.055 (`docs/phase2/F236_SIMULATORS.md`).
 
 ### What outside research says
 

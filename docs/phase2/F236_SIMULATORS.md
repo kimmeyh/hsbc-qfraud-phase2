@@ -37,4 +37,38 @@ so F187 was re-estimated rather than run (D4 option 2).
 
 ## Part 2: shot noise
 
-Entry P2-A15. The results follow when the run is complete.
+Result: `experiments/phase2/results/f236_shots.json`.
+Module: `experiments/phase2/src/f236_shots.py`. Entry P2-A15.
+**Exploratory**: the entry sets no pass or fail rule. 491 seconds of
+runs against the 60-minute cap.
+
+**Question.** A gate-based device returns counts from a finite number
+of shots, not exact expectations. Does that noise change F106's test
+score, and its rank against its six classical twins?
+
+**Sampler check (Measured).** On 32 test rows per seed, Qiskit Aer's
+own sampler and this module's multinomial sampler, each at 8,192 shots,
+stayed within 0.055 of the exact <Z> on every qubit of every row (the
+largest miss was 0.04).
+
+**Results (Measured), over the eight seeds:**
+- **1,024 shots**: mean change in AUPRC -0.0047, but single seeds move
+  by -0.028 to +0.039. The circuit's rank among itself and its six
+  twins changes on 4 of 8 seeds; 8 circuit-to-twin comparisons change
+  sign.
+- **8,192 shots**: mean change in AUPRC -0.0002, smallest -0.014; the
+  rank changes on 2 of 8 seeds; 4 comparisons change sign.
+- **Recall at the 0.5% budget** moves by at most one fraud per seed
+  (mean change 0.0 at 1,024 shots, -0.0025 at 8,192).
+
+**What it teaches (Inferred).**
+- Shot noise does not move the fraud caught at the operating budget,
+  but it does move the ranking measure enough to reorder the circuit
+  against its twins. That is because the twins sit close to the circuit
+  (F106's recorded comparison is "inconclusive"), so small changes flip
+  the order.
+- A device run of this circuit would need well over 8,192 shots per row
+  to keep F106's place among its twins on every seed, or a comparison
+  rule that allows for the noise.
+- Each arm is one random draw per seed, so the spread of the noise
+  effect across draws is not measured.

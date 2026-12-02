@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: F236 closed (#168): part 2's section on `docs/phase2/F236_SIMULATORS.md` with the learning question first, the shot-noise claims in the QC expert (section 4) and plain-terms (section 5) learning documents, and F236's card marked done.
+
 - **docs**: F236 part 2's result (`experiments/phase2/results/f236_shots.json`, #168, P2-A15, simulated, exploratory, zero metered). Over F106's eight seeds the mean change in AUPRC is -0.0047 at 1,024 shots and -0.0002 at 8,192, but single seeds move by up to 0.039 either way; the circuit's rank among its six twins changes on 4 seeds at 1,024 shots and 2 at 8,192 (8 and 4 twin comparisons flip). Recall at the 0.5% budget changes by at most one fraud per seed. Qiskit Aer's sampler and the module's both stayed within 0.055 of the exact <Z> on every checked row.
 
 - **docs**: the learning documents' Sprint 36 update (the standing task, F178 closed into it): plain terms 1.9, ML expert 1.8, QC expert 1.8. Tagged claims for F223 and F218 (QC section 3, plain-terms section 4), F236 part 1 (QC section 4, plain-terms section 5) and Experiment 5b (ML section 5, plain-terms section 5), each citing its write-up; Experiment 5b's planned entry records the run.
