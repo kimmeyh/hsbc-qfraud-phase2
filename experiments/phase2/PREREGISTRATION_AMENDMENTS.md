@@ -754,3 +754,29 @@ metered seconds.
   gain lies below the operating budget's top ranks.
 - **Next**: card F238 tests S on a later month with an interval over
   fraud clusters, under its own entry written before its run.
+
+### P2-A17. 2026-12-02: Experiment 3's device arm, result (F218)
+
+- **Filed section**: 7, Experiment 3 (entries P2-A11, P2-A13)
+- **Kind**: result note
+- **Result file**: `experiments/phase2/results/f218_device.json`
+- **Write-up**: `docs/phase2/F218_DEVICE.md`
+
+Six Dirac-3S calls, one per instance, 43.0 metered seconds, block
+approved 2026-12-01 (Sprint 36 D3 option 1).
+
+- **The confirmatory test is not met.** On 42/mid the device's selection
+  is 3.84e-4 worse than greedy's on the real problem; P2-A11 needs it
+  better by more than 1e-6. The device is below greedy and the best
+  classical answer on all six instances.
+- **The device solved the problem as sent, not the rounded one.** An
+  independent review found every sample within 3.8e-4 per weight of the
+  unrounded optimum and at least 2.3e-3 from the rounded problem's
+  optimum. The unrounded problem is strictly convex (smallest eigenvalue
+  of J about 2.0), so its optimum, cut to m, reproduces the device's
+  reading on 5 of 6 instances, including 42/mid exactly. The outcome was
+  computable in advance with zero metered seconds.
+- **Consequence for P2-A13.** The device-to-emulator gaps measure the
+  rounding model F223 assumed, not the device. Why the device's output
+  shows no 200:1 rounding is unverified.
+- Exploratory except the confirmatory instance; not evidence of benefit.

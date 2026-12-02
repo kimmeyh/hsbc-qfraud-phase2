@@ -27,7 +27,8 @@
       "F": 30,
       "H": 12,
       "J": 26,
-      "G": 41
+      "G": 41,
+      "E": 188
     },
     "task_started": {
       "A": "2026-12-01T11:50:07-05:00",
@@ -82,7 +83,8 @@
       "F": "gaps over 30 min and pauses subtracted",
       "H": "gaps over 30 min and pauses subtracted",
       "G": "gaps over 30 min and pauses subtracted; 10 min carried from before a --reopen-task",
-      "J": "gaps over 30 min and pauses subtracted"
+      "J": "gaps over 30 min and pauses subtracted",
+      "E": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle"
     },
     "task_elapsed": {
       "A": 31,
@@ -92,7 +94,8 @@
       "F": 30,
       "H": 12,
       "J": 26,
-      "G": 31
+      "G": 31,
+      "E": 627
     },
     "task_prior_actuals": {
       "B": 9,
