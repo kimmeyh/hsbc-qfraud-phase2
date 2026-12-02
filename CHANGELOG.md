@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: backlog (team lead, 2026-12-02): F238 extended (what drives the proxy's S ranking; the edge at the 0.5% budget) and targeted at Sprint 37, priority 11; F205 (CVQBoost on Dirac-3S, IEEE-CIS, 210-310 metered s) targeted at Sprint 37, priority 12, after F238 and only if S's held-out edge holds, with S scored on device beside the proxy.
+
 - **test**: Sprint 36 D6 option 2 (#164). F218's recording commit was rebuilt before the first push so the result's six `stored` fields are relative to `experiments/phase2/results/`, with a dated `corrected` note in the result; no measured value changed. New guard `test_no_absolute_paths_in_results.py` fails any tracked Phase 2 result holding an absolute local path (drive-letter or home-folder form), with no allowance; red proofs for the folder scan and for each path form. Note on F218's write-up; inventory row.
 
 - **test**: 38 figures in `F218_DEVICE.md`, `F236_SIMULATORS.md`, `EXP5B_ROUTER.md` and `SPRINT_36_VALIDATION.md` that the figure guard could not resolve are registered in `phase2_figure_registry.py`, each checked against its stored value first (mantissas of gaps and fidelities, queue times from the stored responses) or marked not recomputed where it came from the fresh-eyes reviews' scripts. The Sprint 36 validation file is added and names its result files.

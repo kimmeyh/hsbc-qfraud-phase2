@@ -977,13 +977,14 @@ value. Removed from candidates.)
 - Acceptance: a complete experiment entry in `experiments/phase2/PREREGISTRATION_AMENDMENTS.md` before the first call (filed commitment 3; the instances, primary metric and margin, family, call count and seconds cap); every response stored (`device_store`); outcome blocks with the 0.1% budget (F201); one page under `docs/phase2/algorithms/`
 - Depends on: per-block approval (Criterion H). The F25 HOLD and Experiment 3's release rule (F200) do not govern this lane, which is not Experiment 3
 
-**F205. F157 part: CVQBoost on Dirac-3S, IEEE-CIS, ten seeds (~90m plus device time; 210-310 metered s) Priority 82**
+**F205. F157 part: CVQBoost on Dirac-3S, IEEE-CIS, ten seeds (~90m plus device time; 210-310 metered s) Priority 12, Sprint 37, only if F238's S edge holds (otherwise Priority 82)**
 - Phase: Phase 2, F157 device lane (split from F157 at Sprint 34 Task H)
 - Platform: Dirac-3S
 - The IEEE-CIS proxy lane's chosen pool (17 features, 833 learners, `docs/phase2/algorithms/IEEE_CVQBOOST_PROXY.md`), fitted on Dirac-3S on seeds 42-51 on months 0-3, scored on month 4, as F174
 - Cost: as F204, 21-31 s per fit, 210-310 s for ten fits
 - Acceptance: as F204, on `docs/phase2/algorithms/IEEE_COMPARISON.md`'s protocol
-- Depends on: per-block approval (Criterion H)
+- **Targeted 2026-12-02 (team lead, confirmed "1. Yes")**: Sprint 37, after F238 and only if F238 finds S's edge holds on the later month. The device fits are also scored on segment S for month 4 and for F238's month, beside the proxy. Learning question: does the device reproduce the proxy's S ranking? F144 (device minus its own exact solve +0.0002 AUPRC) and F218 (the device returned the strictly convex problem's one optimum) predict it does, so the run tests whether the S lead survives on hardware, not a quantum advantage. Re-quote the cost and read the allocation balance at the time (owner: `experiments/results/allocation_reads.json`)
+- Depends on: per-block approval (Criterion H); F238's result
 
 **F206. F157 part: CVQBoost on Dirac-3S, SPECTRA, four datasets (~120m plus device time; 840-1,240 metered s) Priority 84**
 - Phase: Phase 2, F157 device lane (split from F157 at Sprint 34 Task H)
@@ -1085,11 +1086,12 @@ value. Removed from candidates.)
 - Acceptance: one test per refused form and per allowed look-alike, each refusal proven red
 - Depends on: nothing
 
-**F238. Experiment 5b's S acceptance on a later month, with an interval over fraud clusters (~90m [no-history], zero metered) Priority set at the Sprint 37 refinement**
+**F238. Experiment 5b's S acceptance on a later month, with an interval over fraud clusters, and what drives it (~150m [no-history], zero metered) Priority 11, Sprint 37**
 - Phase: Phase 2, Experiment 5 (added 2026-12-02, Sprint 36 D5 option 1)
 - Cause: Experiment 5b accepted the proxy on segment S, which fired P2-A3's falsifier, so the run is exploratory (P2-A16, `docs/phase2/EXP5B_ROUTER.md`). The acceptance rests on the mean-edge half of the rule, on 86 frauds that all 10 seeds share, and on ranks below the budget's top ranks
 - Scope: an entry written before any run; S scored on a month the proxy and the champion did not train or tune on; a 99% interval from a bootstrap over card and address clusters beside the seed interval; a matched control drawn from segments comparable to S, not mostly from W; the outcome blocks; and a check of whether the frauds S ranks first sit at an unseen-entity value of a `uid_*` column
 - Acceptance: the entry committed before the run; the held-out edge and both intervals reported; the label stated by P2-A10's rule
+- **Extended 2026-12-02 (team lead, "please add a backlog item and target for next sprint to further explore this"; confirmed "1. Yes")**: targeted at Sprint 37, first of the two. Added to the scope: which features drive the proxy's S ranking (the learners its selection keeps on S's frauds, against the champion's), and whether its S edge also shows at the 0.5% alert budget, not only on average precision. Estimate raised from 90 to 150 minutes for the two additions. Its result decides F205's place: if S's held-out edge holds, F205 runs next in Sprint 37; if not, F205 keeps priority 82
 - Depends on: a later IEEE-CIS month with labels (to be checked at refinement)
 
 **F233. The PR #145 review's test-depth items (~60m [no-history], zero metered) Priority 19, Sprint 36, with F223**
