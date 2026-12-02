@@ -39,6 +39,10 @@ import f197_saturation as sat  # noqa: E402
 
 LONG_RUN = False                 # stored scores only; a few minutes
 OUT = ROOT / "experiments" / "phase2" / "results" / "exp5b_router.json"
+# Sprint 36 D5 option 1: the first run (031c2fc) was labeled confirmatory
+# although P2-A3's falsifier fired; the rerun changes only the label.
+REPLACE = ("Sprint 36 D5 option 1: a fired falsifier labels the run "
+           "exploratory; the scores and verdicts are unchanged")
 NAME = "auprc"
 
 
@@ -112,8 +116,20 @@ def run(y=None, seg_col=None) -> dict:
                                   NAME)
     doc["accepted_segments"] = accepted(doc["proxy"], skipped)
     doc["outcomes"] = e5.outcomes((e5.CHAMPION, e5.REFERENCE, e5.PROXY))
-    doc["label"] = "confirmatory"
+    doc["label"], doc["label_reason"] = label(doc["accepted_segments"])
     return doc
+
+
+def label(accepted_segments: list) -> tuple[str, str]:
+    """P2-A3 predicted no accepted segment, so any acceptance fires its
+    falsifier, and a fired falsifier labels the run exploratory (CLAUDE.md;
+    Sprint 36 D5 option 1). An exploratory result is not claimed as
+    evidence of benefit until a held-out check (F238) confirms it."""
+    if accepted_segments:
+        return ("exploratory",
+                f"P2-A3's falsifier fired: accepted on {accepted_segments}; "
+                "not evidence of benefit until a held-out check (F238)")
+    return "confirmatory", "P2-A3's prediction held: no segment accepted"
 
 
 def mark_complete(doc: dict) -> dict:
@@ -132,9 +148,10 @@ def mark_complete(doc: dict) -> dict:
 
 def main() -> int:
     import provenance
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, _ = provenance.start(OUT, resumable=False, replace=REPLACE)
     doc = mark_complete(run())
-    provenance.write_result(OUT, doc, __file__, list(e5.SEEDS), rid)
+    provenance.write_result(OUT, doc, __file__, list(e5.SEEDS), rid,
+                            replace=REPLACE)
     print({k: doc.get(k) for k in ("not_scored", "stopped",
                                    "accepted_segments")})
     print("complete", flush=True)

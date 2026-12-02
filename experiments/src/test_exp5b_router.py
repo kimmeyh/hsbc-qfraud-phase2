@@ -101,6 +101,13 @@ def test_an_accepted_reference_stops_before_the_proxy(monkeypatch):
     assert doc["label"] == "exploratory"
 
 
+def test_a_fired_falsifier_labels_the_run_exploratory():
+    lab, why = e5b.label(["S"])
+    assert lab == "exploratory" and "falsifier fired" in why
+    lab, why = e5b.label([])
+    assert lab == "confirmatory" and "prediction held" in why
+
+
 def test_an_incomplete_run_is_not_marked_complete(monkeypatch):
     monkeypatch.setattr(e5, "SEEDS", (42, 43))
     full = {s: {"per_seed": [{}, {}]} for s in e5.SEGMENTS}
@@ -135,6 +142,10 @@ def test_each_rule_can_fail():
             ("    if gaps:\n        raise SystemExit(f\"REFUSING: the run is not",
              "    if False:\n        raise SystemExit(f\"REFUSING: the run is not",
              "test_an_incomplete_run_is_not_marked_complete",
-             "an incomplete run marked complete")):
+             "an incomplete run marked complete"),
+            ("    if accepted_segments:\n        return (\"exploratory\",",
+             "    if False:\n        return (\"exploratory\",",
+             "test_a_fired_falsifier_labels_the_run_exploratory",
+             "a fired falsifier labeled confirmatory")):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda: run_pytest(f"{THIS}::{node}", ROOT), label)
