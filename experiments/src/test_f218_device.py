@@ -182,6 +182,15 @@ def test_a_recorded_unit_is_never_sent_again(tmp_path, monkeypatch):
 
 # ------------------------------------------------------------ red proofs
 
+def test_the_stored_path_is_relative_to_the_results_folder():
+    p = f218.OUT.parent / "device_samples" / "f218_42_mid_x.json"
+    assert f218.stored_path(p) == "device_samples/f218_42_mid_x.json"
+    assert f218.stored_path(str(p)) == "device_samples/f218_42_mid_x.json"
+    assert f218.stored_path(None) is None
+    with pytest.raises(ValueError):
+        f218.stored_path(f218.ROOT.parent / "elsewhere.json")
+
+
 def test_each_refusal_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     for old, new, node, label in (

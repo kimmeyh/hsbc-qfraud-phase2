@@ -41,6 +41,15 @@ import f25_emulator as fe  # noqa: E402
 
 CARD = "F218"
 OUT = ROOT / "experiments" / "phase2" / "results" / "f218_device.json"
+
+
+def stored_path(path) -> str | None:
+    """The stored response's path relative to the results folder, as
+    run_dirac3s_units records it: a public result never names a local
+    folder (Sprint 36: the first F218 block recorded absolute paths)."""
+    if not path:
+        return None
+    return Path(path).resolve().relative_to(OUT.parent).as_posix()
 F223_OUT = f223.OUT
 LONG_RUN = True                  # device queue time is unknown
 DEVICE = eqc_submit.PHASE2_DEVICE
@@ -269,7 +278,7 @@ def metered(p: dict, client, on_submitted) -> dict:
            "wall_seconds_including_queue": round(time.perf_counter() - t0, 1),
            "settings": SETTINGS, "problem_sha256": p["sha256"],
            "rounding_kept": p["rounding_kept"], "gate": p["gate"],
-           "stored": str(saved["path"]) if saved.get("path") else None}
+           "stored": stored_path(saved.get("path"))}
     if fit["resp"] is None:
         row.update({"status": "failed", "error": fit["error"]})
         on_submitted(row)

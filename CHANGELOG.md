@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **fix**: `f218_device.stored_path` records a stored response's path relative to the results folder, as `run_dirac3s_units.py` does, so a public result names no local folder (#164). The first block's result keeps the absolute paths it was written with. Test in `test_f218_device.py`.
+
 - **docs**: F218's metered block as recorded (#164, D3 option 1, Criterion H): 6 calls on Dirac-3S, 43.0 metered seconds against 40.8 expected and the 120 s cap, every call one attempt and status ok; result `experiments/phase2/results/f218_device.json`, the 6 raw responses and intents under `device_samples/`, the call logs and the ledger entries. Committed as evidence before its interpretation, which waits for the fresh-eyes review (SPRINT_EXECUTION_WORKFLOW Phase 5). Each row's `stored` field holds an absolute local path; the runner is corrected to a relative path in the next commit, and this file is kept as written.
 
 - **docs**: Experiment 5b's result regenerated under D5 option 1 (`experiments/phase2/results/exp5b_router.json`, #166): labeled exploratory because P2-A3's falsifier fired (S accepted); the provenance block records the replaced run and the reason. Only the label, its reason and the provenance changed.
