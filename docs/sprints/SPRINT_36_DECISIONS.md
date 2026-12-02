@@ -97,6 +97,12 @@ the update; nothing else names it as a standing step.
 minutes, not 45: Sprint 35 measured 9 minutes for the same update
 against 45 planned. Option 1 is otherwise unchanged.
 
+**Answer (team lead, 2026-12-01):** "q1.1". Option 1: the step is
+written into `SPRINT_CHECKLIST.md` Phase 5 and
+`SPRINT_EXECUTION_WORKFLOW.md` as a standing task of every sprint; the
+F178 card is removed from the master plan with a closing note naming
+those lines.
+
 ## i1. A hook refuses recursive grep before it runs
 Raised 2026-11-30 at Sprint 36 planning, at the team lead's request;
 carried into the Sprint 36 retrospective.
@@ -244,6 +250,10 @@ tested and proven red.
 2. Do not run it in Sprint 36; Task E ends at its runner and dry run,
    and the block is asked again in Sprint 37 with the same figures.
 
+**Answer (team lead, 2026-12-01):** "d3. 1". Option 1: the block is
+approved: 6 calls, about 41 s expected, cap 120 s over the block; run
+as soon as the answer arrives.
+
 ## D4. How is F236 part 2 sized, after the 20-qubit timing?
 Asked 2026-12-01 in Sprint 36 Task I, after part 1's module and the timing the plan requires.
 **What.** The plan sized part 2 (F187's circuit, 8 to 20 qubits, exact
@@ -287,6 +297,10 @@ F187 from the measurement instead of a guess.
 2. Run the shot-noise measurement on F106's stored circuits now (entry
    P2-A15 first, cap 60 minutes), then option 1's re-estimate of F187.
 3. Close F236 at part 1 with no further work.
+
+**Answer (team lead, 2026-12-01):** "d4. 2". Option 2: the shot-noise
+measurement on F106's stored circuits now (entry P2-A15 first, cap 60
+minutes), then F187 re-estimated with the timing.
 
 ## D5. Is Experiment 5b's result labeled exploratory or confirmatory?
 Asked 2026-12-01 in Sprint 36 Task G, after the result and an independent review of it.
@@ -334,3 +348,8 @@ on shared test rows.
    write-up with the caveats, and card F238 for a held-out check.
 2. Confirmatory: the result stands as written; the write-up reports S
    accepted under P2-A3 with the three caveats.
+
+**Answer (team lead, 2026-12-01):** "d5. 1". Option 1: exploratory. The
+label rule and result are changed (a fired falsifier labels the run
+exploratory), the write-up carries the three caveats, and card F238 is
+added for a held-out check.
