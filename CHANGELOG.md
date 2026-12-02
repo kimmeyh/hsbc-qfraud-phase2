@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: F178 closed into a standing step (Sprint 36 Task J, #169, Q1 option 1). The learning-document update is now a timed task of every sprint: `SPRINT_CHECKLIST.md` Phase 5's line says so, and `SPRINT_EXECUTION_WORKFLOW.md` Phase 5 gains the rule. The F178 card in the master plan is replaced by its closing note naming those lines.
+
 - **fix**: `f218_device.stored_path` records a stored response's path relative to the results folder, as `run_dirac3s_units.py` does, so a public result names no local folder (#164). The first block's result keeps the absolute paths it was written with. Test in `test_f218_device.py`.
 
 - **docs**: F218's metered block as recorded (#164, D3 option 1, Criterion H): 6 calls on Dirac-3S, 43.0 metered seconds against 40.8 expected and the 120 s cap, every call one attempt and status ok; result `experiments/phase2/results/f218_device.json`, the 6 raw responses and intents under `device_samples/`, the call logs and the ledger entries. Committed as evidence before its interpretation, which waits for the fresh-eyes review (SPRINT_EXECUTION_WORKFLOW Phase 5). Each row's `stored` field holds an absolute local path; the runner is corrected to a relative path in the next commit, and this file is kept as written.

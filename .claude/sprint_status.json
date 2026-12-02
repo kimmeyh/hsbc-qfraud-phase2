@@ -25,7 +25,8 @@
       "B": 10,
       "D": 52,
       "F": 30,
-      "H": 12
+      "H": 12,
+      "J": 26
     },
     "task_started": {
       "A": "2026-12-01T11:50:07-05:00",
@@ -79,7 +80,8 @@
       "D": "gaps over 30 min and pauses subtracted",
       "F": "gaps over 30 min and pauses subtracted",
       "H": "gaps over 30 min and pauses subtracted",
-      "G": "gaps over 30 min and pauses subtracted"
+      "G": "gaps over 30 min and pauses subtracted",
+      "J": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 31,
@@ -87,7 +89,8 @@
       "B": 1,
       "D": 52,
       "F": 30,
-      "H": 12
+      "H": 12,
+      "J": 26
     },
     "task_prior_actuals": {
       "B": 9,
@@ -153,5 +156,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-01"
+  "updated": "2026-12-02"
 }
