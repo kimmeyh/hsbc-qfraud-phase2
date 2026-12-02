@@ -406,3 +406,7 @@ says 29967ee has six commits after it and option 2 rewrites seven. Phase
 5 added more: 29967ee now has 12 commits after it, so option 2 rewrites
 13 local commits. None is pushed; the remote branch stops at b386c95.
 Option 2's cost rises by a few minutes; no option's content changes.
+
+**Answer (team lead, 2026-12-02): option 2** ("d6. 2"). 29967ee is
+rebuilt before the first push with the six `stored` fields relative and
+a dated note in the result; the guard has no allowance.
