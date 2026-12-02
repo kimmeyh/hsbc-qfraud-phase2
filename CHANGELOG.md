@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: F218's metered block as recorded (#164, D3 option 1, Criterion H): 6 calls on Dirac-3S, 43.0 metered seconds against 40.8 expected and the 120 s cap, every call one attempt and status ok; result `experiments/phase2/results/f218_device.json`, the 6 raw responses and intents under `device_samples/`, the call logs and the ledger entries. Committed as evidence before its interpretation, which waits for the fresh-eyes review (SPRINT_EXECUTION_WORKFLOW Phase 5). Each row's `stored` field holds an absolute local path; the runner is corrected to a relative path in the next commit, and this file is kept as written.
+
 - **docs**: Experiment 5b's result regenerated under D5 option 1 (`experiments/phase2/results/exp5b_router.json`, #166): labeled exploratory because P2-A3's falsifier fired (S accepted); the provenance block records the replaced run and the reason. Only the label, its reason and the provenance changed.
 
 - **feat**: Experiment 5b's label rule (F197, #166, Sprint 36 D5 option 1): `exp5b_router.label` labels the run exploratory when any segment is accepted, because P2-A3 predicted none and an acceptance fires its falsifier; the reason is recorded in `label_reason`. The rerun replaces the 031c2fc result with a stated reason (`REPLACE`); scores and verdicts are unchanged. Test and red proof in `test_exp5b_router.py`.
