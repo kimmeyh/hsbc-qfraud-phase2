@@ -678,3 +678,79 @@ many non-Clifford gates, exact and with 1,024 and 8,192 shots) is not
 built yet. One 20-qubit fit is timed first (the plan's rule); part 2's
 entry, with its arms, outcome blocks and a cap of 60 minutes of runs,
 is written after that timing and before part 2's first run.
+
+### P2-A15. 2026-12-02: shot noise on F106's stored circuits (F236 part 2)
+
+- **Filed section**: 7, the gate-based arm (F106, F236), run for learning
+  under P2-A10
+- **Kind**: new entry
+
+Written before any shot-noise run (Sprint 36 Task I, #168; D4 option 2,
+team lead 2026-12-01). It replaces P2-A14's part 2 for this sprint: the
+20-qubit timing (D4) puts one F187-sized fit at about 17.7 hours of
+forward passes on the fastest simulator, beyond the 60-minute cap, so
+F187 is re-estimated and ranked at the Sprint 37 refinement instead.
+Simulated throughout; zero metered seconds.
+
+**Learning question, before any run (P2-A10).** A gate-based device does
+not return F106's exact expectations; it returns counts from a finite
+number of shots. **Does shot noise at 1,024 or 8,192 shots per row change
+F106's test score, and its rank against its six classical twins?**
+- No change in rank: F106's recorded comparison (P2-A7's era, result
+  "inconclusive") would carry to a device at that shot count, and the
+  gate-based arm's device case rests on the circuit, not on the shots.
+- A loss of rank: the shot count a device needs to keep F106's place is
+  recorded, which prices any gate-based device run before it is asked.
+
+**Fixed now.**
+- **Circuits**: F106's eight stored circuits (seeds 42-49, `params_flat`
+  in `experiments/phase2/results/f106_dequant.json`), every test row of
+  each seed's split (`f106_dequant.prepare(data.load_ulb(), seed)`).
+  No training.
+- **Arms**: exact (F106's stored scores), 1,024 shots, 8,192 shots.
+- **Sampling**: for each row, `shots` basis states drawn by a multinomial
+  over the exact state's probabilities |amplitude|^2, from
+  `numpy.random.default_rng([seed, shots])`; each qubit's <Z> is the mean
+  of its +1/-1 readings; the score is F106's sigmoid(b + <Z> . w).
+- **Sampler check**: on 32 test rows per seed (`default_rng(seed)`, as
+  part 1), Qiskit Aer's own sampler at 8,192 shots
+  (`seed_simulator=seed`) and this module's sampler must each give every
+  qubit's <Z> within 5/sqrt(8,192) = 0.055 of the exact value. Any miss
+  stops the run.
+- **Measures, per seed and arm**: AUPRC; the outcome block
+  (`outcome_record.record`, with the 0.1%, 0.5% and 5% budgets and the
+  per-row scores with their SHA-256); the change from the exact arm; and
+  the circuit's rank by AUPRC among itself and the six twins (lr, gam,
+  ga2m, hgb, joint, rff, their recorded per-seed AUPRC).
+- **Reported**: per arm, the mean change in AUPRC and in recall at 0.5%
+  over seeds, the number of seeds on which the circuit's rank changes,
+  and the number of twin comparisons whose sign flips. No pass or fail
+  rule is set; the result is labeled exploratory.
+- **Cap**: 60 minutes of runs. Module
+  `experiments/phase2/src/f236_shots.py`; result
+  `experiments/phase2/results/f236_shots.json`.
+
+### P2-A16. 2026-12-02: Experiment 5b's result, exploratory
+
+- **Filed section**: 6, Experiment 5b (entry P2-A3)
+- **Kind**: result note
+- **Result file**: `experiments/phase2/results/exp5b_router.json`
+- **Write-up**: `docs/phase2/EXP5B_ROUTER.md`
+
+The run read F174's stored month-4 scores after P2-A3 and P2-A5; zero
+metered seconds.
+
+- **P2-A3's falsifier fired.** The proxy is accepted on segment S (mean
+  edge +0.183, edge minus control +0.295, 99% interval [0.248, 0.341])
+  and on no other segment. HGB is accepted nowhere; W is not scored.
+- **Labeled exploratory** (Sprint 36 D5 option 1; P2-A10): a fired
+  falsifier labels the run exploratory, and this result is not claimed
+  as evidence of benefit. The first run (031c2fc) was labeled
+  confirmatory; the rerun changed only the label, its reason and the
+  provenance.
+- **Caveats, from an independent review** (detailed in the write-up):
+  the control half of the rule passes HGB on C, R and H, so S rests on
+  the mean-edge half; the 10 seeds share one set of 86 S frauds; the
+  gain lies below the operating budget's top ranks.
+- **Next**: card F238 tests S on a later month with an interval over
+  fraud clusters, under its own entry written before its run.

@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: Experiment 5b's write-up `docs/phase2/EXP5B_ROUTER.md` (#166): S accepted for the proxy and nowhere else, labeled exploratory, with the independent review's three caveats (the control half passes HGB on C, R and H; the 10 seeds share 86 S frauds; the gain lies below the budget's top ranks). Result entry P2-A16; F197's card marked done; new card F238 (S on a later month, with an interval over fraud clusters). Entry P2-A15 (F236 part 2, shot noise on F106's stored circuits) written before any shot-noise run, under D4 option 2.
+
 - **docs**: F178 closed into a standing step (Sprint 36 Task J, #169, Q1 option 1). The learning-document update is now a timed task of every sprint: `SPRINT_CHECKLIST.md` Phase 5's line says so, and `SPRINT_EXECUTION_WORKFLOW.md` Phase 5 gains the rule. The F178 card in the master plan is replaced by its closing note naming those lines.
 
 - **fix**: `f218_device.stored_path` records a stored response's path relative to the results folder, as `run_dirac3s_units.py` does, so a public result names no local folder (#164). The first block's result keeps the absolute paths it was written with. Test in `test_f218_device.py`.

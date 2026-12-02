@@ -957,6 +957,7 @@ value. Removed from candidates.)
 - F121 (Sprint 31) accepted no ProductCD segment, and on C, R and S recall at the 0.5% budget saturates, so the measure could not show an edge (`docs/phase2/EXP5_ROUTER.md`). A re-entry needs a measure with room above the classical champion (for example, a smaller budget per segment or AUPRC inside the segment), written as a new experiment entry before any run
 - Acceptance: a new entry naming the measure, with a check on the recorded F121 scores that the measure does not saturate for the champion; no run until the entry is approved
 - Depends on: nothing
+- **Done 2026-12-02 (Sprint 36 Task G, #166)**: Experiment 5b ran (`experiments/phase2/results/exp5b_router.json`): the proxy is accepted on S and nowhere else, HGB nowhere, W not scored. P2-A3's falsifier fired, so the run is exploratory (D5 option 1, P2-A16); write-up `docs/phase2/EXP5B_ROUTER.md` with an independent review's three caveats. The held-out check is F238
 
 **F199. PoC report skeleton: one section per commitment, its sources and its gaps (~60m [no-history], zero metered) Priority 30**
 - **Pass 2 (2026-11-19)**: priority 10 to 30. Deferred from Sprint 33 (D3); the filed preregistration is now its main source. Its "Depends on" stays: which documents are submitted is not yet known (Sprint 33 D3, Q2)
@@ -1081,6 +1082,13 @@ value. Removed from candidates.)
 - Scope: a PreToolUse hook on the Bash and PowerShell tools, `.claude/hooks/block_recursive_grep.py`, refuses a recursive grep of the working tree and names the allowed forms (`git grep`, or the Grep tool on a narrow path). Forms refused: `grep -r`, `-R`, `--recursive`, grouped flags (`-rn`, `-Rl`, `-irn`), the flag after other options (`grep -E -r`), `egrep`/`fgrep -r`, `find ... -exec grep`, `find ... | xargs grep`, and PowerShell's `Get-ChildItem -Recurse ... | Select-String`. Allowed look-alikes: `git grep`, grep on named files, and "grep -r" inside a quoted commit message or heredoc body. The settings entry. Test impact: about +2 s per suite (best guess)
 - Acceptance: one test per refused form and per allowed look-alike, each refusal proven red
 - Depends on: nothing
+
+**F238. Experiment 5b's S acceptance on a later month, with an interval over fraud clusters (~90m [no-history], zero metered) Priority set at the Sprint 37 refinement**
+- Phase: Phase 2, Experiment 5 (added 2026-12-02, Sprint 36 D5 option 1)
+- Cause: Experiment 5b accepted the proxy on segment S, which fired P2-A3's falsifier, so the run is exploratory (P2-A16, `docs/phase2/EXP5B_ROUTER.md`). The acceptance rests on the mean-edge half of the rule, on 86 frauds that all 10 seeds share, and on ranks below the budget's top ranks
+- Scope: an entry written before any run; S scored on a month the proxy and the champion did not train or tune on; a 99% interval from a bootstrap over card and address clusters beside the seed interval; a matched control drawn from segments comparable to S, not mostly from W; the outcome blocks; and a check of whether the frauds S ranks first sit at an unseen-entity value of a `uid_*` column
+- Acceptance: the entry committed before the run; the held-out edge and both intervals reported; the label stated by P2-A10's rule
+- Depends on: a later IEEE-CIS month with labels (to be checked at refinement)
 
 **F233. The PR #145 review's test-depth items (~60m [no-history], zero metered) Priority 19, Sprint 36, with F223**
 - Phase: test depth (Sprint 35 retrospective i12 option a, 2026-11-30)
