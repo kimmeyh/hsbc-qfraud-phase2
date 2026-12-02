@@ -3195,11 +3195,12 @@
    }
   }
  },
- "label": "confirmatory",
+ "label": "exploratory",
+ "label_reason": "P2-A3's falsifier fired: accepted on ['S']; not evidence of benefit until a held-out check (F238)",
  "complete": true,
  "provenance": {
   "generator": "experiments/phase2/src/exp5b_router.py",
-  "generator_commit": "a248cf9c54e7de0147bfcc05c5de03392af1b245",
+  "generator_commit": "aaf1c39a81b1b39dedd173cf01c2fa8017831932",
   "generator_clean": true,
   "seeds": [
    42,
@@ -3226,6 +3227,10 @@
    "eqc-models": "0.22.1",
    "qci-client": "5.0.3"
   },
-  "run_id": "06eac16e632046ce80f3f08b259ac4d5"
+  "run_id": "48feeddd6d8144679e65be3d2d1a0027",
+  "replaces": {
+   "reason": "Sprint 36 D5 option 1: a fired falsifier labels the run exploratory; the scores and verdicts are unchanged",
+   "previous_run_id": "06eac16e632046ce80f3f08b259ac4d5"
+  }
  }
 }

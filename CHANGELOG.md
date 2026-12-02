@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **docs**: Experiment 5b's result regenerated under D5 option 1 (`experiments/phase2/results/exp5b_router.json`, #166): labeled exploratory because P2-A3's falsifier fired (S accepted); the provenance block records the replaced run and the reason. Only the label, its reason and the provenance changed.
+
 - **feat**: Experiment 5b's label rule (F197, #166, Sprint 36 D5 option 1): `exp5b_router.label` labels the run exploratory when any segment is accepted, because P2-A3 predicted none and an acceptance fires its falsifier; the reason is recorded in `label_reason`. The rerun replaces the 031c2fc result with a stated reason (`REPLACE`); scores and verdicts are unchanged. Test and red proof in `test_exp5b_router.py`.
 
 - **test**: the 2 refusal lines CI's diff-coverage step found untested on 6296e42 now each have a test and a red proof: `select_proofs.refusals` refusing a failed git step (an unknown base branch, `test_select_refusals.py`), and `f236_simulators.seed_row` refusing features that differ from F106's (`test_f236_simulators.py`). No source module changed.
