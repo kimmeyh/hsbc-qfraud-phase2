@@ -6,7 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
-- **docs**: backlog (team lead, 2026-12-04): F239 carded, priority 13, Sprint 37 if EvidenceBasedDB has read the named paper on tabular foundation models by the refinement, otherwise Sprint 38. It interprets the store's assertions, reads the paper where needed, researches TFMs from primary sources, and proposes experiment and test cards as decisions.
+- **docs**: backlog (team lead, 2026-12-04): F239 carded, priority 13, Sprint 37 if EvidenceBasedDB has read the named paper on tabular foundation models by the refinement, otherwise Sprint 38. The card names the article: "The bar for quantum credit models moved, and it is no longer XGBoost". It interprets the store's assertions, reads the paper where needed, researches TFMs from primary sources, and proposes experiment and test cards as decisions.
 
 - **docs**: backlog (team lead, 2026-12-02): F238 extended (what drives the proxy's S ranking; the edge at the 0.5% budget) and targeted at Sprint 37, priority 11; F205 (CVQBoost on Dirac-3S, IEEE-CIS, 210-310 metered s) targeted at Sprint 37, priority 12, after F238 and only if S's held-out edge holds, with S scored on device beside the proxy.
 
