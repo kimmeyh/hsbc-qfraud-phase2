@@ -410,3 +410,54 @@ Option 2's cost rises by a few minutes; no option's content changes.
 **Answer (team lead, 2026-12-02): option 2** ("d6. 2"). 29967ee is
 rebuilt before the first push with the six `stored` fields relative and
 a dated note in the result; the guard has no allowance.
+
+## D7. Is a non-convex follow-up to F218 carded now?
+Asked 2026-12-04 in Sprint 36 Manual Validation, from the team lead's
+A1 question: should we find non-convex problems to learn whether
+Dirac-3S is better, equal or worse on them?
+**What.** F218 sent a strictly convex problem (smallest eigenvalue of J
+about 2.0 on all six instances), so it had one optimum that a classical
+convex solver also finds. The device returned it closely, then lost to
+greedy once its weights were cut to the top m learners. The selection
+the reading scores (exactly m learners) is a cardinality-constrained,
+non-convex problem. F25 was meant to test that form; P2-A13 chose the
+continuous form instead because F223 assumed the device rounds to 200:1,
+under which both integer forms kept 0 correlation. F218's output shows
+no sign of that rounding, but why is Unverified (F218 learning
+question 3). No card now designs a non-convex device test.
+**Why it matters.**
+- Without a card, the next device run can repeat F218: a problem whose
+  answer is fixed in advance, so it cannot show the device doing better.
+- A card now lets the Sprint 37 refinement rank it beside F205 and F221.
+- A non-convex test only teaches something if a strong classical solver
+  is the comparison (not greedy alone), and fraud caught may still not
+  follow the objective (F218 learning question 4).
+**Kind per option.**
+- Option 1: Prevention (every later device design gets a zero-metered
+  convexity and classical-gap check first, and the non-convex question
+  has a card).
+- Option 2: Workaround (the question waits for the Sprint 36
+  retrospective, where the convexity item is already a V3 note).
+**Cost per option.**
+- Option 1: about 15 minutes now (one card, F240, in
+  `docs/ALL_SPRINTS_MASTER_PLAN.md`, and a CHANGELOG line); the card's
+  own work about 120 minutes, zero metered seconds. A device run, if the
+  design shows a gap, is a separate card under Criterion H.
+- Option 2: 0 minutes now.
+**Recommendation: 1.** It is the direct answer to A1's question, it
+costs no metered seconds, and it stops the next device block from being
+designed without the check F218 lacked.
+**Options.**
+
+1. Card F240, priority 14, ranked at the Sprint 37 refinement, zero
+   metered: (a) settle the device's output resolution from QCi's
+   documentation, or design a probe for it (any metered probe goes to
+   its own Criterion H block); (b) build the cardinality-constrained
+   integer form (exactly m learners) on F218's six instances; (c) check
+   before any device time that it is non-convex and that the best
+   classical solvers (exact solve where small enough, simulated
+   annealing, greedy) leave a gap a device could close; (d) report
+   whether a device run is worth proposing, with its learning question
+   first.
+2. No card now; raise the question as an improvement item in the Sprint
+   36 retrospective.

@@ -48,6 +48,14 @@ handover: a pointer to a file is not a handover.
   `test_no_absolute_paths_in_results.py` added with no allowance, its
   three red proofs passing. A local branch `backup/sprint36-pre-d6`
   keeps the old line and is never pushed.
+- **A2: ok** (2026-12-04, "a2. OK").
+- **A3: ok** (2026-12-04, "a3. ok").
+- **A1: asked back** (2026-12-04): "so F218_DEVICE.md indicates that the
+  Dirac-3S is solving the problem to within miniscule differences for
+  convex problems and we should find non-convex problems in order to
+  determine if Dirac-3S is better at non-convex problems (or roughly
+  equal or worse)?" Answered on screen; the follow-up is D7 in
+  `SPRINT_36_DECISIONS.md`. A1 itself stays open.
 
 ## For information (no action needed)
 
