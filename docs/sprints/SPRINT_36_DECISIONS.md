@@ -461,3 +461,7 @@ designed without the check F218 lacked.
    first.
 2. No card now; raise the question as an improvement item in the Sprint
    36 retrospective.
+
+**Answer (team lead, 2026-12-04): option 1** ("d7. 1"). F240 carded in
+`docs/ALL_SPRINTS_MASTER_PLAN.md`, priority 14, ranked at the Sprint 37
+refinement.
