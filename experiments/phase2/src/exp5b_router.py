@@ -39,10 +39,11 @@ import f197_saturation as sat  # noqa: E402
 
 LONG_RUN = False                 # stored scores only; a few minutes
 OUT = ROOT / "experiments" / "phase2" / "results" / "exp5b_router.json"
-# Sprint 36 D5 option 1: the first run (031c2fc) was labeled confirmatory
-# although P2-A3's falsifier fired; the rerun changes only the label.
-REPLACE = ("Sprint 36 D5 option 1: a fired falsifier labels the run "
-           "exploratory; the scores and verdicts are unchanged")
+# A recorded result is replaced only with a reason stated for that run
+# (`--replace "<reason>"`), never by a reason fixed in the module: a fixed
+# reason left the refusal open for every later rerun (PR 170 review). The
+# Sprint 36 D5 relabel (the first run, 031c2fc, was labeled confirmatory
+# although P2-A3's falsifier fired) was run with its reason in the module.
 NAME = "auprc"
 
 
@@ -146,12 +147,21 @@ def mark_complete(doc: dict) -> dict:
     return doc
 
 
-def main() -> int:
+def replace_reason(argv) -> str | None:
+    """The reason to replace a recorded result, from `--replace`, or None."""
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--replace", default=None)
+    return ap.parse_args(argv).replace
+
+
+def main(argv=None) -> int:
     import provenance
-    rid, _ = provenance.start(OUT, resumable=False, replace=REPLACE)
+    reason = replace_reason(sys.argv[1:] if argv is None else argv)
+    rid, _ = provenance.start(OUT, resumable=False, replace=reason)
     doc = mark_complete(run())
     provenance.write_result(OUT, doc, __file__, list(e5.SEEDS), rid,
-                            replace=REPLACE)
+                            replace=reason)
     print({k: doc.get(k) for k in ("not_scored", "stopped",
                                    "accepted_segments")})
     print("complete", flush=True)

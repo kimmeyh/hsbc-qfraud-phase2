@@ -21,19 +21,21 @@ seconds.
   than 1e-6.
 - **Measured.** The device is worse than greedy and worse than the best
   classical answer (F176) on all six instances, by 7.8e-5 to 1.0e-3.
-- **Measured** (an independent review, 2026-12-01; its scripts are not
-  in the repository). **Dirac-3S solved the problem as sent, not the
+- **Unverified** (an independent review, 2026-12-01; its scripts are not
+  in the repository, so no result file holds these figures; F240
+  recomputes them with provenance). **Dirac-3S solved the problem as sent, not the
   200:1-rounded problem that F223 built as its reference.** Every device
   sample lies within 3.8e-4 per weight of the unrounded problem's
   optimum; the best sample is within 6.3e-6. The rounded problem's
   exact optimum is at least 2.3e-3 from every sample.
-- **Measured** (the same review). The unrounded problem is strictly
+- **Unverified** (the same review). The unrounded problem is strictly
   convex: the smallest eigenvalue of J is about 2.0 on all six
   instances, so it has one optimum, and a classical convex solver finds
   it. Read as the top m learners, that classical optimum reproduces the
   device's reading on 5 of 6 instances, including the confirmatory
   42/mid value exactly.
-- **Inferred.** On this form the device acted as a convex solver. The
+- **Inferred** (from the two Unverified bullets above). On this form the
+  device acted as a convex solver. The
   confirmatory outcome could have been computed in advance with zero
   metered seconds. The run measures how faithfully the device solves a
   convex problem; it cannot show the device finding a selection a
@@ -62,6 +64,10 @@ seconds.
   `corrected` note. No measured value changed.
   `test_no_absolute_paths_in_results.py` now fails any tracked Phase 2
   result that holds an absolute local path, with no allowance.
+- **Relabeled 2026-12-05 (PR 170 review)**: the review's figures (the
+  distances to the two optima, the smallest eigenvalue, the 5-of-6
+  reproduction) were labeled Measured. No result file holds them, so they
+  are now Unverified until F240 recomputes them with provenance.
 
 ## Beside F223, per instance
 

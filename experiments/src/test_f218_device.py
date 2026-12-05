@@ -180,6 +180,25 @@ def test_a_recorded_unit_is_never_sent_again(tmp_path, monkeypatch):
     assert "42_mid" not in sent and len(sent) == 5
 
 
+def test_a_resume_over_a_failed_row_is_not_complete(tmp_path, monkeypatch):
+    kw, sent, written = _stubs(tmp_path, monkeypatch)
+    (tmp_path / "f218.json").write_text(json.dumps(
+        {"rows": [{"unit": "42_free", "status": "failed", "seed": 42,
+                   "instance": "free"}]}), encoding="utf-8")
+    assert f218.run_metered(**kw) == 0
+    assert "42_free" not in sent and not written[-1]["complete"]
+
+
+def test_a_paid_row_never_read_stops_the_resume(tmp_path, monkeypatch):
+    kw, sent, written = _stubs(tmp_path, monkeypatch)
+    (tmp_path / "f218.json").write_text(json.dumps(
+        {"rows": [{"unit": "42_mid", "status": "submitted_reading",
+                   "seed": 42, "instance": "mid"}]}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="never read"):
+        f218.run_metered(**kw)
+    assert sent == [] and written == []
+
+
 # ------------------------------------------------------------ red proofs
 
 def test_the_stored_path_is_relative_to_the_results_folder():
@@ -215,6 +234,13 @@ def test_each_refusal_can_fail():
              "        if False:\n",
              "test_a_recorded_unit_is_never_sent_again",
              "a recorded unit paid again"),
+            ("    if unread:\n", "    if False:\n",
+             "test_a_paid_row_never_read_stops_the_resume",
+             "a paid row left unread"),
+            ('    read = {r["unit"] for r in rows if r.get("status") == "ok"}\n',
+             '    read = {r["unit"] for r in rows}\n',
+             "test_a_resume_over_a_failed_row_is_not_complete",
+             "a failed row counted as done"),
             ("    if len(rec) != len(probs):\n", "    if False:\n",
              "test_a_dry_run_that_records_too_few_bodies_is_refused",
              "a missing dry-run body"),

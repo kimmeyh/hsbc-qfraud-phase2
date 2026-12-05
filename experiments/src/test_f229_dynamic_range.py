@@ -121,8 +121,27 @@ def _proof(old, new, node, label):
                     lambda: run_pytest(f"{THIS}::{node}", ROOT), label)
 
 
+def test_a_rerun_replaces_only_with_a_stated_reason(monkeypatch):
+    import provenance
+    seen = []
+
+    def start(path, **kw):
+        seen.append(kw.get("replace"))
+        raise SystemExit("stopped before any work")
+    monkeypatch.setattr(provenance, "start", start)
+    for argv, want in (([], None), (["--replace", "a stated reason"],
+                                    "a stated reason")):
+        with pytest.raises(SystemExit, match="stopped"):
+            f229.run(argv)
+        assert seen[-1] == want
+
+
 def test_each_refusal_can_fail():
     for old, new, node, label in (
+            ("    return ap.parse_args(argv).replace\n",
+             "    return \"a reason fixed in the module\"\n",
+             "test_a_rerun_replaces_only_with_a_stated_reason",
+             "a fixed replace reason"),
             ("    if nz.size == 0:\n", "    if False:\n",
              "test_an_all_zero_problem_is_refused", "an all-zero problem"),
             ("    if len(vals) != 1:\n", "    if False:\n",

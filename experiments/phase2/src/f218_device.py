@@ -330,6 +330,11 @@ def run_metered(make_client=None, fit=None, balance=None, build=None) -> int:
         doc = result_doc(rows, months, block(probs), complete)
         provenance.write_result(OUT, doc, __file__, list(fe.SEEDS), run_id)
 
+    unread = [r["unit"] for r in rows if r.get("status") == "submitted_reading"]
+    if unread:
+        raise SystemExit(f"REFUSING: {unread} were paid for but never read; "
+                         "read each from its stored response before resuming "
+                         "(PR 170 review)")
     for p in probs:
         if any(r["unit"] == p["unit"] for r in rows):
             continue                               # never pay twice
@@ -351,8 +356,12 @@ def run_metered(make_client=None, fit=None, balance=None, build=None) -> int:
         save()
         print(f"  {p['unit']}: {row['metered_seconds']} s, job {row['job_id']}",
               flush=True)
-    save(complete=len(rows) == len(ORDER))
-    if len(rows) == len(ORDER):
+    # Complete only when every unit was read: a failed row kept from an
+    # earlier attempt is skipped above, never counted as done (PR 170 review).
+    read = {r["unit"] for r in rows if r.get("status") == "ok"}
+    done = read == {f"{s}_{c}" for s, c in ORDER}
+    save(complete=done)
+    if done:
         print("complete", flush=True)
     return 0
 

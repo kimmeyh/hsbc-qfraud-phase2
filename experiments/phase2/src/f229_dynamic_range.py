@@ -41,9 +41,9 @@ sys.path.insert(0, str(ROOT / "experiments" / "src"))
 OUT = ROOT / "experiments" / "phase2" / "results" / "f229_dynamic_range.json"
 # The result must range every stored problem (its test), so each device run
 # that adds a stored response is followed by a regeneration that replaces
-# the recorded result for that reason.
-REPLACE = ("a device run added stored responses; the result ranges every "
-           "stored problem")
+# the recorded result. Its reason is given for that run (`--replace
+# "<reason>"`), never fixed in the module, so a rerun with no new responses
+# is refused (PR 170 review).
 STORE = ROOT / "experiments" / "phase2" / "results" / "device_samples"
 LONG_RUN = False                 # seconds; reads files only
 DESIGN_DB = 23.0                 # QCi: the device is designed for under 23 dB
@@ -202,14 +202,23 @@ def result_doc(rs) -> dict:
             "records": list(RECORDS), "rows": rs, "summary": summary(rs)}
 
 
-def run() -> None:
+def replace_reason(argv) -> str | None:
+    """The reason to replace a recorded result, from `--replace`, or None."""
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--replace", default=None)
+    return ap.parse_args(argv).replace
+
+
+def run(argv=None) -> None:
     import provenance
-    rid, _ = provenance.start(OUT, resumable=False, replace=REPLACE)
+    reason = replace_reason(sys.argv[1:] if argv is None else argv)
+    rid, _ = provenance.start(OUT, resumable=False, replace=reason)
     rs = rows(stored(), recorded())
     doc = result_doc(rs)
     seeds = sorted({r["seed"] for r in rs if r["seed"] is not None})
     provenance.write_result(OUT, doc, __file__, seeds, rid,   # read, not drawn
-                            replace=REPLACE)
+                            replace=reason)
     print(json.dumps(doc["summary"], indent=1))
 
 

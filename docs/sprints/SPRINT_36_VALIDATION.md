@@ -71,7 +71,8 @@ Result files: `f218_device.json`, `f223_forms.json`,
 - **F218** (HW, 43.0 s): confirmatory test not met (42/mid: device
   3.84e-4 worse than greedy); below greedy and the best classical answer
   on all six instances. The device output shows no 200:1 rounding; the
-  problem is strictly convex. Reviewed fresh-eyes before the write-up
+  problem is strictly convex (the review's figures, Unverified until
+  F240). Reviewed fresh-eyes before the write-up
   (13 observations).
 - **F223** (SIM): the continuous sum-constrained form keeps correlation
   of at least 0.880 after the rounding; both integer forms keep 0. The

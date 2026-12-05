@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-01
 
+- **fix**: PR 170 review findings (#164, #166, #161). F218's runner marks its result complete only when every unit was read, and refuses to resume over a paid row that was never read. The absolute-path guard now matches a quoted exception's longer run of backslashes, `/mnt/<drive>/` and `/tmp/pytest-of-` paths. Experiment 5b and F229 take a replace reason only from `--replace` on the command line, so a rerun with none is refused. Each change has a test and a red proof. F218's write-up relabels the independent review's figures Unverified (no result file holds them); F240 now recomputes them. F229's card notes its regeneration.
+
 - **docs**: Sprint 36 D7 option 1 (team lead, 2026-12-04): F240 carded, priority 14, ranked at the Sprint 37 refinement, zero metered. It settles Dirac-3S's output resolution, builds the cardinality-constrained (exactly m learners) form on F218's six instances, and checks before any device time that the problem is non-convex and that the best classical solvers leave a gap; a device run, if proposed, is a separate Criterion H card.
 
 - **docs**: backlog (team lead, 2026-12-04): F239 carded, priority 13, Sprint 37 if EvidenceBasedDB has read the named paper on tabular foundation models by the refinement, otherwise Sprint 38. The card names the article: "The bar for quantum credit models moved, and it is no longer XGBoost". It interprets the store's assertions, reads the paper where needed, researches TFMs from primary sources, and proposes experiment and test cards as decisions.

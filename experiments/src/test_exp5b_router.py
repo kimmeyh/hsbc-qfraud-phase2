@@ -123,9 +123,28 @@ def test_an_incomplete_run_is_not_marked_complete(monkeypatch):
         assert "complete" not in doc
 
 
+def test_a_rerun_replaces_only_with_a_stated_reason(monkeypatch):
+    import provenance
+    seen = []
+
+    def start(path, **kw):
+        seen.append(kw.get("replace"))
+        raise SystemExit("stopped before any work")
+    monkeypatch.setattr(provenance, "start", start)
+    for argv, want in (([], None), (["--replace", "a stated reason"],
+                                    "a stated reason")):
+        with pytest.raises(SystemExit, match="stopped"):
+            e5b.main(argv)
+        assert seen[-1] == want
+
+
 def test_each_rule_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     for old, new, node, label in (
+            ("    return ap.parse_args(argv).replace\n",
+             "    return \"a reason fixed in the module\"\n",
+             "test_a_rerun_replaces_only_with_a_stated_reason",
+             "a fixed replace reason"),
             ("        if not rooms[seg][\"room\"]:\n", "        if False:\n",
              "test_a_segment_without_room_is_not_scored",
              "a saturated segment scored"),
