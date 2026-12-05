@@ -47,6 +47,18 @@
 # non-proof tests, change d). Their dependencies as resolved: execnet 2.1.2,
 # chardet 7.7.0, jinja2 3.1.6, markupsafe 3.0.4, pygments 2.21.0 and
 # pluggy 1.6.0 (pluggy was already installed with pytest).
+#
+# 2026-12-01 (Sprint 36 Task I, F236): gate-based simulators added, no
+# figure-producing package changed. numpy 1.26.4 and scipy 1.17.1 were pinned
+# during the install, so neither moved (an unpinned install would have taken
+# numpy 2.5.5). pennylane 0.44.1 with pennylane_lightning 0.44.0, qiskit 2.4.2
+# and qiskit-aer 0.18.4, and their dependencies as resolved: appdirs 1.4.4,
+# astunparse 1.6.3, autograd 1.9.1, autoray 0.8.2, cachetools 8.0.4,
+# diastatic-malt 2.15.2, dill 0.4.1, gast 0.7.0, psutil 7.2.2, rustworkx
+# 0.18.1, scipy-openblas32 0.3.34.481.6, stevedore 5.10.0, termcolor 3.3.0,
+# tomlkit 0.15.3 and wheel 0.48.0. PennyLane 0.44 warns that it no longer
+# supports numpy below 2.0; the three-way state check in
+# test_f236_simulators.py is what shows it still computes correctly here.
 
 numpy==1.26.4
 pandas==2.3.3
@@ -74,3 +86,22 @@ pytest-xdist==3.8.0
 execnet==2.1.2
 coverage==7.17.2
 diff-cover==11.0.1
+pennylane==0.44.1
+pennylane_lightning==0.44.0
+qiskit==2.4.2
+qiskit-aer==0.18.4
+appdirs==1.4.4
+astunparse==1.6.3
+autograd==1.9.1
+autoray==0.8.2
+cachetools==8.0.4
+diastatic-malt==2.15.2
+dill==0.4.1
+gast==0.7.0
+psutil==7.2.2
+rustworkx==0.18.1
+scipy-openblas32==0.3.34.481.6
+stevedore==5.10.0
+termcolor==3.3.0
+tomlkit==0.15.3
+wheel==0.48.0

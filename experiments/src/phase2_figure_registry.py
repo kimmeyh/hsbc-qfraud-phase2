@@ -370,4 +370,45 @@ REGISTERED: dict[str, dict[str, str]] = {
         "99.17": "the Bonferroni interval level 1 - 0.05/6, in percent, a "
                  "preregistered setting, not a result",
     },
+    "F218_DEVICE.md": {
+        **{f: "a beside_f223 gap in f218_device.json, written as a mantissa "
+              "with its power of ten; recomputed 2026-12-02"
+           for f in ("3.84", "3.87", "-2.15", "7.81", "9.62", "9.90", "1.01",
+                     "7.72", "6.53", "-1.85", "1.69", "-1.06", "9.77", "-1.71",
+                     "7.8", "9.9")},
+        **{f: "from the fresh-eyes review of 2026-12-01 (the device samples "
+              "against the unrounded and rounded optima); its scripts are "
+              "not in the repository; " + _NOT
+           for f in ("3.8", "6.3", "2.3")},
+        "1.2": "the bound on each call's queue time, running_at minus "
+               "queued_at in the six stored responses (largest 1.127 s); "
+               "recomputed 2026-12-02",
+    },
+    "F236_SIMULATORS.md": {
+        **{f: "1 - min_fidelity or max_score_diff over the eight rows of "
+              "f236_simulators.json, written as a mantissa with its power of "
+              "ten; recomputed 2026-12-02"
+           for f in ("6.4", "4.2", "1.2")},
+        **{f: "a 20-qubit scratch timing per row, recorded in Sprint 36 "
+              "decision D4, not in a result file; " + _NOT
+           for f in ("0.17", "3.2")},
+        "17.7": "the 20-qubit per-row timing extrapolated to one F106-style "
+                "fit (Sprint 36 D4); a projection",
+        "0.039": "the largest per-seed AUPRC rise at 1,024 shots (seed 44, "
+                 "arm minus exact) in f236_shots.json; recomputed 2026-12-02",
+    },
+    "EXP5B_ROUTER.md": {
+        **{f: "from the fresh-eyes review of 2026-12-01 (a cluster "
+              "bootstrap and ROC AUC outside P2-A3); its scripts are not in "
+              "the repository; " + _NOT
+           for f in ("-0.0013", "0.866")},
+    },
+    "sprints/SPRINT_36_VALIDATION.md": {
+        "3.84": "F218's 42/mid gap to greedy, as registered for "
+                "F218_DEVICE.md; recomputed 2026-12-02",
+        "6.4": "F236 part 1's 1 - min_fidelity, as registered for "
+               "F236_SIMULATORS.md; recomputed 2026-12-02",
+        "17.7": "the 20-qubit fit projection, as registered for "
+                "F236_SIMULATORS.md",
+    },
 }

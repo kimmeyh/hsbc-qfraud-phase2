@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection, in Plain Terms
 
-**Version 1.8**, 2026-11-29 (Sprint 35, card F178). Written for readers
+**Version 1.9**, 2026-12-02 (Sprint 36, card F178). Written for readers
 who know some math, science, computing, machine learning and quantum
 computing, and are expert in none of them.
 
@@ -580,6 +580,15 @@ them (`docs/phase2/DIRAC_UNDERSTANDINGS.md`).
   see.** It found the same best answer as the usual one on four fits, at
   about three times the device time per sample
   (`experiments/phase2/results/f95_schedule4.json`).
+- [HW] **On the learner-selection problem, Dirac-3S did not beat the
+  simple method, and its answer could have been worked out in advance.**
+  Six device runs used 43.0 metered seconds. On the test problem the
+  device's pick was 3.84e-4 worse than the simple method's, so the
+  written test failed. The device returned the one best answer of the
+  problem as sent, which an ordinary computer also finds, because this
+  version of the problem has a single bowl-shaped valley with one
+  bottom. A device can only show an advantage on a problem with many
+  competing good answers (`docs/phase2/F218_DEVICE.md`).
 
 ### What outside research says
 
@@ -689,6 +698,28 @@ same job as well and as fast. When a classical method can, the step is
 - [SIM] **Sending one product type to the quantum-inspired model did not
   help**: it did not add the required one point of recall in any product
   type (`docs/phase2/EXP5_ROUTER.md`).
+- [SIM] **With a measure that leaves room, the quantum-inspired model
+  ranked one product type's fraud better, but this is a lead, not a
+  finding.** On product type S it beat the usual model's ranking score
+  by 0.183 on average, on every seed. The plan predicted no such win, so
+  the run is labeled exploratory. A review found that all ten runs
+  scored the same 86 frauds, that the gain is in the lower part of the
+  alert list, not the top, and that one half of the acceptance test let
+  even the comparison model through. A check on a later month is planned
+  (`docs/phase2/EXP5B_ROUTER.md`).
+- [SIM] **Two well-known quantum simulators, PennyLane and Qiskit, give
+  exactly the same answers as our own for our 8-qubit circuit**, on all
+  eight trained versions of it; the largest score difference is about 1
+  part in 10^15. A 20-qubit version would take about 17.7 hours per
+  training run on this laptop, so the larger circuit was set aside for
+  now (`docs/phase2/F236_SIMULATORS.md`).
+- [SIM] **A real quantum computer would add measurement noise, and that
+  noise is enough to reshuffle our circuit against its ordinary
+  rivals.** Reading each answer from 1,024 or 8,192 repeated
+  measurements, instead of exactly, hardly changes how much fraud is
+  caught (at most one fraud per test), but it changes the circuit's
+  place among six ordinary models on 4 of 8 versions at 1,024 and 2 of 8
+  at 8,192 (`docs/phase2/F236_SIMULATORS.md`).
 
 ### What outside research says
 
@@ -1051,6 +1082,20 @@ Each entry says what the work did and what it found or changed. The
 card number (F...) and sprint beside it let a reader find the full
 record.
 
+- **1.9, 2026-12-02**: one paid device run and three runs on a computer.
+  First, the quantum device was finally run on the learner-selection
+  problem, in the form that kept the most of the data. Its pick was
+  worse than the simple method's on all six practice problems, and the
+  written test failed. A review then showed that this form of the
+  problem has only one best answer, which an ordinary computer finds,
+  so the run could not have shown an advantage. Second, with a measure
+  that leaves room, the quantum-inspired model ranked one product
+  type's fraud better than the usual model; the plan predicted no such
+  win, so the result is labeled exploratory and will be checked on a
+  later month. Third, two well-known quantum simulators gave exactly
+  our answers for our circuit. The learning-document update is now a
+  timed task of every sprint. (Device run F218, form F223, segment
+  routing F197, simulators F236, standing update F178; Sprint 36.)
 - **1.8, 2026-11-29**: no device time. Two rules changed. First, every
   scored result now also counts the fraud caught when the top 5% of
   transactions are flagged, the wider list a fraud team sorts with its

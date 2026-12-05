@@ -35,6 +35,7 @@ ALIASES = {
     "qci_client": "qci-client",
     "PIL": "pillow",
     "imblearn": "imbalanced-learn",
+    "qiskit_aer": "qiskit-aer",          # F236, Sprint 36
 }
 
 # Imports that are legitimately absent from requirements.txt.

@@ -144,6 +144,7 @@ class Dirac3Emulator:
             "only the unit simplex is emulated (every block here uses 1.0)")
         self.last_cost_estimate_s = estimate_cost_s(
             n, num_samples, relaxation_schedule)
+        kept = received(J, C, f"emulator, {n} variables")
 
         if self.mode == "exact":
             w, e = _fista(J, C, np.full(n, 1.0 / n), MAX_ITER_EXACT, TOL_EXACT)
@@ -163,7 +164,20 @@ class Dirac3Emulator:
                             "solutions": [list(map(float, s)) for s in sols]},
                 "emulated": {"mode": self.mode, "levels": self.levels,
                              "iters": self.iters,
-                             "cost_estimate_s": self.last_cost_estimate_s}}
+                             "cost_estimate_s": self.last_cost_estimate_s,
+                             **kept}}
+
+
+def received(J, C, label: str) -> dict:
+    """F223 / Sprint 35 i11: what every problem the emulator receives
+    records, the shared rounding measure and F229's dynamic range, with
+    a warning (never a refusal) when the rounding loses data."""
+    import device_resolution as dres
+    import f229_dynamic_range as f229
+    kept = dres.rounding_kept(J, C)
+    dres.warn_if_lost(kept, label)
+    return {"rounding_kept": kept,
+            "dynamic_range_db": f229.dynamic_range_db(J, C)}
 
 
 # ------------------------------------------------------------- integer mode
@@ -249,6 +263,7 @@ def solve_integer(J, C, upper, num_samples: int = 8, R: float = INTEGER_R,
     if int(num_samples) < 1:
         raise ValueError("num_samples must be at least 1")
     Jq, Cq, step = round_shared(J, C, R)
+    kept = received(J, C, f"emulator integer mode, {len(C)} variables")
     rng = np.random.default_rng(seed)
     sols = [integer_local_search(Jq, Cq, U, rng) for _ in range(int(num_samples))]
     return {"solutions": [s.tolist() for s in sols],
@@ -256,7 +271,7 @@ def solve_integer(J, C, upper, num_samples: int = 8, R: float = INTEGER_R,
             "energies_rounded": [integer_energy(Jq, Cq, s) for s in sols],
             "emulated": {"mode": "integer", "R": R, "step": step,
                          "num_samples": int(num_samples), "seed": seed,
-                         "level_budget": int((U + 1).sum())}}
+                         "level_budget": int((U + 1).sum()), **kept}}
 
 
 def require_enumerable(upper) -> int:

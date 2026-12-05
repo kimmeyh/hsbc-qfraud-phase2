@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Quantum Computing Expert Version
 
-**Version 1.7**, 2026-11-29 (Sprint 35, card F178). For readers with
+**Version 1.8**, 2026-12-02 (Sprint 36, card F178). For readers with
 undergraduate-or-above or professional quantum computing experience,
 not necessarily in machine learning. Acronyms and common terms link to
 the [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md);
@@ -13,6 +13,16 @@ The appendix here holds only what neither defines.
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.8, 2026-12-02**: the [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) arm ran: six [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s) calls, 43.0
+  metered seconds, on the continuous form with the native sum
+  constraint, which F223 chose because it keeps the most data after
+  the 200:1 rounding. The confirmatory test failed on 42/mid. The
+  device returned the optimum of the problem as sent, not of the
+  rounded problem the emulator solved, and that problem is strictly
+  convex, so the outcome was computable classically. F106's circuit
+  gives identical states on PennyLane, Qiskit Aer and NumPy. Section 3
+  and section 4 give the tagged claims. (Device run F218, form F223,
+  simulators F236; Sprint 36.)
 - **1.7, 2026-11-29**: the [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) arm's formulation was run on the
   emulator first, with no device time. Integer variables of 16 levels
   (and of the largest count that fits [Dirac-3](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3)'s documented 949 levels),
@@ -352,6 +362,25 @@ design has room, but the best classical gain below greedy is under
   sum to at most 125 of the 200 required, so every sample used 29-41
   learners. Greedy was not scored on the same grid, so the formulation's
   cost and the search's cannot be told apart (`docs/phase2/F25_EMULATOR.md`).
+- [SIM] F223 (Sprint 36) measured how much of each candidate form's data
+  survives the 200:1 rounding: the continuous form with the device's
+  native sum constraint keeps a correlation of at least 0.880 with the
+  unrounded coefficients; both integer forms keep 0. On that form the
+  emulator's best of 8 reached the exact optimum of the rounded problem
+  on all six instances (`docs/phase2/F218_DEVICE.md`).
+- [HW] F218 (Sprint 36): six Dirac-3S calls, one per instance, 43.0
+  metered seconds. P2-A11's confirmatory test is not met: on 42/mid the
+  device's selection is 3.84e-4 worse than greedy's on the real
+  problem. The device is below greedy and the best classical answer on
+  all six instances (`docs/phase2/F218_DEVICE.md`).
+- [HW] Every device sample lies within 3.8e-4 per weight of the
+  unrounded problem's optimum, and at least 2.3e-3 from the rounded
+  problem's optimum: the output shows no sign of the 200:1 rounding the
+  emulator assumed. The unrounded problem is strictly convex (smallest
+  eigenvalue of J about 2.0), so its optimum, cut to the top m, gives
+  the device's reading on 5 of 6 instances, the confirmatory one
+  included. On this form the device acted as a convex solver whose
+  answer was computable in advance (`docs/phase2/F218_DEVICE.md`).
 
 ### What outside research says
 
@@ -400,6 +429,21 @@ to simulate through many non-Clifford gates.
   exactly simulable by statevector, and on [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis) it is dequantized
   (`experiments/phase2/src/f106_dequant.py`,
   `docs/phase2/F157_QNN_IEEE.md`).
+- [SIM] F236 part 1 (Sprint 36): F106's circuit, rebuilt from its eight
+  stored parameter sets, gives the same state on PennyLane
+  (`default.qubit`, `lightning.qubit`) and Qiskit Aer as on F106's own
+  NumPy simulator: fidelity at least 1 - 6.4e-15, scores within 1.2e-15.
+  Qiskit's qubit order is the reverse of F106's. At 20 qubits one row
+  costs 0.17 s on Aer, so one F106-style fit is about 17.7 hours of
+  forward passes on this laptop (`docs/phase2/F236_SIMULATORS.md`).
+- [SIM] F236 part 2 (Sprint 36, exploratory): F106's stored circuits
+  scored from sampled counts instead of exact expectations. At 1,024
+  shots per row the mean change in [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) is -0.0047 but single seeds
+  move by -0.028 to +0.039, and the circuit's rank among its six twins
+  changes on 4 of 8 seeds; at 8,192 shots the mean change is -0.0002
+  and the rank changes on 2 seeds. [Recall](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-recall) at the 0.5% budget moves by at
+  most one fraud per seed. Qiskit Aer's sampler agreed with the exact
+  values within 0.055 (`docs/phase2/F236_SIMULATORS.md`).
 
 ### What outside research says
 

@@ -234,3 +234,184 @@ def test_the_support_cut_can_fail():
            "    keep = nz[:m]\n",
            "test_the_support_keeps_the_m_largest_with_ties_by_index",
            "a cut that keeps the first m instead of the largest")
+
+
+# ------------------------------------- F233 (Sprint 36 Task C, #162): depth
+# The PR #145 review's test-depth items: `run()`'s wiring with stubbed
+# loaders (each refusal it calls, in order), and direct tests of
+# `emulator_arm` and `instance_row`. F223 reruns this code.
+
+def test_an_arm_whose_samples_are_all_empty_has_no_best(monkeypatch):
+    monkeypatch.setattr(f25.em, "solve_integer", lambda *a, **k: {
+        "solutions": [np.zeros(4)] * f25.NUM_SAMPLES,
+        "emulated": {"level_budget": 64, "step": 0.1}})
+    a = f25.emulator_arm(np.eye(4), np.ones(4), 2, 15, 42)
+    assert a["best"] is None and a["spread"] is None
+    assert a["n_empty"] == f25.NUM_SAMPLES and a["n_reach_best"] == 0
+
+
+def test_an_arm_reads_its_best_spread_and_ties(monkeypatch):
+    sols = [np.array([1, 1, 0, 0]), np.array([0, 0, 1, 1]),
+            np.array([1, 1, 0, 0]), np.zeros(4)]
+    monkeypatch.setattr(f25.em, "solve_integer", lambda *a, **k: {
+        "solutions": sols, "emulated": {"level_budget": 64, "step": 0.1}})
+    objs = {(0, 1): -2.0, (2, 3): -1.0}
+    monkeypatch.setattr(f25.ec, "solve_on_support", lambda J, C, s: tuple(s))
+    monkeypatch.setattr(f25.ec, "objective", lambda J, C, w: objs[w])
+    a = f25.emulator_arm(np.eye(4), np.ones(4), 2, 15, 42)
+    assert a["best"]["support"] == [0, 1] and a["best"]["objective"] == -2.0
+    assert a["spread"] == {"min": -2.0, "median": -2.0, "max": -1.0}
+    assert a["n_reach_best"] == 2 and a["n_empty"] == 1
+
+
+def _row_stubs(monkeypatch, best_sup=(4, 5)):
+    import outcome_record
+    objs = {(0, 1): -1.0, (2, 3): -1.5, tuple(best_sup): -1.2}
+    monkeypatch.setattr(f25.ec, "problem", lambda H, y, lam: ("J", "C"))
+    monkeypatch.setattr(f25.ec, "greedy", lambda J, C, m: {
+        "objective": -1.0, "support": [0, 1]})
+    monkeypatch.setattr(f25.ec, "solve_on_support",
+                        lambda J, C, s: tuple(sorted(s)))
+    monkeypatch.setattr(f25.ec, "objective", lambda J, C, w: objs[w])
+    arms = []
+    monkeypatch.setattr(f25, "emulator_arm", lambda J, C, m, U, s: (
+        arms.append(U) or {"best": {"support": list(best_sup)}}))
+    monkeypatch.setattr(f25, "score", lambda w, Hn: None)
+    monkeypatch.setattr(outcome_record, "record", lambda *a, **k: {})
+    return arms
+
+
+REC = {"seed": 42, "instance": "free", "methods": {
+    "greedy": {"objective": -1.0, "support": [0, 1]},
+    "lp": {"objective": -1.5, "support": [2, 3]}}}
+
+
+def test_an_instance_row_gives_each_gap_its_sign(monkeypatch):
+    _row_stubs(monkeypatch)
+    r = f25.instance_row(REC, np.zeros((60, 3)), None, 2, None, None, 1.0)
+    e = r["methods"]["emulator_U15"]
+    assert e["gap_to_greedy"] == pytest.approx(-0.2)          # below greedy
+    assert e["gap_to_best_classical"] == pytest.approx(0.3)   # above the bound
+    assert r["methods"]["best_classical"]["gap_to_greedy"] == pytest.approx(-0.5)
+    assert r["best_classical_method"] == "lp"
+    assert e["shared_with_greedy"] == 0
+
+
+def test_an_instance_row_runs_each_distinct_u_once(monkeypatch):
+    arms = _row_stubs(monkeypatch)
+    f25.instance_row(REC, np.zeros((60, 3)), None, 2, None, None, 1.0)
+    assert arms == [15, 14]
+    arms.clear()
+    r = f25.instance_row(REC, np.zeros((10, 3)), None, 2, None, None, 1.0)
+    assert arms == [15]                     # fitting_upper(10) is 15 too
+    assert sorted(r["emulator"]) == ["emulator_U15"]
+
+
+class _Clock:
+    def __init__(self, step):
+        self.t, self.step = 0.0, step
+
+    def perf_counter(self):
+        self.t += self.step
+        return self.t
+
+
+def _run_stubs(monkeypatch, tmp_path, complete=True, reach=True, step=0.001,
+               unscored=False):
+    import json
+    import provenance
+    calls = []
+    f176 = tmp_path / "f176.json"
+    f176.write_text(json.dumps({"complete": complete, "rows": [
+        {"seed": s, "instance": c, "lam_mult": 1.0}
+        for s in f25.SEEDS for c in f25.INSTANCES]}), encoding="utf-8")
+    monkeypatch.setattr(f25, "F176_OUT", f176)
+    monkeypatch.setattr(provenance, "start",
+                        lambda p, resumable: calls.append("start") or ("rid", None))
+    monkeypatch.setattr(provenance, "write_result",
+                        lambda *a: calls.append("write"))
+    monkeypatch.setattr(f25, "search_check", lambda: calls.append("check") or {
+        "cases": {"a": {"reaches_exact": reach}}, "n_cases": 1,
+        "n_reach": int(reach)})
+    monkeypatch.setattr(f25, "load_folds", lambda: calls.append("folds") or {
+        "ynx": None, "eval_month": 4, "next_month": 5})
+    monkeypatch.setattr(f25, "build_instances", lambda f: calls.append(
+        "instances") or {(s, c): (None, None, 2, None)
+                         for s in f25.SEEDS for c in f25.INSTANCES})
+
+    def row(rec, *a):
+        calls.append("row")
+        r = {"seed": rec["seed"], "instance": rec["instance"],
+             "methods": {"greedy": {"gap_to_greedy": 0.0}}}
+        if unscored and len([c for c in calls if c == "row"]) == 1:
+            r["emulator"] = {"emulator_U15": {}}
+        return r
+    monkeypatch.setattr(f25, "instance_row", row)
+    monkeypatch.setattr(f25, "time", _Clock(step))
+    return calls
+
+
+def test_run_calls_its_steps_in_order(monkeypatch, tmp_path):
+    calls = _run_stubs(monkeypatch, tmp_path)
+    f25.run()
+    assert calls == ["start", "check", "folds", "instances"] + ["row"] * 6 + [
+        "write"]
+
+
+def test_run_refuses_an_incomplete_f176_before_starting(monkeypatch, tmp_path):
+    calls = _run_stubs(monkeypatch, tmp_path, complete=False)
+    with pytest.raises(RuntimeError, match="not complete"):
+        f25.run()
+    assert calls == []
+
+
+def test_run_stops_on_a_missed_check_before_any_data(monkeypatch, tmp_path):
+    calls = _run_stubs(monkeypatch, tmp_path, reach=False)
+    with pytest.raises(RuntimeError, match="missed the exact"):
+        f25.run()
+    assert calls == ["start", "check"]
+
+
+def test_run_stops_at_its_cap_after_the_row_that_passed_it(monkeypatch,
+                                                           tmp_path):
+    calls = _run_stubs(monkeypatch, tmp_path, step=f25.CAP_S / 3)
+    with pytest.raises(RuntimeError, match="over the"):
+        f25.run()
+    assert "write" not in calls and calls.count("row") < 6
+
+
+def test_run_writes_nothing_when_an_arm_has_no_selection(monkeypatch,
+                                                         tmp_path):
+    calls = _run_stubs(monkeypatch, tmp_path, unscored=True)
+    with pytest.raises(RuntimeError, match="not complete"):
+        f25.run()
+    assert "write" not in calls and calls.count("row") == 6
+
+
+def test_each_run_refusal_can_fail():
+    for old, new, node, label in (
+            ("    require_complete(f176_doc)\n", "",
+             "test_run_refuses_an_incomplete_f176_before_starting",
+             "run() without the F176 completeness refusal"),
+            ("    require_search_check(check)\n", "",
+             "test_run_stops_on_a_missed_check_before_any_data",
+             "run() without the search-check refusal"),
+            ("        require_within_cap(time.perf_counter() - t0)\n", "",
+             "test_run_stops_at_its_cap_after_the_row_that_passed_it",
+             "run() without the cap"),
+            ('        if a["best"]:\n', "        if False:\n",
+             "test_an_instance_row_gives_each_gap_its_sign",
+             "an arm's selection dropped from the row"),
+            ("    for U in sorted({U_D10, fitting_upper(H.shape[0])}, reverse=True):\n",
+             "    for U in sorted([U_D10, fitting_upper(H.shape[0])], reverse=True):\n",
+             "test_an_instance_row_runs_each_distinct_u_once",
+             "a U run twice when the fit is 15"),
+            ('            "gap_to_greedy": obj - g["objective"],\n',
+             '            "gap_to_greedy": g["objective"] - obj,\n',
+             "test_an_instance_row_gives_each_gap_its_sign",
+             "the gap to greedy with its sign reversed"),
+            ("            \"n_empty\": len(samples) - len(scored)}\n",
+             "            \"n_empty\": 0}\n",
+             "test_an_arm_whose_samples_are_all_empty_has_no_best",
+             "empty samples not counted")):
+        _proof(old, new, node, label)
