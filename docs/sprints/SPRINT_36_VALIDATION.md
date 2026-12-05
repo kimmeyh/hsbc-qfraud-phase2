@@ -50,12 +50,14 @@ handover: a pointer to a file is not a handover.
   keeps the old line and is never pushed.
 - **A2: ok** (2026-12-04, "a2. OK").
 - **A3: ok** (2026-12-04, "a3. ok").
+- **A5: approved** (2026-12-04, "a5. approved").
 - **A1: asked back** (2026-12-04): "so F218_DEVICE.md indicates that the
   Dirac-3S is solving the problem to within miniscule differences for
   convex problems and we should find non-convex problems in order to
   determine if Dirac-3S is better at non-convex problems (or roughly
   equal or worse)?" Answered on screen; the follow-up is D7 in
-  `SPRINT_36_DECISIONS.md`. A1 itself stays open.
+  `SPRINT_36_DECISIONS.md`. A1 itself stays open. D7 answered option 1
+  ("d7. 1"): F240 carded.
 
 ## For information (no action needed)
 
