@@ -56,8 +56,9 @@ handover: a pointer to a file is not a handover.
   convex problems and we should find non-convex problems in order to
   determine if Dirac-3S is better at non-convex problems (or roughly
   equal or worse)?" Answered on screen; the follow-up is D7 in
-  `SPRINT_36_DECISIONS.md`. A1 itself stays open. D7 answered option 1
-  ("d7. 1"): F240 carded.
+  `SPRINT_36_DECISIONS.md`. D7 answered option 1 ("d7. 1"): F240
+  carded.
+- **A1: ok** (2026-12-05, "a1. ok"). Manual Validation is complete.
 
 ## For information (no action needed)
 
