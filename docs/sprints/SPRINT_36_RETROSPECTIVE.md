@@ -80,7 +80,10 @@ recorded verbatim under each of the three roles.
   task ran 1.35 over, from the fresh-eyes review and write-up.
   (Corrected 2026-12-08: 590 removes the shared session entirely. With
   it counted once, split 15 minutes to each of B, E and G as i4 c
-  records in `VELOCITY_LOG.md`, the total is 635 of 970 (0.65).)
+  records in `VELOCITY_LOG.md`, the total is 635 of 970 (0.65). The
+  device task ran at 1.45 of its estimate with the split (1.65
+  without it), not "1.35 over". The tooling tasks ran at 0.2-0.25,
+  except Task A at 0.78.)
 
 ### 4. Planning Quality
 - **Product Owner**: Very Good
@@ -304,6 +307,10 @@ an update does not fix it. Open issues #6315 (launcher probes have no
 timeout) and #3870 (the Store stub hangs) are related; neither applies
 here, where `python3` resolves to a regular install first. No open
 issue asks for a timeout on the prompt hook (searched 2026-12-05).
+(Added 2026-12-08: both issues are in anthropics/claude-plugins-official,
+not this repository. In i3 below, "line 95" means the fresh-eyes bullet,
+line 94 at 4bb5d95. In i5, option c costs 20 minutes, not 15, because
+it is option a plus one line; the decision table records 20.)
 
 **Side finding, not causal.** A machine-level process leak, outside
 this repository, was found and reported to the team lead in chat; it

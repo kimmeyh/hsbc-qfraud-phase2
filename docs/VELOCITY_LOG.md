@@ -210,7 +210,7 @@
 | 36 | Task H (F210) `select_proofs.py --refusals` | tooling | 60m | 12m | 0.20 | measured, active |
 | 36 | Task I (F236) three simulators and shot noise | analysis | 240m | 159m | 0.66 | measured, active, 598m elapsed (a background wait with no tool call counts as idle) |
 | 36 | Task J (F178) learning documents | docs | 30m | 39m | 1.30 | measured, active |
-| 36 | Task L retrospective improvements (i2-i5, i7) and close-out | docs | 60m | 20m | 0.33 | measured, active, 20m elapsed; the push, CI and review after this commit are not timed; not planned as a task |
+| 36 | Task L retrospective improvements (i2-i5, i7) and close-out | docs | - | 20m | - | measured, active, 20m elapsed; the push, CI and review after this commit are not timed; not planned as a task |
 
 **Measured and judged rows (F136, Sprint 24).** From Sprint 24 on, every
 task's actual is computed from a recorded start

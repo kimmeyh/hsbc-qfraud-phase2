@@ -182,8 +182,8 @@ touched and no check of this repository is skipped. Plugin version 2.0.23
 still sets no timeout, and no documented setting changes a plugin hook's
 timeout. Investigated in `docs/sprints/SPRINT_36_RETROSPECTIVE.md`
 ("Investigation: the security plugin's prompt-hook timeout").
-→ No action is needed in this repository. Since 2026-12-08 the plugin is
-turned off in the user settings (`enabledPlugins`, the plugin set to
+→ No action is needed in this repository. By 2026-12-08 the team lead had
+turned the plugin off in the user settings (`enabledPlugins`, the plugin set to
 false), so the message does not appear. To turn it back on, set it to true
 or enable it in `/plugin`, then start a new session. The request for an
 explicit timeout goes upstream (Sprint 36 i5).

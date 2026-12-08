@@ -13,10 +13,12 @@ a seed or fold that disagrees with the rest.
 Label each claim you make Measured, Inferred or Unverified. Do not edit
 existing files.
 
-If you compute a figure, save the script that computes it under
-`experiments/phase2/reviews/` and save its output beside it, with the
-block from `provenance.record`. These are the only new files you make
-outside the progress folder and the report. A figure you state with no
+If you compute a figure, save the script that computes it and its
+output under `wip/reviews/` (gitignored, so a running pre-push gate is
+not disturbed). The orchestrator moves them to
+`experiments/phase2/reviews/` after the gate reports and records the
+output with the block from `provenance.record`. These are the only new
+files you make outside the progress folder and the report. A figure you state with no
 saved script is Unverified (Sprint 36 i3).
 
 ## Progress and restart
