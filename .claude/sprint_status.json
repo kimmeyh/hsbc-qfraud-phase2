@@ -17,7 +17,8 @@
       166,
       167,
       168,
-      169
+      169,
+      171
     ],
     "task_actuals": {
       "A": 31,
@@ -29,7 +30,8 @@
       "J": 39,
       "E": 247,
       "G": 86,
-      "B": 57
+      "B": 57,
+      "L": 20
     },
     "task_started": {
       "A": "2026-12-01T11:50:07-05:00",
@@ -41,7 +43,8 @@
       "J": "2026-12-02T00:20:49-05:00",
       "E": "2026-12-05T11:31:25-05:00",
       "G": "2026-12-05T11:31:28-05:00",
-      "B": "2026-12-05T11:31:29-05:00"
+      "B": "2026-12-05T11:31:29-05:00",
+      "L": "2026-12-08T17:57:41-05:00"
     },
     "task_issues": {
       "A": [
@@ -73,6 +76,9 @@
       ],
       "J": [
         169
+      ],
+      "L": [
+        171
       ]
     },
     "review_task": "E",
@@ -86,7 +92,8 @@
       "G": "gaps over 30 min and pauses subtracted; 41 min carried from before a --reopen-task",
       "J": "gaps over 30 min and pauses subtracted; 26 min carried from before a --reopen-task",
       "E": "gaps over 30 min and pauses subtracted; 202 min carried from before a --reopen-task",
-      "I": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle"
+      "I": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
+      "L": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 31,
@@ -98,7 +105,8 @@
       "J": 13,
       "E": 45,
       "G": 45,
-      "B": 45
+      "B": 45,
+      "L": 20
     },
     "task_prior_actuals": {
       "B": 12,
@@ -187,6 +195,9 @@
           "D"
         ]
       ]
+    },
+    "task_estimates": {
+      "L": 60
     }
   },
   "last_completed_sprint": {
@@ -200,5 +211,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-05"
+  "updated": "2026-12-08"
 }

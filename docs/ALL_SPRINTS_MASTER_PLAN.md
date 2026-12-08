@@ -52,7 +52,27 @@ Adapted 2026-08-30 from spamfilter-multi's ALL_SPRINTS_MASTER_PLAN.md structure.
 
 ## Last Completed Sprint
 
-**Sprint 35: The 5% Alert Budget and Experiment 3's Amendment** (Nov 25
+**Sprint 36: The Dirac-3S Run Beside the Emulator, and Three Gate
+Simulators** (Nov 30 - Dec 8, 2026; PR #170). Delivered **F222**
+(`budget_met` and precision in every budget entry), **F229** (the
+dynamic range of every stored device problem), **F233** (the PR 145
+review's test-depth items), **F223** (P2-A13: the continuous form with
+the native sum constraint, checked on the emulator), **F218** (the
+Dirac-3S run, 43.0 metered seconds in 6 calls: the confirmatory test
+not met, P2-A17; the problem is strictly convex, Unverified until
+F240, so the run could not show an advantage), **F227** (proof mutations in memory), **F197**
+(Experiment 5b, exploratory, P2-A16; card F238), **F210**
+(`select_proofs.py --refusals`), **F236** (three gate simulators agree,
+P2-A14; shot noise moves rank, not recall, P2-A15; F187 re-estimated),
+and **F178** closed into a standing step of every sprint. Manual
+Validation: A1 to A5 ok; D6 option 2 (the result rebuilt with relative
+paths, and a guard); D7 option 1 (F240 carded). Retrospective: i2 to i5
+and i7 done; i1 and i6 skipped and tracked. Records:
+`SPRINT_36_PLAN.md`, `SPRINT_36_VALIDATION.md`,
+`SPRINT_36_DECISIONS.md`, `SPRINT_36_RETROSPECTIVE.md`;
+`SPRINT_36_SUMMARY.md` is written at the Sprint 37 refinement.
+
+### Sprint 35: The 5% Alert Budget and Experiment 3's Amendment (Nov 25
 - Nov 30, 2026; PR #145). Delivered **F217** (the 5% alert budget in
 the outcome block, P2-A9), **F220** (experiments run for what they
 teach, P2-A10; the Phase 1 and 2 rules are chosen defaults), **F25 part

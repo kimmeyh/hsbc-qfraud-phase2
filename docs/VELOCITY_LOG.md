@@ -200,6 +200,17 @@
 | 35 | Task C3 fix to C | tooling | 10m | 1m | 0.10 | measured, active; no activity logged; same as A2 |
 | 35 | Task R PR 145 review fixes and the F25 rounding check | tooling | - | 128m | - | measured, active; not planned as a task |
 | 35 | Task I retrospective improvements (i1, i5, i6), the review fix and close-out | tooling | - | 109m | - | measured, active, over four timed runs joined by `--reopen-task` (68m, 9m, 32m, then this commit's few minutes; the final figure is `task_actuals.I` in `.claude/sprint_status.json`); not planned as a task |
+| 36 | Task A (F222) `budget_met` in every budget entry | tooling | 40m | 31m | 0.78 | measured, active |
+| 36 | Task B (F229) dynamic range of every stored problem | analysis | 60m | 27m | 0.45 | measured, active; `task_actuals.B` holds 57, which counts the shared 45-minute review-fix session in full; 15 of it is counted here (retrospective i4 c) |
+| 36 | Task C (F233) review test-depth items | tooling | 60m | 12m | 0.20 | measured, active |
+| 36 | Task D (F223) the device form, checked on the emulator | analysis | 135m | 52m | 0.39 | measured, active |
+| 36 | Task E (F218) the Dirac-3S run, 43.0 metered s | analysis | 150m | 217m | 1.45 | measured, active; `task_actuals.E` holds 247, the shared session split as for B |
+| 36 | Task F (F227) in-memory proof mutation | tooling | 120m | 30m | 0.25 | measured, active |
+| 36 | Task G (F197) Experiment 5b's router | analysis | 75m | 56m | 0.75 | measured, active; `task_actuals.G` holds 86, the shared session split as for B |
+| 36 | Task H (F210) `select_proofs.py --refusals` | tooling | 60m | 12m | 0.20 | measured, active |
+| 36 | Task I (F236) three simulators and shot noise | analysis | 240m | 159m | 0.66 | measured, active, 598m elapsed (a background wait with no tool call counts as idle) |
+| 36 | Task J (F178) learning documents | docs | 30m | 39m | 1.30 | measured, active |
+| 36 | Task L retrospective improvements (i2-i5, i7) and close-out | docs | 60m | 20m | 0.33 | measured, active, 20m elapsed; the push, CI and review after this commit are not timed; not planned as a task |
 
 **Measured and judged rows (F136, Sprint 24).** From Sprint 24 on, every
 task's actual is computed from a recorded start

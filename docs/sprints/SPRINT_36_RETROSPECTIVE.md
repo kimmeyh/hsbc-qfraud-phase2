@@ -78,6 +78,9 @@ recorded verbatim under each of the three roles.
   it is counted three times (i4); without that, the total is 590 of
   970 (0.61). Tooling tasks ran at 0.2-0.25 of estimate; the device
   task ran 1.35 over, from the fresh-eyes review and write-up.
+  (Corrected 2026-12-08: 590 removes the shared session entirely. With
+  it counted once, split 15 minutes to each of B, E and G as i4 c
+  records in `VELOCITY_LOG.md`, the total is 635 of 970 (0.65).)
 
 ### 4. Planning Quality
 - **Product Owner**: Very Good
@@ -505,7 +508,16 @@ guesses unless marked measured.
 
 ## Improvement Decisions
 
-Not yet answered.
+Answered 2026-12-08, verbatim: "i1. e i2. a - only runs when a document
+changes and never in full-suite i3. a i4. c i5. c but I disabled the
+security plugin already  i6. e i7. a". All items are answered.
 
 | # (i1-in) | Title | Alternative taken (a-z) | Effort | Decision (now/backlog/skip) |
 |---|---|---|---|---|
+| i1 | Convexity shown before a device block | e | 0 | skip, tracked |
+| i2 | Figure guard at a document task's end | a | 10 min | now (`SPRINT_CHECKLIST.md` Phase 4): only when the task changed a document, the two figure tests only, never the full suite. A task that changes only a result no longer triggers it |
+| i3 | Review figures kept with their scripts | a | 15 min | now (`SPRINT_EXECUTION_WORKFLOW.md` Phase 5, `docs/agent_prompts/fresh_eyes.md`) |
+| i4 | Parallel reopen counted once | c | 5 min | now (`VELOCITY_LOG.md` Sprint 36 rows, 15 minutes each to B, E and G; `task_actuals` unchanged); the tool is not changed, so it recurs |
+| i5 | Plugin prompt-hook timeout | c | 20 min | now (`TROUBLESHOOTING.md` Hooks entry; issue text in `wip/` for the team lead to file). The plugin was already turned off by the team lead in the user settings, which covers every project, so no `.claude/settings.local.json` line was added |
+| i6 | Review's lower-confidence items | e | 0 | skip, tracked |
+| i7 | Local backup branch deleted | a | 1 min | now (deleted 2026-12-08 at 10046ae; no remote branch held it) |

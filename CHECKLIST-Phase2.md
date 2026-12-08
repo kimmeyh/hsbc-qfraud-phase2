@@ -288,6 +288,17 @@ Nothing in this stage is time-bound. Schedule on value.
         problem (`energy_on_rounded`) beside `exact_rounded` and F176's
         best classical answer. F218's block is D3 in
         `docs/sprints/SPRINT_36_DECISIONS.md`
+      - **Progress 2026-12-02** (Sprint 36, F218, P2-A17): Dirac-3S ran
+        the F223 form, 6 calls and 43.0 metered seconds, approved as D3.
+        The confirmatory test is not met (42/mid: the device 3.84e-4
+        worse than greedy), and the device is below greedy and the best
+        classical answer on all six instances
+        (`experiments/phase2/results/f218_device.json`,
+        `docs/phase2/F218_DEVICE.md`). On this form the problem is
+        strictly convex (the review's figures, Unverified until F240), so
+        a classical solver finds the same optimum and the run could not
+        show an advantage. F240 (team lead, D7
+        option 1) looks for a non-convex problem before more device time
 - [ ] **C**: 4. Replication under source protocol -- H1a reproduces Loke et al.
       under their split and comparator, target AUC-PR 0.80, then re-evaluates
       under ours
