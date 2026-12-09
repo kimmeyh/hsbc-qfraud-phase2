@@ -63,6 +63,22 @@ that keeps F238 first. Option 3 is about four times the target.
    learning-document update. F240 and F239 move to Sprint 38.
 3. Option 1, plus F221, F224 and F228.
 
+**Answer (team lead, 2026-12-09), none of the three options; the scope
+as written:** "Sprint 37 Scope should include the below items": F238;
+F205 ("Run regardless of results in F238 - need to run as an
+experiment"); F240; F239; F237; F242; F221; F224; F231; F193 ("can we
+move priority to 30 for next sprint"; asked as D3); F207; F204; F206;
+F208; F161; F143; and two new cards assigned to this sprint: "Take all
+the full-gate hardware simulators off of HOLD - see what was done in the
+https://github.com/kimmeyh/qbraid2026illicithkimmey/ repository to run
+the suite of simulators at no cost, then adapt all the full-gate backlog
+items to use the simulators. OK with running the same problem on all the
+simulators. - add additional backlog items as needed" (F244; its scope
+asked as D4, its account as D5) and "implement a full-gate code
+optimizer for the full-gate quantum code (TKET is only one example) and
+analyze the QML packages available" (F245). F228 is not selected and
+leaves Sprint 37 (defined-scope rule).
+
 ## D2. Is a red proof rerun when a file it mutates changes?
 Asked 2026-12-09 at backlog refinement Pass 2 (Phase 8.4), from the
 Sprint 36 close-out.
@@ -100,3 +116,120 @@ If it recurs, the retrospective raises it with two cases.
 1. Card F243, priority 48: `select_proofs.py --run` also selects the
    test files whose proofs mutate a changed file.
 2. No card; Sprint 36 D8's rule stands.
+
+## D3. Is F193 in Sprint 37 or Sprint 38?
+Asked 2026-12-09 at Sprint 37 planning (Phase 3.7), from the D1 answer.
+**What.** The D1 answer lists F193 (CVQBoost in the SPECTRA pocket: the
+FourierWall2 configuration repeated, about 4 hours `[extrapolated]`,
+zero metered) with the note "can we move priority to 30 for next
+sprint". It is not clear whether "next sprint" means the sprint now
+being planned (37) or the one after it (38). Its priority becomes 30 in
+both readings.
+**Why it matters.**
+- In Sprint 37, F193 adds 240 card minutes (about 155 calibrated) to a
+  sprint whose other cards already total 1,810 minutes (about 19.6
+  calibrated hours).
+- In Sprint 38, it heads that sprint's slate at priority 30.
+- F193 does not depend on any Sprint 37 card, and no Sprint 37 card
+  depends on it.
+**Kind per option.**
+- Option 1: planned work, deferred one sprint.
+- Option 2: planned work, this sprint.
+**Cost per option.** Zero metered seconds in both.
+- Option 1: 0 minutes in Sprint 37; the card's header edited (1 file).
+- Option 2: 240 card minutes in Sprint 37 (Task S), steps 1 to 5 of the
+  card; about 3 files.
+**Recommendation: 1.** "For next sprint" most often means the sprint
+after the one being planned, and Sprint 37 is already about ten times
+the 1-2 hour target.
+**Options.**
+
+1. F193 at priority 30, targeted at Sprint 38.
+2. F193 at priority 30, in Sprint 37 as Task S.
+
+## D4. How much of the full-gate work runs in Sprint 37?
+Asked 2026-12-09 at Sprint 37 planning (Phase 3.7), from the D1 answer
+(new card F244).
+**What.** The team lead asked to take the full-gate simulator cards off
+HOLD, to run the qbraid repository's free simulators, to adapt every
+full-gate card to the simulators, and to add cards as needed. The
+full-gate cards are F116 (entanglement ablation, about 3 hours, HOLD),
+F117's simulator part (noise as regularizer, about 4 hours, HOLD), F187
+(a circuit with all three quantum properties, about 2 hours, needs a
+rescope: one 20-qubit fit is about 17.7 hours on this laptop) and F191
+(kernel copy and qubit sweep, about 2 hours). F244 can build the suite
+and run one shared problem on it, or also run the experiments.
+**Why it matters.**
+- The suite is what every full-gate card needs first; one shared
+  problem on every simulator shows where the simulators agree before
+  any experiment depends on them.
+- Running F116 and F117 in Sprint 37 gives their answers one sprint
+  sooner, on a suite that has not yet been checked on a real card.
+- Under the defined-scope rule, F116, F117, F187 and F191 run only when
+  a sprint selects them.
+**Kind per option.**
+- Option 1: Prevention (the suite and its free-only refusal are proven
+  on one problem before experiments rely on them).
+- Option 2: planned work, sooner; the same suite, used at once.
+**Cost per option.** Zero metered seconds and zero qBraid credits in
+both.
+- Option 1: F244 as carded, 180 card minutes; F116 and F117's simulator
+  part leave HOLD (priorities 44 and 46); F116, F117, F187 and F191
+  rewritten to run on the suite and targeted at Sprint 38; about 6
+  files.
+- Option 2: option 1 plus F116 and F117's simulator part run in Sprint
+  37: 180 + 420 card minutes (about 390 calibrated); about 12 files.
+**Recommendation: 1.** The suite is new and Sprint 37 is already long;
+the experiments are better run in a sprint that starts with a checked
+suite.
+**Options.**
+
+1. F244 builds the free simulator suite, runs F106's 8-qubit circuit on
+   every simulator, takes F116 and F117's simulator part off HOLD
+   (priorities 44 and 46), and rewrites F116, F117, F187 and F191 for
+   the suite, targeted at Sprint 38.
+2. Option 1, and F116 and F117's simulator part also run in Sprint 37,
+   as Tasks T and U.
+
+## D5. May F244 send jobs to qBraid's free cloud simulators?
+Asked 2026-12-09 at Sprint 37 planning (Phase 3.7), from the D1 answer
+(new card F244).
+**What.** The qbraid repository ran jobs at 0 credits on five qBraid
+cloud simulators (`qir-sv`, the IonQ simulator, Quobly `alloy-forge`,
+QPerfect `mimiq-sv` and `mimiq-mps`; its free probe, 2026-12-04,
+recorded a balance change of 0.0). Sending from this repository needs
+the team lead's qBraid account on this machine, which this repository
+has never used. The local simulators (the NumPy reference, PennyLane,
+Qiskit Aer, a device noise model) need no account.
+**Why it matters.**
+- The cloud simulators are a different code base from the local ones,
+  so agreement across both is a stronger check than local agreement.
+- An account that can also reach paid devices needs a refusal that
+  sends only to a simulator listed at 0 credits, and stops if the
+  balance changes. The qbraid repository built that refusal and found
+  that a device listed at 0 credits can still cost credits ("a QPU
+  listed at 0 credits is not trusted").
+- The key must never enter the repository, which is public.
+**Kind per option.**
+- Option 1: Prevention (the free-only and balance-change refusals,
+  ported with tests, stop a paid job before it is sent).
+- Option 2: Workaround (the cloud simulators wait; the local suite
+  runs alone).
+**Cost per option.** Zero metered seconds and zero credits in both.
+- Option 1: about 40 of F244's 180 minutes (the refusals and their
+  tests, one Bell job on `qir-sv` first); the team lead makes the qBraid
+  API key available to this machine's `qbraid` client, outside the
+  repository, the same account the qbraid repository used.
+- Option 2: F244 runs the local simulators only; the cloud part is
+  carded as F246, Sprint 38; F244's estimate drops to about 140 minutes.
+**Recommendation: 1.** It is what the team lead asked for ("run the
+suite of simulators at no cost"), and the refusal that keeps it free
+already exists to port.
+**Options.**
+
+1. F244 sends to qBraid's free cloud simulators through the ported
+   free-only and balance-change refusals; the team lead makes the qBraid
+   API key available to this machine's `qbraid` client, outside the
+   repository.
+2. F244 runs the local simulators only; the qBraid cloud simulators are
+   carded as F246, Sprint 38.

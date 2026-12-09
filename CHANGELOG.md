@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-09
 
+- **docs**: Sprint 37 plan draft (`docs/sprints/SPRINT_37_PLAN.md`), from the team lead's scope (D1 as written): F238, F205, F240, F239, F237, F242, F221, F224, F231, F207, F204, F206, F208, F161, F143, and new cards F244 (a free full-gate simulator suite, adapted from the qbraid repository's free-simulator runs) and F245 (a full-gate optimizer and the QML packages compared). Card headers set; F205 runs whatever F238 finds; F116 and F117 leave HOLD through F244; F193 to priority 30; F228 leaves Sprint 37. Decisions D3 (F193's sprint), D4 (the full-gate scope) and D5 (qBraid's free cloud simulators) stored in full.
 - **docs**: backlog refinement for Sprint 37. Pass 1: Sprint 36 rolled (`docs/sprints/SPRINT_36_SUMMARY.md`; PR #170 to develop, PR #172 to main); F222, F223, F229, F233, F227, F218, F210, F197 and F236 pruned from the master plan; the status file rolled to Sprint 37; the CHANGELOG's 2026-12-01 entries regrouped by the date of the commit that wrote each (new headings 2026-12-02, 2026-12-04 and 2026-12-05). Pass 2: every open card ranked by what it can teach against its cost; scope asked as Sprint 37 D1, and whether a proof reruns when a file it mutates changes as D2 (`docs/sprints/SPRINT_37_DECISIONS.md`).
 
 ### 2026-12-08

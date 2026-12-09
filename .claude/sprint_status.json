@@ -1,10 +1,10 @@
 {
   "current_sprint": {
     "number": 37,
-    "name": "Scope set at the Sprint 37 refinement",
+    "name": "S on a later month, six device blocks, a non-convex problem, a free gate simulator suite",
     "branch": "feature/20261209_Sprint_37",
-    "status": "phase_1_backlog_refinement",
-    "plan_doc": null,
+    "status": "phase_3_planning",
+    "plan_doc": "docs/sprints/SPRINT_37_PLAN.md",
     "pr": null,
     "plan_approved": false,
     "github_issues": [],
