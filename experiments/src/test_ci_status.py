@@ -272,25 +272,25 @@ def test_the_hook_raises_no_ci_violation_when_ci_is_green():
     assert rc in (0, 2), f"the hook errored rather than deciding: {err[-400:]}"
 
 
-def test_the_hook_blocks_a_green_push_job_without_the_full_job():
-    """The push job leaves the red proofs out; only the full job runs them.
-    A close-out over the push job's green alone is not complete (PR 74
-    review, Sprint 30 IMP-1)."""
+def test_the_hook_blocks_a_green_run_without_the_heads_test_job():
+    """A green run listed before the HEAD's own test job has succeeded is
+    not a close-out (PR 74 review, Sprint 30 IMP-1). CI has one job, `test`,
+    since Sprint 36 D8 option 1."""
     rc, err = _hook_with_ci(
         '    return [{"name": "CI", "status": "completed", '
         '"conclusion": "success", "headSha": sha, "url": ""}]',
         full_job=False)
-    assert rc != 0, "a close-out passed with no full job run"
-    assert "full job" in err
+    assert rc != 0, "a close-out passed with no test job on the HEAD"
+    assert "test job" in err
 
 
-def test_the_hook_full_job_requirement_can_fail():
+def test_the_hook_test_job_requirement_can_fail():
     from injection import Mutation, assert_can_fail
-    assert_can_fail([Mutation(HOOK, 'ci.evaluate(sha, require_job="full")',
+    assert_can_fail([Mutation(HOOK, 'ci.evaluate(sha, require_job="test")',
                               "ci.evaluate(sha)", expect_occurrences=1)],
                     # The phrase, not the exit code: another close-out check
                     # can block for its own reason (F97; Task O review).
-                    lambda: "full job" in _hook_with_ci(
+                    lambda: "test job" in _hook_with_ci(
                         '    return [{"name": "CI", "status": "completed", '
                         '"conclusion": "success", "headSha": sha, '
                         '"url": ""}]', full_job=False)[1],

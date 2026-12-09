@@ -1130,6 +1130,13 @@ value. Removed from candidates.)
 - Acceptance: an amendment entry before any run; the convexity check and the classical gap reported per instance; a refusal with its test and red proof if a later device design skips the convexity check; the recommendation stated. A device run, if proposed, is a separate card under Criterion H
 - Depends on: nothing (F218's stored arrays and F223's forms)
 
+**F242. Each document guard runs once: in CI, not also in the local gate (~60m [no-history], zero metered) Priority 16, Sprint 37**
+- Phase: test time (Sprint 36 D9 option 1, team lead, 2026-12-08: "We should remove all duplicative testing for all documents in the sprint execution docs.")
+- Cause: a document change runs its guards twice, in the local gate (`select_proofs.py --tests`: the `ALWAYS` guards and every test that names the document) and in CI's `test` job, which runs every non-proof test on every push. Linux and Windows read a document the same way, apart from line endings and paths
+- Scope: (a) measure, for Sprint 36's commits, which test files ran both locally and in CI and the local minutes each cost; (b) take the document-only guards out of the local gate, so CI's `test` job runs them once; (c) any guard that depends on the platform handles line endings and paths itself. CI keeps every non-proof test, with no sampling (D9: sampling would have caught Sprint 36's CHANGELOG and refusal failures about 1 time in 20)
+- Acceptance: the measurement reported; the local gate's selection rule and its test changed, each change with a red proof; `SPRINT_CHECKLIST.md` Phase 4 and 5 say where each kind of test runs
+- Depends on: Sprint 36 D8 option 1 (CI runs no red proofs; done)
+
 **F233. The PR #145 review's test-depth items (~60m [no-history], zero metered) Priority 19, Sprint 36, with F223**
 - Phase: test depth (Sprint 35 retrospective i12 option a, 2026-11-30)
 - Scope: `f25_emulator.run()` wiring tested with stubbed loaders (each refusal it calls, in order); direct tests of `emulator_arm` and `instance_row` (all samples empty, the gap signs, the U de-duplication); `test_decisions_stored_in_full.py` exempts (file, id) pairs instead of whole files, reads improvements in decisions files, and matches a field only as a bold label at a line start. Test impact: about +5 s per suite and about +3 minutes of proofs on CI's full job when these files change (best guess)

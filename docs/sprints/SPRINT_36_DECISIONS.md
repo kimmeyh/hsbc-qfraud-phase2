@@ -465,3 +465,157 @@ designed without the check F218 lacked.
 **Answer (team lead, 2026-12-04): option 1** ("d7. 1"). F240 carded in
 `docs/ALL_SPRINTS_MASTER_PLAN.md`, priority 14, ranked at the Sprint 37
 refinement.
+
+## D8. Which red proofs does CI's full job run?
+Asked 2026-12-08 at the Sprint 36 close-out (Phase 7), after CI's full
+job was canceled twice by its 20-minute limit, and the team lead asked
+why CI runs red proofs at all: "We only run red-proofs on new tests and
+only once on new tests."
+**What.** `select_proofs.py --sample --run` (CI's full job, F177, Sprint
+31 D17) runs the proofs of each test file the branch changed, AND of
+each test file whose source names any changed file, plus a 1-in-20
+rotating sample. Many guards name the sprint documents (`CHANGELOG.md`,
+`SPRINT_CHECKLIST.md`, `TROUBLESHOOTING.md`, the agent prompts), so this
+sprint selects 101 proof files, though only 13 test files changed (8
+new). On 95d1aa8 the non-proof tests passed and the proof step was cut
+at the job's 20-minute limit (run 48193406152); the run on ac65c18 was
+cut the same way. `gh pr ready` waits for a green full job.
+**Why it matters.**
+- With the rule unchanged, every sprint that edits common documents
+  reruns most proofs, and the full job can outgrow any fixed limit.
+- A proof shows that its guard can fail. A change to a file the guard
+  reads can, rarely, stop the guard from failing; the non-proof test
+  still runs on every push, but its proof would then run only in the
+  1-in-20 sample.
+**Kind per option.**
+- Option 1: Prevention (the selection matches the stated rule, so the
+  proof step's size follows the tests changed, not the documents).
+- Option 2: Workaround (this run passes; the next document-heavy sprint
+  can hit the new limit).
+- Option 3: Workaround now, Prevention carded.
+**Cost per option.**
+- Option 1: about 45 minutes, 4 files (`scripts/select_proofs.py`: the
+  proof selection takes only the test files the branch adds or changes,
+  plus the sample; `--tests` is unchanged; `test_select_proofs.py` with
+  a red proof; `SPRINT_CHECKLIST.md` Phase 5; `CHANGELOG.md`), then a
+  gate and a full job. This sprint's proof step would run 13 files plus
+  the sample (best guess about 3-6 minutes, from 101 files exceeding 14
+  minutes).
+- Option 2: about 5 minutes, 1 file (`.github/workflows/ci.yml`, the
+  full job's `timeout-minutes` from 20 to 45). The full job runs about
+  25-35 minutes (best guess: the proof step had not finished after 14).
+- Option 3: option 2 now, plus card F241, priority 15, Sprint 37, with
+  option 1's change (about 45 minutes then).
+**Recommendation: 1.** It is the rule as the team lead states it, it is
+a small change in one function, and it fixes the cause rather than the
+limit. Option 2 is a Workaround and would return on the next sprint
+that edits the common documents.
+**Options.**
+
+1. Now: CI's full job proves only the test files the branch adds or
+   changes, plus the 1-in-20 sample; the 20-minute limit is kept.
+2. Now: raise the full job's limit to 45 minutes; the selection is
+   unchanged.
+3. Now: raise the limit to 45 minutes; card F241, priority 15, Sprint
+   37, for option 1's selection change.
+
+**Changed since asked (2026-12-08, before any answer).** The team lead
+set three rules: (1) a red proof has one-time value: it runs once, when
+its test is written or changed, and never in CI; (2) "we can remove the
+limit on CI - we need to prevent a 20 minute CI, not stop it. If it
+happens we need to analyze and update what the CI does so that next
+time it does not take 20 minutes"; (3) document tests and regular-test
+sampling are D9. Facts found since:
+- The analysis was done in Sprint 31 (F180,
+  `docs/testing/F180_PROOFS_AND_RISK_BASED_TESTING.md`; D17 option 1).
+  It found a proof shows nothing new unless its test or the file it
+  breaks changes, and chose: proofs on CI once per sprint, selected by
+  those two triggers, plus a 1-in-20 sample.
+- The build drifted from D17: `select()` selects a proof when its test
+  names ANY changed file, not only the file it breaks. That is why 101
+  files were selected.
+- Every proof is already run locally when written or changed (Phase 4:
+  "each proven red, in THAT commit"). The CI proof step repeats it.
+- Without proofs, CI's full job runs the same non-proof tests as the
+  push job on the same commit (both `-m "not proof and not slow"`), so
+  it would only repeat the push job.
+Revised options, replacing options 1 to 3 above:
+
+1. Now (about 60 minutes, best guess; 0 metered): remove the full job
+   from `.github/workflows/ci.yml` and the push job's
+   `timeout-minutes` (GitHub's 360-minute default applies); a push job
+   over 15 minutes becomes a retrospective item that changes what CI
+   runs. `select_proofs.py` loses `--sample`; `--run` selects only the
+   test files the branch adds or changes, for a local run when wanted.
+   `verify_closeout_complete.py`, `test_ci_status.py`,
+   `test_ci_workflow.py`, `test_select_proofs.py` (each change with a
+   red proof), `SPRINT_CHECKLIST.md` Phases 5 and 7,
+   `SPRINT_EXECUTION_WORKFLOW.md` Phase 5 and `CHANGELOG.md` follow.
+   Kind: Prevention. `gh pr ready` then waits on the push job only.
+2. Now (about 10 minutes, 2 files): remove both jobs' `timeout-minutes`
+   and rerun the full job unchanged; card F241, priority 15, first task
+   of Sprint 37, with option 1's change. Kind: Workaround now (this run
+   takes about 25-35 minutes, best guess), Prevention carded.
+
+**Recommendation (revised): 1.** It applies the team lead's rules and
+removes a step that repeats work already done, in this sprint.
+Option 2 spends another full CI run, of about half an hour, on proofs
+that were already proven when written.
+
+## D9. Are document tests and regular tests run once, and is CI sampled?
+Asked 2026-12-08 at the Sprint 36 close-out, from the team lead: "Regular
+tests (not including red-proof tests) can be selected on a 1-in-20
+rotating sample (%) for ci." and "We should remove all duplicative
+testing for all documents in the sprint execution docs."
+**What.** Today a document change runs its guards twice: in the local
+gate (`select_proofs.py --tests`, which adds the guards in `ALWAYS` and
+every test that names the document) and in CI's push job, which runs
+every non-proof test on every push (D17 b, "the safety net"). There is
+no analysis yet of which tests run in both places per sprint, or of the
+time each costs.
+**Why it matters.**
+- Running a document guard twice costs laptop minutes and shows nothing
+  new: Linux and Windows read a document the same way, except line
+  endings and paths, which the guards can handle themselves.
+- Some document guards fail without any document changing. On
+  2026-12-08 `test_changelog_currency.py` failed in CI because a commit
+  date moved, while no CHANGELOG line changed; the local gate did not
+  select it. A rule of "only when changed" misses this kind.
+- Sampling 1 in 20 of the regular tests in CI drops the safety net for
+  the local selection. CI found 10 refusals the local gate missed in
+  Sprint 36, and the CHANGELOG failure above. CI's push job is about 6
+  minutes on a server, and it does not block work on the laptop.
+**Kind per option.**
+- Option 1: Prevention (each document guard runs once, in CI).
+- Option 2: Prevention for time; it removes the safety net.
+- Option 3: none.
+**Cost per option.**
+- Option 1: about 5 minutes now; card F242, priority 16, Sprint 37
+  (about 60 minutes, best guess): measure which tests run locally and in
+  CI per sprint and their time, then take the document guards out of
+  the local gate (CI's push job runs them once); CI keeps every
+  non-proof test.
+- Option 2: about 5 minutes now; card F242 as in option 1 (about 90
+  minutes, best guess), but CI's push job also runs only the changed
+  files' tests, the guards and a 1-in-20 rotating sample of the rest.
+- Option 3: 0 minutes.
+**Recommendation: 1.** It removes the duplicate document runs the team
+lead named, from the laptop where they cost time. It keeps CI's full
+non-proof run, which costs no laptop time and found failures the local
+selection missed this sprint. Option 2's sampling would have found
+those failures with about a 1-in-20 chance.
+**Options.**
+
+1. Card F242, priority 16, Sprint 37: measure the duplication; document
+   guards run once, in CI's push job only; CI keeps every non-proof
+   test.
+2. Card F242, priority 16, Sprint 37: as option 1, and CI's push job
+   runs the changed files' tests, the guards and a 1-in-20 rotating
+   sample of the other non-proof tests.
+3. No change to document or regular-test selection.
+
+**Answers (team lead, 2026-12-08): "d8. 1 d9. 1".** D8 revised option
+1: CI's full job and both time limits removed; `select_proofs.py --run`
+takes only the changed test files, with no `--sample`; the close-out
+hook requires the `test` job on the HEAD (Task L, #171). D9 option 1:
+card F242, priority 16, Sprint 37.

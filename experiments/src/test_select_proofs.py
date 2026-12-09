@@ -1,8 +1,8 @@
-"""F177 change b: `scripts/select_proofs.py` selects a test file's red
-proofs when the test or a file it names changed (D17: shared machinery
-selects only the tests that name it), a 5% rotating sample, and local
-tests by the same rules plus the repository guards.
-Each rule is proven red."""
+"""F177 change b: `scripts/select_proofs.py` selects local tests when the
+test or a file it names changed (D17: shared machinery selects only the
+tests that name it), plus the repository guards. Its red proofs run only
+for the test files the branch adds or changes, with no sample (Sprint 36
+D8 option 1). Each rule is proven red."""
 from __future__ import annotations
 
 import sys
@@ -51,21 +51,33 @@ def test_shared_machinery_selects_only_the_tests_that_name_it():
     assert pick(["conftest.py"]) == []
 
 
-def _proof_sources(n=45):
-    return {f"experiments/src/test_{i:02d}.py":
-            ("assert_can_fail(x)\n" if i % 3 else "x = 1\n")
-            for i in range(n)}
+def test_a_proof_run_takes_only_the_changed_test_files():
+    # Sprint 36 D8 option 1: a file the test names is not a trigger for
+    # its proofs. Under the old rule this sprint selected 101 proof files.
+    changed = {"experiments/phase2/src/f157_spectra_algorithms.py",
+               "experiments/src/test_c.py", "docs/SPRINT_CHECKLIST.md"}
+    assert sp.select_proofs(changed, TESTS) == ["experiments/src/test_c.py"]
+    assert sp.select_proofs({"conftest.py"}, TESTS) == []
 
 
-def test_the_sample_is_a_rotating_twentieth_of_the_proof_files():
-    src = _proof_sources()
-    tests = sorted(src)
-    proofs = [t for t in tests if "assert_can_fail" in src[t]]
-    slices = [sp.sample(tests, s, read=src.__getitem__) for s in range(20)]
-    assert sorted(t for s in slices for t in s) == proofs   # each once
-    assert slices[0] == proofs[0::20] and slices[3] == proofs[3::20]
-    assert sp.sample(tests, 23, read=src.__getitem__) == slices[3]
-    assert all("assert_can_fail" in src[t] for s in slices for t in s)
+def test_a_proof_run_uses_the_changed_files_rule(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(sp, "changed_files", lambda base: {
+        "experiments/src/test_c.py",
+        "experiments/phase2/src/f157_spectra_algorithms.py"})
+    monkeypatch.setattr(sp, "test_files", lambda: TESTS)
+    monkeypatch.setattr(sp, "_read", SOURCES.__getitem__)
+    monkeypatch.setattr(sp.subprocess, "run", lambda cmd, **k: seen.update(
+        cmd=cmd) or type("R", (), {"returncode": 0})())
+    assert sp.main(["--run"]) == 0
+    assert seen["cmd"][-1:] == ["experiments/src/test_c.py"]
+    assert "experiments/src/test_a.py" not in seen["cmd"]
+
+
+def test_there_is_no_sample_flag():
+    with pytest.raises(SystemExit):
+        sp.main(["--sample"])
+    assert not hasattr(sp, "sample")
 
 
 def test_local_tests_add_the_guards_and_the_directory_rule():
@@ -93,19 +105,6 @@ def test_a_shallow_folder_or_a_python_file_selects_no_directory_tests():
                               "experiments/src/notes.md")
 
 
-def test_an_unreadable_sprint_number_is_refused(tmp_path):
-    import pytest
-    bad = tmp_path / "s.json"
-    for text in ("{not json", '{"current_sprint": {}}',
-                 '{"current_sprint": {"number": "31"}}',
-                 '{"current_sprint": {"number": true}}'):
-        bad.write_text(text, encoding="utf-8")
-        with pytest.raises(SystemExit, match="sprint number"):
-            sp.sprint_number(bad)
-    bad.write_text('{"current_sprint": {"number": 31}}', encoding="utf-8")
-    assert sp.sprint_number(bad) == 31
-
-
 def test_tests_mode_refuses_the_proof_flags(monkeypatch):
     # Nothing may run if the refusal is gone: a real run here selects
     # this file, whose test calls main again, without end.
@@ -114,7 +113,6 @@ def test_tests_mode_refuses_the_proof_flags(monkeypatch):
     monkeypatch.setattr(sp, "changed_files", no_run)
     monkeypatch.setattr(sp.subprocess, "run", no_run)
     assert sp.main(["--tests", "--run"]) == 2
-    assert sp.main(["--tests", "--sample"]) == 2
 
 
 def test_a_push_gate_run_refuses_a_dirty_tree(monkeypatch):
@@ -187,14 +185,14 @@ def test_the_rules_can_fail():
              "or 'conftest' in str(changed):\n",
              "test_shared_machinery_selects_only_the_tests_that_name_it",
              "a shared-machinery change selecting every file"),
-            ("            if i % SAMPLE_CYCLE == sprint % SAMPLE_CYCLE]\n",
-             "            if i % SAMPLE_CYCLE == 0]\n",
-             "test_the_sample_is_a_rotating_twentieth_of_the_proof_files",
-             "a sample that does not rotate"),
-            ('    proofs = [t for t in sorted(tests) if "assert_can_fail" in read(t)]\n',
-             "    proofs = sorted(tests)\n",
-             "test_the_sample_is_a_rotating_twentieth_of_the_proof_files",
-             "a sample that counts files with no proofs"),
+            ("    return [t for t in tests if t in changed]\n",
+             "    return select(changed, tests)\n",
+             "test_a_proof_run_takes_only_the_changed_test_files",
+             "a proof run selecting the tests that name a changed file"),
+            ("        chosen = select_proofs(changed)\n",
+             "        chosen = select(changed)\n",
+             "test_a_proof_run_uses_the_changed_files_rule",
+             "main's proof run bypassing the changed-files rule"),
             ("    chosen |= {t for t in ALWAYS if t in tests}\n", "",
              "test_local_tests_add_the_guards_and_the_directory_rule",
              "the repository guards left out of a local run"),
@@ -206,11 +204,7 @@ def test_the_rules_can_fail():
              "    if not parts:\n",
              "test_a_shallow_folder_or_a_python_file_selects_no_directory_tests",
              "a shallow folder or a Python file selecting by directory"),
-            ("    if not isinstance(n, int) or isinstance(n, bool):\n",
-             "    if False:\n",
-             "test_an_unreadable_sprint_number_is_refused",
-             "a sprint number that is not an integer used"),
-            ("    if args.tests and (args.run or args.sample):\n",
+            ("    if args.tests and args.run:\n",
              "    if False:\n",
              "test_tests_mode_refuses_the_proof_flags",
              "--tests with --run read as a proof run"),
@@ -239,8 +233,15 @@ def test_a_failed_git_command_is_refused():
 
 def test_the_git_refusal_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
-    assert_can_fail([Mutation(SRC, "    if out.returncode != 0:\n",
-                              "    if False:\n", expect_occurrences=1)],
+    # The line is unique with its message: F210 added a second
+    # `if out.returncode != 0:` in `refusals` (Sprint 36), which made the
+    # bare line match twice and this proof refuse to run.
+    assert_can_fail([Mutation(SRC,
+                              "    if out.returncode != 0:\n"
+                              "        raise SystemExit(f\"git {' '.join(args)} failed: {out",
+                              "    if False:\n"
+                              "        raise SystemExit(f\"git {' '.join(args)} failed: {out",
+                              expect_occurrences=1)],
                     lambda: run_pytest(
                         f"{THIS}::test_a_failed_git_command_is_refused", ROOT),
                     "a failed git command read as no changes")

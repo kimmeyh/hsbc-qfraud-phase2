@@ -3,8 +3,6 @@ change b, Sprint 31 D8) or their ordinary tests (Sprint 31 D17 option 1).
 
     <venv python> scripts/select_proofs.py              list the files
     <venv python> scripts/select_proofs.py --run        run their proofs
-    <venv python> scripts/select_proofs.py --sample --run
-                                     ... plus this sprint's 5% sample (CI)
     <venv python> scripts/select_proofs.py --tests      run their tests
     <venv python> scripts/select_proofs.py --base REF   compare with REF
     Arguments after `--` go to pytest (`-- --junitxml=out.xml`).
@@ -22,10 +20,11 @@ A change to the shared machinery (`injection.py`, a `conftest.py`,
 `pytest.ini`) selects the test files that name it, not every file: it
 selected all 58 proof files before D17, about 4 hours here (Sprint 31).
 
-`--sample` adds a 5% rotating sample of the proof files: the files at
-the positions that equal the sprint number modulo 20, so every proof file
-runs at least once in 20 sprints (D17 c). CI's full job runs the
-selection with the sample.
+The rules above choose the ordinary tests of `--tests`. `--run`, the red
+proofs, takes only the test files the branch adds or changes (Sprint 36
+D8 option 1): a red proof has one-time value, proven when its test is
+written or changed, so a change to a file the test names does not rerun
+it. No CI job runs the proofs, and there is no rotating sample.
 
 `--tests` runs the ordinary (non-proof) tests of the selected files, plus
 the repository guards in `ALWAYS` and any test file whose source names a
@@ -51,7 +50,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import re
 import subprocess
 import sys
@@ -59,8 +57,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = "experiments/src"
-STATUS = ROOT / ".claude" / "sprint_status.json"
-SAMPLE_CYCLE = 20                    # 5%: every proof file once in 20 sprints
 # Cheap guards over the whole repository, run on every local change.
 ALWAYS = ("experiments/src/test_us_english.py",
           "experiments/src/test_evidence_immutability.py",
@@ -195,12 +191,13 @@ def select(changed: set[str], tests: list[str] | None = None,
     return out
 
 
-def sample(tests: list[str], sprint: int, read=_read) -> list[str]:
-    """This sprint's slice of the proof files: every SAMPLE_CYCLE-th one,
-    starting at the sprint number modulo SAMPLE_CYCLE."""
-    proofs = [t for t in sorted(tests) if "assert_can_fail" in read(t)]
-    return [t for i, t in enumerate(proofs)
-            if i % SAMPLE_CYCLE == sprint % SAMPLE_CYCLE]
+def select_proofs(changed: set[str],
+                  tests: list[str] | None = None) -> list[str]:
+    """The red proofs to run: only the test files the branch adds or
+    changes (Sprint 36 D8 option 1). A file the test names is not a
+    trigger; a proof's value is one-time, when its test is written."""
+    tests = test_files() if tests is None else tests
+    return [t for t in tests if t in changed]
 
 
 def select_tests(changed: set[str], tests: list[str] | None = None,
@@ -213,17 +210,6 @@ def select_tests(changed: set[str], tests: list[str] | None = None,
                                    for c in changed):
             chosen.add(t)
     return sorted(chosen)
-
-
-def sprint_number(path: Path = STATUS) -> int:
-    try:
-        n = json.loads(path.read_text(encoding="utf-8"))[
-            "current_sprint"]["number"]
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        raise SystemExit(f"cannot read the sprint number from {path}: {exc}")
-    if not isinstance(n, int) or isinstance(n, bool):
-        raise SystemExit(f"{path}: the sprint number is not an integer")
-    return n
 
 
 # F210 (Sprint 36 Task H): the refusal check at a task's end, as CI's
@@ -322,8 +308,6 @@ def main(argv=None) -> int:
     ap.add_argument("--base", default="origin/develop")
     ap.add_argument("--run", action="store_true",
                     help="run the selected files' proofs (-m proof)")
-    ap.add_argument("--sample", action="store_true",
-                    help="add this sprint's 5%% sample of proof files")
     ap.add_argument("--tests", action="store_true",
                     help="run the selected files' non-proof tests")
     ap.add_argument("--refusals", action="store_true",
@@ -331,13 +315,12 @@ def main(argv=None) -> int:
                          "coverage, then refusal_coverage.py")
     args = ap.parse_args(argv)
     if args.refusals:
-        if args.tests or args.run or args.sample:
-            print("--refusals takes no --tests, --run or --sample",
-                  file=sys.stderr)
+        if args.tests or args.run:
+            print("--refusals takes no --tests or --run", file=sys.stderr)
             return 2
         return refusals(args.base)
-    if args.tests and (args.run or args.sample):
-        print("--tests runs ordinary tests; it takes no --run or --sample",
+    if args.tests and args.run:
+        print("--tests runs ordinary tests; it takes no --run",
               file=sys.stderr)
         return 2
     if args.tests and not extra and not names_head(args.base):
@@ -355,10 +338,7 @@ def main(argv=None) -> int:
         chosen = select_tests(changed)
         marker, what = "not proof", "test file(s) to run locally"
     else:
-        chosen = select(changed)
-        if args.sample:
-            chosen = sorted(set(chosen) | set(sample(test_files(),
-                                                     sprint_number())))
+        chosen = select_proofs(changed)
         marker, what = "proof", "test file(s) with proofs to run"
     for t in chosen:
         print(t)

@@ -18,36 +18,29 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
-# TWO JOBS (Sprint 30 Task L, team lead D9, 2026-11-01: "find what does not
-# need to be in there and remove it ... Target is < 5 minutes").
+# ONE JOB (Sprint 36 D8 option 1, team lead, 2026-12-08). `test` runs on
+# every pull request push, draft or not: every test except the red proofs
+# and the `slow` test (`-m "not proof and not slow"`), the guard-fires
+# step, the clean-tree step, then the diff-coverage refusal gate.
 #
-#   test  every pull request push, draft or not. Every test except the red
-#         proofs (`-m "not proof and not slow"`), then the diff-coverage
-#         refusal gate. A red proof breaks a guarded file and reruns the
-#         guard's test in a nested pytest, which was most of the
-#         suite's time. It proves the guard CAN fail, which changes only
-#         when the guard or its test changes, so it does not need every push.
-#         It ran on drafts only until PR 92's review: then a push after
-#         ready for review, the HEAD that is merged, skipped the gate.
-#   full  whenever the PR is not a draft (marked ready for review, and every
-#         push after that), and on demand (workflow_dispatch). Every
-#         non-proof test, then the red proofs of the files the branch
-#         changed plus a rotating 5% sample (Sprint 31 D17), so a commit
-#         pushed after ready for review still runs them (PR 74 review).
-#         `check_ci_status.py --require-job full` reads it at Phase 7.
+# No red proofs run in CI. A red proof proves its test CAN fail; that has
+# one-time value, so it runs once, locally, in the commit that writes or
+# changes the test (SPRINT_CHECKLIST.md Phase 4), and never again unless
+# the test changes. The full job that reran the proofs (Sprint 31 D17)
+# is removed: its selection had grown to 101 proof files, and its time
+# limit cut it twice, throwing the finished tests away.
 #
-# `conftest.py` marks a proof from its source, so a new proof leaves the
-# push job and stays in the full job with nothing to remember.
-# `test_ci_workflow.py` fails if either job's selection changes.
+# No time limit: "we need to prevent a 20 minute CI, not stop it". A run
+# over 15 minutes is a retrospective item that changes what CI runs.
+# GitHub's own 360-minute default still stops a hung run.
+#
+# `conftest.py` marks a proof from its source, so a new proof stays out of
+# CI with nothing to remember. `test_ci_workflow.py` fails if the job's
+# selection changes, a time limit returns or a job runs the proofs.
 jobs:
   test:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    # 10 until Sprint 30, then 20, then 13 (D9). Without the proofs the
-    # job took 3:08 on 0fc2004 (tests 2:04, install 0:46); 6 stops a hung
-    # run with margin for a slow runner. 12 from Sprint 31 (F177 change c):
-    # measuring coverage slows the tests; the first measured run sets it.
-    timeout-minutes: 12
 
     steps:
       - uses: actions/checkout@v4
@@ -153,56 +146,3 @@ jobs:
           coverage xml -q -o coverage.xml
           diff-cover coverage.xml --compare-branch=origin/develop --branch-coverage --format json:diff-cover.json --include 'experiments/src/*.py' 'experiments/phase2/src/*.py' 'scripts/*.py' '.claude/hooks/*.py'
           python scripts/refusal_coverage.py diff-cover.json
-
-  full:
-    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    # The whole suite took about 12 minutes in one job before Task L.
-    timeout-minutes: 20
-
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0   # select_proofs.py compares with origin/develop
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Install dependencies
-        run: pip install -r experiments/requirements.txt
-
-      # The junit reports give F180's inventory its per-file CI times
-      # (Sprint 31 Task B); they are uploaded even when a test fails. They
-      # are written outside the checkout, so the clean-tree step still holds.
-      - name: Tests
-        run: pytest -m "not proof and not slow" -q --durations=25 --junitxml=${{ runner.temp }}/ci-full.xml
-
-      # Sprint 31 D17 option 1 (c): the red proofs of the files this branch
-      # changed (own test, named file), plus this sprint's 5% rotating
-      # sample, so every proof file runs at least once in 20 sprints. A
-      # proof tests its test, so it shows nothing new unless its files
-      # changed; all 58 proof files took 4 hours locally.
-      - name: Red proofs, selected and sampled
-        if: success() || failure()
-        run: python scripts/select_proofs.py --sample --run -- --junitxml=${{ runner.temp }}/ci-proofs.xml
-
-      - name: Keep the junit reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ci-full-junit
-          path: ${{ runner.temp }}/ci-*.xml
-
-      # A red proof breaks a file and restores it; this catches one that
-      # did not restore.
-      - name: Test run must leave the tree clean
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "::error::The test run modified tracked files:"
-            git status --porcelain
-            git diff --stat
-            exit 1
-          fi
-          echo "Working tree clean after the test run."
