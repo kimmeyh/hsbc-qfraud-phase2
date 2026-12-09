@@ -4,19 +4,27 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-09
+
+- **docs**: backlog refinement for Sprint 37. Pass 1: Sprint 36 rolled (`docs/sprints/SPRINT_36_SUMMARY.md`; PR #170 to develop, PR #172 to main); F222, F223, F229, F233, F227, F218, F210, F197 and F236 pruned from the master plan; the status file rolled to Sprint 37; the CHANGELOG's 2026-12-01 entries regrouped by the date of the commit that wrote each (new headings 2026-12-02, 2026-12-04 and 2026-12-05). Pass 2: every open card ranked by what it can teach against its cost; scope asked as Sprint 37 D1, and whether a proof reruns when a file it mutates changes as D2 (`docs/sprints/SPRINT_37_DECISIONS.md`).
+
 ### 2026-12-08
 
 - **fix**: CI runs no red proofs and has no time limit (Sprint 36 D8 option 1, #171). The full job was cut twice by its 20-minute limit while it reran 101 proof files, because its selection took every test that names a changed document. `.github/workflows/ci.yml` keeps one job, `test` (every non-proof test on every pull request push), with no `timeout-minutes`; `scripts/select_proofs.py --run` selects only the test files the branch adds or changes, and `--sample` is gone; `.claude/hooks/verify_closeout_complete.py` requires the `test` job on the HEAD. A red proof runs once, locally, when its test is written or changed. `test_ci_workflow.py`, `test_select_proofs.py` and `test_ci_status.py` follow, each change with a red proof; `SPRINT_CHECKLIST.md` Phases 5 and 7 and `SPRINT_EXECUTION_WORKFLOW.md` say so. D9 option 1: card F242 (each document guard runs once, in CI).
 
 - **docs**: Sprint 36 retrospective (`docs/sprints/SPRINT_36_RETROSPECTIVE.md`, #171), with an investigation of the security plugin's prompt-hook timeout (the plugin's hook sets no timeout, so the 30-second default applies). Answered 2026-12-08: i2 (the figure guard at a document task's end, `SPRINT_CHECKLIST.md` Phase 4), i3 (a review's figures kept with their script, under `wip/reviews/` and then `experiments/phase2/reviews/`; `SPRINT_EXECUTION_WORKFLOW.md`, `docs/agent_prompts/fresh_eyes.md`), i4 (the Sprint 36 velocity rows with the shared review session counted once), i5 (a `TROUBLESHOOTING.md` Hooks entry) and i7 (the local backup branch deleted); i1 and i6 skipped and tracked. The master plan's Last Completed Sprint and the F218 progress entry in `CHECKLIST-Phase2.md` are updated; the short review's figure and wording findings are fixed with dated notes.
 
-### 2026-12-01
+### 2026-12-05
 
 - **fix**: PR 170 review findings (#164, #166, #161). F218's runner marks its result complete only when every unit was read, and refuses to resume over a paid row that was never read. The absolute-path guard now matches a quoted exception's longer run of backslashes, `/mnt/<drive>/` and `/tmp/pytest-of-` paths. Experiment 5b and F229 take a replace reason only from `--replace` on the command line, so a rerun with none is refused. Each change has a test and a red proof. F218's write-up relabels the independent review's figures Unverified (no result file holds them); F240 now recomputes them. F229's card notes its regeneration.
+
+### 2026-12-04
 
 - **docs**: Sprint 36 D7 option 1 (team lead, 2026-12-04): F240 carded, priority 14, ranked at the Sprint 37 refinement, zero metered. It settles Dirac-3S's output resolution, builds the cardinality-constrained (exactly m learners) form on F218's six instances, and checks before any device time that the problem is non-convex and that the best classical solvers leave a gap; a device run, if proposed, is a separate Criterion H card.
 
 - **docs**: backlog (team lead, 2026-12-04): F239 carded, priority 13, Sprint 37 if EvidenceBasedDB has read the named paper on tabular foundation models by the refinement, otherwise Sprint 38. The card names the article: "The bar for quantum credit models moved, and it is no longer XGBoost". It interprets the store's assertions, reads the paper where needed, researches TFMs from primary sources, and proposes experiment and test cards as decisions.
+
+### 2026-12-02
 
 - **docs**: backlog (team lead, 2026-12-02): F238 extended (what drives the proxy's S ranking; the edge at the 0.5% budget) and targeted at Sprint 37, priority 11; F205 (CVQBoost on Dirac-3S, IEEE-CIS, 210-310 metered s) targeted at Sprint 37, priority 12, after F238 and only if S's held-out edge holds, with S scored on device beside the proxy.
 
@@ -45,6 +53,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 - **fix**: `f218_device.stored_path` records a stored response's path relative to the results folder, as `run_dirac3s_units.py` does, so a public result names no local folder (#164). The first block's result keeps the absolute paths it was written with. Test in `test_f218_device.py`.
 
 - **docs**: F218's metered block as recorded (#164, D3 option 1, Criterion H): 6 calls on Dirac-3S, 43.0 metered seconds against 40.8 expected and the 120 s cap, every call one attempt and status ok; result `experiments/phase2/results/f218_device.json`, the 6 raw responses and intents under `device_samples/`, the call logs and the ledger entries. Committed as evidence before its interpretation, which waits for the fresh-eyes review (SPRINT_EXECUTION_WORKFLOW Phase 5). Each row's `stored` field holds an absolute local path; the runner is corrected to a relative path in the next commit, and this file is kept as written.
+
+### 2026-12-01
 
 - **docs**: Experiment 5b's result regenerated under D5 option 1 (`experiments/phase2/results/exp5b_router.json`, #166): labeled exploratory because P2-A3's falsifier fired (S accepted); the provenance block records the replaced run and the reason. Only the label, its reason and the provenance changed.
 
