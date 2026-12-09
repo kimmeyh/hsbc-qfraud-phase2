@@ -1,10 +1,11 @@
-"""CI's two jobs keep their selections (Sprint 30 Task L, team lead D9).
+"""CI's one job keeps its selection (Sprint 36 D8 option 1).
 
-The push job runs every test except the red proofs and the `slow` test;
-the full job, on ready for review and on demand, runs the proofs too. The
-proofs left the push job only because the full job is their replacement,
-so each half is checked here: a push job that drops more than the proofs,
-or a full job that drops them, or loses its trigger, fails.
+The push job runs every test except the red proofs and the `slow` test,
+on every pull request push. No job runs the red proofs: a proof has
+one-time value and runs locally in the commit that writes or changes its
+test. The job has no time limit: a slow run is analyzed and CI changed,
+not cut off with its work thrown away. A push job that drops more than
+the proofs, a second job, a proof step or a time limit fails here.
 
 `conftest.py` marks a proof from its source, following the module's own
 helpers (`_proof(...)` in `test_outcome_record_required.py`), so a proof
@@ -24,11 +25,21 @@ THIS = Path(__file__).relative_to(ROOT).as_posix()
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
+def _text() -> str:
+    return WORKFLOW.read_text(encoding="utf-8").replace("\r\n", "\n")
+
+
 def _jobs() -> dict[str, str]:
-    text = WORKFLOW.read_text(encoding="utf-8").replace("\r\n", "\n")
-    body = text.split("\njobs:", 1)[1]
-    head, full = body.split("\n  full:\n", 1)
-    return {"test": head.split("\n  test:\n", 1)[1], "full": full}
+    body = _text().split("\njobs:\n", 1)[1]
+    out, name = {}, None
+    for ln in body.splitlines():
+        if ln.startswith("  ") and not ln.startswith("   ") \
+                and ln.rstrip().endswith(":") and not ln.lstrip().startswith("#"):
+            name = ln.strip()[:-1]
+            out[name] = ""
+        elif name is not None:
+            out[name] += ln + "\n"
+    return out
 
 
 def _pytest_lines(job: str) -> list[str]:
@@ -41,28 +52,20 @@ def test_the_push_job_leaves_out_only_the_proofs_and_slow():
         'run: pytest -m "not proof and not slow" -q --durations=25']
 
 
-def test_the_full_job_runs_the_proofs_on_ready_for_review():
+def test_ci_is_one_job_with_no_proofs_and_no_time_limit():
     jobs = _jobs()
-    assert _pytest_lines(jobs["full"]) == [
-        'run: pytest -m "not proof and not slow" -q --durations=25 --junitxml=${{ runner.temp }}/ci-full.xml']
-    # D17 option 1 (c): the branch's proofs plus this sprint's 5% sample,
-    # run even when a test failed; select_proofs.py needs origin/develop.
-    proofs = jobs["full"].split("- name: Red proofs, selected and sampled\n", 1)[1]
-    proofs = proofs.split("\n      - ", 1)[0]
-    assert "if: success() || failure()" in proofs
-    assert ("run: python scripts/select_proofs.py --sample --run -- "
-            "--junitxml=${{ runner.temp }}/ci-proofs.xml") in proofs
-    assert "fetch-depth: 0" in jobs["full"]
-    # Every non-draft event, so a push after ready for review runs the
-    # proofs too (PR 74 review); the push job, with its refusal gate, on
-    # every pull request push, so the merged HEAD is gated (PR 92 review).
-    assert ("if: github.event_name == 'workflow_dispatch' || "
-            "!github.event.pull_request.draft" in jobs["full"])
+    text = _text()
+    # Sprint 36 D8 option 1: the full job and its proof step are gone.
+    assert list(jobs) == ["test"]
+    assert "select_proofs.py" not in text
+    assert "assert_can_fail" not in text
+    # "we need to prevent a 20 minute CI, not stop it" (team lead).
+    assert "timeout-minutes" not in text
+    # The push job, with its refusal gate, on every pull request push,
+    # so the merged HEAD is gated (PR 92 review).
     assert "    if: github.event_name == 'pull_request'\n" in jobs["test"]
-    text = WORKFLOW.read_text(encoding="utf-8").replace("\r\n", "\n")
     assert "types: [opened, synchronize, reopened, ready_for_review]" in text
-    assert "\n  workflow_dispatch:\n" in text.split("\njobs:", 1)[0]
-    assert "Test run must leave the tree clean" in jobs["full"]
+    assert "Test run must leave the tree clean" in jobs["test"]
 
 
 # F194 (Sprint 32): `--branch-coverage`, so a branch no test took is a
@@ -114,10 +117,13 @@ def test_the_diff_coverage_step_can_fail():
              "every untested changed line failed again")):
         assert_can_fail([Mutation(WORKFLOW, old, new, expect_occurrences=1)],
                         lambda: run_pytest(test, ROOT), label)
-    assert_can_fail([Mutation(WORKFLOW, "diff-cover.json\n\n  full:",
-                              "diff-cover.json\n"
-                              "      - name: After it\n        run: true\n"
-                              "\n  full:", expect_occurrences=1)],
+    # The new text must not contain the old, or the injection refuses, so
+    # the appended step comes with `python3` for `python` on the line above.
+    assert_can_fail([Mutation(WORKFLOW,
+                              "          python scripts/refusal_coverage.py diff-cover.json\n",
+                              "          python3 scripts/refusal_coverage.py diff-cover.json\n"
+                              "      - name: After it\n        run: true\n",
+                              expect_occurrences=1)],
                     lambda: run_pytest(test, ROOT),
                     "a step after diff coverage, which its red would skip")
     assert_can_fail([Mutation(ROOT / ".coveragerc", "ignore_errors = True",
@@ -183,25 +189,29 @@ def test_the_selection_and_marking_can_fail():
              'pytest -m "not proof and not slow and not hook" -q --durations=25\n',
              "test_the_push_job_leaves_out_only_the_proofs_and_slow",
              "the push job leaves out more than the proofs"),
-            ("select_proofs.py --sample --run", "select_proofs.py --run",
-             "test_the_full_job_runs_the_proofs_on_ready_for_review",
-             "the full job runs no sample"),
-            ("select_proofs.py --sample --run", "select_proofs.py --sample",
-             "test_the_full_job_runs_the_proofs_on_ready_for_review",
-             "the full job lists the proofs and runs none"),
             ("    if: github.event_name == 'pull_request'\n",
              "    if: github.event_name == 'pull_request' && "
              "github.event.pull_request.draft\n",
-             "test_the_full_job_runs_the_proofs_on_ready_for_review",
+             "test_ci_is_one_job_with_no_proofs_and_no_time_limit",
              "the refusal gate skipped after ready for review"),
-            ("        if: success() || failure()\n", "",
-             "test_the_full_job_runs_the_proofs_on_ready_for_review",
-             "a failed test skipping the proofs"),
-            ("    if: github.event_name == 'workflow_dispatch' || "
-             "!github.event.pull_request.draft\n",
-             "    if: github.event.action == 'ready_for_review'\n",
-             "test_the_full_job_runs_the_proofs_on_ready_for_review",
-             "a push after ready for review skips the proofs")):
+            # Each new text holds none of its old text (the injection
+            # refuses a target that survives the write).
+            ("    runs-on: ubuntu-latest\n",
+             "    timeout-minutes: 20\n    runs-on: ubuntu-latest  \n",
+             "test_ci_is_one_job_with_no_proofs_and_no_time_limit",
+             "a time limit returns"),
+            ("          python scripts/refusal_coverage.py diff-cover.json\n",
+             "          python3 scripts/refusal_coverage.py diff-cover.json\n"
+             "\n  full:\n    runs-on: ubuntu-latest\n    steps:\n"
+             "      - run: pytest -m proof\n",
+             "test_ci_is_one_job_with_no_proofs_and_no_time_limit",
+             "a second job"),
+            ("          python scripts/refusal_coverage.py diff-cover.json\n",
+             "          python3 scripts/refusal_coverage.py diff-cover.json\n"
+             "      - name: Red proofs\n"
+             "        run: python scripts/select_proofs.py --run\n",
+             "test_ci_is_one_job_with_no_proofs_and_no_time_limit",
+             "a step that runs the proofs")):
         assert_can_fail([Mutation(WORKFLOW, old, new, expect_occurrences=1)],
                         lambda test=test: run_pytest(f"{THIS}::{test}", ROOT),
                         label)

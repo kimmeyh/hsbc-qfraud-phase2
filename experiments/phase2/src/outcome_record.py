@@ -20,6 +20,12 @@ A block holds:
     budget, `at_high_budget_on_test`: how much fraud the candidate pool
     holds before a fraud team's own filters and re-ranking. Blocks
     recorded before P2-A9 are not recomputed; the guard lists their files;
+  - from F222 on (Sprint 36, 2026-12-01), each budget's entry also gives
+    `budget_met` (`n_flagged` at most 1.1 times `n_budget`; false when ties
+    at the cut flagged far more rows, as in F25's emulator result) and the
+    precision, TP / (TP + FP). A write-up reads `budget_met` before a
+    recall. Blocks recorded before F222 are not recomputed; the guard lists
+    their files;
   - when validation scores are given, the counts at the two Phase 1
     operating points chosen on validation (`metrics.summarize`'s max-F1 and
     alert-budget thresholds), through `metrics.evaluate_at`, not a copy;
@@ -51,6 +57,8 @@ LOW_BUDGET = 0.001            # reported beside 0.5% from filing on (F201)
 LOW_BUDGET_KEY = "at_low_budget_on_test"
 HIGH_BUDGET = 0.05            # reported beside both from P2-A9 on (F217)
 HIGH_BUDGET_KEY = "at_high_budget_on_test"
+BUDGET_KEYS = ("at_budget_on_test", LOW_BUDGET_KEY, HIGH_BUDGET_KEY)
+BUDGET_SLACK = 1.1            # F222: flagged at most 1.1x the budget
 REQUIRED_KEYS = ("name", "seed", "n_test", "n_positives",
                  "at_budget_on_test", "test_scores")
 
@@ -85,11 +93,28 @@ def recall(c: dict) -> float:
     return c["tp"] / pos
 
 
+def budget_met(n_flagged: int, n_budget: int) -> bool:
+    """F222: ties at the cut may flag more rows than the budget; a block
+    whose flagged count exceeds `BUDGET_SLACK` times its budget did not
+    work at that budget, and its recall must not be read as if it did."""
+    return n_flagged <= BUDGET_SLACK * n_budget
+
+
+def precision(c: dict) -> float:
+    """TP / (TP + FP); every budget flags at least one row."""
+    flagged = c["tp"] + c["fp"]
+    if flagged == 0:
+        raise ValueError("no row flagged; precision is undefined")
+    return c["tp"] / flagged
+
+
 def at_budget_on_test(y, scores, budget: float = ALERT_BUDGET) -> dict:
     f = flagged_at_budget(scores, budget)
     c = confusion(y, f)
-    return {"budget": budget, "n_budget": int(np.ceil(budget * len(f))),
-            "n_flagged": int(f.sum()), "confusion": c, "recall": recall(c)}
+    n_budget, n_flagged = int(np.ceil(budget * len(f))), int(f.sum())
+    return {"budget": budget, "n_budget": n_budget, "n_flagged": n_flagged,
+            "budget_met": budget_met(n_flagged, n_budget),
+            "confusion": c, "recall": recall(c), "precision": precision(c)}
 
 
 def save_test_scores(name: str, seed, y_test, p_test,

@@ -3,8 +3,6 @@ change b, Sprint 31 D8) or their ordinary tests (Sprint 31 D17 option 1).
 
     <venv python> scripts/select_proofs.py              list the files
     <venv python> scripts/select_proofs.py --run        run their proofs
-    <venv python> scripts/select_proofs.py --sample --run
-                                     ... plus this sprint's 5% sample (CI)
     <venv python> scripts/select_proofs.py --tests      run their tests
     <venv python> scripts/select_proofs.py --base REF   compare with REF
     Arguments after `--` go to pytest (`-- --junitxml=out.xml`).
@@ -22,10 +20,11 @@ A change to the shared machinery (`injection.py`, a `conftest.py`,
 `pytest.ini`) selects the test files that name it, not every file: it
 selected all 58 proof files before D17, about 4 hours here (Sprint 31).
 
-`--sample` adds a 5% rotating sample of the proof files: the files at
-the positions that equal the sprint number modulo 20, so every proof file
-runs at least once in 20 sprints (D17 c). CI's full job runs the
-selection with the sample.
+The rules above choose the ordinary tests of `--tests`. `--run`, the red
+proofs, takes only the test files the branch adds or changes (Sprint 36
+D8 option 1): a red proof has one-time value, proven when its test is
+written or changed, so a change to a file the test names does not rerun
+it. No CI job runs the proofs, and there is no rotating sample.
 
 `--tests` runs the ordinary (non-proof) tests of the selected files, plus
 the repository guards in `ALWAYS` and any test file whose source names a
@@ -51,7 +50,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import re
 import subprocess
 import sys
@@ -59,8 +57,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = "experiments/src"
-STATUS = ROOT / ".claude" / "sprint_status.json"
-SAMPLE_CYCLE = 20                    # 5%: every proof file once in 20 sprints
 # Cheap guards over the whole repository, run on every local change.
 ALWAYS = ("experiments/src/test_us_english.py",
           "experiments/src/test_evidence_immutability.py",
@@ -195,12 +191,13 @@ def select(changed: set[str], tests: list[str] | None = None,
     return out
 
 
-def sample(tests: list[str], sprint: int, read=_read) -> list[str]:
-    """This sprint's slice of the proof files: every SAMPLE_CYCLE-th one,
-    starting at the sprint number modulo SAMPLE_CYCLE."""
-    proofs = [t for t in sorted(tests) if "assert_can_fail" in read(t)]
-    return [t for i, t in enumerate(proofs)
-            if i % SAMPLE_CYCLE == sprint % SAMPLE_CYCLE]
+def select_proofs(changed: set[str],
+                  tests: list[str] | None = None) -> list[str]:
+    """The red proofs to run: only the test files the branch adds or
+    changes (Sprint 36 D8 option 1). A file the test names is not a
+    trigger; a proof's value is one-time, when its test is written."""
+    tests = test_files() if tests is None else tests
+    return [t for t in tests if t in changed]
 
 
 def select_tests(changed: set[str], tests: list[str] | None = None,
@@ -215,15 +212,92 @@ def select_tests(changed: set[str], tests: list[str] | None = None,
     return sorted(chosen)
 
 
-def sprint_number(path: Path = STATUS) -> int:
-    try:
-        n = json.loads(path.read_text(encoding="utf-8"))[
-            "current_sprint"]["number"]
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        raise SystemExit(f"cannot read the sprint number from {path}: {exc}")
-    if not isinstance(n, int) or isinstance(n, bool):
-        raise SystemExit(f"{path}: the sprint number is not an integer")
-    return n
+# F210 (Sprint 36 Task H): the refusal check at a task's end, as CI's
+# diff-coverage step runs it (`ci.yml`), on the changed modules' own tests.
+MEASURED = ("experiments/src/", "experiments/phase2/src/", "scripts/",
+            ".claude/hooks/")
+
+
+def measured_modules(changed: set[str]) -> list[str]:
+    """The changed source files CI's diff-coverage step measures: Python
+    files directly in its `--include` folders, not tests or conftests."""
+    out = []
+    for f in sorted(changed):
+        p = Path(f)
+        if (p.suffix == ".py"
+                and any(f.startswith(d) and "/" not in f[len(d):]
+                        for d in MEASURED)
+                and not p.name.startswith("test_")
+                and p.name != "conftest.py"):
+            out.append(f)
+    return out
+
+
+def refusals(base: str, root: Path = ROOT, run=subprocess.run) -> int:
+    """F210: run the changed modules' own test files under branch
+    coverage, write diff-cover's JSON against the merge base with `base`,
+    then apply `refusal_coverage.py`. Its exit code is returned: 0 every
+    changed refusal ran, 1 one did not, 2 the check could not tell (a
+    failing test, a failed step). Coverage data and reports go to a
+    temporary folder, never the working tree."""
+    import os
+    import tempfile
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import refusal_coverage as rc
+
+    def g(*args):
+        out = run(["git", *args], cwd=root, capture_output=True, text=True)
+        if out.returncode != 0:
+            raise SystemExit(f"git {' '.join(args)} failed: "
+                             f"{out.stderr.strip()}")
+        return [ln for ln in out.stdout.splitlines() if ln.strip()]
+
+    merge = g("merge-base", base, "HEAD")[0]
+    changed = set(g("diff", "--name-only", merge))
+    changed |= set(g("ls-files", "--others", "--exclude-standard"))
+    changed = {f.replace("\\", "/") for f in changed}
+    modules = measured_modules(changed)
+    if not modules:
+        print("--refusals: no changed module is measured; nothing to check")
+        return 0
+    tests = sorted(p.relative_to(root).as_posix()
+                   for p in (root / TESTS).glob("test_*.py"))
+    chosen = select(set(modules) | {t for t in changed if t in tests},
+                    tests, lambda t: (root / t).read_text(encoding="utf-8"))
+    print(f"--refusals: {len(modules)} changed module(s), "
+          f"{len(chosen)} test file(s)", file=sys.stderr)
+    with tempfile.TemporaryDirectory(prefix="refusals_") as tmp:
+        env = dict(os.environ, COVERAGE_DATA_DIR=tmp)
+        rcfile = f"--rcfile={root / '.coveragerc'}"
+        py = sys.executable
+        t = run([py, "-m", "coverage", "run", rcfile, "-m", "pytest", "-m",
+                 "not proof", "-q", "-p", "no:cacheprovider", *chosen],
+                cwd=root, env=env)
+        if t.returncode not in (0, 5):          # 5: no tests collected
+            print("--refusals: the tests failed, so coverage cannot tell "
+                  "which refusals ran", file=sys.stderr)
+            return 2
+        xml, js = str(Path(tmp) / "coverage.xml"), str(Path(tmp) / "dc.json")
+        steps = (
+            ("coverage combine", [py, "-m", "coverage", "combine", rcfile,
+                                  "-q"]),
+            ("coverage xml", [py, "-m", "coverage", "xml", rcfile, "-q",
+                              "-o", xml]),
+            ("diff-cover", [py, "-c", "import sys; from diff_cover."
+                            "diff_cover_tool import main; sys.exit(main())",
+                            xml, f"--compare-branch={merge}",
+                            "--branch-coverage", "--format", f"json:{js}",
+                            "--include", *[d + "*.py" for d in MEASURED]]))
+        for name, cmd in steps:
+            if run(cmd, cwd=root, env=env).returncode != 0:
+                print(f"--refusals: {name} failed", file=sys.stderr)
+                return 2
+        cwd = os.getcwd()
+        os.chdir(root)
+        try:
+            return rc.main(["refusal_coverage.py", js])
+        finally:
+            os.chdir(cwd)
 
 
 def main(argv=None) -> int:
@@ -234,13 +308,19 @@ def main(argv=None) -> int:
     ap.add_argument("--base", default="origin/develop")
     ap.add_argument("--run", action="store_true",
                     help="run the selected files' proofs (-m proof)")
-    ap.add_argument("--sample", action="store_true",
-                    help="add this sprint's 5%% sample of proof files")
     ap.add_argument("--tests", action="store_true",
                     help="run the selected files' non-proof tests")
+    ap.add_argument("--refusals", action="store_true",
+                    help="F210: the changed modules' tests under branch "
+                         "coverage, then refusal_coverage.py")
     args = ap.parse_args(argv)
-    if args.tests and (args.run or args.sample):
-        print("--tests runs ordinary tests; it takes no --run or --sample",
+    if args.refusals:
+        if args.tests or args.run:
+            print("--refusals takes no --tests or --run", file=sys.stderr)
+            return 2
+        return refusals(args.base)
+    if args.tests and args.run:
+        print("--tests runs ordinary tests; it takes no --run",
               file=sys.stderr)
         return 2
     if args.tests and not extra and not names_head(args.base):
@@ -258,10 +338,7 @@ def main(argv=None) -> int:
         chosen = select_tests(changed)
         marker, what = "not proof", "test file(s) to run locally"
     else:
-        chosen = select(changed)
-        if args.sample:
-            chosen = sorted(set(chosen) | set(sample(test_files(),
-                                                     sprint_number())))
+        chosen = select_proofs(changed)
         marker, what = "proof", "test file(s) with proofs to run"
     for t in chosen:
         print(t)

@@ -1,0 +1,553 @@
+{
+ "card": "F236",
+ "part": 1,
+ "sprint": 36,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "label": "simulated, not device evidence",
+ "metered_seconds": 0,
+ "dataset": "ulb",
+ "circuit": "F106 (experiments/phase2/src/f106_dequant.py), 8 qubits, 3 layers, the stored params_flat",
+ "fidelity_min_required": 0.9999999999,
+ "score_tol": 1e-09,
+ "stored_tol": 1e-12,
+ "n_sample_per_seed": 32,
+ "simulators": {
+  "pennylane_default": {
+   "min_fidelity": 0.9999999999999936,
+   "max_score_diff": 4.996003610813204e-16,
+   "median_seconds_per_row": 0.009885754687275039
+  },
+  "pennylane_lightning": {
+   "min_fidelity": 0.9999999999999936,
+   "max_score_diff": 4.996003610813204e-16,
+   "median_seconds_per_row": 0.016619159374386072
+  },
+  "qiskit_aer": {
+   "min_fidelity": 0.9999999999999958,
+   "max_score_diff": 1.1934897514720433e-15,
+   "median_seconds_per_row": 0.07243446718712221
+  }
+ },
+ "rows": [
+  {
+   "seed": 42,
+   "n_test": 56962,
+   "sample_rows": [
+    4893,
+    5081,
+    5362,
+    7295,
+    10396,
+    11471,
+    12943,
+    21117,
+    22920,
+    24653,
+    24987,
+    25256,
+    25649,
+    25658,
+    28495,
+    29226,
+    29978,
+    31067,
+    36671,
+    37266,
+    39706,
+    40856,
+    41895,
+    43342,
+    44062,
+    44514,
+    44763,
+    46862,
+    47822,
+    48885,
+    52782,
+    55553
+   ],
+   "numpy": {
+    "max_abs_diff_to_stored": 0.0,
+    "seconds_all_test_rows": 28.438,
+    "seconds_per_row": 0.0004992416523292526
+   },
+   "pennylane_default": {
+    "min_fidelity": 0.9999999999999953,
+    "max_score_diff": 1.942890293094024e-16,
+    "seconds_per_row": 0.2562468374999298,
+    "forward_seconds_per_fit_extrapolated": 98398.78559997305
+   },
+   "pennylane_lightning": {
+    "min_fidelity": 0.9999999999999953,
+    "max_score_diff": 1.942890293094024e-16,
+    "seconds_per_row": 0.02404047187519609,
+    "forward_seconds_per_fit_extrapolated": 9231.541200075299
+   },
+   "qiskit_aer": {
+    "min_fidelity": 0.9999999999999976,
+    "max_score_diff": 6.591949208711867e-17,
+    "seconds_per_row": 0.11968823125062045,
+    "forward_seconds_per_fit_extrapolated": 45960.28080023825
+   }
+  },
+  {
+   "seed": 43,
+   "n_test": 56962,
+   "sample_rows": [
+    232,
+    1140,
+    2492,
+    8384,
+    10787,
+    12795,
+    15016,
+    15592,
+    15747,
+    15864,
+    15869,
+    21638,
+    22153,
+    22847,
+    23916,
+    24037,
+    25686,
+    26025,
+    26447,
+    28768,
+    32860,
+    33431,
+    36406,
+    37136,
+    42810,
+    44241,
+    47783,
+    48202,
+    50797,
+    50972,
+    54407,
+    54932
+   ],
+   "numpy": {
+    "max_abs_diff_to_stored": 0.0,
+    "seconds_all_test_rows": 27.825,
+    "seconds_per_row": 0.0004884863417717072
+   },
+   "pennylane_default": {
+    "min_fidelity": 0.9999999999999951,
+    "max_score_diff": 2.168404344971009e-17,
+    "seconds_per_row": 0.01009560312377289,
+    "forward_seconds_per_fit_extrapolated": 3876.7115995287895
+   },
+   "pennylane_lightning": {
+    "min_fidelity": 0.9999999999999951,
+    "max_score_diff": 2.168404344971009e-17,
+    "seconds_per_row": 0.04837983125253231,
+    "forward_seconds_per_fit_extrapolated": 18577.855200972408
+   },
+   "qiskit_aer": {
+    "min_fidelity": 0.999999999999996,
+    "max_score_diff": 1.691355389077387e-17,
+    "seconds_per_row": 0.07417097187499166,
+    "forward_seconds_per_fit_extrapolated": 28481.6531999968
+   }
+  },
+  {
+   "seed": 44,
+   "n_test": 56962,
+   "sample_rows": [
+    1006,
+    1108,
+    5036,
+    5753,
+    6977,
+    9242,
+    9284,
+    14695,
+    19245,
+    21313,
+    22860,
+    22914,
+    23102,
+    23430,
+    23438,
+    25166,
+    30448,
+    33398,
+    35111,
+    37911,
+    37964,
+    38594,
+    40758,
+    41768,
+    46631,
+    48816,
+    52785,
+    53518,
+    54385,
+    55183,
+    56233,
+    56601
+   ],
+   "numpy": {
+    "max_abs_diff_to_stored": 0.0,
+    "seconds_all_test_rows": 27.951,
+    "seconds_per_row": 0.0004906955917983646
+   },
+   "pennylane_default": {
+    "min_fidelity": 0.9999999999999938,
+    "max_score_diff": 4.996003610813204e-16,
+    "seconds_per_row": 0.009619890624890104,
+    "forward_seconds_per_fit_extrapolated": 3694.0379999578
+   },
+   "pennylane_lightning": {
+    "min_fidelity": 0.9999999999999938,
+    "max_score_diff": 4.996003610813204e-16,
+    "seconds_per_row": 0.030338003125507385,
+    "forward_seconds_per_fit_extrapolated": 11649.793200194836
+   },
+   "qiskit_aer": {
+    "min_fidelity": 0.9999999999999962,
+    "max_score_diff": 2.498001805406602e-16,
+    "seconds_per_row": 0.07331137187429704,
+    "forward_seconds_per_fit_extrapolated": 28151.566799730062
+   }
+  },
+  {
+   "seed": 45,
+   "n_test": 56962,
+   "sample_rows": [
+    6812,
+    16038,
+    23267,
+    24134,
+    26701,
+    27764,
+    29052,
+    29230,
+    30089,
+    30131,
+    30279,
+    30576,
+    32035,
+    32251,
+    32599,
+    32629,
+    33868,
+    35735,
+    38229,
+    40198,
+    41245,
+    41652,
+    43479,
+    44210,
+    44377,
+    45333,
+    46216,
+    46736,
+    47846,
+    52634,
+    53493,
+    54913
+   ],
+   "numpy": {
+    "max_abs_diff_to_stored": 0.0,
+    "seconds_all_test_rows": 28.108,
+    "seconds_per_row": 0.0004934522155135381
+   },
+   "pennylane_default": {
+    "min_fidelity": 0.9999999999999973,
+    "max_score_diff": 4.440892098500626e-16,
+    "seconds_per_row": 0.010666465623216936,
+    "forward_seconds_per_fit_extrapolated": 4095.9227993153036
+   },
+   "pennylane_lightning": {
+    "min_fidelity": 0.9999999999999973,
+    "max_score_diff": 4.440892098500626e-16,
+    "seconds_per_row": 0.035581509371695574,
+    "forward_seconds_per_fit_extrapolated": 13663.2995987311
+   },
+   "qiskit_aer": {
+    "min_fidelity": 0.9999999999999982,
+    "max_score_diff": 2.706168622523819e-16,
+    "seconds_per_row": 0.0722295249979652,
+    "forward_seconds_per_fit_extrapolated": 27736.137599218637
+   }
+  },
+  {
+   "seed": 46,
+   "n_test": 56962,
+   "sample_rows": [
+    3142,
+    4396,
+    4837,
+    7843,
+    9264,
+    12490,
+    13363,
+    14175,
+    15519,
+    26140,
+    28428,
+    28614,
+    29125,
+    29334,
+    31271,
+    32584,
+    35406,
+    35523,
+    35830,
+    41311,
+    41601,
+    42627,
+    43635,
+    44026,
+    44163,
+    44165,
+    45274,
+    45685,
+    46043,
+    50145,
+    51557,
+    53183
+   ],
+   "numpy": {
+    "max_abs_diff_to_stored": 0.0,
+    "seconds_all_test_rows": 27.742,
+    "seconds_per_row": 0.0004870289596575782
+   },
+   "pennylane_default": {
+    "min_fidelity": 0.9999999999999936,
+    "max_score_diff": 1.5265566588595902e-16,
+    "seconds_per_row": 0.009682409374363488,
+    "forward_seconds_per_fit_extrapolated": 3718.0451997555792
+   },
+   "pennylane_lightning": {
+    "min_fidelity": 0.9999999999999936,
+    "max_score_diff": 1.5265566588595902e-16,
+    "seconds_per_row": 0.006926562498847488,
+    "forward_seconds_per_fit_extrapolated": 2659.7999995574355
+   },
+   "qiskit_aer": {
+    "min_fidelity": 0.9999999999999958,
+    "max_score_diff": 1.3877787807814457e-16,
+    "seconds_per_row": 0.07137077812512871,
+    "forward_seconds_per_fit_extrapolated": 27406.378800049424
+   }
+  },
+  {
+   "seed": 47,
+   "n_test": 56962,
+   "sample_rows": [
+    4477,
+    5543,
+    5905,
+    6509,
+    7683,
+    7822,
+    10207,
+    11407,
+    15634,
+    16666,
+    18264,
+    20385,
+    24362,
+    24556,
+    24703,
+    25699,
+    26485,
+    29222,
+    30955,
+    31543,
+    34795,
+    42232,
+    42740,
+    42909,
+    45163,
+    46804,
+    47131,
+    47837,
+    47924,
+    48845,
+    53855,
+    55052
+   ],
+   "numpy": {
+    "max_abs_diff_to_stored": 0.0,
+    "seconds_all_test_rows": 27.863,
+    "seconds_per_row": 0.0004891437151087716
+   },
+   "pennylane_default": {
+    "min_fidelity": 0.999999999999996,
+    "max_score_diff": 4.996003610813204e-16,
+    "seconds_per_row": 0.009822656247706618,
+    "forward_seconds_per_fit_extrapolated": 3771.8999991193414
+   },
+   "pennylane_lightning": {
+    "min_fidelity": 0.999999999999996,
+    "max_score_diff": 4.996003610813204e-16,
+    "seconds_per_row": 0.007280881251062965,
+    "forward_seconds_per_fit_extrapolated": 2795.8584004081786
+   },
+   "qiskit_aer": {
+    "min_fidelity": 0.9999999999999969,
+    "max_score_diff": 6.938893903907228e-16,
+    "seconds_per_row": 0.06942667187468032,
+    "forward_seconds_per_fit_extrapolated": 26659.841999877244
+   }
+  },
+  {
+   "seed": 48,
+   "n_test": 56962,
+   "sample_rows": [
+    2179,
+    2765,
+    4870,
+    5984,
+    7401,
+    7778,
+    10232,
+    11990,
+    19872,
+    20884,
+    21083,
+    21460,
+    22072,
+    27073,
+    28454,
+    29253,
+    30065,
+    33588,
+    33919,
+    34476,
+    37153,
+    38371,
+    39542,
+    43947,
+    44557,
+    44945,
+    45934,
+    46105,
+    48892,
+    49147,
+    53357,
+    54226
+   ],
+   "numpy": {
+    "max_abs_diff_to_stored": 0.0,
+    "seconds_all_test_rows": 27.909,
+    "seconds_per_row": 0.0004899589550920906
+   },
+   "pennylane_default": {
+    "min_fidelity": 0.9999999999999947,
+    "max_score_diff": 8.326672684688674e-17,
+    "seconds_per_row": 0.009894381251797313,
+    "forward_seconds_per_fit_extrapolated": 3799.442400690168
+   },
+   "pennylane_lightning": {
+    "min_fidelity": 0.9999999999999947,
+    "max_score_diff": 8.326672684688674e-17,
+    "seconds_per_row": 0.009092225001950283,
+    "forward_seconds_per_fit_extrapolated": 3491.4144007489085
+   },
+   "qiskit_aer": {
+    "min_fidelity": 0.9999999999999971,
+    "max_score_diff": 1.1934897514720433e-15,
+    "seconds_per_row": 0.06911324687462184,
+    "forward_seconds_per_fit_extrapolated": 26539.486799854785
+   }
+  },
+  {
+   "seed": 49,
+   "n_test": 56962,
+   "sample_rows": [
+    502,
+    773,
+    2145,
+    2419,
+    2644,
+    3363,
+    6359,
+    9232,
+    13332,
+    14421,
+    17100,
+    17408,
+    20658,
+    21201,
+    22316,
+    27288,
+    29002,
+    29585,
+    32374,
+    33774,
+    33884,
+    35512,
+    35657,
+    37342,
+    40933,
+    43381,
+    44207,
+    48491,
+    50837,
+    51365,
+    53171,
+    56704
+   ],
+   "numpy": {
+    "max_abs_diff_to_stored": 0.0,
+    "seconds_all_test_rows": 28.011,
+    "seconds_per_row": 0.0004917570204693741
+   },
+   "pennylane_default": {
+    "min_fidelity": 0.9999999999999936,
+    "max_score_diff": 3.122502256758253e-17,
+    "seconds_per_row": 0.009877128122752765,
+    "forward_seconds_per_fit_extrapolated": 3792.817199137062
+   },
+   "pennylane_lightning": {
+    "min_fidelity": 0.9999999999999936,
+    "max_score_diff": 3.122502256758253e-17,
+    "seconds_per_row": 0.009197846873576054,
+    "forward_seconds_per_fit_extrapolated": 3531.973199453205
+   },
+   "qiskit_aer": {
+    "min_fidelity": 0.9999999999999962,
+    "max_score_diff": 5.551115123125783e-17,
+    "seconds_per_row": 0.07263940937627922,
+    "forward_seconds_per_fit_extrapolated": 27893.53320049122
+   }
+  }
+ ],
+ "seconds": 432.8,
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f236_simulators.py",
+  "generator_commit": "6889d8f55c31030f8777d8396300017c8831385b",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "160e86cd245f4d82a9a144d49c1f47ba"
+ }
+}

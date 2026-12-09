@@ -23,6 +23,7 @@ Derived from the FROZEN preregistration sections 5-9. Walk EVERY line with evide
 ## Metrics (prereg s9)
 
 - [ ] AUPRC from step-wise `average_precision_score` (metrics.py is the sole implementation); tie fraction checked
+- [ ] Each alert-budget figure read with its entry's `budget_met` first (F222): when ties at the cut flagged more than 1.1 times the budget, `budget_met` is false and the recall and precision there are not results at that budget; say so wherever the figure is cited
 - [ ] Prevalence recorded beside every AUPRC; no cross-dataset comparison or averaging anywhere
 - [ ] CIs: stratified BCa, 2,000 resamples; Wilson for precision/recall
 - [ ] Thresholds and calibration fitted on validation only; both operating points reported

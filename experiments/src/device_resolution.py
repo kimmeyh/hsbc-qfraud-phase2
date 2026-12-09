@@ -119,6 +119,56 @@ def resolution_gate(J, C) -> dict:
                          and s["linear_resolvable"])}
 
 
+KEPT_WARN = 0.99      # F223 / Sprint 35 i11: warn below this, never refuse
+
+
+def rounding_kept(J, C, R: float = DYNAMIC_RANGE) -> dict:
+    """F223 (Sprint 36 Task D, #163; Sprint 35 i11): how much of a
+    problem's data survives one shared rounding step, max(|J|, |C|) / R,
+    the rule of F188's `rounded`, `dirac3_emulator.round_shared` and the
+    gate above. Pure, for any (J, C) a device would receive.
+
+    Reports the step, each coefficient's spread in steps, the distinct
+    values left, and the correlation between the rounded and unrounded
+    off-diagonal J and C (0 when one value is left); `min_corr_kept` is the
+    smaller of the two. Added to every dry-run record by
+    `eqc_submit.offline_solver` and to every emulated solve; a value under
+    `KEPT_WARN` prints a warning (`warn_if_lost`) and refuses nothing,
+    because under Sprint 35 D5 option 4 the device always runs."""
+    J = np.asarray(J, dtype=np.float64)
+    C = np.asarray(C, dtype=np.float64).reshape(-1)
+    step = float(max(np.abs(J).max(), np.abs(C).max())) / R
+    if not step > 0:
+        raise ValueError("every coefficient is zero; nothing to round")
+    Jq, Cq = np.round(J / step) * step, np.round(C / step) * step
+    off = ~np.eye(len(C), dtype=bool)
+
+    def kept(a, q):
+        return float(np.corrcoef(a, q)[0, 1]) if len(np.unique(q)) > 1 else 0.0
+    out = {"step": step,
+           "J_off_spread_in_steps": float(np.ptp(J[off]) / step) if off.any() else 0.0,
+           "C_spread_in_steps": float(np.ptp(C) / step),
+           "J_off_distinct": int(len(np.unique(Jq[off]))),
+           "C_distinct": int(len(np.unique(Cq))),
+           "J_off_corr_kept": kept(J[off], Jq[off]) if off.any() else 0.0,
+           "C_corr_kept": kept(C, Cq)}
+    out["min_corr_kept"] = min(out["J_off_corr_kept"], out["C_corr_kept"])
+    return out
+
+
+def warn_if_lost(kept: dict, label: str, stream=None) -> bool:
+    """Print a warning when the rounding kept under `KEPT_WARN` of the
+    data; True when it did. Never raises."""
+    lost = kept["min_corr_kept"] < KEPT_WARN
+    if lost:
+        print(f"WARNING: {label}: after the 200:1 rounding the data keeps "
+              f"correlation {kept['min_corr_kept']:.3f} with its unrounded "
+              f"values (under {KEPT_WARN}); {kept['J_off_distinct']} distinct "
+              f"off-diagonal and {kept['C_distinct']} linear values reach the "
+              "device", file=stream or sys.stderr)
+    return lost
+
+
 def resolution_check_guide(J, C) -> dict:
     """The Dirac-3S User Guide's own test (Rev A, section 5.3, p.18). Opt-in.
 

@@ -263,6 +263,42 @@ Nothing in this stage is time-bound. Schedule on value.
         form Dirac-3S accepts that keeps the most data, and the emulator
         runs on exactly that form; then F218 (6 calls, 600 s cap, its
         block approved first). Zero metered seconds this sprint
+      - **Progress 2026-12-01** (Sprint 36, F229): every one of the 32
+        responses in the device store has the dynamic range its runner
+        recorded at send time
+        (`experiments/phase2/results/f229_dynamic_range.json`). The
+        CVQBoost problems (B4, F142, F95, F155) are 4.8-9.6 dB, inside the
+        23 dB QCi says Dirac-3 is designed for, so range is ruled out as a
+        cause of their results (F104's resolution gate remains the known
+        limit). Phase 1's B5 QSVM problems are 20.8-42.3 dB: 11 of 12 are
+        above 23 dB, and B5's device results carry that note. F223 records
+        its chosen form's range beside `rounding_kept`
+      - **Progress 2026-12-01** (Sprint 36, F223, P2-A13): the continuous
+        form with the native sum constraint keeps the most data after the
+        200:1 rounding (worst instance 0.880 correlation; both integer
+        forms 0) and is the form F218 sends
+        (`experiments/phase2/results/f223_forms.json`, exploratory, zero
+        metered). On it the emulator's best of 8 equals the exact optimum
+        of the rounded problem on all six instances, so on this form the
+        emulator measures what the rounding costs, not the quality of a
+        search. Read as the top m learners, that answer sits above
+        greedy's objective on all six (relative gaps 7.8e-5 to 2.7e-3).
+        The plan's "greedy on the same integer grid" maps, on the
+        continuous form, to greedy's selection evaluated on the rounded
+        problem (`energy_on_rounded`) beside `exact_rounded` and F176's
+        best classical answer. F218's block is D3 in
+        `docs/sprints/SPRINT_36_DECISIONS.md`
+      - **Progress 2026-12-02** (Sprint 36, F218, P2-A17): Dirac-3S ran
+        the F223 form, 6 calls and 43.0 metered seconds, approved as D3.
+        The confirmatory test is not met (42/mid: the device 3.84e-4
+        worse than greedy), and the device is below greedy and the best
+        classical answer on all six instances
+        (`experiments/phase2/results/f218_device.json`,
+        `docs/phase2/F218_DEVICE.md`). On this form the problem is
+        strictly convex (the review's figures, Unverified until F240), so
+        a classical solver finds the same optimum and the run could not
+        show an advantage. F240 (team lead, D7
+        option 1) looks for a non-convex problem before more device time
 - [ ] **C**: 4. Replication under source protocol -- H1a reproduces Loke et al.
       under their split and comparator, target AUC-PR 0.80, then re-evaluates
       under ours

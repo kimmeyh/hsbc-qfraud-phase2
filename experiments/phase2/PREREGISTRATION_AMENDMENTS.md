@@ -537,3 +537,246 @@ written).**
 - **P2-A11's search** ("one level up or down per variable") is, as
   coded, the best single move of one level on one variable, repeated
   until no move lowers the energy.
+
+### P2-A13. 2026-12-01: Experiment 3's device form, chosen by the data it keeps (F223, F218)
+
+- **Filed section**: 6, Experiment 3 (F153, F25, F218), the device arm
+- **Kind**: amendment
+
+Written before any form is measured and before any device call (card
+F223, Sprint 36 Task D, #163; Sprint 35 D5 option 4 and retrospective
+i11 option b). It replaces P2-A11's integer problem for F218 and for the
+emulator arm that runs beside it. Everything else in P2-A11 stands: the
+six instances, the reading by support, the weights solved again on the
+real problem, the next fold's test month and the outcome blocks. Under
+P2-A10 the labels are P2-A11's.
+
+The team lead (D5, 2026-11-30): "it only matters that we run the best
+possible run on Dirac-3S and as exact as possible on the emulator so we
+can see how they are the same or different."
+
+**Learning questions, before any run (P2-A10).**
+
+1. **Which form that Dirac-3S accepts keeps the most of the problem's
+   data after the device's 23 dB (200:1) resolution?** P2-A12's
+   correction found P2-A11's form kept almost none. If one form keeps
+   the data, F218 measures the device on our problem; if none does, F218
+   still runs the best of them (D5 option 4) and the result says how
+   little reached the device.
+2. **On exactly that form, how does the emulator's best of 8 compare
+   with the exact optimum of the same rounded problem, with greedy, and
+   with F176's best classical answer?** This is the reference F218's
+   Dirac-3S samples are read against (P2-A11 question 3).
+3. P2-A11 question 4 (fraud caught on the next month), unchanged, with
+   F222's `budget_met` read before each recall.
+
+**Forms Dirac-3S accepts** (`docs/phase2/DIRAC_3S_RESEARCH.md`, from
+QCi's Dirac-3S guide and `qci-client` 5.0.3; the 23 dB limit is the
+guide's Table 3):
+
+- **Continuous, with the native sum constraint** (`sample-hamiltonian`;
+  `Dirac3ContinuousCloudSolver`, `sum_constraint` R in [1, 10000]).
+  Proven on Dirac-3S here: F142, F95 and F155 (device store). For
+  Experiment 3: `w'Jw + C'w` with `w >= 0`, `sum(w) = 1`, no penalty.
+  The data is all that is sent.
+- **Integer, with upper bounds and no sum constraint**
+  (`sample-hamiltonian-integer`; `Dirac3IntegerCloudSolver`). Accepted
+  for `dirac-3s` by `qci-client` 5.0.3; **never sent to Dirac-3S from
+  this repository, so acceptance is documented, not shown.** The sum
+  must be a penalty. Measured at two scalings: P2-A11's `T = 8m`, and
+  the card's `T = m U / 2` (U = 14 on `free`, U = 5 on `mid`, the
+  counts that fit 949 levels), each with `P = 10`.
+- **Not measured, with the reason.** `Dirac3BinaryStQPCloudSolver`
+  sends a surrogate with 2 states per learner and 4 per nonzero pair
+  (`stqp._get_stqp_hamiltonian`): with J dense, 7,200 variables for
+  `free` (60 learners) and 36,992 for `mid` (136), over the
+  base module's 949 (the expansion configuration's 9,980 is not known
+  to be served). `Dirac3MIPCloudSolver` adds binary-enforcement penalty
+  terms to the continuous form, the mechanism that erased the data in
+  P2-A11.
+
+**The measure, fixed before it is computed.** For each form and
+instance, the arrays the device would receive are rounded with one
+shared step, max(|J|, |C|) / 200 (F188's `rounded`, F104's gate,
+`dirac3_emulator.round_shared`). Kept data is the correlation between
+the rounded and unrounded off-diagonal J, and between the rounded and
+unrounded C (`rounding_kept`; 0 when one value is left). A form's score
+is the **smallest of those two correlations over the six instances**.
+The form with the highest score is chosen. **Ties** (scores within
+0.001): the form already proven on Dirac-3S, then the form with fewer
+variables. No floor blocks the run (D5 option 4). The choice, every
+score and each form's dynamic range (F229, `dynamic_range_db`) are
+recorded in `experiments/phase2/results/f223_forms.json`.
+
+**The emulator arm, on exactly what F218 sends.** The chosen form,
+rounded as the measure rounds it (one shared step; the emulator's
+continuous mode quantizes J and C separately, so F223 uses the shared
+rule for both the measure and the arm, and says so in the result), 8
+samples, each from a random start. For the continuous form, each sample
+is the proxy's projected gradient (`dirac3_emulator._fista`) from a
+random point on the simplex with a fixed budget of 200 iterations, the
+emulator's `emulate` setting; its energy is reported on the rounded and
+the true problem. The reference: if the rounded J is positive
+semidefinite the rounded problem is convex and its exact optimum is
+computed (projected gradient to tolerance 1e-10), on all six instances;
+otherwise F176's best classical answer, labeled a bound. Greedy's
+selection, solved on its support, is reported on the rounded problem
+too, so the form's cost and the search's can be told apart. Per
+instance: the objective of each reading on the real problem, the gaps
+to greedy and to the best classical answer, learners shared, the 8
+samples' spread and how many reach the best, and the outcome blocks.
+
+**F218 follows the choice.** If the continuous form is chosen, F218
+sends it through the continuous send path already proven on Dirac-3S
+(`run_dirac3s_units`), and the integer cost probes in D8 no longer
+apply: the block shown for approval is re-priced for that form before
+any call (Criterion H). If an integer form is chosen, P2-A11's probes
+and cap stand.
+
+### P2-A14. 2026-12-01: the gate-based arm on three exact simulators (F236)
+
+- **Filed section**: 7, the gate-based arm (F106, F187), run for learning
+  under P2-A10
+- **Kind**: new entry
+
+Written before any F236 run (Sprint 36 Task I, #168). The team lead,
+2026-11-30: "would like to do full-gate experiments on pennylane
+simulator and qiskit simulators". Simulated throughout; nothing here is
+device evidence. Zero metered seconds.
+
+**Learning questions, before any run (P2-A10).**
+
+1. **Do three independent exact simulators give F106's circuit the same
+   state and the same scores?** PennyLane (`default.qubit`,
+   `lightning.qubit`), Qiskit Aer (`statevector`) and F106's own NumPy
+   simulator. An exact statevector simulator has no physics to differ
+   on, so a difference is a bug in one of them or in the circuit's
+   translation. Same: F106's recorded result stands on a checked
+   simulator and the harness can carry F187, F116 and F117. Different:
+   F106's scores are reopened before anything is built on them.
+2. **What does each simulator cost per row on this CPU?** It sizes part 2
+   (F187 at 8-20 qubits) and says whether PennyLane's differentiable
+   training is affordable here.
+
+**Part 1, fixed now.** For each of F106's eight seeds (42-49), the
+circuit is rebuilt from the stored `params_flat` in
+`experiments/phase2/results/f106_dequant.json`. NumPy's scores are
+recomputed on every test row and must equal the stored ones
+(`predictions/f106_circuit_<seed>.npz`) within 1e-12. On 32 test rows
+per seed, chosen by `default_rng(seed)`, each library's state must reach
+fidelity at least 1 - 1e-10 with NumPy's, and its score must be within
+1e-9 of NumPy's. Any miss stops the run. Time per row is recorded for
+each simulator, and the forward-pass cost of one F106 fit (750 steps of
+512 rows) is extrapolated from it and labeled extrapolated. Module
+`experiments/phase2/src/f236_simulators.py`; result
+`experiments/phase2/results/f236_simulators.json`. The test score is
+F106's, so no new outcome block is computed; F106's recorded blocks
+apply unchanged.
+
+**Part 2 gets its own dated entry.** F187's circuit (8 to 20 qubits,
+many non-Clifford gates, exact and with 1,024 and 8,192 shots) is not
+built yet. One 20-qubit fit is timed first (the plan's rule); part 2's
+entry, with its arms, outcome blocks and a cap of 60 minutes of runs,
+is written after that timing and before part 2's first run.
+
+### P2-A15. 2026-12-02: shot noise on F106's stored circuits (F236 part 2)
+
+- **Filed section**: 7, the gate-based arm (F106, F236), run for learning
+  under P2-A10
+- **Kind**: new entry
+
+Written before any shot-noise run (Sprint 36 Task I, #168; D4 option 2,
+team lead 2026-12-01). It replaces P2-A14's part 2 for this sprint: the
+20-qubit timing (D4) puts one F187-sized fit at about 17.7 hours of
+forward passes on the fastest simulator, beyond the 60-minute cap, so
+F187 is re-estimated and ranked at the Sprint 37 refinement instead.
+Simulated throughout; zero metered seconds.
+
+**Learning question, before any run (P2-A10).** A gate-based device does
+not return F106's exact expectations; it returns counts from a finite
+number of shots. **Does shot noise at 1,024 or 8,192 shots per row change
+F106's test score, and its rank against its six classical twins?**
+- No change in rank: F106's recorded comparison (P2-A7's era, result
+  "inconclusive") would carry to a device at that shot count, and the
+  gate-based arm's device case rests on the circuit, not on the shots.
+- A loss of rank: the shot count a device needs to keep F106's place is
+  recorded, which prices any gate-based device run before it is asked.
+
+**Fixed now.**
+- **Circuits**: F106's eight stored circuits (seeds 42-49, `params_flat`
+  in `experiments/phase2/results/f106_dequant.json`), every test row of
+  each seed's split (`f106_dequant.prepare(data.load_ulb(), seed)`).
+  No training.
+- **Arms**: exact (F106's stored scores), 1,024 shots, 8,192 shots.
+- **Sampling**: for each row, `shots` basis states drawn by a multinomial
+  over the exact state's probabilities |amplitude|^2, from
+  `numpy.random.default_rng([seed, shots])`; each qubit's <Z> is the mean
+  of its +1/-1 readings; the score is F106's sigmoid(b + <Z> . w).
+- **Sampler check**: on 32 test rows per seed (`default_rng(seed)`, as
+  part 1), Qiskit Aer's own sampler at 8,192 shots
+  (`seed_simulator=seed`) and this module's sampler must each give every
+  qubit's <Z> within 5/sqrt(8,192) = 0.055 of the exact value. Any miss
+  stops the run.
+- **Measures, per seed and arm**: AUPRC; the outcome block
+  (`outcome_record.record`, with the 0.1%, 0.5% and 5% budgets and the
+  per-row scores with their SHA-256); the change from the exact arm; and
+  the circuit's rank by AUPRC among itself and the six twins (lr, gam,
+  ga2m, hgb, joint, rff, their recorded per-seed AUPRC).
+- **Reported**: per arm, the mean change in AUPRC and in recall at 0.5%
+  over seeds, the number of seeds on which the circuit's rank changes,
+  and the number of twin comparisons whose sign flips. No pass or fail
+  rule is set; the result is labeled exploratory.
+- **Cap**: 60 minutes of runs. Module
+  `experiments/phase2/src/f236_shots.py`; result
+  `experiments/phase2/results/f236_shots.json`.
+
+### P2-A16. 2026-12-02: Experiment 5b's result, exploratory
+
+- **Filed section**: 6, Experiment 5b (entry P2-A3)
+- **Kind**: result note
+- **Result file**: `experiments/phase2/results/exp5b_router.json`
+- **Write-up**: `docs/phase2/EXP5B_ROUTER.md`
+
+The run read F174's stored month-4 scores after P2-A3 and P2-A5; zero
+metered seconds.
+
+- **P2-A3's falsifier fired.** The proxy is accepted on segment S (mean
+  edge +0.183, edge minus control +0.295, 99% interval [0.248, 0.341])
+  and on no other segment. HGB is accepted nowhere; W is not scored.
+- **Labeled exploratory** (Sprint 36 D5 option 1; P2-A10): a fired
+  falsifier labels the run exploratory, and this result is not claimed
+  as evidence of benefit. The first run (031c2fc) was labeled
+  confirmatory; the rerun changed only the label, its reason and the
+  provenance.
+- **Caveats, from an independent review** (detailed in the write-up):
+  the control half of the rule passes HGB on C, R and H, so S rests on
+  the mean-edge half; the 10 seeds share one set of 86 S frauds; the
+  gain lies below the operating budget's top ranks.
+- **Next**: card F238 tests S on a later month with an interval over
+  fraud clusters, under its own entry written before its run.
+
+### P2-A17. 2026-12-02: Experiment 3's device arm, result (F218)
+
+- **Filed section**: 7, Experiment 3 (entries P2-A11, P2-A13)
+- **Kind**: result note
+- **Result file**: `experiments/phase2/results/f218_device.json`
+- **Write-up**: `docs/phase2/F218_DEVICE.md`
+
+Six Dirac-3S calls, one per instance, 43.0 metered seconds, block
+approved 2026-12-01 (Sprint 36 D3 option 1).
+
+- **The confirmatory test is not met.** On 42/mid the device's selection
+  is 3.84e-4 worse than greedy's on the real problem; P2-A11 needs it
+  better by more than 1e-6. The device is below greedy and the best
+  classical answer on all six instances.
+- **The device solved the problem as sent, not the rounded one.** An
+  independent review found every sample within 3.8e-4 per weight of the
+  unrounded optimum and at least 2.3e-3 from the rounded problem's
+  optimum. The unrounded problem is strictly convex (smallest eigenvalue
+  of J about 2.0), so its optimum, cut to m, reproduces the device's
+  reading on 5 of 6 instances, including 42/mid exactly. The outcome was
+  computable in advance with zero metered seconds.
+- **Consequence for P2-A13.** The device-to-emulator gaps measure the
+  rounding model F223 assumed, not the device. Why the device's output
+  shows no 200:1 rounding is unverified.
+- Exploratory except the confirmatory instance; not evidence of benefit.

@@ -171,6 +171,23 @@ be worked around by hiding the name.
 → Edit text with the Edit tool. For a copy from such a folder, ask the team
 lead to run it (`! cp ...`). Sprint 24 IMP-4 left the hook unchanged.
 
+**Symptom: "UserPromptSubmit hook [bash ... sg-python.sh ...
+security_reminder_hook.py] timed out after 30s".**
+The hook is not this repository's. It belongs to the security-guidance
+plugin (claude-plugins-official). Its hooks file gives the prompt hook no
+timeout, so Claude Code's 30-second default applies, and a slow interpreter
+start can use most of it. A timeout holds the prompt up to 30 s; the plugin
+then skips its starting snapshot for that turn. No repository file is
+touched and no check of this repository is skipped. Plugin version 2.0.23
+still sets no timeout, and no documented setting changes a plugin hook's
+timeout. Investigated in `docs/sprints/SPRINT_36_RETROSPECTIVE.md`
+("Investigation: the security plugin's prompt-hook timeout").
+→ No action is needed in this repository. By 2026-12-08 the team lead had
+turned the plugin off in the user settings (`enabledPlugins`, the plugin set to
+false), so the message does not appear. To turn it back on, set it to true
+or enable it in `/plugin`, then start a new session. The request for an
+explicit timeout goes upstream (Sprint 36 i5).
+
 ---
 
 ## Hardware and cost
