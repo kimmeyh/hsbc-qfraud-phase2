@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Machine Learning Expert Version
 
-**Version 1.7**, 2026-11-29 (Sprint 35, card F178). For readers with
+**Version 1.8**, 2026-12-02 (Sprint 36, card F178). For readers with
 undergraduate-or-above or professional machine learning and data-science
 experience. Acronyms and common terms link to the
 [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md),
@@ -13,6 +13,14 @@ covers the [devices](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Ad
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.8, 2026-12-02**: Experiment 5b ran on the stored scores, with no
+  device time. The proxy is accepted on segment S and nowhere else;
+  the entry predicted no acceptance, so the run is exploratory and is
+  not claimed as a benefit. An independent review's three caveats are
+  in section 5, and a held-out check is carded. The device arm of
+  Experiment 3 also ran (detail in the quantum computing expert
+  version): its confirmatory test failed. (Experiment 5b F197, device
+  arm F218, held-out check F238; Sprint 36.)
 - **1.7, 2026-11-29**: two rule changes and one run, no device time.
   Every new scored result also records [recall](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-recall) at a 5% [alert budget](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-alert-budget): the
   wider pool a fraud team filters and re-ranks with its own tools.
@@ -453,6 +461,16 @@ classical pool build is the cost that grows fastest.
   edge needs. No proxy or [HGB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-hgb) score was read and no edge was computed;
   the run waits for approval of its entry
   (`experiments/phase2/PREREGISTRATION_AMENDMENTS.md`).
+- [SIM] Experiment 5b's run (F197, Sprint 36, exploratory): the proxy
+  is accepted on segment S only, with mean in-segment average-precision
+  edge +0.183 over LightGBM and edge minus control +0.295, 99% interval
+  [0.248, 0.341]; below the champion on C, R and H; [HGB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-hgb) accepted
+  nowhere. The entry predicted no acceptance, so its [falsifier](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-falsifier) fired and
+  the run is exploratory. An independent review found that the control
+  half of the rule passes [HGB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-hgb) on C, R and H, that the 10 seeds share
+  the same 86 S frauds (a cluster bootstrap, outside the entry, gives
+  [-0.0013, 0.39]), and that the gain lies below the budget's top
+  ranks (`docs/phase2/EXP5B_ROUTER.md`).
 
 ## 6. Quantum machine learning
 
@@ -674,7 +692,9 @@ as `experiments/phase2/PREREGISTRATION_SUBMITTED_2026-11-18.md`.
   control, router criterion and five-segment Bonferroni family. The
   prediction is that no segment is accepted.
   - Saturation check, 2026-11-22: room on every segment (section 5).
-    The run waits for the team lead's approval of the entry.
+  - Run, 2026-12-01: S accepted for the proxy, so the prediction failed
+    and the run is exploratory (section 5). A held-out check on a later
+    month with an interval over fraud clusters is carded (F238).
 - **Experiment 3's release rule and F198**: no model is scored; the
   rule is met on one instance by a difference of about 6 parts per
   million between two rounded solutions, and the device arm stays on

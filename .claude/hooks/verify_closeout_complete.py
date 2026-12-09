@@ -377,9 +377,10 @@ def collect_violations(root: Path, sprint_num: int) -> list[str]:
         if ci is None:
             raise _SkipCI
         sha = ci.head_sha("HEAD")
-        # The full job alone runs the red proofs; the push job's green is
-        # not a close-out (PR 74 review, Sprint 30 IMP-1).
-        rc_ci, lines = ci.evaluate(sha, require_job="full")
+        # The test job must have succeeded on this exact HEAD: a green run
+        # listed before the HEAD's own run exists is not a close-out (PR 74
+        # review, Sprint 30 IMP-1). CI has one job since Sprint 36 D8.
+        rc_ci, lines = ci.evaluate(sha, require_job="test")
         if rc_ci == ci.FAILED:
             violations.append(
                 f"CI is RED on {sha[:7]}. A close-out cannot be complete over "
@@ -388,10 +389,9 @@ def collect_violations(root: Path, sprint_num: int) -> list[str]:
                 + " ".join(ln.strip() for ln in lines if "http" in ln))
         elif rc_ci == ci.PENDING:
             violations.append(
-                f"CI is still RUNNING on {sha[:7]}, or its full job has not "
-                "succeeded yet (the push job leaves the red proofs out). Wait "
-                "for it before claiming close-out; a queued run is not a "
-                "passing one.")
+                f"CI is still RUNNING on {sha[:7]}, or its test job has not "
+                "succeeded on this HEAD yet. Wait for it before claiming "
+                "close-out; a queued run is not a passing one.")
     except _SkipCI:
         pass                       # already reported by the import handler
     except Exception as exc:                             # noqa: BLE001

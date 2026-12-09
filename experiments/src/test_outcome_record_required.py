@@ -958,3 +958,177 @@ def test_a_new_name_in_the_scored_before_p2_a9_list_is_caught():
              'frozenset(\n    {"f217_new.json"} | ORIGINAL_SCORED_BEFORE_FILING_2026_11_18 | {')],
            "test_the_scored_before_p2_a9_list_only_shrinks",
            "a name added to the scored-before-P2-A9 list")
+
+
+# ------------------------------------------- budget met and precision (F222)
+# Sprint 36 Task A (#160). Sprint 35 D3 option 1 (team lead, 2026-11-29):
+# in F25's emulator result most test rows scored exactly 0, so ties at the
+# cut made the 5% budget flag every row and recall read 1.0. From F222 on,
+# each budget's entry in a block records `budget_met` (flagged at most
+# `orec.BUDGET_SLACK` times the budget) and the precision. Blocks recorded
+# before F222 are not recomputed. Every result file that held a block when
+# F222 landed is listed below: the 35 scored before P2-A9 and
+# `f25_emulator.json`. The list may only shrink.
+ORIGINAL_SCORED_BEFORE_F222_2026_12_01 = frozenset(
+    ORIGINAL_SCORED_BEFORE_P2_A9_2026_11_29 | {"f25_emulator.json"})
+ORIGINAL_SCORED_BEFORE_F222_SHA256 = (
+    "cc1b2f5baee77c4af4f5ceb480bd7a20147727dad8caa424a9065f8da1c3b252")
+SCORED_BEFORE_F222_EXEMPT = ORIGINAL_SCORED_BEFORE_F222_2026_12_01
+
+
+def budget_met_problem(block) -> str | None:
+    """Why a block's budget entries lack F222's fields, or None."""
+    for key in orec.BUDGET_KEYS:
+        e = block.get(key)
+        if not isinstance(e, dict):
+            continue          # a missing budget is the other rules' finding
+        if "budget_met" not in e:
+            return f"{key} has no budget_met"
+        if "precision" not in e:
+            return f"{key} has no precision"
+        if e["budget_met"] != orec.budget_met(e["n_flagged"], e["n_budget"]):
+            return f"{key} budget_met disagrees with its counts"
+    return None
+
+
+def budget_met_violations(results_dir: Path = RESULTS,
+                          exempt: frozenset = SCORED_BEFORE_F222_EXEMPT
+                          ) -> list[str]:
+    bad = []
+    for f in sorted(results_dir.rglob("*.json")):
+        rel = f.relative_to(results_dir).as_posix()
+        if rel in exempt:  # scored before F222
+            continue
+        for b in _blocks(json.loads(f.read_text(encoding="utf-8"))):
+            why = budget_met_problem(b)
+            if why:
+                bad.append(f"{rel} ({b['name']} seed {b['seed']}: {why})")
+    return bad
+
+
+def test_every_scored_result_after_f222_records_budget_met_and_precision():
+    bad = budget_met_violations()
+    assert not bad, (
+        "These Phase 2 result files, written after F222 (2026-12-01), hold "
+        "a budget entry without budget_met or precision (build blocks with "
+        "outcome_record.record): " + ", ".join(bad))
+
+
+def test_the_scored_before_f222_list_only_shrinks():
+    bad = fl.check(SCORED_BEFORE_F222_EXEMPT,
+                   ORIGINAL_SCORED_BEFORE_F222_2026_12_01,
+                   ORIGINAL_SCORED_BEFORE_F222_SHA256)
+    assert not bad, bad
+    assert len(ORIGINAL_SCORED_BEFORE_F222_2026_12_01) == 36
+    for name in sorted(SCORED_BEFORE_F222_EXEMPT):
+        assert (RESULTS / name).exists(), f"{name} is listed but does not exist"
+
+
+def test_a_new_block_records_budget_met_and_precision(tmp_path):
+    y = np.zeros(2000, dtype=int)
+    y[:40] = 1
+    p = np.linspace(0, 1, 2000)[::-1].copy()   # no ties
+    blk = orec.record("demo", 5, y, p, pred_dir=tmp_path)
+    for key in orec.BUDGET_KEYS:
+        assert blk[key]["budget_met"] is True
+    assert blk["at_budget_on_test"]["precision"] == pytest.approx(10 / 10)
+    assert blk[orec.HIGH_BUDGET_KEY]["precision"] == pytest.approx(40 / 100)
+    assert budget_met_problem(blk) is None
+
+
+def test_ties_past_the_slack_record_budget_met_false(tmp_path):
+    """F25's case: most rows score exactly 0, so the 5% cut flags them all."""
+    y = np.zeros(2000, dtype=int)
+    y[:40] = 1
+    p = np.zeros(2000)
+    p[:50] = np.linspace(1, 0.5, 50)            # 50 rows above the tie
+    blk = orec.record("demo", 5, y, p, pred_dir=tmp_path)
+    high = blk[orec.HIGH_BUDGET_KEY]
+    assert high["n_budget"] == 100 and high["n_flagged"] == 2000
+    assert high["budget_met"] is False and high["recall"] == 1.0
+    assert blk["at_budget_on_test"]["budget_met"] is True
+    assert budget_met_problem(blk) is None
+
+
+def test_budget_met_allows_the_slack_and_no_more():
+    assert orec.budget_met(110, 100) is True
+    assert orec.budget_met(111, 100) is False
+
+
+def test_precision_with_no_flagged_row_is_refused():
+    with pytest.raises(ValueError, match="no row flagged"):
+        orec.precision({"tn": 5, "fp": 0, "fn": 1, "tp": 0})
+
+
+def _met_doc(tmp_path, key="at_budget_on_test", drop=None, **change):
+    blk = _block(tmp_path, 42)
+    blk[key].update(change)
+    if drop:
+        blk[key].pop(drop)
+    return {"rows": [{"seed": 42, "test_auprc": 0.8, "outcome": blk}]}
+
+
+def test_a_budget_without_budget_met_is_caught(tmp_path):
+    _write(tmp_path, "new.json", _met_doc(tmp_path, drop="budget_met"))
+    assert budget_met_violations(tmp_path, frozenset()) == [
+        "new.json (demo seed 42: at_budget_on_test has no budget_met)"]
+
+
+def test_a_budget_without_precision_is_caught(tmp_path):
+    _write(tmp_path, "new.json",
+           _met_doc(tmp_path, orec.LOW_BUDGET_KEY, drop="precision"))
+    assert budget_met_violations(tmp_path, frozenset()) == [
+        f"new.json (demo seed 42: {orec.LOW_BUDGET_KEY} has no precision)"]
+
+
+def test_a_budget_met_that_disagrees_is_caught(tmp_path):
+    _write(tmp_path, "new.json",
+           _met_doc(tmp_path, orec.HIGH_BUDGET_KEY, n_flagged=500))
+    assert budget_met_violations(tmp_path, frozenset()) == [
+        f"new.json (demo seed 42: {orec.HIGH_BUDGET_KEY} budget_met "
+        "disagrees with its counts)"]
+
+
+def test_a_complete_met_block_and_a_listed_file_pass(tmp_path):
+    _write(tmp_path, "new.json", _met_doc(tmp_path))
+    _write(tmp_path, "old.json", _met_doc(tmp_path, drop="budget_met"))
+    assert budget_met_violations(tmp_path, frozenset({"old.json"})) == []
+
+
+def test_each_budget_met_term_can_fail():
+    for old, new, node, label in (
+            ('        if "budget_met" not in e:\n', "        if False:\n",
+             "test_a_budget_without_budget_met_is_caught",
+             "an entry with no budget_met"),
+            ('        if "precision" not in e:\n', "        if False:\n",
+             "test_a_budget_without_precision_is_caught",
+             "an entry with no precision"),
+            ('        if e["budget_met"] != orec.budget_met(e["n_flagged"], '
+             'e["n_budget"]):\n', "        if False:\n",
+             "test_a_budget_met_that_disagrees_is_caught",
+             "a budget_met that disagrees with its counts"),
+            ("        if rel in exempt:  # scored before F222\n",
+             "        if False:\n",
+             "test_a_complete_met_block_and_a_listed_file_pass",
+             "a file scored before F222 read as new")):
+        _proof([(old, new)], node, label)
+
+
+def test_the_writer_records_budget_met_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    src = ROOT / "experiments" / "phase2" / "src" / "outcome_record.py"
+    assert_can_fail([Mutation(
+        src, "    return n_flagged <= BUDGET_SLACK * n_budget\n",
+        "    return True\n", expect_occurrences=1)],
+        lambda: run_pytest(
+            f"{THIS}::test_ties_past_the_slack_record_budget_met_false", ROOT),
+        "the writer marks every budget met")
+
+
+def test_a_new_name_in_the_scored_before_f222_list_is_caught():
+    _proof([('frozenset(\n    ORIGINAL_SCORED_BEFORE_P2_A9_2026_11_29 | '
+             '{"f25_emulator.json"})',
+             'frozenset(\n    ORIGINAL_SCORED_BEFORE_P2_A9_2026_11_29 | '
+             '{"f25_emulator.json", "f222_new.json"})')],
+           "test_the_scored_before_f222_list_only_shrinks",
+           "a name added to the scored-before-F222 list")

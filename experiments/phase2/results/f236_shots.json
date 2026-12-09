@@ -1,0 +1,1663 @@
+{
+ "card": "F236",
+ "part": 2,
+ "sprint": 36,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "label": "exploratory",
+ "label_reason": "P2-A15 sets no pass or fail rule",
+ "simulated": "simulated, not device evidence",
+ "metered_seconds": 0,
+ "dataset": "ulb",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A15",
+ "circuit": "F106, the stored params_flat, every test row",
+ "shots": [
+  1024,
+  8192
+ ],
+ "check_shots": 8192,
+ "check_tol": 0.05524271728019902,
+ "twins": [
+  "lr",
+  "gam",
+  "ga2m",
+  "hgb",
+  "joint",
+  "rff"
+ ],
+ "summary": {
+  "1024": {
+   "mean_delta_auprc": -0.004659579055234744,
+   "min_delta_auprc": -0.028372437610905132,
+   "mean_delta_recall_at_budget": 0.0,
+   "seeds_rank_changed": 4,
+   "twin_sign_flips": 8
+  },
+  "8192": {
+   "mean_delta_auprc": -0.00023534240976340326,
+   "min_delta_auprc": -0.014235409749802752,
+   "mean_delta_recall_at_budget": -0.0025252525252525138,
+   "seeds_rank_changed": 2,
+   "twin_sign_flips": 4
+  }
+ },
+ "rows": [
+  {
+   "seed": 42,
+   "n_test": 56962,
+   "n_positives": 99,
+   "sampler_check_max_abs_z_diff": {
+    "aer": 0.03166750578344336,
+    "numpy": 0.04089653867512871
+   },
+   "twins_auprc": {
+    "lr": 0.6448768581124437,
+    "gam": 0.6951410311823658,
+    "ga2m": 0.7446861132199405,
+    "hgb": 0.726178981594437,
+    "joint": 0.6260890709799999,
+    "rff": 0.6582243758810243
+   },
+   "arms": {
+    "exact": {
+     "auprc": 0.7052971328560014,
+     "rank": 3,
+     "recall_at_budget": 0.8282828282828283,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_exact",
+      "seed": 42,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56660,
+        "fp": 203,
+        "fn": 17,
+        "tp": 82
+       },
+       "recall": 0.8282828282828283,
+       "precision": 0.28771929824561404
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56854,
+        "fp": 9,
+        "fn": 51,
+        "tp": 48
+       },
+       "recall": 0.48484848484848486,
+       "precision": 0.8421052631578947
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54104,
+        "fp": 2759,
+        "fn": 9,
+        "tp": 90
+       },
+       "recall": 0.9090909090909091,
+       "precision": 0.03159003159003159
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_exact_42.npz",
+       "sha256": "8b7d26e4eefdf13b7e4cffb81195aef965ef17bd2450ba3cd0dae55d8ea99007",
+       "n_rows": 56962
+      }
+     }
+    },
+    "1024": {
+     "auprc": 0.6769246952450962,
+     "rank": 4,
+     "recall_at_budget": 0.8383838383838383,
+     "sign_flips": [
+      "gam"
+     ],
+     "outcome": {
+      "name": "f236_shots_1024",
+      "seed": 42,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56661,
+        "fp": 202,
+        "fn": 16,
+        "tp": 83
+       },
+       "recall": 0.8383838383838383,
+       "precision": 0.2912280701754386
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56853,
+        "fp": 10,
+        "fn": 52,
+        "tp": 47
+       },
+       "recall": 0.47474747474747475,
+       "precision": 0.8245614035087719
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54103,
+        "fp": 2760,
+        "fn": 10,
+        "tp": 89
+       },
+       "recall": 0.898989898989899,
+       "precision": 0.03123903123903124
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_1024_42.npz",
+       "sha256": "5af18423d2a6e8a8c3ce10aed7846cf7fab57bbbccf1d3b393378a657e9d5b30",
+       "n_rows": 56962
+      }
+     }
+    },
+    "8192": {
+     "auprc": 0.7041978708601669,
+     "rank": 3,
+     "recall_at_budget": 0.8282828282828283,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_8192",
+      "seed": 42,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56660,
+        "fp": 203,
+        "fn": 17,
+        "tp": 82
+       },
+       "recall": 0.8282828282828283,
+       "precision": 0.28771929824561404
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56854,
+        "fp": 9,
+        "fn": 51,
+        "tp": 48
+       },
+       "recall": 0.48484848484848486,
+       "precision": 0.8421052631578947
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54104,
+        "fp": 2759,
+        "fn": 9,
+        "tp": 90
+       },
+       "recall": 0.9090909090909091,
+       "precision": 0.03159003159003159
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_8192_42.npz",
+       "sha256": "7d5749304a2055bf9342f5e019c43a37fdd038fc9d40f7d33756d013d0326c1d",
+       "n_rows": 56962
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "n_test": 56962,
+   "n_positives": 99,
+   "sampler_check_max_abs_z_diff": {
+    "aer": 0.032382296481478307,
+    "numpy": 0.02973733147003771
+   },
+   "twins_auprc": {
+    "lr": 0.690812291158118,
+    "gam": 0.7028930153737729,
+    "ga2m": 0.6177491471288775,
+    "hgb": 0.7122400305448574,
+    "joint": 0.6053073812634391,
+    "rff": 0.6647409826449655
+   },
+   "arms": {
+    "exact": {
+     "auprc": 0.717218219112609,
+     "rank": 1,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_exact",
+      "seed": 43,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56854,
+        "fp": 9,
+        "fn": 51,
+        "tp": 48
+       },
+       "recall": 0.48484848484848486,
+       "precision": 0.8421052631578947
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54102,
+        "fp": 2761,
+        "fn": 11,
+        "tp": 88
+       },
+       "recall": 0.8888888888888888,
+       "precision": 0.03088803088803089
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_exact_43.npz",
+       "sha256": "bdc5a83918bc633139205d8a87646a6283cbeb0cc28c105e5509468e71e89175",
+       "n_rows": 56962
+      }
+     }
+    },
+    "1024": {
+     "auprc": 0.6991948327463064,
+     "rank": 3,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [
+      "gam",
+      "hgb"
+     ],
+     "outcome": {
+      "name": "f236_shots_1024",
+      "seed": 43,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56853,
+        "fp": 10,
+        "fn": 52,
+        "tp": 47
+       },
+       "recall": 0.47474747474747475,
+       "precision": 0.8245614035087719
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54102,
+        "fp": 2761,
+        "fn": 11,
+        "tp": 88
+       },
+       "recall": 0.8888888888888888,
+       "precision": 0.03088803088803089
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_1024_43.npz",
+       "sha256": "e4d2d455c45be5c23421ad6a7a981abaeeb93aed800733abe5197508082dda7d",
+       "n_rows": 56962
+      }
+     }
+    },
+    "8192": {
+     "auprc": 0.7124843940127168,
+     "rank": 1,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_8192",
+      "seed": 43,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56853,
+        "fp": 10,
+        "fn": 52,
+        "tp": 47
+       },
+       "recall": 0.47474747474747475,
+       "precision": 0.8245614035087719
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54102,
+        "fp": 2761,
+        "fn": 11,
+        "tp": 88
+       },
+       "recall": 0.8888888888888888,
+       "precision": 0.03088803088803089
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_8192_43.npz",
+       "sha256": "6a2926196ff0e9a4bce1e8c6b7b0ef716d90cb324aa974278be22d8dcbe4ca89",
+       "n_rows": 56962
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 44,
+   "n_test": 56962,
+   "n_positives": 99,
+   "sampler_check_max_abs_z_diff": {
+    "aer": 0.03801877351628413,
+    "numpy": 0.028348499042712638
+   },
+   "twins_auprc": {
+    "lr": 0.6928626031424279,
+    "gam": 0.7438749610477582,
+    "ga2m": 0.7535418762012902,
+    "hgb": 0.751218341336583,
+    "joint": 0.57968268310349,
+    "rff": 0.7298549697749545
+   },
+   "arms": {
+    "exact": {
+     "auprc": 0.7214197508118301,
+     "rank": 5,
+     "recall_at_budget": 0.8888888888888888,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_exact",
+      "seed": 44,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56666,
+        "fp": 197,
+        "fn": 11,
+        "tp": 88
+       },
+       "recall": 0.8888888888888888,
+       "precision": 0.3087719298245614
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56854,
+        "fp": 9,
+        "fn": 51,
+        "tp": 48
+       },
+       "recall": 0.48484848484848486,
+       "precision": 0.8421052631578947
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54106,
+        "fp": 2757,
+        "fn": 7,
+        "tp": 92
+       },
+       "recall": 0.9292929292929293,
+       "precision": 0.03229203229203229
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_exact_44.npz",
+       "sha256": "e6eea3ec7cbaaa6034c91bade672a309a90355c5b96c23a3eec6f9c426f511cb",
+       "n_rows": 56962
+      }
+     }
+    },
+    "1024": {
+     "auprc": 0.7607376284967752,
+     "rank": 1,
+     "recall_at_budget": 0.8888888888888888,
+     "sign_flips": [
+      "gam",
+      "ga2m",
+      "hgb",
+      "rff"
+     ],
+     "outcome": {
+      "name": "f236_shots_1024",
+      "seed": 44,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56666,
+        "fp": 197,
+        "fn": 11,
+        "tp": 88
+       },
+       "recall": 0.8888888888888888,
+       "precision": 0.3087719298245614
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56854,
+        "fp": 9,
+        "fn": 51,
+        "tp": 48
+       },
+       "recall": 0.48484848484848486,
+       "precision": 0.8421052631578947
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54106,
+        "fp": 2757,
+        "fn": 7,
+        "tp": 92
+       },
+       "recall": 0.9292929292929293,
+       "precision": 0.03229203229203229
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_1024_44.npz",
+       "sha256": "2c7a88825c484babbce9173274af483d11f26a746e62321f0df069fd721de1ac",
+       "n_rows": 56962
+      }
+     }
+    },
+    "8192": {
+     "auprc": 0.7457701680666907,
+     "rank": 3,
+     "recall_at_budget": 0.8787878787878788,
+     "sign_flips": [
+      "gam",
+      "rff"
+     ],
+     "outcome": {
+      "name": "f236_shots_8192",
+      "seed": 44,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56665,
+        "fp": 198,
+        "fn": 12,
+        "tp": 87
+       },
+       "recall": 0.8787878787878788,
+       "precision": 0.30526315789473685
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56855,
+        "fp": 8,
+        "fn": 50,
+        "tp": 49
+       },
+       "recall": 0.494949494949495,
+       "precision": 0.8596491228070176
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54106,
+        "fp": 2757,
+        "fn": 7,
+        "tp": 92
+       },
+       "recall": 0.9292929292929293,
+       "precision": 0.03229203229203229
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_8192_44.npz",
+       "sha256": "369fc0818907b0c1ce1065fdeffd0ff1ef87dcf00009ecb832cb2edea991076f",
+       "n_rows": 56962
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 45,
+   "n_test": 56962,
+   "n_positives": 99,
+   "sampler_check_max_abs_z_diff": {
+    "aer": 0.029206156451651463,
+    "numpy": 0.02780968356041713
+   },
+   "twins_auprc": {
+    "lr": 0.6182818365238765,
+    "gam": 0.7382541861475954,
+    "ga2m": 0.7185132836320303,
+    "hgb": 0.7379796706602462,
+    "joint": 0.602353216912642,
+    "rff": 0.6122884519499716
+   },
+   "arms": {
+    "exact": {
+     "auprc": 0.6345040984297261,
+     "rank": 4,
+     "recall_at_budget": 0.7777777777777778,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_exact",
+      "seed": 45,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56655,
+        "fp": 208,
+        "fn": 22,
+        "tp": 77
+       },
+       "recall": 0.7777777777777778,
+       "precision": 0.27017543859649124
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56851,
+        "fp": 12,
+        "fn": 54,
+        "tp": 45
+       },
+       "recall": 0.45454545454545453,
+       "precision": 0.7894736842105263
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54101,
+        "fp": 2762,
+        "fn": 12,
+        "tp": 87
+       },
+       "recall": 0.8787878787878788,
+       "precision": 0.030537030537030538
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_exact_45.npz",
+       "sha256": "909f9d6ecd93c5c0f31adc036f9052a1a80f2fdf3e3b202e71e2ef882ec520d4",
+       "n_rows": 56962
+      }
+     }
+    },
+    "1024": {
+     "auprc": 0.6377402639314415,
+     "rank": 4,
+     "recall_at_budget": 0.7777777777777778,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_1024",
+      "seed": 45,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56655,
+        "fp": 208,
+        "fn": 22,
+        "tp": 77
+       },
+       "recall": 0.7777777777777778,
+       "precision": 0.27017543859649124
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56850,
+        "fp": 13,
+        "fn": 55,
+        "tp": 44
+       },
+       "recall": 0.4444444444444444,
+       "precision": 0.7719298245614035
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54102,
+        "fp": 2761,
+        "fn": 11,
+        "tp": 88
+       },
+       "recall": 0.8888888888888888,
+       "precision": 0.03088803088803089
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_1024_45.npz",
+       "sha256": "d3708d368968348388b2830110d6db1b023e33774ba7b91528d08bff6974b870",
+       "n_rows": 56962
+      }
+     }
+    },
+    "8192": {
+     "auprc": 0.6282509721319015,
+     "rank": 4,
+     "recall_at_budget": 0.7777777777777778,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_8192",
+      "seed": 45,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56655,
+        "fp": 208,
+        "fn": 22,
+        "tp": 77
+       },
+       "recall": 0.7777777777777778,
+       "precision": 0.27017543859649124
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56851,
+        "fp": 12,
+        "fn": 54,
+        "tp": 45
+       },
+       "recall": 0.45454545454545453,
+       "precision": 0.7894736842105263
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54101,
+        "fp": 2762,
+        "fn": 12,
+        "tp": 87
+       },
+       "recall": 0.8787878787878788,
+       "precision": 0.030537030537030538
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_8192_45.npz",
+       "sha256": "553ae0ae57e384835428bd7afcb949b04b7ca91d2fb0f301e710372367cd10db",
+       "n_rows": 56962
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 46,
+   "n_test": 56962,
+   "n_positives": 99,
+   "sampler_check_max_abs_z_diff": {
+    "aer": 0.023385536155890785,
+    "numpy": 0.029895025585191637
+   },
+   "twins_auprc": {
+    "lr": 0.6423712762977709,
+    "gam": 0.6554839455941247,
+    "ga2m": 0.720010339969445,
+    "hgb": 0.715427445613211,
+    "joint": 0.6664258738548479,
+    "rff": 0.6339168822950543
+   },
+   "arms": {
+    "exact": {
+     "auprc": 0.7407279829415583,
+     "rank": 1,
+     "recall_at_budget": 0.8282828282828283,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_exact",
+      "seed": 46,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56660,
+        "fp": 203,
+        "fn": 17,
+        "tp": 82
+       },
+       "recall": 0.8282828282828283,
+       "precision": 0.28771929824561404
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56854,
+        "fp": 9,
+        "fn": 51,
+        "tp": 48
+       },
+       "recall": 0.48484848484848486,
+       "precision": 0.8421052631578947
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54106,
+        "fp": 2757,
+        "fn": 7,
+        "tp": 92
+       },
+       "recall": 0.9292929292929293,
+       "precision": 0.03229203229203229
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_exact_46.npz",
+       "sha256": "9995af671985ef134ceab46e8cc151a525cce694eeeb07deee6d31ddce514374",
+       "n_rows": 56962
+      }
+     }
+    },
+    "1024": {
+     "auprc": 0.725345691396953,
+     "rank": 1,
+     "recall_at_budget": 0.8282828282828283,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_1024",
+      "seed": 46,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56660,
+        "fp": 203,
+        "fn": 17,
+        "tp": 82
+       },
+       "recall": 0.8282828282828283,
+       "precision": 0.28771929824561404
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56855,
+        "fp": 8,
+        "fn": 50,
+        "tp": 49
+       },
+       "recall": 0.494949494949495,
+       "precision": 0.8596491228070176
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54106,
+        "fp": 2757,
+        "fn": 7,
+        "tp": 92
+       },
+       "recall": 0.9292929292929293,
+       "precision": 0.03229203229203229
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_1024_46.npz",
+       "sha256": "8d1533d792ef0a6e2a2b891dd4bbba8b17cf4d9d16629140e60262ef664c0471",
+       "n_rows": 56962
+      }
+     }
+    },
+    "8192": {
+     "auprc": 0.7452589352068453,
+     "rank": 1,
+     "recall_at_budget": 0.8282828282828283,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_8192",
+      "seed": 46,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56660,
+        "fp": 203,
+        "fn": 17,
+        "tp": 82
+       },
+       "recall": 0.8282828282828283,
+       "precision": 0.28771929824561404
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56853,
+        "fp": 10,
+        "fn": 52,
+        "tp": 47
+       },
+       "recall": 0.47474747474747475,
+       "precision": 0.8245614035087719
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54106,
+        "fp": 2757,
+        "fn": 7,
+        "tp": 92
+       },
+       "recall": 0.9292929292929293,
+       "precision": 0.03229203229203229
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_8192_46.npz",
+       "sha256": "47474cad8e3720eda695537626316d6a12943392e54072a60398d4daad304964",
+       "n_rows": 56962
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 47,
+   "n_test": 56962,
+   "n_positives": 99,
+   "sampler_check_max_abs_z_diff": {
+    "aer": 0.031661170227527846,
+    "numpy": 0.0341354676532965
+   },
+   "twins_auprc": {
+    "lr": 0.6636706639992048,
+    "gam": 0.6646566653305593,
+    "ga2m": 0.6655932779746718,
+    "hgb": 0.6628711012167126,
+    "joint": 0.6520351841900083,
+    "rff": 0.6631013879005128
+   },
+   "arms": {
+    "exact": {
+     "auprc": 0.6490710685416843,
+     "rank": 7,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_exact",
+      "seed": 47,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56852,
+        "fp": 11,
+        "fn": 53,
+        "tp": 46
+       },
+       "recall": 0.46464646464646464,
+       "precision": 0.8070175438596491
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54104,
+        "fp": 2759,
+        "fn": 9,
+        "tp": 90
+       },
+       "recall": 0.9090909090909091,
+       "precision": 0.03159003159003159
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_exact_47.npz",
+       "sha256": "9acd91b9f1d2ed1bbef25b5e105dc80800399fde2bec1c7fd77bba46a5ef6a2d",
+       "n_rows": 56962
+      }
+     }
+    },
+    "1024": {
+     "auprc": 0.6325227815241343,
+     "rank": 7,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_1024",
+      "seed": 47,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56852,
+        "fp": 11,
+        "fn": 53,
+        "tp": 46
+       },
+       "recall": 0.46464646464646464,
+       "precision": 0.8070175438596491
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54103,
+        "fp": 2760,
+        "fn": 10,
+        "tp": 89
+       },
+       "recall": 0.898989898989899,
+       "precision": 0.03123903123903124
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_1024_47.npz",
+       "sha256": "97b3f710ec880abb196ec43e56d1ef0f4a70566964133915ae27b6f15de5eecc",
+       "n_rows": 56962
+      }
+     }
+    },
+    "8192": {
+     "auprc": 0.6423673797097283,
+     "rank": 7,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_8192",
+      "seed": 47,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56852,
+        "fp": 11,
+        "fn": 53,
+        "tp": 46
+       },
+       "recall": 0.46464646464646464,
+       "precision": 0.8070175438596491
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54104,
+        "fp": 2759,
+        "fn": 9,
+        "tp": 90
+       },
+       "recall": 0.9090909090909091,
+       "precision": 0.03159003159003159
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_8192_47.npz",
+       "sha256": "32c4db391ff52e76b287da16808bf93d75f1638e5ff15ea841f8675ae8a89a7f",
+       "n_rows": 56962
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 48,
+   "n_test": 56962,
+   "n_positives": 99,
+   "sampler_check_max_abs_z_diff": {
+    "aer": 0.03378493994114243,
+    "numpy": 0.029517527488452905
+   },
+   "twins_auprc": {
+    "lr": 0.706164384165481,
+    "gam": 0.7243877853185676,
+    "ga2m": 0.7434234233069827,
+    "hgb": 0.7409281369320881,
+    "joint": 0.7212144492906858,
+    "rff": 0.7350293011292788
+   },
+   "arms": {
+    "exact": {
+     "auprc": 0.7365183839233412,
+     "rank": 3,
+     "recall_at_budget": 0.8282828282828283,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_exact",
+      "seed": 48,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56660,
+        "fp": 203,
+        "fn": 17,
+        "tp": 82
+       },
+       "recall": 0.8282828282828283,
+       "precision": 0.28771929824561404
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56856,
+        "fp": 7,
+        "fn": 49,
+        "tp": 50
+       },
+       "recall": 0.5050505050505051,
+       "precision": 0.8771929824561403
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54102,
+        "fp": 2761,
+        "fn": 11,
+        "tp": 88
+       },
+       "recall": 0.8888888888888888,
+       "precision": 0.03088803088803089
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_exact_48.npz",
+       "sha256": "d9ffa43212f29a9eada33a6d8fc3a39b38b48e764e4c9ef6a39301875135fe63",
+       "n_rows": 56962
+      }
+     }
+    },
+    "1024": {
+     "auprc": 0.7319378699211978,
+     "rank": 4,
+     "recall_at_budget": 0.8181818181818182,
+     "sign_flips": [
+      "rff"
+     ],
+     "outcome": {
+      "name": "f236_shots_1024",
+      "seed": 48,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56659,
+        "fp": 204,
+        "fn": 18,
+        "tp": 81
+       },
+       "recall": 0.8181818181818182,
+       "precision": 0.28421052631578947
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56856,
+        "fp": 7,
+        "fn": 49,
+        "tp": 50
+       },
+       "recall": 0.5050505050505051,
+       "precision": 0.8771929824561403
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54101,
+        "fp": 2762,
+        "fn": 12,
+        "tp": 87
+       },
+       "recall": 0.8787878787878788,
+       "precision": 0.030537030537030538
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_1024_48.npz",
+       "sha256": "b346ac16351a35da1ad5f48b946f4cd08481881df6ac6c299c5b842d294b3346",
+       "n_rows": 56962
+      }
+     }
+    },
+    "8192": {
+     "auprc": 0.7222829741735385,
+     "rank": 5,
+     "recall_at_budget": 0.8181818181818182,
+     "sign_flips": [
+      "gam",
+      "rff"
+     ],
+     "outcome": {
+      "name": "f236_shots_8192",
+      "seed": 48,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56659,
+        "fp": 204,
+        "fn": 18,
+        "tp": 81
+       },
+       "recall": 0.8181818181818182,
+       "precision": 0.28421052631578947
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56856,
+        "fp": 7,
+        "fn": 49,
+        "tp": 50
+       },
+       "recall": 0.5050505050505051,
+       "precision": 0.8771929824561403
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54101,
+        "fp": 2762,
+        "fn": 12,
+        "tp": 87
+       },
+       "recall": 0.8787878787878788,
+       "precision": 0.030537030537030538
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_8192_48.npz",
+       "sha256": "c35b5d1da156b52a416d7ed697b4fb92347aa888affbcc473db1124c4d852794",
+       "n_rows": 56962
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 49,
+   "n_test": 56962,
+   "n_positives": 99,
+   "sampler_check_max_abs_z_diff": {
+    "aer": 0.04009649853108577,
+    "numpy": 0.03175955105995082
+   },
+   "twins_auprc": {
+    "lr": 0.6361109980902477,
+    "gam": 0.7063457149516638,
+    "ga2m": 0.6796777290523037,
+    "hgb": 0.7073423449728165,
+    "joint": 0.5458715705098396,
+    "rff": 0.68272489610118
+   },
+   "arms": {
+    "exact": {
+     "auprc": 0.6868502176970919,
+     "rank": 3,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_exact",
+      "seed": 49,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56853,
+        "fp": 10,
+        "fn": 52,
+        "tp": 47
+       },
+       "recall": 0.47474747474747475,
+       "precision": 0.8245614035087719
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54101,
+        "fp": 2762,
+        "fn": 12,
+        "tp": 87
+       },
+       "recall": 0.8787878787878788,
+       "precision": 0.030537030537030538
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_exact_49.npz",
+       "sha256": "430e210990e03582889620dca31b51dda1868c1234a6f661c6d3378b93be6123",
+       "n_rows": 56962
+      }
+     }
+    },
+    "1024": {
+     "auprc": 0.6899264586100597,
+     "rank": 3,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_1024",
+      "seed": 49,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56852,
+        "fp": 11,
+        "fn": 53,
+        "tp": 46
+       },
+       "recall": 0.46464646464646464,
+       "precision": 0.8070175438596491
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54100,
+        "fp": 2763,
+        "fn": 13,
+        "tp": 86
+       },
+       "recall": 0.8686868686868687,
+       "precision": 0.030186030186030187
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_1024_49.npz",
+       "sha256": "6fb8c9560ff736ac11badd2b26bd426b46ae068342da005f76648acf60149d36",
+       "n_rows": 56962
+      }
+     }
+    },
+    "8192": {
+     "auprc": 0.6891114208741469,
+     "rank": 3,
+     "recall_at_budget": 0.8080808080808081,
+     "sign_flips": [],
+     "outcome": {
+      "name": "f236_shots_8192",
+      "seed": 49,
+      "n_test": 56962,
+      "n_positives": 99,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 285,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56658,
+        "fp": 205,
+        "fn": 19,
+        "tp": 80
+       },
+       "recall": 0.8080808080808081,
+       "precision": 0.2807017543859649
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56854,
+        "fp": 9,
+        "fn": 51,
+        "tp": 48
+       },
+       "recall": 0.48484848484848486,
+       "precision": 0.8421052631578947
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2849,
+       "n_flagged": 2849,
+       "budget_met": true,
+       "confusion": {
+        "tn": 54101,
+        "fp": 2762,
+        "fn": 12,
+        "tp": 87
+       },
+       "recall": 0.8787878787878788,
+       "precision": 0.030537030537030538
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f236_shots_8192_49.npz",
+       "sha256": "507563f4273a17fdba8213c63d889881ae019cb9257e05a64473ce9d2a30640d",
+       "n_rows": 56962
+      }
+     }
+    }
+   }
+  }
+ ],
+ "seconds": 491.0,
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f236_shots.py",
+  "generator_commit": "b26e956c72e5a2e531e625318457b04890a3614b",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "c094a03ecb634a12b01e47a152e2d150"
+ }
+}

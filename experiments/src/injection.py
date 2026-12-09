@@ -188,15 +188,102 @@ def injected(*mutations: Mutation) -> Iterator[None]:
                     "the file it guards may be unprotected.")
 
 
+def in_memory(m: Mutation) -> bool:
+    """F227: may this mutation be applied at import, not on disk? A Python
+    module that is not a test file or a conftest. A test file is imported
+    by pytest's own rewriting loader, and any other file (a hook script, a
+    document) is read by path, so those still write the file."""
+    p = Path(m.path)
+    return (p.suffix == ".py" and not p.name.startswith("test_")
+            and p.name != "conftest.py")
+
+
+def _check_in_memory(m: Mutation) -> None:
+    """The checks `Mutation.apply` makes, on the text, with no write."""
+    original = _read(m.path)
+    count = original.count(m.old)
+    if count == 0:
+        raise InjectionError(
+            f"injection target not found in {Path(m.path).name}: "
+            f"{m.old[:70]!r}. The target moved; this injection would have "
+            "reported success while changing nothing.")
+    if m.expect_occurrences is not None and count != m.expect_occurrences:
+        raise InjectionError(
+            f"expected {m.expect_occurrences} occurrence(s) of the target in "
+            f"{Path(m.path).name}, found {count}. Either the file changed or "
+            "the injection is aimed at the wrong thing.")
+    mutated = original.replace(m.old, m.new)
+    if mutated == original:
+        raise InjectionError(
+            f"the mutation changed nothing in {Path(m.path).name}; old and new "
+            "are equivalent")
+    if m.old in mutated:
+        raise InjectionError(
+            f"occurrence(s) of the target SURVIVE in {Path(m.path).name} after "
+            "the replacement")
+
+
+_ACTIVE: dict = {}       # the in-memory spec `run_pytest` passes on, if any
+
+
+def _run_in_memory(mutations: list[Mutation], run: Callable[[], bool]):
+    """Run with the module mutations applied by `injection_hook` at import
+    and the rest written. Returns (passed, every module mutation reached
+    the guard's process)."""
+    import json
+    import os
+    import tempfile
+    import injection_hook as hook
+    mem = [m for m in mutations if in_memory(m)]
+    disk = [m for m in mutations if not in_memory(m)]
+    for m in mem:
+        _check_in_memory(m)
+    fd, spec = tempfile.mkstemp(prefix="injection_", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            json.dump([{"path": str(Path(m.path).resolve()), "old": m.old,
+                        "new": m.new} for m in mem], fh)
+        _ACTIVE["spec"] = spec
+        try:
+            if disk:
+                with injected(*disk):
+                    passed = run()
+            else:
+                passed = run()
+        finally:
+            _ACTIVE.clear()
+        applied = set()
+        if os.path.exists(spec + ".applied"):
+            with open(spec + ".applied", encoding="utf-8") as fh:
+                applied = {line.strip() for line in fh if line.strip()}
+        reached = all(hook.key(Path(m.path).resolve()) in applied for m in mem)
+        return passed, reached
+    finally:
+        for p in (spec, spec + ".applied"):
+            try:
+                os.unlink(p)
+            except OSError:
+                pass
+
+
 def assert_can_fail(mutations: list[Mutation],
                     run: Callable[[], bool],
-                    label: str = "") -> None:
+                    label: str = "") -> dict:
     """Assert the guard is GREEN, goes RED under mutation, and returns GREEN.
 
     `run` returns True for pass. All three legs are checked because any one of
     them alone is satisfiable by a vacuous test: a guard that is already red
     proves nothing by going red, and one that stays red after restoration has
     been left broken.
+
+    F227 (Sprint 36): a mutation of an imported module is applied in memory
+    first, by `injection_hook` in the proof's pytest process, so the
+    working tree is not touched and proofs can overlap. It counts only if
+    the hook reports it applied every module mutation AND the guard went
+    red. Otherwise (the module is run in a subprocess, loaded by path, or
+    `run` does not use `run_pytest`) the proof falls back to writing the
+    files, as before, and the file-writing mutations are printed. Returns
+    {"mode": "memory" or "file", "file_writing": [paths written]}.
     """
     what = f" [{label}]" if label else ""
 
@@ -205,17 +292,30 @@ def assert_can_fail(mutations: list[Mutation],
             f"the guard is ALREADY FAILING before any mutation{what}; its "
             "behaviour under injection would mean nothing")
 
-    with injected(*mutations):
-        if run():
-            raise AssertionError(
-                f"VACUOUS GUARD{what}: the suite stayed GREEN with the thing "
-                "it guards broken. A test that cannot fail is worse than no "
-                "test, because it buys false confidence.")
+    mode = "file"
+    if any(in_memory(m) for m in mutations):
+        passed, reached = _run_in_memory(mutations, run)
+        if reached and not passed:
+            mode = "memory"
+    if mode == "file":
+        with injected(*mutations):
+            if run():
+                raise AssertionError(
+                    f"VACUOUS GUARD{what}: the suite stayed GREEN with the "
+                    "thing it guards broken. A test that cannot fail is worse "
+                    "than no test, because it buys false confidence.")
+        writing = [str(m.path) for m in mutations]
+    else:
+        writing = [str(m.path) for m in mutations if not in_memory(m)]
+    if writing:
+        print(f"file-writing mutation(s){what}: {sorted(set(writing))}",
+              file=sys.stderr)
 
     if not run():
         raise InjectionError(
             f"the guard did not return to GREEN after restoration{what}; the "
             "working tree may still be mutated")
+    return {"mode": mode, "file_writing": sorted(set(writing))}
 
 
 def run_pytest(target: str, root: Path | None = None) -> bool:
@@ -224,8 +324,21 @@ def run_pytest(target: str, root: Path | None = None) -> bool:
     Takes a node id, not a whole suite: pointing this at everything makes a
     green result meaningless, because an unrelated failure elsewhere would
     read as the guard firing.
+
+    Inside `assert_can_fail`'s in-memory leg it loads `injection_hook`
+    into the pytest process and names the mutations through
+    `INJECTION_SPEC` (F227).
     """
-    r = subprocess.run(
-        [sys.executable, "-m", "pytest", target, "-q", "-p", "no:cacheprovider"],
-        cwd=str(root or Path.cwd()), capture_output=True, text=True)
+    import os
+    cmd = [sys.executable, "-m", "pytest", target, "-q", "-p", "no:cacheprovider"]
+    env = dict(os.environ)
+    env.pop("INJECTION_SPEC", None)      # a proof nested in a proof run
+    if _ACTIVE.get("spec"):
+        here = str(Path(__file__).resolve().parent)
+        env["PYTHONPATH"] = os.pathsep.join(
+            [here] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+        env["INJECTION_SPEC"] = _ACTIVE["spec"]
+        cmd += ["-p", "injection_hook"]
+    r = subprocess.run(cmd, cwd=str(root or Path.cwd()), capture_output=True,
+                       text=True, env=env)
     return r.returncode == 0

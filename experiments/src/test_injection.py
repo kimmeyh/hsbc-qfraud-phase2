@@ -332,3 +332,201 @@ def test_a_cache_that_cannot_be_dropped_aborts_the_injection(tmp_path,
     with pytest.raises(InjectionError, match="could not drop cached bytecode"):
         inj._drop_bytecode(f)
     inj._drop_bytecode(tmp_path / "data.json")      # not a module: no-op
+
+
+# ------------------------------------- F227: mutations applied in memory
+
+def _module_and_test(tmp_path):
+    mod = tmp_path / "target_mod.py"
+    mod.write_text("VALUE = 1\n", encoding="utf-8")
+    test = tmp_path / "test_target.py"
+    test.write_text(
+        "import sys, pathlib\n"
+        "sys.path.insert(0, str(pathlib.Path(__file__).parent))\n"
+        "import target_mod\n\n"
+        "def test_value():\n"
+        "    assert target_mod.VALUE == 1\n", encoding="utf-8")
+    return mod, test
+
+
+def test_which_mutations_may_run_in_memory(tmp_path):
+    import injection as inj
+    assert inj.in_memory(Mutation(tmp_path / "mod.py", "a", "b"))
+    for name in ("test_mod.py", "conftest.py", "hook.sh", "doc.md"):
+        assert not inj.in_memory(Mutation(tmp_path / name, "a", "b"))
+
+
+def test_an_imported_module_is_mutated_without_touching_the_file(tmp_path):
+    """F227 acceptance: the working tree is byte-identical during the
+    mutated run, and the guard still goes red."""
+    import injection as inj
+    mod, test = _module_and_test(tmp_path)
+    before = mod.read_bytes()
+    seen = []
+
+    def run():
+        seen.append(mod.read_bytes())
+        return inj.run_pytest(str(test), root=tmp_path)
+
+    got = assert_can_fail([Mutation(mod, "VALUE = 1", "VALUE = 2",
+                                     expect_occurrences=1)], run, "memory")
+    assert got == {"mode": "memory", "file_writing": []}
+    assert seen == [before] * 3 and mod.read_bytes() == before
+
+
+def test_a_module_the_hook_cannot_reach_falls_back_to_the_file(tmp_path):
+    """`run` that does not go through run_pytest never loads the hook, so
+    the proof writes the file, as before F227, and says so."""
+    mod, _ = _module_and_test(tmp_path)
+
+    def run():
+        return "VALUE = 1" in mod.read_text(encoding="utf-8")
+
+    got = assert_can_fail([Mutation(mod, "VALUE = 1", "VALUE = 2")], run, "fb")
+    assert got == {"mode": "file", "file_writing": [str(mod)]}
+    assert mod.read_text(encoding="utf-8") == "VALUE = 1\n"
+
+
+def test_a_guard_green_in_memory_falls_back_to_the_file(tmp_path):
+    """The hook applies the mutation, but the guard reads the file's text,
+    so the in-memory run stays green. That is not a proof: the mutation
+    is written to the file and the guard run again."""
+    import injection as inj
+    mod, _ = _module_and_test(tmp_path)
+    test = tmp_path / "test_reads_text.py"
+    test.write_text(
+        "import sys, pathlib\n"
+        "HERE = pathlib.Path(__file__).parent\n"
+        "sys.path.insert(0, str(HERE))\n"
+        "import target_mod\n\n"
+        "def test_text():\n"
+        "    assert 'VALUE = 1' in (HERE / 'target_mod.py').read_text()\n",
+        encoding="utf-8")
+    got = assert_can_fail([Mutation(mod, "VALUE = 1", "VALUE = 2")],
+                          lambda: inj.run_pytest(str(test), root=tmp_path))
+    assert got == {"mode": "file", "file_writing": [str(mod)]}
+
+
+def test_an_in_memory_target_that_is_absent_aborts(tmp_path):
+    import injection as inj
+    mod, test = _module_and_test(tmp_path)
+    with pytest.raises(InjectionError, match="target not found"):
+        assert_can_fail([Mutation(mod, "VALUE = 9", "VALUE = 2")],
+                        lambda: inj.run_pytest(str(test), root=tmp_path))
+
+
+def test_the_hook_is_what_applies_the_mutation_can_fail():
+    """F227 acceptance: break the hook's replacement and the in-memory
+    proof above no longer runs in memory."""
+    import injection as inj
+    hook = Path(inj.__file__).with_name("injection_hook.py")
+    inj.assert_can_fail(
+        [Mutation(hook, "    out = source.replace(old, new)\n    if old in out:\n",
+                  "    out = source\n    if False:\n", expect_occurrences=1)],
+        lambda: inj.run_pytest(
+            "experiments/src/test_injection.py::"
+            "test_an_imported_module_is_mutated_without_touching_the_file",
+            ROOT),
+        "the hook applies nothing")
+
+
+# ------------------------------- F227 refusals, each called in process
+
+THIS = Path(__file__).relative_to(ROOT).as_posix()
+INJ = ROOT / "experiments" / "src" / "injection.py"
+HOOK = ROOT / "experiments" / "src" / "injection_hook.py"
+
+# conftest.py marks any test that calls `assert_can_fail` by name as a red
+# proof, and the push job and diff coverage skip proofs. The vacuous-guard
+# test below runs no subprocess (its guard is `lambda: True`), so it is
+# called through this alias and stays in the push job and in coverage.
+_three_legs = assert_can_fail
+
+
+def test_check_in_memory_refuses_an_absent_target(tmp_path):
+    import injection as inj
+    mod, _ = _module_and_test(tmp_path)
+    with pytest.raises(InjectionError, match="target not found"):
+        inj._check_in_memory(Mutation(mod, "VALUE = 9", "VALUE = 2"))
+
+
+def test_check_in_memory_refuses_an_unexpected_count(tmp_path):
+    import injection as inj
+    mod = tmp_path / "twice.py"
+    mod.write_text("A = 1\nB = 1\n", encoding="utf-8")
+    with pytest.raises(InjectionError, match="expected 1 occurrence"):
+        inj._check_in_memory(Mutation(mod, "= 1", "= 2", expect_occurrences=1))
+
+
+def test_check_in_memory_refuses_a_no_op(tmp_path):
+    import injection as inj
+    mod, _ = _module_and_test(tmp_path)
+    with pytest.raises(InjectionError, match="changed nothing"):
+        inj._check_in_memory(Mutation(mod, "VALUE = 1", "VALUE = 1"))
+
+
+def test_check_in_memory_refuses_a_surviving_target(tmp_path):
+    import injection as inj
+    mod, _ = _module_and_test(tmp_path)
+    with pytest.raises(InjectionError, match="SURVIVE"):
+        inj._check_in_memory(Mutation(mod, "VALUE", "XVALUEX"))
+
+
+def test_a_module_guard_green_in_memory_and_on_file_is_vacuous(tmp_path):
+    """A .py module, so the in-memory leg runs first; the hook is never
+    loaded, so the proof falls back to the file, and the guard stays green
+    there too."""
+    mod, _ = _module_and_test(tmp_path)
+    with pytest.raises(AssertionError, match="VACUOUS GUARD"):
+        _three_legs([Mutation(mod, "VALUE = 1", "VALUE = 2")],
+                    run=lambda: True, label="green twice")
+    assert mod.read_text(encoding="utf-8") == "VALUE = 1\n"
+
+
+def test_the_hook_refuses_an_absent_target():
+    import injection_hook as hook
+    with pytest.raises(RuntimeError, match="not found in memory"):
+        hook.mutate("VALUE = 1\n", "VALUE = 9", "VALUE = 2")
+
+
+def test_the_hook_refuses_a_surviving_target():
+    import injection_hook as hook
+    with pytest.raises(RuntimeError, match="survives in memory"):
+        hook.mutate("VALUE = 1\n", "VALUE", "XVALUEX")
+
+
+def test_each_f227_refusal_can_fail():
+    for path, old, new, node, label in (
+            (INJ,
+             "    if count == 0:\n        raise InjectionError(\n"
+             '            f"injection target not found in {Path(m.path).name}: "\n',
+             "    if False:\n        raise InjectionError(\n"
+             '            f"injection target not found in {Path(m.path).name}: "\n',
+             "test_check_in_memory_refuses_an_absent_target",
+             "an absent in-memory target"),
+            (INJ,
+             "    if m.expect_occurrences is not None and count != m.expect_occurrences:\n",
+             "    if False:\n",
+             "test_check_in_memory_refuses_an_unexpected_count",
+             "an unexpected in-memory count"),
+            (INJ,
+             "    mutated = original.replace(m.old, m.new)\n    if mutated == original:\n",
+             "    mutated = original.replace(m.old, m.new)\n    if False:\n",
+             "test_check_in_memory_refuses_a_no_op",
+             "an in-memory no-op"),
+            (INJ, "    if m.old in mutated:\n", "    if False:\n",
+             "test_check_in_memory_refuses_a_surviving_target",
+             "a surviving in-memory target"),
+            (INJ,
+             "            if run():\n                raise AssertionError(\n",
+             "            if False:\n                raise AssertionError(\n",
+             "test_a_module_guard_green_in_memory_and_on_file_is_vacuous",
+             "a vacuous module guard"),
+            (HOOK, "    if old not in source:\n", "    if False:\n",
+             "test_the_hook_refuses_an_absent_target",
+             "the hook's absent target"),
+            (HOOK, "    if old in out:\n", "    if False:\n",
+             "test_the_hook_refuses_a_surviving_target",
+             "the hook's surviving target")):
+        assert_can_fail([Mutation(path, old, new, expect_occurrences=1)],
+                        lambda: run_pytest(f"{THIS}::{node}", ROOT), label)
