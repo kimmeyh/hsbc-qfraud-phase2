@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-08
+
+- **docs**: Sprint 36 retrospective (`docs/sprints/SPRINT_36_RETROSPECTIVE.md`, #171), with an investigation of the security plugin's prompt-hook timeout (the plugin's hook sets no timeout, so the 30-second default applies). Answered 2026-12-08: i2 (the figure guard at a document task's end, `SPRINT_CHECKLIST.md` Phase 4), i3 (a review's figures kept with their script, under `wip/reviews/` and then `experiments/phase2/reviews/`; `SPRINT_EXECUTION_WORKFLOW.md`, `docs/agent_prompts/fresh_eyes.md`), i4 (the Sprint 36 velocity rows with the shared review session counted once), i5 (a `TROUBLESHOOTING.md` Hooks entry) and i7 (the local backup branch deleted); i1 and i6 skipped and tracked. The master plan's Last Completed Sprint and the F218 progress entry in `CHECKLIST-Phase2.md` are updated; the short review's figure and wording findings are fixed with dated notes.
+
 ### 2026-12-01
 
 - **fix**: PR 170 review findings (#164, #166, #161). F218's runner marks its result complete only when every unit was read, and refuses to resume over a paid row that was never read. The absolute-path guard now matches a quoted exception's longer run of backslashes, `/mnt/<drive>/` and `/tmp/pytest-of-` paths. Experiment 5b and F229 take a replace reason only from `--replace` on the command line, so a rerun with none is refused. Each change has a test and a red proof. F218's write-up relabels the independent review's figures Unverified (no result file holds them); F240 now recomputes them. F229's card notes its regeneration.
