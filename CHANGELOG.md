@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-10
+
+- **docs**: Sprint 37 decisions D2 to D5 answered and applied (`docs/sprints/SPRINT_37_DECISIONS.md`): D2 no card; F193 at priority 30 for Sprint 38; F116 and F117's simulator part off HOLD for Sprint 38 at priorities 44 and 46; F244 may send to qBraid's free cloud simulators. F239's dependency met (the article is read). D6, which document guards need a red proof, stored in full; Task F grows to 80 minutes under its recommended answer.
+
 ### 2026-12-09
 
 - **docs**: Sprint 37 plan draft (`docs/sprints/SPRINT_37_PLAN.md`), from the team lead's scope (D1 as written): F238, F205, F240, F239, F237, F242, F221, F224, F231, F207, F204, F206, F208, F161, F143, and new cards F244 (a free full-gate simulator suite, adapted from the qbraid repository's free-simulator runs) and F245 (a full-gate optimizer and the QML packages compared). Card headers set; F205 runs whatever F238 finds; F116 and F117 leave HOLD through F244; F193 to priority 30; F228 leaves Sprint 37. Decisions D3 (F193's sprint), D4 (the full-gate scope) and D5 (qBraid's free cloud simulators) stored in full.

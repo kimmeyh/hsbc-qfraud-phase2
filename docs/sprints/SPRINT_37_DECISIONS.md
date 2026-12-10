@@ -117,6 +117,12 @@ If it recurs, the retrospective raises it with two cases.
    test files whose proofs mutate a changed file.
 2. No card; Sprint 36 D8's rule stands.
 
+**Answer (team lead, 2026-12-10): option 2** ("d2. b"; the terminal
+shows option 2 as b). No card; Sprint 36 D8's rule stands. The same
+answer adds: "also noting that red proofs are not needed for documents
+other than the 3 "ML QML and...".md files and any final submission-like
+documents - does that make sense?" That question is asked as D6.
+
 ## D3. Is F193 in Sprint 37 or Sprint 38?
 Asked 2026-12-09 at Sprint 37 planning (Phase 3.7), from the D1 answer.
 **What.** The D1 answer lists F193 (CVQBoost in the SPECTRA pocket: the
@@ -146,6 +152,9 @@ the 1-2 hour target.
 
 1. F193 at priority 30, targeted at Sprint 38.
 2. F193 at priority 30, in Sprint 37 as Task S.
+
+**Answer (team lead, 2026-12-10): option 1.** F193 at priority 30,
+targeted at Sprint 38.
 
 ## D4. How much of the full-gate work runs in Sprint 37?
 Asked 2026-12-09 at Sprint 37 planning (Phase 3.7), from the D1 answer
@@ -191,6 +200,15 @@ suite.
 2. Option 1, and F116 and F117's simulator part also run in Sprint 37,
    as Tasks T and U.
 
+**Answer (team lead, 2026-12-10): option 1, with an addition:** "but
+take the other full-gate simulator backlog items off hold for next
+sprint". Applied: F116 and F117's simulator part leave HOLD now, not
+when F244 lands, at priorities 44 and 46, targeted at Sprint 38. No
+other full-gate simulator card is on HOLD (the HOLD list holds F30, a
+Dirac-3 card, and F118 to F120, which are not gate-based; F187 and
+F191 are at priorities 45 and 55). F117's paid "cheapest hardware" step
+is not a simulator item and stays HOLD.
+
 ## D5. May F244 send jobs to qBraid's free cloud simulators?
 Asked 2026-12-09 at Sprint 37 planning (Phase 3.7), from the D1 answer
 (new card F244).
@@ -233,3 +251,75 @@ already exists to port.
    repository.
 2. F244 runs the local simulators only; the qBraid cloud simulators are
    carded as F246, Sprint 38.
+
+**Answer (team lead, 2026-12-10): option 1** ("added to .env"). The key
+is in the repository root's `.env`, which `.gitignore` line 6 ignores
+(`git check-ignore -v .env`, checked 2026-12-10) and git does not
+track. F244 reads it from there into the `qbraid` client at run time;
+it never prints, logs or stores the key, and no result file records it.
+
+## D6. Which document guards need a red proof?
+Asked 2026-12-10 at Sprint 37 planning (Phase 3.7), from the D2 answer.
+**What.** The team lead wrote: "red proofs are not needed for documents
+other than the 3 "ML QML and...".md files and any final
+submission-like documents - does that make sense?" Today every new or
+changed guard gets a red proof, run once when it is written (Sprint 36
+D8 option 1). Of the 81 test files with a red proof, 18 name a
+document. Those check four kinds of thing:
+- the learning documents (`test_learning_docs.py`, the three files in
+  `docs/learning/`);
+- the documents of record and filings (`test_phase2_prereg_filed.py`,
+  `test_phase2_prereg_draft.py`, `test_phase2_prereg_amendments.py`);
+- figures in result documents, which must resolve to a result file
+  (`test_phase2_figures_resolve.py`, and per-experiment ones such as
+  `test_f157_spectra_docs.py`, `test_f166_docs.py`,
+  `test_f174_docs.py`);
+- process format (`test_decisions_stored_in_full.py`, and the other
+  guards on sprint documents).
+**Why it matters.**
+- A red proof costs time when its guard is written: best guess 5-15
+  minutes each, `[no-history]` per guard.
+- A guard with no red proof can be vacuous. CLAUDE.md records three
+  vacuous guards; one, the changelog-currency guard, was a
+  process-document guard. A vacuous format guard lets a format slip
+  through, which a reader sees.
+- A vacuous figure guard lets a wrong number stand in a result
+  document. Those numbers feed the learning documents and any later
+  filing, and the standing rule is that every reported number comes
+  from a result file. The fault is not visible on reading.
+- Guards on code (hooks, refusals, runners) are not documents and keep
+  their red proofs under every option.
+**Kind per option.**
+- Option 1: Workaround (saves proof time; accepts that a vacuous guard
+  on any other document may ship).
+- Option 2: Workaround (the same saving on format guards; figure guards
+  keep their proofs).
+- Option 3: Prevention (every guard is shown to fail).
+**Cost per option.** Zero metered seconds in all.
+- Options 1 and 2: about 20 minutes, added to Task F (F242, which
+  already changes the document guards): the rule written in
+  `docs/SPRINT_CHECKLIST.md` (Phase 4),
+  `docs/testing/F180_PROOFS_AND_RISK_BASED_TESTING.md` and CLAUDE.md's
+  "Prove it FAILS" entry; 3 files. Existing proofs stay; the rule
+  applies to guards written or changed from now on. Saving: best guess
+  5-15 minutes per new document guard.
+- Option 3: 0 minutes.
+**Recommendation: 2.** It makes sense for format guards: their failure
+is visible and cheap. Figure guards are the exception: they check that
+a number is true, not that a document is shaped right, and they feed
+the documents the team lead named. Prevention (option 3) is not chosen
+because a format guard's proof costs more than the slip it would catch.
+**Options.**
+
+1. A red proof is needed only for a guard on the three
+   `docs/learning/ML QML and QC Understandings about Quantum Advantage`
+   documents or on a submission-like document (`docs/paper/`,
+   `docs/submission/`, `experiments/PREREGISTRATION.md`, the Phase 2
+   preregistration and its amendments, and any document sent outside
+   the project). Code guards keep red proofs. Written into the three
+   files in Task F.
+2. Option 1, and a guard that checks a document's figure resolves to a
+   result file (`test_phase2_figures_resolve.py`,
+   `test_document_figures_resolve.py` and the per-experiment document
+   tests) also keeps its red proof.
+3. No change: every new or changed guard keeps its red proof.

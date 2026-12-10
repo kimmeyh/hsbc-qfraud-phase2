@@ -7,8 +7,9 @@ whatever F238 finds), F240, F239, F237, F242, F221, F224, F231, F207,
 F204, F206, F208, F161, F143, and two new cards, F244 (the free
 full-gate simulator suite) and F245 (a full-gate optimizer and the QML
 packages compared); the learning-document update, a standing step.
-F193 moves to priority 30; whether it is in this sprint is D3. F228 is
-not selected.
+F193 moves to priority 30, targeted at Sprint 38 (D3 option 1). F116
+and F117's simulator part leave HOLD for Sprint 38 (D4). F228 is not
+selected.
 **Metered seconds**: six Dirac-3S blocks, about 2,040-2,740 s in all,
 each shown for approval before its first call (Criterion H): F205
 210-310, F204 210-310, F206 840-1,240, F161 210-310, F143 at least 450
@@ -50,16 +51,17 @@ Work:
 ## Decisions and open items
 
 - **D1** (2026-12-09): the scope as written above.
-- **D2** (open): whether a red proof reruns when a file it mutates
-  changes.
-- **D3** (open): F193 in Sprint 37 or Sprint 38.
-- **D4** (open): how much full-gate work runs in Sprint 37.
-- **D5** (open): whether F244 sends to qBraid's free cloud simulators.
+- **D2** (2026-12-10): option 2, no card; Sprint 36 D8's rule stands.
+- **D3** (2026-12-10): option 1, F193 at priority 30 for Sprint 38.
+- **D4** (2026-12-10): option 1, and F116 and F117's simulator part
+  leave HOLD now, at priorities 44 and 46, for Sprint 38. F117's paid
+  hardware step stays HOLD.
+- **D5** (2026-12-10): option 1; the key is in the gitignored `.env`.
+- **D6** (open): which document guards need a red proof.
 - Full text: `docs/sprints/SPRINT_37_DECISIONS.md`.
 
-The tasks below assume the recommended answers (D2 option 2, D3 option
-1, D4 option 1, D5 option 1). Each other answer changes one task, as
-the decision states.
+The tasks below follow D2 to D5 as answered and assume D6's
+recommended answer (option 2). D6 option 3 takes 20 minutes off Task F.
 
 ## Pre-kickoff (Phase 2)
 
@@ -109,7 +111,8 @@ Checked 2026-12-09. Read-only, zero metered, not evidence.
   `experiments/phase2/src/f176_below_greedy.py`.
 - **F239: confirmed.** EvidenceBasedDB holds the article
   (`mancilla-2026-bar-quantum-credit-models-substack`) and eight
-  assertions, all dated 2026-12-04.
+  assertions, all dated 2026-12-04; the team lead confirmed the read
+  on 2026-12-10, so F239 runs in this sprint.
 - **F244: confirmed, read-only source.** The qbraid repository's free
   probe, price list and refusals are on its branch
   `feature/20261201_Sprint_2`; `qbraid` is not installed here.
@@ -155,7 +158,7 @@ Checked 2026-12-09. Read-only, zero metered, not evidence.
 | C | F240 | Entry; device output resolution; the cardinality form on F218's six instances; convexity and classical gap; F218 figures recomputed | 120 | exact solves capped at 20 | - |
 | D | F239 | The store's assertions by tag; TFM research from primary sources; proposed cards as decisions | 90 | - | - |
 | E | F237 | `block_recursive_grep.py`; one test per refused form and per look-alike, each proven red | 40 | - | - |
-| F | F242 | Measure Sprint 36's double runs; document guards out of the local gate; checklist Phase 4 and 5 | 60 | - | - |
+| F | F242 | Measure Sprint 36's double runs; document guards out of the local gate; checklist Phase 4 and 5; D6's rule written | 80 | - | - |
 | G | F221 | Per-instance gaps; emulator changes fitted on some instances, checked on the rest | 90 | - | C |
 | H | F224 | Entry; part 1 simulated training, 5 seeds; part 2 Aer cross-check and gate counts | 150 | one seed timed first; cap 40 | - |
 | I | F231 | Entry; windowed instance builder; exact, greedy, emulator; scored on the next month | 90 | cap 20 | - |
@@ -169,14 +172,12 @@ Checked 2026-12-09. Read-only, zero metered, not evidence.
 | Q | F245 | Optimizer module and refusal; QML package document | 180 | compile times seconds | - |
 | R | standing | Learning documents' next versions | 30 | - | A, B, C, P |
 
-**Derived total: 1,810 minutes of work** (150 + 90 + 120 + 90 + 40 +
-60 + 90 + 150 + 90 + 150 + 60 + 90 + 120 + 60 + 60 + 180 + 180 + 30),
+**Derived total: 1,830 minutes of work** (150 + 90 + 120 + 90 + 40 +
+80 + 90 + 150 + 90 + 150 + 60 + 90 + 120 + 60 + 60 + 180 + 180 + 30),
 all `[no-history]` except R (Sprint 36 measured 39 against 30). Sprint
-36 ran at 0.65 of its estimates, so about 1,180 minutes, **about 19.6
+36 ran at 0.65 of its estimates, so about 1,190 minutes, **about 19.8
 hours against the 1-2 hour target**: several sessions. Device queue
-time and approval waits are not in these figures. If D3 is option 2,
-add Task S (F193, 240). If D4 is option 2, add Tasks T and U (F116 180,
-F117's simulator part 240). If D5 is option 2, P drops to 140.
+time and approval waits are not in these figures.
 
 ### Task order
 
@@ -219,7 +220,8 @@ F117's simulator part 240). If D5 is option 2, P drops to 140.
   entry.
 - **F**: the measurement reported; the gate's selection rule changed
   with its test, proven red; `SPRINT_CHECKLIST.md` Phase 4 and 5 say
-  where each kind of test runs.
+  where each kind of test runs; D6's answer written in the checklist,
+  the F180 proofs document and CLAUDE.md.
 - **G**: each emulator change with its held-out gap before and after;
   none kept that does not reduce it.
 - **P**: refusals: not a 0-credit simulator -> its test; a balance
@@ -240,9 +242,10 @@ F117's simulator part 240). If D5 is option 2, P drops to 140.
 - **Device queue.** QCi's queue was empty at night in Sprint 36; a
   daytime block may wait. Blocks run one at a time while other tasks
   proceed.
-- **qBraid account (D5).** The key stays outside the repository, which
-  is public; the free-only and balance-change refusals are tested
-  before the first cloud job. Under D5 option 2 no cloud job is sent.
+- **qBraid account (D5).** The key is in the repository root's `.env`,
+  which git ignores; the repository is public, so the key is never
+  printed, logged or stored. The free-only and balance-change refusals
+  are tested before the first cloud job.
 - **Dependency bumps.** `qbraid`, `pytket`, `pytket-qiskit` on Python
   3.12 and Windows. If one does not install, its task reports it and
   continues with what does.

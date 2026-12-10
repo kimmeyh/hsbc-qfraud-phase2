@@ -527,8 +527,9 @@ priorities until the team lead answers. Selection: Sprint 37 D1 and D2
 F205 (run whatever F238 finds), F240, F239, F237, F242, F221, F224,
 F231, F207, F204, F206, F208, F161, F143, and two new cards: F244 (the
 free full-gate simulator suite) and F245 (a full-gate optimizer and
-the QML packages compared). F193 moves to priority 30; its sprint is
-D3. F228 is not selected and leaves Sprint 37. The other proposed
+the QML packages compared). F193 moves to priority 30, Sprint 38 (D3,
+2026-12-10); F116 and F117's simulator part leave HOLD for Sprint 38
+(D4). F228 is not selected and leaves Sprint 37. The other proposed
 priorities above are not applied; they are proposals for the Sprint 38
 refinement. Plan: `docs/sprints/SPRINT_37_PLAN.md`.
 
@@ -971,7 +972,7 @@ value. Removed from candidates.)
 - Acceptance: measured classical times on this machine with its specification stated; the quantum figures cited to their source, marked as estimates
 - Depends on: nothing
 
-**F193. CVQBoost in the SPECTRA pocket: the FourierWall2 configuration repeated (~4h [extrapolated], zero metered for steps 1-5) Priority 30**
+**F193. CVQBoost in the SPECTRA pocket: the FourierWall2 configuration repeated (~4h [extrapolated], zero metered for steps 1-5) Priority 30, Sprint 38**
 - Phase: Phase 2 research (added 2026-11-07, requested by EvidenceBasedDB Sprint 16 Manual Validation Q4 = 1, the team lead approving the request; follows F162)
 - Platform: proxy (CVQBoost on the classical solver); SPECTRA, all 4 datasets x both labels (`target`, `target_real`)
 - Why: EvidenceBasedDB stores `cvqboost-tuned-in-segment-wins-single-run` (LOW): on the tuned SPECTRA rollout, one run, seed 20260804, CVQBoost led XGBoost inside the pocket on ROC-AUC in 5 of 7 valid cells and on PR-AUC in 6 of 7 (a 1.000 tie on energy_steel `target_real` counted as a lead). Source: `D:\Data\Harold\EvidenceBasedDB\References\2026-08_Kimmey_CVQBoost-Findings.md`, sections 10 and 11; the document calls the edge "fragile" and says "Firming it up needs repeats". F162 (`docs/phase2/F162_IN_POCKET.md`) found no reliable lead over ten seeds, but it differs from the document: `dct` weak learners (the document: XGBoost, depth 6, 100 trees, on 1 to 3 features), label `target` only, three cells (no maintenance_ai4i), XGBoost at library defaults. FourierWall2's split and XGBoost settings are not on record. So EvidenceBasedDB links neither F162 nor B4 as contradicting the claim
@@ -1098,6 +1099,7 @@ value. Removed from candidates.)
 **F239. Proposed experiments and tests from a new paper on tabular foundation models (TFM), once EvidenceBasedDB has read it (~90m [no-history], zero metered) Priority 16, Sprint 37**
 - Phase: research intake (team lead, 2026-12-04: "once this paper/web page is read by EDB repo, interpret the EDB DB entry assertions (and read the paper is needed), then propose backlog additions for additional experiemnts, tests... based on the new contents in the paper (especially Tabular Foundation Models (TFM)). OK to do additional research outside the paper on TFM before deciding on proposed backlog items")
 - Paper: "The bar for quantum credit models moved, and it is no longer XGBoost", a web article (team lead, 2026-12-04), https://quantumfighter.substack.com/p/the-bar-for-quantum-credit-models. On 2026-12-04 the EvidenceBasedDB store held no read of it
+- **2026-12-10 (team lead)**: "mancilla-2026-bar-quantum-credit-models-substack was read by edb so it can be included in this sprint". The dependency is met; F239 runs as Sprint 37 Task D
 - Refinement check (Sprint 37, then Sprint 38): query the store read-only (`scripts/edb_query.py`) for the paper's read. If it is not there, the card moves to the next refinement and the team lead is told; nothing is written to EvidenceBasedDB from here
 - Scope: (1) interpret the store's assertions for the paper, each read as the store tags it; (2) read the paper itself where an assertion is unclear or a figure is needed; (3) research outside the paper on TFMs from primary sources (the model papers and their documentation), starting from the TabPFN v2 notes in `docs/research-baselines-best-practices.md`, and check each model's current row and feature limits against IEEE-CIS's size; (4) propose backlog cards for experiments and tests (for example a TFM beside the champion and the proxy at the 0.5% alert budget, or a TFM as a learner in the selection pool), each with its learning question first (P2-A10), its cost and its evidence tag. The proposals are shown to the team lead as decisions; none is carded before the answer
 - Acceptance: the store's assertions listed with their tags; each outside claim cited with its source and date; the proposed cards stored in full in the sprint's decisions file and answered
@@ -1243,16 +1245,18 @@ not a sweep correction.
 - Depends on: nothing to build; live vetting needs F141, spent (corrected 2026-10-18, Pass 1: shipped in Sprint 26) (corrected 2026-10-13, Pass 1: the F138-then-F139 gate and the F124 rank-1-first gate are both spent); live vetting needs team-lead approval (Criterion H)
 
 
-**F116. G2 entanglement ablation on the SV1 simulator (~3h [no-history]) Priority HOLD**
+**F116. G2 entanglement ablation on the SV1 simulator (~3h [no-history]) Priority 44, Sprint 38**
 - Phase: Phase 2, gate-based arm (added 2026-10-03). Joint entangling terms ON against OFF, all else identical, with a paired bootstrap CI on the gap
 - HOLD until F106 shows the circuit is not dequantized. **2026-10-19 (Pass 1): F106 reported inconclusive in Sprint 27** (not shown dequantized, and level with GAM, GA2M and HGB inside wide intervals), so the hold condition is neither met nor ruled out. Whether a larger test fold should settle F106 first is a Pass 2 scope question
 - **2026-12-09 (team lead, Sprint 37 D1: "Take all the full-gate hardware simulators off of HOLD")**: leaves HOLD when F244 lands, at the priority and on the suite Sprint 37 D4 sets; F244 rewrites this card for the suite
+- **2026-12-10 (Sprint 37 D4 option 1, with the team lead's addition "take the other full-gate simulator backlog items off hold for next sprint")**: off HOLD now, priority 44, Sprint 38. F244 rewrites it for the suite in Sprint 37
 - **Changed 2026-11-30 (team lead: "full-gate experiments on pennylane simulator and qiskit simulators")**: the ablation runs on free local simulators through F236 (PennyLane, Qiskit Aer and the NumPy reference), not on SV1, so it needs no paid Braket time. Under P2-A10 an inconclusive F106 no longer holds it: the run is labeled exploratory. Its priority is set at the Sprint 37 refinement (Sprint 36 D2 option 2). Depends on: F236 part 1
 
-**F117. G4 noise as regularizer: DM1 simulator, then the cheapest hardware (~4h + paid Braket time) Priority HOLD**
+**F117. G4 noise as regularizer: DM1 simulator, then the cheapest hardware (~4h + paid Braket time) Priority 46 (simulator part), Sprint 38; hardware step HOLD**
 - Phase: Phase 2, gate-based arm (added 2026-10-03). Per-gate error rates 0.000 to 0.015; the published prediction for a tuned baseline is degradation
 - HOLD: Phase 2, needs paid Braket time and F116
 - **2026-12-09 (team lead, Sprint 37 D1: "Take all the full-gate hardware simulators off of HOLD")**: the simulator part leaves HOLD when F244 lands, at the priority and on the suite Sprint 37 D4 sets; F244 rewrites this card for the suite. The "cheapest hardware" step stays HOLD
+- **2026-12-10 (Sprint 37 D4 option 1, with the team lead's addition)**: the simulator part is off HOLD now, priority 46, Sprint 38. The paid "cheapest hardware" step stays HOLD
 - **Changed 2026-11-30 (same request as F116)**: the simulator part runs free and locally through F236: the per-gate error sweep (0.000 to 0.015) as depolarizing noise on Qiskit Aer's density-matrix method and PennyLane's `default.mixed`, the two checked against each other at a few rates. Only the "cheapest hardware" step still needs paid Braket time and stays HOLD. Priority of the simulator part set at the Sprint 37 refinement. Depends on: F236 part 1; F116
 
 **F118. Latency benchmark p50/p95/p99 against the 100-300 ms envelope (D10) (~unknown) Priority HOLD**
