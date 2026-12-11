@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **feat**: F240 module `experiments/phase2/src/f240_nonconvex.py` under amendment P2-A19 (committed first): part 1 recomputes F218's Unverified figures with provenance (smallest eigenvalue of J, each device sample's distance to the unrounded and rounded optima, the convex optimum's reading, the finest step in the samples); part 2 checks the equal-weight cardinality form (exactly m learners) for local minima and a classical gap (greedy, swap descent, annealing, the rounded relaxation and its lower bound). A device design without the check is refused (`require_checked`). Tests against brute force; red proofs for each refusal and rule term (Issue #176, F240, Sprint 37 Task C).
+
 - **fix**: F238's fold has three eval months, which the shared one-month leakage check refuses; `require_no_leakage` checks the same invariant across all three (no shared row, every training month earlier, every month present), one test and red proof per condition (Issue #174).
 
 - **feat**: F238 module `experiments/phase2/src/f238_s_heldout.py` under amendment P2-A18 (committed first): one fold fitted on months 0-3 scores months 4 to 6 of IEEE-CIS; F174's chosen champion and the proxy are refit per seed; month 4 must reproduce F174's stored scores before a later month is read; segment S's edge with seed and cluster intervals, a matched control from C, R and H, the 0.5% budget, drivers and an entity check. Tests with red proofs for the refusal and both terms of the reading rule (Issue #174, F238, Sprint 37 Task A).
