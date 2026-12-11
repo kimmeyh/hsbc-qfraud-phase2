@@ -6,6 +6,9 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **docs**: F207 result `docs/phase2/algorithms/ULB_QSVM_EMULATED.md` and the supplement result: B5's QSVM reaches mean test AUPRC 0.300 on the emulator, equal to the exact optimum on 10 of 10 seeds, against B5's device 0.2213 on the same seeds; every optimum puts all weight on one negated feature (Issue #183, F207, Sprint 37 Task J).
+- **docs**: F245 part 2 `docs/phase2/F245_QML_PACKAGES.md`: QML packages and circuit optimizers compared from primary sources; the repository's NumPy below 2.0 pin blocks PennyLane 0.45, Qiskit 2.6, Qiskit Machine Learning and sQUlearn (Issue #190, F245, Sprint 37 Task Q).
+
 - **feat**: F207 `--b5-features`, the P2-A20 supplement: both arms rerun on each seed's feature list as B5 recorded it, because the recomputed mutual-information ranking differs from B5's on 7 of 10 seeds; a seed with no single 13-feature B5 row is refused, with a red proof (Issue #183, F207).
 
 - **fix**: F240 read F218's stored samples from the wrapper `device_store` writes, not from its `response` field, and found none; it now reads `response` and refuses a file with no samples. A test reads a stored file (Issue #176, F240).
