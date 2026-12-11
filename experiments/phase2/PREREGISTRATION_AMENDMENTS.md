@@ -910,3 +910,44 @@ close?**
 - **Cap**: 20 minutes of run time. Module
   `experiments/phase2/src/f240_nonconvex.py`; result
   `experiments/phase2/results/f240_nonconvex.json`. Labeled exploratory.
+
+### P2-A20. 2026-12-11: B5's QSVM on the Dirac-3 emulator, ULB (F207)
+
+- **Filed section**: 7, the F157 QSVM lane, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F207 result (Sprint 37 Task J, #183). A 5-minute
+spike on 2026-12-11 timed one emulated fit (seed 42): 0.3 s for the fit,
+23.5 s to load ULB; it is a timing, not a result. Zero metered seconds.
+
+**Learning question, before any run (P2-A10).** **Can Phase 1's
+sign-augmented primal QSVM (B5) score above B5's device mean, 0.212 test
+AUPRC, when the device is replaced by the fitted emulator, and does the
+emulator's answer differ from the exact optimum of the same problem?**
+- Above 0.212 and close to exact: F208's device block can be read
+  against a known emulated and exact level.
+- At or below 0.212, or far from exact: F208's device result is read as
+  a check of the device against both, not as a route to a better model.
+F208 runs under its own approval either way.
+
+**Fixed now.**
+- **Problem**: B5 unchanged (`experiments/src/run_hardware_b5.py`): ULB,
+  `data.stratified_split(df, seed)`, `data.top_k_features` k=13 on the
+  training rows, `sign_augment`, eqc-models' `QSVMClassifier` with
+  `relaxation_schedule` 2, `num_samples` 1, 27 variables; score
+  clip((predict_raw + 1) / 2, 0, 1).
+- **Arms**: the emulator (`dirac3_emulator.emulated_solver("emulate")`)
+  and the exact optimum of the same problem
+  (`emulated_solver("exact")`), each on seeds 42-51.
+- **Measures, per seed and arm**: test AUPRC and the outcome block
+  (`outcome_record.record` with the validation scores; 0.1%, 0.5% and
+  5%); the weight vector's support; the emulator's distance to exact
+  (the largest per-weight difference and the test AUPRC difference).
+- **Reported**: per arm, the mean test AUPRC with its 95% t interval,
+  beside B5's device mean 0.212; the number of seeds where the emulator
+  equals exact within 1e-6 per weight. No pass rule; labeled
+  exploratory and emulated, not device evidence.
+- **Cap**: 45 minutes. Module
+  `experiments/phase2/src/f207_qsvm_emulated.py`; result
+  `experiments/phase2/results/f207_qsvm_emulated.json`; write-up
+  `docs/phase2/algorithms/ULB_QSVM_EMULATED.md`.
