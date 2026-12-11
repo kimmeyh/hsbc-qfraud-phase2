@@ -27,3 +27,5 @@ pennylane==0.44.1  # F236: gate-based simulator (default.qubit, lightning.qubit)
 pennylane-lightning==0.44.0
 qiskit==2.4.2      # F236: Qiskit Aer's circuits
 qiskit-aer==0.18.4 # F236: Aer statevector and shot simulator
+pytket==2.18.5     # F245: TKET's FullPeepholeOptimise circuit optimizer
+qbraid==0.13.1     # F244: qBraid's free cloud simulators (D5 option 1)
