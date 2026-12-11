@@ -951,3 +951,16 @@ F208 runs under its own approval either way.
   `experiments/phase2/src/f207_qsvm_emulated.py`; result
   `experiments/phase2/results/f207_qsvm_emulated.json`; write-up
   `docs/phase2/algorithms/ULB_QSVM_EMULATED.md`.
+
+**P2-A20 supplement, 2026-12-11, written after the primary result and
+before the supplement's run.** The primary run recomputed
+`data.top_k_features` and got a different 13-feature list from the one
+B5 recorded (`experiments/results/b5_hardware.json`, `features_used`)
+on 7 of the 10 stratified seeds; the mutual-information ranking has
+drifted since Phase 1's environment. So the primary run is not B5's
+exact problem. The supplement reruns both arms on each seed's recorded
+B5 feature list, unchanged otherwise, to
+`experiments/phase2/results/f207_qsvm_b5_features.json`. It answers the
+same learning question like for like; B5's comparison mean for it is
+B5's ten stratified rows (0.2213), not the 12-fit mean 0.212, which
+includes the temporal fit. The primary result is kept as run.
