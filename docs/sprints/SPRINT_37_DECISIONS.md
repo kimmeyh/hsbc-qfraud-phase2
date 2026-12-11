@@ -329,3 +329,77 @@ needed for a guard on the three learning documents, on a
 submission-like document, or that checks a document's figure resolves
 to a result file. Code guards keep red proofs. Written into the three
 files in Task F.
+
+## D7. Which tabular foundation model cards are added (F239)?
+Asked 2026-12-11 at Sprint 37 execution (Task D, F239), from the card's
+acceptance ("the proposed cards stored in full in the sprint's decisions
+file and answered").
+**What.** F239 read the article "The bar for quantum credit models
+moved" through EvidenceBasedDB (27 assertions) and primary sources
+(`docs/phase2/F239_TFM_INTAKE.md`). The article measured tabular
+foundation models (TFMs) only at 2,000 training rows, on ROC-AUC, with
+22% positives; its author states he has not measured them at production
+size. Our IEEE-CIS fold trains on 410,600 rows at 3.5% fraud and scores
+AUPRC and alert budgets. Four cards are proposed, all zero metered
+seconds, all local inference only:
+- **F246. A local TFM beside the champion and the proxy, IEEE-CIS
+  month 4** (~150m [no-history]). Learning question: does a no-tuning
+  TFM on a subsampled context (every fraud plus stratified non-frauds, at
+  most 50,000 rows) reach LightGBM's AUPRC (0.5785) or the proxy's
+  (0.4862), and what is its recall at 0.5%? Above the proxy: TFMs join
+  the default baseline set and every quantum claim must clear them.
+  Below it: TFMs are weak at this size and prevalence. Models: TabICLv2
+  (BSD-3-Clause; a feature cut to at most 100 features, ranked on month
+  3) and a second model named by the option. Context size and feature
+  cut chosen on month 3; seeds 42-51 vary the context sample; outcome
+  blocks; torch and the TFM package added as an optional dated group in
+  the lock file.
+- **F247. The TFM edge against context size** (~90m [no-history]):
+  F246's model at 2,000, 10,000 and 50,000 context rows, with LightGBM
+  refit on the same subsample. A gap that shrinks with size says the
+  article's edge is a small-data effect; one that holds makes TFMs the
+  bar at production size. Depends on F246.
+- **F248. A TFM lane on segment S, or in the selection pool**
+  (~60m [no-history]): if F238's S edge holds, does the TFM also rank S's
+  frauds above the champion; if not, does the TFM as one learner in the
+  proxy's pool raise pool AUPRC. Depends on F238 and F246.
+- **F249. A guard for TFM runs** (~45m [no-history]): a test fails a TFM
+  result whose provenance lacks the model name, the weight version and
+  its SHA-256, and a TFM module that imports an API client
+  (`tabpfn_client`, `neuralk`, an NIM endpoint); each check proven red.
+  Depends on F246.
+**Why it matters.**
+- The article's claim, that a quantum credit result without a TFM in
+  its baseline set is incomplete, applies to every comparison this
+  project reports. The repository has not tested it.
+- The untested case, production size at low prevalence, is ours, so the
+  result teaches something the article does not.
+- License: TabPFN's 2.5 and later weights are non-commercial; TabPFN v2
+  weights are Apache 2.0 with attribution; Kumo Tabular's are OpenMDW-1.1
+  (commercial use allowed; its size limits Unverified).
+**Kind per option.**
+- Options 1 and 2: planned work (a baseline the project lacks), with
+  F249 as Prevention (pinned weights, no data sent off the machine).
+- Option 3: planned work, smaller (no guard yet).
+- Option 4: none; the article's claim stays untested here.
+**Cost per option.** Zero metered seconds in all; new packages: torch
+and the TFM packages, as an optional group.
+- Option 1: F246 and F249 carded, priorities 40 and 42, Sprint 38: about
+  195 card minutes there; F247 and F248 are noted on F246 as follow-ons,
+  carded after its result; 1 file now (the master plan).
+- Option 2: as option 1 with Kumo Tabular as F246's second model.
+- Option 3: all four carded (F246 to F249), priorities 40 to 46, Sprint
+  38: about 345 card minutes.
+- Option 4: 0 minutes.
+**Recommendation: 1.** F246 answers the question the article leaves
+open, and F249 keeps the runs local and pinned, which the article itself
+names as the production blockers. F247 and F248 depend on F246's result,
+so carding them now fixes scope before it is known. TabPFN v2 is the
+second model because its weights allow use with attribution, and its
+limits are documented, where Kumo's are not.
+**Options.**
+
+1. Card F246 (TabICLv2 and TabPFN v2, local) and F249 (the guard), priorities 40 and 42, targeted at Sprint 38; F247 and F248 noted on F246 as follow-ons.
+2. Option 1, with Kumo Tabular in place of TabPFN v2 as F246's second model.
+3. Card all four, F246 to F249, priorities 40, 42, 44 and 46, targeted at Sprint 38, with TabPFN v2 as F246's second model.
+4. No cards; F239 closes with the intake document only.

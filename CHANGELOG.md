@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **docs**: F239 intake `docs/phase2/F239_TFM_INTAKE.md`: the article "The bar for quantum credit models moved" read through EvidenceBasedDB (27 assertions, queried read-only) and primary sources on TabPFN, TabICLv2, Kumo Tabular, Seldon, Mitra and TabDPT; four proposed cards stored as decision D7 (Issue #177, F239, Sprint 37 Task D).
+
 - **feat**: F207 module `experiments/phase2/src/f207_qsvm_emulated.py` under amendment P2-A20 (committed first, after a 0.3 s timing spike): Phase 1's B5 QSVM on ULB with the device replaced by the fitted emulator, and at the exact optimum of the same problem, ten seeds, outcome blocks, beside B5's device mean (Issue #183, F207, Sprint 37 Task J).
 
 - **feat**: F240 module `experiments/phase2/src/f240_nonconvex.py` under amendment P2-A19 (committed first): part 1 recomputes F218's Unverified figures with provenance (smallest eigenvalue of J, each device sample's distance to the unrounded and rounded optima, the convex optimum's reading, the finest step in the samples); part 2 checks the equal-weight cardinality form (exactly m learners) for local minima and a classical gap (greedy, swap descent, annealing, the rounded relaxation and its lower bound). A device design without the check is refused (`require_checked`). Tests against brute force; red proofs for each refusal and rule term (Issue #176, F240, Sprint 37 Task C).
