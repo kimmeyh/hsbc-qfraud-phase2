@@ -323,3 +323,9 @@ because a format guard's proof costs more than the slip it would catch.
    `test_document_figures_resolve.py` and the per-experiment document
    tests) also keeps its red proof.
 3. No change: every new or changed guard keeps its red proof.
+
+**Answer (team lead, 2026-12-11): option 2** ("d6. 2"). A red proof is
+needed for a guard on the three learning documents, on a
+submission-like document, or that checks a document's figure resolves
+to a result file. Code guards keep red proofs. Written into the three
+files in Task F.

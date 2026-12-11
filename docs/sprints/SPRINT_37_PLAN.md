@@ -1,7 +1,7 @@
 # Sprint 37 Plan: S on a Later Month, Six Device Blocks, a Non-Convex Problem, and a Free Gate Simulator Suite
 
 **Sprint**: 37 | **Branch**: `feature/20261209_Sprint_37`
-**Planned**: 2026-12-09 | **Status**: DRAFT, awaiting approval.
+**Planned**: 2026-12-09 | **Status**: APPROVED 2026-12-11 (team lead: "Sprint plan approved as amended (with any comments I provided), proceed with execution. All Sprint tasks and sub-tasks are approved."). Draft PR #173; issues #174 to #191 (Tasks A to R). Each device block still stops for its own approval (Criterion H).
 **Scope** (team lead, 2026-12-09, D1 as written): F238, F205 (run
 whatever F238 finds), F240, F239, F237, F242, F221, F224, F231, F207,
 F204, F206, F208, F161, F143, and two new cards, F244 (the free
@@ -57,11 +57,13 @@ Work:
   leave HOLD now, at priorities 44 and 46, for Sprint 38. F117's paid
   hardware step stays HOLD.
 - **D5** (2026-12-10): option 1; the key is in the gitignored `.env`.
-- **D6** (open): which document guards need a red proof.
+- **D6** (2026-12-11): option 2; document guards need a red proof only
+  for the three learning documents, submission-like documents and
+  figure guards. Written in Task F.
 - Full text: `docs/sprints/SPRINT_37_DECISIONS.md`.
 
-The tasks below follow D2 to D5 as answered and assume D6's
-recommended answer (option 2). D6 option 3 takes 20 minutes off Task F.
+The tasks below follow D2 to D6 as answered (D6
+option 2).
 
 ## Pre-kickoff (Phase 2)
 

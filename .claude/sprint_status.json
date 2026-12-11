@@ -3,14 +3,88 @@
     "number": 37,
     "name": "S on a later month, six device blocks, a non-convex problem, a free gate simulator suite",
     "branch": "feature/20261209_Sprint_37",
-    "status": "phase_3_planning",
+    "status": "phase_4_execution",
     "plan_doc": "docs/sprints/SPRINT_37_PLAN.md",
-    "pr": null,
-    "plan_approved": false,
-    "github_issues": [],
+    "pr": 173,
+    "plan_approved": true,
+    "github_issues": [
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
+    ],
     "task_actuals": {},
     "task_started": {},
-    "task_issues": {},
+    "task_issues": {
+      "A": [
+        174
+      ],
+      "B": [
+        175
+      ],
+      "C": [
+        176
+      ],
+      "D": [
+        177
+      ],
+      "E": [
+        178
+      ],
+      "F": [
+        179
+      ],
+      "G": [
+        180
+      ],
+      "H": [
+        181
+      ],
+      "I": [
+        182
+      ],
+      "J": [
+        183
+      ],
+      "K": [
+        184
+      ],
+      "L": [
+        185
+      ],
+      "M": [
+        186
+      ],
+      "N": [
+        187
+      ],
+      "O": [
+        188
+      ],
+      "P": [
+        189
+      ],
+      "Q": [
+        190
+      ],
+      "R": [
+        191
+      ]
+    },
     "review_task": null
   },
   "last_completed_sprint": {
@@ -24,5 +98,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-09"
+  "updated": "2026-12-11"
 }
