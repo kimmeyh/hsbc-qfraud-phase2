@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **docs**: F238 result `docs/phase2/F238_S_HELDOUT.md`: segment S's edge does not hold on held-out months by P2-A18's rule (month 5 mean edge +0.083, positive on 10 of 10 seeds, but the 99% cluster interval -0.039 to 0.226 covers 0; month 6 -0.165); inside the 0.5% budget the champion catches more S frauds than the proxy. Routing S to the proxy is closed (Issue #174, F238, Sprint 37 Task A).
+
 - **docs**: F207 result `docs/phase2/algorithms/ULB_QSVM_EMULATED.md` and the supplement result: B5's QSVM reaches mean test AUPRC 0.300 on the emulator, equal to the exact optimum on 10 of 10 seeds, against B5's device 0.2213 on the same seeds; every optimum puts all weight on one negated feature (Issue #183, F207, Sprint 37 Task J).
 - **docs**: F245 part 2 `docs/phase2/F245_QML_PACKAGES.md`: QML packages and circuit optimizers compared from primary sources; the repository's NumPy below 2.0 pin blocks PennyLane 0.45, Qiskit 2.6, Qiskit Machine Learning and sQUlearn (Issue #190, F245, Sprint 37 Task Q).
 
