@@ -28,7 +28,8 @@ it. No CI job runs the proofs, and there is no rotating sample.
 
 `--tests` runs the ordinary (non-proof) tests of the selected files, plus
 the repository guards in `ALWAYS` and any test file whose source names a
-changed file's directory (D17 a). CI's push job runs every non-proof test
+changed file's directory (D17 a). A changed document (`.md`) selects
+nothing locally: its guards run once, in CI (F242, Sprint 37). CI's push job runs every non-proof test
 on every push; it is the safety net for what this selection misses.
 
 A passing `--tests` run records the tree it tested and its merge base, in
@@ -58,8 +59,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = "experiments/src"
 # Cheap guards over the whole repository, run on every local change.
-ALWAYS = ("experiments/src/test_us_english.py",
-          "experiments/src/test_evidence_immutability.py",
+# test_us_english.py, a document-only guard, left this list with F242
+# (Sprint 37): CI's `test` job runs it on every push.
+ALWAYS = ("experiments/src/test_evidence_immutability.py",
           # A new test file or proof is checked by these, which name no
           # file; both missed a local run and failed CI on 0fdcb67.
           "experiments/src/test_test_inventory.py",
@@ -200,14 +202,24 @@ def select_proofs(changed: set[str],
     return [t for t in tests if t in changed]
 
 
+def is_document(path: str) -> bool:
+    """A markdown document. Its guards run once, in CI (F242)."""
+    return Path(path).suffix == ".md"
+
+
 def select_tests(changed: set[str], tests: list[str] | None = None,
                  read=_read) -> list[str]:
+    """The local gate's tests. A change to a document selects nothing
+    here: CI's `test` job runs every non-proof test on every push, so a
+    document guard ran twice (F242, Sprint 37; Sprint 36 D9 option 1).
+    A changed test file is still selected, whatever it guards."""
     tests = test_files() if tests is None else tests
-    chosen = set(select(changed, tests, read))
+    code = {c for c in changed if not is_document(c)}
+    chosen = set(select(code, tests, read))
     chosen |= {t for t in ALWAYS if t in tests}
     for t in tests:
         if t not in chosen and any(names_directory(read(t), c)
-                                   for c in changed):
+                                   for c in code):
             chosen.add(t)
     return sorted(chosen)
 

@@ -6,6 +6,19 @@ testing. D8's options are revised only after the team lead has read
 this. Counts are from `docs/testing/F180_TEST_INVENTORY.md` as
 generated on 2026-11-05.
 
+## Current rules (updated 2026-12-11)
+
+The rules below replace this document's earlier descriptions where they
+differ; `docs/SPRINT_CHECKLIST.md` Phase 4 is the record.
+- A red proof runs locally, once, in the commit that writes or changes
+  its test; CI runs none (Sprint 36 D8 option 1).
+- Which guards need one (Sprint 37 D6 option 2): every guard on code; a
+  guard on a document only when it guards the three learning documents
+  (`docs/learning/`), a submission-like document, or a figure that must
+  resolve to a result file.
+- A changed document selects no test in the local gate; CI runs its
+  guards once (F242, Sprint 37).
+
 ## BLUF
 
 - **A red proof is a test of a test.** It breaks the code a guard

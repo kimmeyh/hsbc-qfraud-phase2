@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **fix**: a changed document selects no test in the local gate; CI's `test` job runs its guards once (`select_proofs.py --tests`; `test_us_english.py` leaves the every-run `ALWAYS` list). Measured on Sprint 36's 63 commits: 37% of the local gate's inventory-timed test seconds (45,076 of 121,257) went to tests only a document change selected. `SPRINT_CHECKLIST.md` Phase 4 says where each kind of test runs, and Phase 5's parallel run uses 12 workers (32 ran out of memory). Sprint 37 D6 option 2 written into the checklist, CLAUDE.md and the F180 proofs document: a document guard needs a red proof only for the learning documents, submission-like documents and figure guards (Issue #179, F242, Sprint 37 Task F).
+
 - **feat**: `.claude/hooks/block_recursive_grep.py` refuses a recursive search of the working tree before it runs: grep, egrep and fgrep with `-r`, `-R`, `--recursive`, `-d recurse` (grouped or after other options), `find -exec grep`, `find | xargs grep`, and PowerShell `Get-ChildItem -Recurse | Select-String`. `git grep`, grep on named files, and the text inside quotes or a heredoc body are allowed. One test per form and per look-alike, ten red proofs (`test_block_recursive_grep.py`). No override token (Issue #178, F237, Sprint 37 Task E).
 
 ### 2026-12-10
