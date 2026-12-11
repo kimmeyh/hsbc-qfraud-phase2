@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-11
+
+- **feat**: `.claude/hooks/block_recursive_grep.py` refuses a recursive search of the working tree before it runs: grep, egrep and fgrep with `-r`, `-R`, `--recursive`, `-d recurse` (grouped or after other options), `find -exec grep`, `find | xargs grep`, and PowerShell `Get-ChildItem -Recurse | Select-String`. `git grep`, grep on named files, and the text inside quotes or a heredoc body are allowed. One test per form and per look-alike, ten red proofs (`test_block_recursive_grep.py`). No override token (Issue #178, F237, Sprint 37 Task E).
+
 ### 2026-12-10
 
 - **docs**: Sprint 37 decisions D2 to D5 answered and applied (`docs/sprints/SPRINT_37_DECISIONS.md`): D2 no card; F193 at priority 30 for Sprint 38; F116 and F117's simulator part off HOLD for Sprint 38 at priorities 44 and 46; F244 may send to qBraid's free cloud simulators. F239's dependency met (the article is read). D6, which document guards need a red proof, stored in full; Task F grows to 80 minutes under its recommended answer.
