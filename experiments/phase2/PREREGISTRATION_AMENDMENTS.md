@@ -780,3 +780,71 @@ approved 2026-12-01 (Sprint 36 D3 option 1).
   rounding model F223 assumed, not the device. Why the device's output
   shows no 200:1 rounding is unverified.
 - Exploratory except the confirmatory instance; not evidence of benefit.
+
+### P2-A18. 2026-12-11: Experiment 5b's segment S on later months (F238)
+
+- **Filed section**: 6, Experiment 5b (entries P2-A3, P2-A16), run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F238 run (Sprint 37 Task A, #174). Experiment 5b
+accepted the CVQBoost proxy on ProductCD segment S of month 4, which
+fired P2-A3's falsifier (P2-A16). Its review found three caveats: the
+matched control came mostly from W; the 10 seeds share one set of 86 S
+frauds in 26 card and address clusters; and the gain sits below the
+operating budget's top ranks. Zero metered seconds.
+
+**Learning question, before any run (P2-A10).** **Does the proxy's
+average-precision edge over the champion on segment S hold on months
+the proxy and the champion never trained or tuned on, with an interval
+that covers the sample of fraud clusters?**
+- It holds: S is a lead worth one more check (F205's device lane is
+  scored on S too), and the drivers say what the proxy finds there.
+- It does not hold: month 4's S acceptance was specific to month 4's
+  frauds, and routing S to the proxy is closed. F205 runs either way
+  (team lead, 2026-12-09: "Run regardless of results in F238").
+The answer changes F205's write-up and whether routing stays an open
+question in the learning documents.
+
+**Fixed now.**
+- **Models**: F174's lanes as chosen, unchanged: for each seed 42-51,
+  the champion (LightGBM) with its stored `chosen_params`, and the proxy
+  with config `full`, each fitted on months 0-3 exactly as F174's test
+  refit (`f174_ieee_algorithms.make` and `proxy_fit`, the same features
+  and item-4 controls). No tuning and no refit choice is made here.
+- **Reproduction check, first**: each refit scores month 4, and its
+  scores must match F174's stored month-4 scores (largest absolute
+  difference at most 1e-6 per row). A miss stops the run before any
+  later month is scored.
+- **Held-out months**: month 5 (days 150-179) and month 6 (days 180 and
+  later), each with its features fitted on months 0-3 only, and both
+  pooled. Month 5 is the primary reading; month 6 is small and is
+  reported beside it.
+- **Segment edge**: within ProductCD S, a lane's AUPRC
+  (`f197_saturation.segment_auprc`) minus the champion's, per seed.
+- **Intervals**: the seed 99% t interval of the mean edge; and a 99%
+  percentile interval from 2,000 bootstrap resamples of S's (card1,
+  addr1) clusters, with every seed's edge recomputed on each resample
+  and averaged (`numpy.random.default_rng(238)`).
+- **Matched control**: P2-A3's edge minus a matched control, the control
+  drawn from segments C, R and H only (not W): 20 draws per seed of S's
+  size and fraud count, `default_rng([seed, 238])`. 99% t interval over
+  seeds of edge minus mean control edge.
+- **Budget**: each lane's outcome block on months 5 and 6
+  (`outcome_record.record`, 0.1%, 0.5% and 5%); and S's frauds caught
+  inside the global 0.5% budget, per lane and seed.
+- **Drivers** (seed 42, month 5): for each of the proxy's 17 features,
+  the drop in S's AUPRC for each lane when that feature is set to its
+  training median; the champion's 10 largest mean contributions
+  (LightGBM `pred_contrib`) on S's frauds.
+- **Entity check**: for the S frauds each lane ranks above every S
+  negative (seed 42, month 5), the share whose `uid` (from
+  `ieee_features.compute_uid`) never appears in months 0-3.
+- **Reading, fixed now**: S's edge **holds** on a month when its mean
+  edge is at least 0.01 and the lower end of its 99% cluster interval is
+  above 0; otherwise it **does not hold**. No confirmatory claim is made
+  either way: the run is labeled exploratory (P2-A16's falsifier fired).
+- **Cap**: 30 minutes of run time, with the 10 proxy refits run five at
+  a time; the first seed's time is recorded. Module
+  `experiments/phase2/src/f238_s_heldout.py`; result
+  `experiments/phase2/results/f238_s_heldout.json`.
