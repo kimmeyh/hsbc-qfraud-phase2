@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **docs**: F240 result `docs/phase2/F240_NONCONVEX.md` and decision D8: F218's device samples lie within 0.00037 of the convex optimum (smallest eigenvalue of J 2.000; reading matches on 6 of 6); the cardinality form is non-convex on 3 of 6 instances and P2-A19's rule is met there, but the gap (at most 6.4e-5) is closed by every annealing seed; D8 proposes an exact solve before any device card (Issue #176, F240, Sprint 37 Task C).
+
 - **feat**: F245 part 1 `experiments/phase2/src/f245_optimizer.py`: F106's circuits (8 seeds) and the same architecture at 12 and 16 qubits through Qiskit's transpiler levels 0 to 3, TKET's `FullPeepholeOptimise(allow_swaps=False)` and PennyLane's `compile`, counted in one basis; a result under fidelity 1 - 1e-10 is refused and never kept as the smallest (red proofs). Dependencies: pytket 2.18.5 and qbraid 0.13.1 added to `experiments/requirements.txt`, with a dated lock-header line (Issue #190, F245, Sprint 37 Task Q; qbraid for #189, F244).
 
 - **docs**: F238 result `docs/phase2/F238_S_HELDOUT.md`: segment S's edge does not hold on held-out months by P2-A18's rule (month 5 mean edge +0.083, positive on 10 of 10 seeds, but the 99% cluster interval -0.039 to 0.226 covers 0; month 6 -0.165); inside the 0.5% budget the champion catches more S frauds than the proxy. Routing S to the proxy is closed (Issue #174, F238, Sprint 37 Task A).

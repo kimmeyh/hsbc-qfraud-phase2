@@ -403,3 +403,46 @@ limits are documented, where Kumo's are not.
 2. Option 1, with Kumo Tabular in place of TabPFN v2 as F246's second model.
 3. Card all four, F246 to F249, priorities 40, 42, 44 and 46, targeted at Sprint 38, with TabPFN v2 as F246's second model.
 4. No cards; F239 closes with the intake document only.
+
+## D8. What follows F240's non-convex form?
+Asked 2026-12-11 at Sprint 37 execution (Task C, F240), from P2-A19's
+rule ("yes proposes a device run as its own card under Criterion H").
+**What.** F240 (`docs/phase2/F240_NONCONVEX.md`) found the equal-weight
+cardinality form of Experiment 3's selection non-convex on 3 of 6
+instances, and P2-A19's rule met on those 3: the best energy found is
+below greedy's and the rounded relaxation's by more than 1e-6. But the
+gap is 1.7e-6 to 6.4e-5 in an energy near -0.70 or -0.82, every
+annealing seed reaches the same best in seconds, and the fraud value is
+at most +0.017 recall at 0.5% (one instance). Whether that best is the
+global optimum is not known: the relaxation bound is 0.05 to 0.16 below
+it. F218 also showed (part 1) that on the convex form the device
+returns the classical optimum exactly.
+**Why it matters.**
+- A device run can only teach something if the classical best is not
+  the global optimum; otherwise the device can at most match it.
+- An exact solve (a mixed-integer quadratic program, SCIP already in
+  the lock) settles that at zero metered cost.
+- Carding the device run now spends a refinement on a run whose value
+  depends on an answer not yet known.
+**Kind per option.**
+- Option 1: Prevention (no device time before the exact answer says
+  there is a gap to find).
+- Option 2: planned work, sooner; the device card waits only on its own
+  approval.
+- Option 3: none; the device lane on this selection closes now.
+**Cost per option.** Zero metered seconds now in all.
+- Option 1: F250 carded, about 60 card minutes [no-history], Sprint 38,
+  priority 26; 1 file now (the master plan).
+- Option 2: F250 as option 1, and F251, Dirac-3S on the 3 non-convex
+  instances in integer mode (3 calls; seconds quoted at refinement from
+  `qpu_cost_model`, Criterion H), priority 28, Sprint 38; 1 file now.
+- Option 3: 0 minutes; F240's write-up records the lane as closed.
+**Recommendation: 1.** The exact solve answers whether a device has
+anything to find, for free. If it shows the classical best is not
+optimal, F250's own write-up proposes the device card with the gap
+stated; if it shows the best is optimal, the lane closes with evidence.
+**Options.**
+
+1. Card F250, an exact solve of the cardinality form on the 6 instances with SCIP (zero metered), priority 26, targeted at Sprint 38; a device card is proposed only from F250's result.
+2. Card F250 as in option 1, and F251, Dirac-3S on the 3 non-convex instances in integer mode (3 calls, seconds quoted at refinement, Criterion H), priority 28, targeted at Sprint 38.
+3. No cards; the device lane on this selection closes with F240's write-up.
