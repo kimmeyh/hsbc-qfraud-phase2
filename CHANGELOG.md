@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **fix**: F240 read F218's stored samples from the wrapper `device_store` writes, not from its `response` field, and found none; it now reads `response` and refuses a file with no samples. A test reads a stored file (Issue #176, F240).
+
 - **docs**: F239 intake `docs/phase2/F239_TFM_INTAKE.md`: the article "The bar for quantum credit models moved" read through EvidenceBasedDB (27 assertions, queried read-only) and primary sources on TabPFN, TabICLv2, Kumo Tabular, Seldon, Mitra and TabDPT; four proposed cards stored as decision D7 (Issue #177, F239, Sprint 37 Task D).
 
 - **feat**: F207 module `experiments/phase2/src/f207_qsvm_emulated.py` under amendment P2-A20 (committed first, after a 0.3 s timing spike): Phase 1's B5 QSVM on ULB with the device replaced by the fitted emulator, and at the exact optimum of the same problem, ten seeds, outcome blocks, beside B5's device mean (Issue #183, F207, Sprint 37 Task J).

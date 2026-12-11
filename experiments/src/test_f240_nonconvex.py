@@ -97,6 +97,11 @@ def test_the_finest_step_reads_the_smallest_gap():
     assert f240.finest_step([[0.1, 0.2, 0.7], [0.1, 0.25, 0.65]]) == pytest.approx(0.05)
 
 
+def test_the_stored_f218_samples_are_read():
+    s = f240.device_samples(42, "free")
+    assert len(s) == 8 and len(s[0]) == 60
+
+
 # -------------------------------------------------- refusals and rules
 
 def test_a_checked_design_passes():

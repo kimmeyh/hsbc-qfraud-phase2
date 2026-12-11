@@ -268,7 +268,12 @@ def device_samples(seed: int, inst: str) -> list:
     if len(files) != 1:
         raise RuntimeError(f"expected one stored response for {seed}/{inst}, "
                            f"found {len(files)}")
-    return eqc_submit.samples_of(json.loads(files[0].read_text(encoding="utf-8")))
+    # device_store saves the device's response under "response".
+    stored = json.loads(files[0].read_text(encoding="utf-8"))
+    samples = eqc_submit.samples_of(stored["response"])
+    if not samples:
+        raise RuntimeError(f"the stored response for {seed}/{inst} holds no samples")
+    return samples
 
 
 def run(replace: str | None = None) -> dict:
