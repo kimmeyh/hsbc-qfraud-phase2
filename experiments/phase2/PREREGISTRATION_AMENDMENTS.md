@@ -848,3 +848,65 @@ question in the learning documents.
   a time; the first seed's time is recorded. Module
   `experiments/phase2/src/f238_s_heldout.py`; result
   `experiments/phase2/results/f238_s_heldout.json`.
+
+### P2-A19. 2026-12-11: a non-convex selection form for Dirac-3S, checked before any device time (F240)
+
+- **Filed section**: 7, Experiment 3 (entries P2-A11, P2-A13, P2-A17),
+  run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F240 run (Sprint 37 Task C, #176). F218 sent a
+strictly convex problem, so its one optimum was computable classically
+and the run could not show an advantage (P2-A17). Zero metered seconds;
+no device call is made under this entry.
+
+**Learning question, before any run (P2-A10).** **Is there a form of
+Experiment 3's selection, on F218's six instances, that is non-convex
+and on which the best classical methods leave a gap a device could
+close?**
+- Yes on some instance: a device run is proposed as its own card, under
+  its own Criterion H block, with this check attached.
+- No: Experiment 3's selection problem gives Dirac-3S nothing to win,
+  and further device time on it is not proposed.
+
+**Fixed now.**
+- **Instances**: F218's six (seeds 42-44, `free` n=60 m=10 and `mid`
+  n=136 m=25), rebuilt by `f25_emulator.build_instances` exactly as
+  F218 and F223 did; (J, C) from `exp3_controls.problem`.
+- **Part 1, F218's Unverified figures, recomputed with provenance**: the
+  smallest eigenvalue of J; the unrounded problem's optimum
+  (`exp3_controls.solve_on_support` over every learner); the rounded
+  problem's optimum (`dirac3_emulator.round_shared`, then the same
+  solve); each stored device sample's largest per-weight distance to
+  each; and whether the unrounded optimum's top-m reading equals the
+  device's reading. The device's output resolution is read from these
+  distances (the finest step the samples show), and stated as
+  Unverified where QCi's documentation does not give it.
+- **Part 2, the cardinality form**: binary x, exactly m ones, energy
+  E(x) = (x/m)' J (x/m) + C'(x/m), the equal-weight selection a device
+  receives as an integer problem with levels {0, 1} and sum m.
+  - **Convexity check**: the smallest eigenvalue of J (the continuous
+    relaxation), and the number of distinct 1-swap local minima found by
+    swap descent from 100 random starts (`numpy.random.default_rng(240)`).
+    The form is **non-convex** on an instance when that number is at
+    least 2.
+  - **Classical methods**: greedy on E; swap descent from greedy;
+    simulated annealing on E (swap moves, 3 seeds, 20,000 steps each);
+    the relaxation rounded (top m of the continuous optimum over x in
+    [0, 1] with sum m); the continuous relaxation's value as a lower
+    bound on E.
+  - **Gap**: the best E found minus the relaxation's lower bound (room
+    no method has shown closed), and greedy's E minus the best E found
+    (what a heuristic trap costs).
+  - **Fraud**: each method's selection read with P2-A11's reading and
+    scored on the next month with the outcome block (0.1%, 0.5%, 5%).
+- **Recommendation rule, fixed now**: a device run is worth proposing on
+  an instance when the form is non-convex there AND the best E found is
+  below both greedy's and the rounded relaxation's by more than 1e-6.
+  Otherwise it is not proposed.
+- **Refusal**: a later device design for this selection that does not
+  carry this check's record (`convexity` with the local-minimum count
+  and the classical gap) is refused (`f240_nonconvex.require_checked`).
+- **Cap**: 20 minutes of run time. Module
+  `experiments/phase2/src/f240_nonconvex.py`; result
+  `experiments/phase2/results/f240_nonconvex.json`. Labeled exploratory.
