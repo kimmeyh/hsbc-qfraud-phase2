@@ -51,6 +51,26 @@ def test_the_summary_counts_seeds_and_compares_with_b5():
     assert s["b5_device_mean"] == 0.212
 
 
+def test_b5s_recorded_features_are_read():
+    cols = f207.b5_recorded_features(51)
+    assert len(cols) == 13 and "V14" in cols
+
+
+def test_a_seed_b5_did_not_record_is_refused(tmp_path):
+    import json
+    p = tmp_path / "b5.json"
+    p.write_text(json.dumps({"rows": [{"protocol": "temporal", "seed": None,
+                                       "features_used": ["V1"] * 13}]}))
+    with pytest.raises(RuntimeError, match="no single 13-feature row"):
+        f207.b5_recorded_features(42, p)
+
+
+def test_the_b5_feature_refusal_can_fail():
+    _proof("    if len(rows) != 1 or len(rows[0][\"features_used\"]) != K:",
+           "    if False:", "test_a_seed_b5_did_not_record_is_refused",
+           "a seed with no B5 row accepted")
+
+
 def _proof(old: str, new: str, test: str, label: str) -> None:
     from injection import Mutation, assert_can_fail, run_pytest
     assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],

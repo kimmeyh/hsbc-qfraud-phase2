@@ -33,6 +33,9 @@ SEEDS = tuple(range(42, 52))
 ARMS = ("emulate", "exact")
 K = 13
 B5_DEVICE_MEAN = 0.212           # docs/B4_B5_HARDWARE_RESULT.md
+B5_STRATIFIED_MEAN = 0.2213     # B5's ten stratified rows, b5_hardware.json
+B5_OUT = ROOT / "experiments" / "results" / "b5_hardware.json"
+OUT_B5 = ROOT / "experiments" / "phase2" / "results" / "f207_qsvm_b5_features.json"
 SAME_TOL = 1e-6
 CAP_S = 45 * 60
 SPIKE = {"date": "2026-12-11", "seed": 42, "fit_s": 0.3, "load_s": 23.5}
@@ -71,13 +74,26 @@ def fit_arm(arm: str, Xtr, y_pm1):
     return clf
 
 
-def seed_rows(df, seed: int) -> list[dict]:
+def b5_recorded_features(seed: int, path: Path | None = None) -> list[str]:
+    """The 13 features B5 recorded for this stratified seed (the P2-A20
+    supplement); refused unless exactly one such row has 13."""
+    import json
+    rows = [r for r in json.loads((path or B5_OUT).read_text(encoding="utf-8"))["rows"]
+            if r["protocol"] == "stratified" and r["seed"] == seed]
+    if len(rows) != 1 or len(rows[0]["features_used"]) != K:
+        raise RuntimeError(f"B5 has no single 13-feature row for seed {seed}")
+    return list(rows[0]["features_used"])
+
+
+def seed_rows(df, seed: int, b5_features: bool = False) -> list[dict]:
     import data
     import outcome_record as orec
     import run_hardware_b5 as b5
     from sklearn.metrics import average_precision_score
     split = data.stratified_split(df, seed=seed)
-    cols = data.top_k_features(split.X_train, split.y_train, K, seed=seed)
+    cols = (b5_recorded_features(seed) if b5_features else
+            data.top_k_features(split.X_train, split.y_train, K, seed=seed))
+    tag = "f207b5" if b5_features else "f207"
     Xtr = b5.sign_augment(split.X_train[cols].to_numpy())
     Xva = b5.sign_augment(split.X_val[cols].to_numpy())
     Xte = b5.sign_augment(split.X_test[cols].to_numpy())
@@ -97,7 +113,7 @@ def seed_rows(df, seed: int) -> list[dict]:
                      "weights": w.tolist(),
                      "support": [int(i) for i in np.flatnonzero(w > 1e-12)],
                      "test_auprc": float(average_precision_score(yte, p_te)),
-                     "outcome": orec.record(f"f207_{arm}", seed, yte, p_te,
+                     "outcome": orec.record(f"{tag}_{arm}", seed, yte, p_te,
                                             y_val=yva, p_val=p_va)})
     return rows
 
@@ -119,15 +135,16 @@ def summary(rows: list[dict]) -> dict:
     return out
 
 
-def run(replace: str | None = None) -> dict:
+def run(replace: str | None = None, b5_features: bool = False) -> dict:
     import data
     import provenance
-    rid, _ = provenance.start(OUT, resumable=False)
+    out = OUT_B5 if b5_features else OUT
+    rid, _ = provenance.start(out, resumable=False)
     t0 = time.perf_counter()
     df = data.load_ulb()
     rows = []
     for seed in SEEDS:
-        rows += seed_rows(df, seed)
+        rows += seed_rows(df, seed, b5_features)
         print(f"seed {seed}: " + ", ".join(f"{r['arm']} {r['test_auprc']:.4f}"
                                           for r in rows[-2:]), flush=True)
         require_within_cap(time.perf_counter() - t0)
@@ -140,7 +157,10 @@ def run(replace: str | None = None) -> dict:
                                      "27 variables, relaxation_schedule 2, num_samples 1",
            "rows": rows, "summary": summary(rows),
            "seconds": round(time.perf_counter() - t0, 1), "complete": True}
-    return provenance.write_result(OUT, doc, __file__, list(SEEDS), rid,
+    if b5_features:
+        doc["features"] = "B5's recorded feature list per seed (P2-A20 supplement)"
+        doc["summary"]["b5_stratified_mean"] = B5_STRATIFIED_MEAN
+    return provenance.write_result(out, doc, __file__, list(SEEDS), rid,
                                    replace=replace)
 
 
@@ -149,7 +169,9 @@ def main(argv=None) -> int:
     import json
     ap = argparse.ArgumentParser()
     ap.add_argument("--replace", default=None)
-    doc = run(ap.parse_args(argv).replace)
+    ap.add_argument("--b5-features", action="store_true")
+    a = ap.parse_args(argv)
+    doc = run(a.replace, a.b5_features)
     print(json.dumps(doc["summary"]))
     print("complete")
     return 0

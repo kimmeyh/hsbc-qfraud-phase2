@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **feat**: F207 `--b5-features`, the P2-A20 supplement: both arms rerun on each seed's feature list as B5 recorded it, because the recomputed mutual-information ranking differs from B5's on 7 of 10 seeds; a seed with no single 13-feature B5 row is refused, with a red proof (Issue #183, F207).
+
 - **fix**: F240 read F218's stored samples from the wrapper `device_store` writes, not from its `response` field, and found none; it now reads `response` and refuses a file with no samples. A test reads a stored file (Issue #176, F240).
 
 - **docs**: F239 intake `docs/phase2/F239_TFM_INTAKE.md`: the article "The bar for quantum credit models moved" read through EvidenceBasedDB (27 assertions, queried read-only) and primary sources on TabPFN, TabICLv2, Kumo Tabular, Seldon, Mitra and TabDPT; four proposed cards stored as decision D7 (Issue #177, F239, Sprint 37 Task D).
