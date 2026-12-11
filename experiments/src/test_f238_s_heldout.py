@@ -103,6 +103,29 @@ def test_the_month_loop_reads_each_held_out_month_and_both_pooled():
     assert f238.HELD_OUT + (f238.HELD_OUT,) == (5, 6, (5, 6))
 
 
+def test_a_clean_multi_month_fold_passes():
+    f238.require_no_leakage(np.array([0, 3]), np.array([4, 5, 6]),
+                            [1, 2], [3, 4, 5])
+
+
+def test_a_row_in_both_sets_is_refused():
+    with pytest.raises(RuntimeError, match="in both"):
+        f238.require_no_leakage(np.array([0, 3]), np.array([4, 5, 6]),
+                                [1, 2], [2, 4, 5])
+
+
+def test_a_training_month_not_earlier_is_refused():
+    with pytest.raises(RuntimeError, match="not earlier"):
+        f238.require_no_leakage(np.array([0, 4]), np.array([4, 5, 6]),
+                                [1, 2], [3, 4, 5])
+
+
+def test_a_missing_eval_month_is_refused():
+    with pytest.raises(RuntimeError, match="no eval rows"):
+        f238.require_no_leakage(np.array([0, 3]), np.array([4, 5]),
+                                [1, 2], [3, 4])
+
+
 # ------------------------------------------------------------ red proofs
 
 def _proof(old: str, new: str, test: str, label: str) -> None:
@@ -129,6 +152,25 @@ def test_the_mean_edge_term_can_fail():
     _proof("    return bool(mean_edge >= MIN_EDGE and cluster_low > 0)",
            "    return bool(cluster_low > 0)",
            "test_a_small_mean_edge_does_not_hold", "mean-edge term dropped")
+
+
+def test_the_shared_row_refusal_can_fail():
+    _proof("    if len(set(train_idx) & set(eval_idx)):",
+           "    if False:", "test_a_row_in_both_sets_is_refused",
+           "a row in both sets accepted")
+
+
+def test_the_month_order_refusal_can_fail():
+    _proof("    if np.max(train_months) >= np.min(eval_months):",
+           "    if False:", "test_a_training_month_not_earlier_is_refused",
+           "a training month not earlier accepted")
+
+
+def test_the_missing_month_refusal_can_fail():
+    _proof('        raise RuntimeError(f"no eval rows for month(s) {missing}")',
+           "        pass",
+           "test_a_missing_eval_month_is_refused",
+           "a missing eval month accepted")
 
 
 def test_the_cluster_term_can_fail():

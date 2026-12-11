@@ -69,6 +69,18 @@ def require_reproduced(max_diff: dict) -> None:
                            f"(tolerance {TOLERANCE}): {bad}")
 
 
+def require_no_leakage(train_months, eval_months, train_idx, eval_idx) -> None:
+    """Every training row is from an earlier month than every eval row,
+    no row is in both, and every month of MONTHS has rows."""
+    if len(set(train_idx) & set(eval_idx)):
+        raise RuntimeError("a row is in both the training and the eval rows")
+    if np.max(train_months) >= np.min(eval_months):
+        raise RuntimeError("a training month is not earlier than every eval month")
+    missing = sorted(set(MONTHS) - set(np.unique(eval_months).tolist()))
+    if missing:
+        raise RuntimeError(f"no eval rows for month(s) {missing}")
+
+
 def holds(mean_edge: float, cluster_low: float) -> bool:
     """P2-A18's reading: the edge holds when its mean is at least 0.01 AND
     the lower end of its 99% cluster interval is above 0."""
@@ -201,7 +213,10 @@ def build(tmp: Path) -> dict:
     train_idx = df.index[month.isin([0, 1, 2, 3])]
     eval_idx = df.index[month.isin(list(MONTHS))]
     fold = ieee_splits.TemporalFold(train_idx, eval_idx, (0, 1, 2, 3), 4)
-    ieee_splits.assert_no_temporal_leakage(df, [fold])
+    # `assert_no_temporal_leakage` takes one eval month; this fold has
+    # three, so the same invariant is checked across all of them.
+    require_no_leakage(month.loc[train_idx].to_numpy(),
+                       month.loc[eval_idx].to_numpy(), train_idx, eval_idx)
     d = f174.fold_data(df, fold)
     rows = df.loc[eval_idx]
     if not np.array_equal(rows["isFraud"].to_numpy().astype(int), d["yev"]):

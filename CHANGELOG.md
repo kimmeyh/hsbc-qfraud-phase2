@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **fix**: F238's fold has three eval months, which the shared one-month leakage check refuses; `require_no_leakage` checks the same invariant across all three (no shared row, every training month earlier, every month present), one test and red proof per condition (Issue #174).
+
 - **feat**: F238 module `experiments/phase2/src/f238_s_heldout.py` under amendment P2-A18 (committed first): one fold fitted on months 0-3 scores months 4 to 6 of IEEE-CIS; F174's chosen champion and the proxy are refit per seed; month 4 must reproduce F174's stored scores before a later month is read; segment S's edge with seed and cluster intervals, a matched control from C, R and H, the 0.5% budget, drivers and an entity check. Tests with red proofs for the refusal and both terms of the reading rule (Issue #174, F238, Sprint 37 Task A).
 
 - **fix**: a changed document selects no test in the local gate; CI's `test` job runs its guards once (`select_proofs.py --tests`; `test_us_english.py` leaves the every-run `ALWAYS` list). Measured on Sprint 36's 63 commits: 37% of the local gate's inventory-timed test seconds (45,076 of 121,257) went to tests only a document change selected. `SPRINT_CHECKLIST.md` Phase 4 says where each kind of test runs, and Phase 5's parallel run uses 12 workers (32 ran out of memory). Sprint 37 D6 option 2 written into the checklist, CLAUDE.md and the F180 proofs document: a document guard needs a red proof only for the learning documents, submission-like documents and figure guards (Issue #179, F242, Sprint 37 Task F).
