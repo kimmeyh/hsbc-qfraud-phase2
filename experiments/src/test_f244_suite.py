@@ -59,13 +59,23 @@ def test_an_inexact_simulator_is_refused():
         f244.require_exact("x", 1 - 1e-9)
 
 
-def test_the_key_is_read_without_being_shown(tmp_path):
+def _clean(monkeypatch, *names):
+    """Each name absent now and restored to absent afterwards, whatever
+    `qci_env.load` sets."""
+    for n in names:
+        monkeypatch.setenv(n, "x")
+        monkeypatch.delenv(n)
+
+
+def test_the_key_is_read_without_being_shown(tmp_path, monkeypatch):
+    _clean(monkeypatch, "QBRAID_API_KEY", "OTHER")
     env = tmp_path / ".env"
     env.write_text("OTHER=1\nQBRAID_API_KEY='abc123'\n", encoding="utf-8")
     assert f244.load_key(env) == "abc123"
 
 
-def test_a_missing_key_names_the_variable_only(tmp_path):
+def test_a_missing_key_names_the_variable_only(tmp_path, monkeypatch):
+    _clean(monkeypatch, "QBRAID_API_KEY", "UNRELATED_NAME")
     env = tmp_path / ".env"
     env.write_text("UNRELATED_NAME=placeholder-value\n", encoding="utf-8")
     with pytest.raises(RuntimeError) as err:

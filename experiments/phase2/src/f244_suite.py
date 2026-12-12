@@ -54,7 +54,6 @@ sys.path.insert(0, str(ROOT / "experiments" / "src"))
 
 LONG_RUN = False                  # minutes, plus cloud queue time
 OUT = ROOT / "experiments" / "phase2" / "results" / "f244_suite.json"
-ENV = ROOT / ".env"
 KEY_NAME = "QBRAID_API_KEY"
 SEED = 42
 FIDELITY_MIN = 1 - 1e-10
@@ -95,15 +94,18 @@ def require_exact(name: str, fid: float) -> None:
         raise RuntimeError(f"{name}: fidelity {fid!r} is under 1 - 1e-10")
 
 
-def load_key(path: Path = ENV) -> str:
-    """The qBraid key from `.env`. Its value is returned to the caller
+def load_key(path: Path | None = None) -> str:
+    """The qBraid key, loaded by the repository's one `.env` reader
+    (`qci_env.load`, Sprint 26 IMP-1). Its value is returned to the caller
     only, never printed; a missing key names the variable, not a value."""
-    if path.exists():
-        for line in path.read_text(encoding="utf-8").splitlines():
-            name, sep, value = line.partition("=")
-            if sep and name.strip() == KEY_NAME and value.strip():
-                return value.strip().strip('"').strip("'")
-    raise RuntimeError(f"no {KEY_NAME} in {path.name}")
+    import os
+    import qci_env
+    path = path or qci_env.ENV
+    qci_env.load(path, require=False)
+    value = os.environ.get(KEY_NAME, "").strip()
+    if not value:
+        raise RuntimeError(f"no {KEY_NAME} in the environment or {path.name}")
+    return value
 
 
 # ------------------------------------------------------------- measures

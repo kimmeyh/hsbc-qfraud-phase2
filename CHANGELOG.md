@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **fix**: CI went red on da626f7 with two guards the local gate did not select: `f244_suite.load_key` read `.env` itself and now loads it through `qci_env.load` (the repository's one reader, Sprint 26 IMP-1), its tests restoring the environment; and `fake_garnet.py` had no test, now `experiments/src/test_fake_garnet.py` (Issue #189, F244, Sprint 37 Task P).
+
 - **feat**: F161 and F143 module `experiments/phase2/src/f161_b4_device.py` under P2-A27 and P2-A28: B4's cells built and scored by F142's B4 builder and scorer, sent through `device_store` one attempt per unit with A31's screen enforced; F143 lifts B4's `age` drop for 987 variables. The F205/F204/F206 dry run now records screen failures instead of stopping; the metered run still enforces the screen (Issues #187, #188, #185, Sprint 37 Tasks N, O and L).
 
 - **feat**: F208 module `experiments/phase2/src/f208_qsvm_device.py` under P2-A26: B5's QSVM problem (27 variables, B5's recorded features) built offline per seed, seeds 42 and 43 must reproduce F207's exact AUPRC, and the metered run sends one attempt per seed through `device_store`, refusing a problem that differs from the dry run's hash (Issue #184, F208, Sprint 37 Task K).
