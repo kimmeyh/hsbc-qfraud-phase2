@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **fix**: CI went red on 5190e0a: `test_complete_checked.py` found seven Sprint 37 `run()` functions (F207, F221, F224, F231, F238, F240, F245) writing `"complete": True` with no refusal before it. Each now raises unless its whole plan ran (rows per seed and arm, both fit sets, every month, every instance, every circuit). The local pre-push gate did not select this guard for these files (Issues #181, #174, #176, #180, #182, #183, #190, Sprint 37).
+
 - **feat**: F224 module `experiments/phase2/src/f224_riemannian.py` under amendment P2-A22 (committed first): a 9-qubit unitary trained by the Riemannian step exp(-s G) on F157's features and rows, two encodings, seeds 42-46, scored on month 4 beside F157's lanes; part 2 builds one step as a Qiskit circuit by the group-commutator product and records gates, depth and fidelity against the exact update. The sign is fixed by a finite-difference test (red proof) (Issue #181, F224, Sprint 37 Task H).
 
 - **docs**: F231 result `docs/phase2/F231_WINDOWS.md`: averaging J and C over three overlapping windows changes month-5 AUPRC by under 0.001 for greedy, swap search and the emulator (higher on 3 or 4 of 6 instances); no lead, single-window selection stays (Issue #182, F231, Sprint 37 Task I).

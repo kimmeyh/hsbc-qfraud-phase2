@@ -123,6 +123,8 @@ def run(replace: str | None = None) -> dict:
     fit = {label(st): mean(label(st), "fit") for st in settings}
     chosen = min(fit, key=fit.get)
     cur = label(CURRENT)
+    if {r["set"] for r in rows} != {"fit", "held_out"}:
+        raise RuntimeError("the fit or the held-out set has no instance")
     held = {"chosen": mean(chosen, "held_out"), "current": mean(cur, "held_out")}
     doc = {"card": "F221", "sprint": 37, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "label": "exploratory",

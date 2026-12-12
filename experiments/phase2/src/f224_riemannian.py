@@ -362,6 +362,10 @@ def run(replace: str | None = None) -> dict:
     pos, neg = np.flatnonzero(ytr == 1)[:4], np.flatnonzero(ytr == 0)[:4]
     pick = np.array([pos[0], neg[0], pos[1], neg[1], pos[2], neg[2], pos[3], neg[3]])
     p2 = part2(Xtr[pick], ytr[pick], s)
+    require_within_cap(time.perf_counter() - t0)
+    if len(rows) != len(SEEDS) * len(ENCODINGS) or len(p2) != len(BATCHES) * len(KS):
+        raise RuntimeError(f"{len(rows)} part-1 rows and {len(p2)} part-2 rows; "
+                           "the plan did not run in full")
     doc = {"card": "F224", "sprint": 37, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "dataset": "ieee_cis", "label": "exploratory",
            "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A22",

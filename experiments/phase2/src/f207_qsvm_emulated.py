@@ -149,6 +149,8 @@ def run(replace: str | None = None, b5_features: bool = False) -> dict:
                                           for r in rows[-2:]), flush=True)
         require_within_cap(time.perf_counter() - t0)
     require_complete(rows)
+    if len(rows) != 2 * len(SEEDS):
+        raise RuntimeError(f"{len(rows)} rows, expected {2 * len(SEEDS)}")
     doc = {"card": "F207", "sprint": 37, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "dataset": "ulb",
            "label": "exploratory; emulated, not device evidence",

@@ -216,11 +216,14 @@ def run(replace: str | None = None) -> dict:
     rid, _ = provenance.start(OUT, resumable=False)
     t0 = time.perf_counter()
     rows = []
-    for c in f106_circuits() + wide_circuits():
+    circuits = f106_circuits() + wide_circuits()
+    for c in circuits:
         rows.append(circuit_row(c))
         r = rows[-1]
         print(r["name"], r["original"], "->", r["smallest"],
               {k: v.get("two_qubit") for k, v in r["optimizers"].items()}, flush=True)
+    if len(rows) != len(circuits):
+        raise RuntimeError(f"{len(rows)} of {len(circuits)} circuits ran")
     doc = {"card": "F245", "sprint": 37, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "label": "simulated, not device evidence",
            "basis": BASIS, "fidelity_min": FIDELITY_MIN, "rows": rows,

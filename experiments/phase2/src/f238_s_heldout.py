@@ -358,6 +358,8 @@ def run(replace: str | None = None) -> dict:
                                              if len(top) else None)}
     s5_frauds = s5[y[s5] == 1]
     entity["all_s_frauds_share_unseen_uid"] = float(d["uid_unseen"][s5_frauds].mean())
+    if set(months) != {f"month_{m}" for m in MONTHS}:
+        raise RuntimeError(f"months scored {sorted(months)}, expected {list(MONTHS)}")
     primary = months[f"month_{PRIMARY}"]
     doc = {"card": "F238", "sprint": 37, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "dataset": "ieee_cis",

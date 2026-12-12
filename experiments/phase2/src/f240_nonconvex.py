@@ -300,6 +300,8 @@ def run(replace: str | None = None) -> dict:
               f"{p2['best_method']}, propose {p2['worth_proposing']}, "
               f"{round(time.perf_counter() - t0)} s", flush=True)
         require_within_cap(time.perf_counter() - t0)
+    if len(rows) != len(inst):
+        raise RuntimeError(f"{len(rows)} of {len(inst)} instances ran")
     doc = {"card": "F240", "sprint": 37, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "dataset": "ieee_cis", "label": "exploratory",
            "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A19",

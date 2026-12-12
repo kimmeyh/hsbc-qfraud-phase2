@@ -167,6 +167,9 @@ def run(replace: str | None = None) -> dict:
         print(seed, cfg, {a: {k: round(v["test_auprc"], 4) for k, v in o.items()}
                           for a, o in row["arms"].items()}, flush=True)
         require_within_cap(time.perf_counter() - t0)
+    if len(rows) != len(fe.SEEDS) * len(fe.INSTANCES):
+        raise RuntimeError(f"{len(rows)} instances, expected "
+                           f"{len(fe.SEEDS) * len(fe.INSTANCES)}")
     methods = list(rows[0]["arms"]["single"])
     summary = {}
     for meth in methods:
