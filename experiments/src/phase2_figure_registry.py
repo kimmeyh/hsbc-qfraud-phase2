@@ -434,6 +434,17 @@ REGISTERED: dict[str, dict[str, str]] = {
                "(1.390e-07), written as a mantissa with its power of ten; "
                "recomputed 2026-12-11",
     },
+    "F224_RIEMANNIAN.md": {
+        "0.002": "summary.A.mean_test_auprc minus summary.B.mean_test_auprc "
+                 "in f224_riemannian.json (0.12805 - 0.12642); recomputed "
+                 "2026-12-11",
+        "0.35": "sqrt(step_size x c_i) for a balanced batch of 8, "
+                "sqrt(1.0 x 1/8), from step_size in f224_riemannian.json; "
+                "recomputed 2026-12-11",
+        "1.8": "part2 shots abs_diff / standard_error in "
+               "f224_riemannian.json (0.00969 / 0.00545); recomputed "
+               "2026-12-11",
+    },
     "F240_NONCONVEX.md": {
         **{f: "a difference of two method energies in f240_nonconvex.json "
               "(classical_gap), written as a mantissa with its power of "

@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **docs**: F224 result `docs/phase2/F224_RIEMANNIAN.md`: the Riemannian, shape-free model reaches mean month-4 AUPRC 0.128 (encoding A) and 0.126 (B) against F106's circuit at 0.175 on the same seeds; the loss fell at every step but only to about 0.44 of 0.50 in 60 steps, so the model is undertrained and the question stays open; one compiled step at k = 2 reaches depth 340,769 for 8 rows (Issue #181, F224, Sprint 37 Task H).
+
 - **test**: F221's plan reference: a setting that copies the device's answers on the fitted instances wins the fit and is not kept on the held-out ones (shown red with the comparison reversed). `docs/phase2/F231_WINDOWS.md` now states the emulator arm's rounding and its lower scores instead of an unsupported "near the optimum"; the F187 card limits the 20-qubit cloud use to evaluation (Issues #180, #182, #189, Sprint 37).
 
 - **fix**: CI went red on 5190e0a: `test_complete_checked.py` found seven Sprint 37 `run()` functions (F207, F221, F224, F231, F238, F240, F245) writing `"complete": True` with no refusal before it. Each now raises unless its whole plan ran (rows per seed and arm, both fit sets, every month, every instance, every circuit). The local pre-push gate did not select this guard for these files (Issues #181, #174, #176, #180, #182, #183, #190, Sprint 37).
