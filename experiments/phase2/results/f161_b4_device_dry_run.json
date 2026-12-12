@@ -1,0 +1,261 @@
+{
+ "card": "F161",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "kind": "dry run",
+ "device_type": "dirac-3s",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A27",
+ "rows": [
+  {
+   "unit": "b4_telecom_churn_42",
+   "n_variables": 816,
+   "n_features": 17,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.10088542986804,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 35.69664902998236,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "752c54ffb125e7c432d12db0880cab0c0e83f982107554059f671bc3d7a0ac6d",
+   "build_repeats": true
+  },
+  {
+   "unit": "b4_telecom_churn_43",
+   "n_variables": 816,
+   "n_features": 17,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.061493370058558,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 35.41446208112875,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "96aebcd186c51bf5f06a0dcdec8cc632e13a0ddd7e9e233de5e2e2c6f68e0945",
+   "build_repeats": true
+  },
+  {
+   "unit": "b4_telecom_churn_44",
+   "n_variables": 816,
+   "n_features": 17,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.061493370058558,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 35.41446208112875,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "ced2a35a4ad4f7c9d96e4f03d9b9ac6ce6ee991110301cc70da4d0a68a0675af"
+  },
+  {
+   "unit": "b4_telecom_churn_45",
+   "n_variables": 816,
+   "n_features": 17,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.440270296517312,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 38.02469135802469,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "c9819b191a15d1a34399d1f9441e31786f0b955cfbb0247dfc944f5482a20d5f"
+  },
+  {
+   "unit": "b4_telecom_churn_46",
+   "n_variables": 816,
+   "n_features": 17,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.061493370058558,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 35.41446208112875,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "49e1bcb251ba548f9207eaab2071e70972b646ec5d5bdbb0c8ae9f541c81d2c5"
+  },
+  {
+   "unit": "b4_oilgas_gasturbine_42",
+   "n_variables": 560,
+   "n_features": 15,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.317987737874036,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 37.206769817142344,
+   "linear_spread_over_resolvable": 74.41353963428469,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "8facc99bbb27b85e94efc82824c9fdf1402c2468a1acbbf5c5fbc334111a66f4",
+   "build_repeats": true
+  },
+  {
+   "unit": "b4_oilgas_gasturbine_43",
+   "n_variables": 560,
+   "n_features": 15,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.317987737874036,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 37.206769817142344,
+   "linear_spread_over_resolvable": 74.41353963428469,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "027fd2bed4c58a9c46d69831ac7ee90fdb4405c081b135885ba81eb48cc5a210",
+   "build_repeats": true
+  },
+  {
+   "unit": "b4_oilgas_gasturbine_44",
+   "n_variables": 560,
+   "n_features": 15,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.317987737874036,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 37.206769817142344,
+   "linear_spread_over_resolvable": 74.41353963428469,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "33985dc1d6854f09a96385f67ec9a0222ba643bfe75ff8026364ced779062f01"
+  },
+  {
+   "unit": "b4_oilgas_gasturbine_45",
+   "n_variables": 560,
+   "n_features": 15,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.317987737874036,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 37.206769817142344,
+   "linear_spread_over_resolvable": 74.41353963428469,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "1daa4b312a39ac9875487bc3ee7b1d0e16c2fde27fb3589b3795aab2d011ff0e"
+  },
+  {
+   "unit": "b4_oilgas_gasturbine_46",
+   "n_variables": 560,
+   "n_features": 15,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.317987737874036,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 37.206769817142344,
+   "linear_spread_over_resolvable": 74.41353963428469,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s"
+   },
+   "hamiltonian_sha256": "26073ec7ee81da8da371febf9db92c7d6805adc740d0d817984892c49e2f7fa4"
+  }
+ ],
+ "block": {
+  "calls": 10,
+  "cap_s": 340.0,
+  "screen_failures": [],
+  "quote_known": true,
+  "quote_low_s": 210.0,
+  "quote_high_s": 310.0
+ },
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f161_b4_device.py",
+  "generator_commit": "d3f953b060c418537fad537fe306660749c8aa79",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "df136163d6314e028830e99ebee412b9"
+ }
+}
