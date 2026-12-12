@@ -44,6 +44,24 @@ def test_unrounded_emulation_reaches_the_optimum():
     assert max(np.abs(x - s[0]).max() for x in s) < 1e-6
 
 
+def test_a_copy_of_the_fitted_answers_is_chosen_but_not_kept():
+    """The plan's reference (Sprint 37, show the rule can fire): a
+    'setting' that returns the device's answers on the fitted instances
+    wins the fit and must not be kept on held-out instances."""
+    rng = np.random.default_rng(0)
+    device = {k: rng.dirichlet(np.ones(6)) for k in ("f1", "f2", "h1", "h2")}
+    fitted = ("f1", "f2")
+    current = {k: [device[k] + 0.002 * rng.standard_normal(6)] for k in device}
+    copy = {k: [device[k] if k in fitted else device["f1"]] for k in device}
+
+    def mean(setting, keys):
+        return np.mean([f221.distance(setting[k], device[k]) for k in keys])
+    fit = {"current": mean(current, fitted), "copy": mean(copy, fitted)}
+    assert min(fit, key=fit.get) == "copy"
+    held = ("h1", "h2")
+    assert not f221.require_held_out_gain(mean(copy, held), mean(current, held))
+
+
 def _proof(old: str, new: str, test: str, label: str) -> None:
     from injection import Mutation, assert_can_fail, run_pytest
     assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],

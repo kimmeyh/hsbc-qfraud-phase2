@@ -36,10 +36,14 @@ minus single, scored on month 5:
 - The entry named swap descent from `exp3_controls`, which has none; the
   module uses `f176_below_greedy.swap_search` (best-improvement 1-swap
   from greedy), stated in its header before the run.
-- The emulator arm used the emulator's current defaults. F221 (same
-  sprint) found an unrounded, 2,000-step setting closer to Dirac-3S on
-  convex instances; these instances are of the same kind, so the arm is
-  near the exact optimum either way.
+- The emulator arm used the emulator's current defaults (coefficients
+  rounded to 1/200 of the largest, 200 steps). F221 (same sprint) found
+  that setting about 0.0024 per weight from Dirac-3S's answers
+  (`experiments/phase2/results/f221_emulator_fit.json`), and an
+  unrounded, 2,000-step setting much closer. The emulator arm scores
+  below greedy and swap search in both arms on five of six instances
+  (the exception is 44 `mid`, averaged). **Inferred**: part of that gap
+  is the rounding, so this arm does not stand for the device here.
 
 ## Limits
 
