@@ -446,3 +446,164 @@ stated; if it shows the best is optimal, the lane closes with evidence.
 1. Card F250, an exact solve of the cardinality form on the 6 instances with SCIP (zero metered), priority 26, targeted at Sprint 38; a device card is proposed only from F250's result.
 2. Card F250 as in option 1, and F251, Dirac-3S on the 3 non-convex instances in integer mode (3 calls, seconds quoted at refinement, Criterion H), priority 28, targeted at Sprint 38.
 3. No cards; the device lane on this selection closes with F240's write-up.
+
+## D10. Is F208's device block approved (Task K, B5's QSVM on Dirac-3S)?
+Asked 2026-12-11 at Sprint 37 execution, after F208's dry run
+(`experiments/phase2/results/f208_qsvm_device_dry_run.json`). Criterion
+H: a metered block needs its own approval with the call count and the
+expected seconds.
+**What.** Ten calls on Dirac-3S, one per seed 42-51: B5's QSVM problem
+exactly (27 variables, B5's recorded features, relaxation schedule 2, one
+sample), under amendment P2-A26. The dry run built all ten offline at 27
+variables, and seeds 42 and 43 solved exactly reproduce F207's AUPRC.
+**Why it matters.** F207 found the emulator and the exact solver equal
+on all ten seeds, mean test AUPRC 0.300, against B5's Dirac-3 device at
+0.2213 on the same seeds. The block asks whether Dirac-3S returns the
+exact vertex (B5's shortfall was Dirac-3's) or reproduces B5's lower
+scores (the device sets the lane's score). Not running leaves that open.
+**Kind per option.**
+- Option 1: planned work (the sprint plan's Task K).
+- Option 2: none; the question stays open.
+**Cost per option.**
+- Option 1: 10 calls. `qpu_cost_model` has no Dirac-3S anchor within 2x
+  of 27 variables, so the seconds are unknown; B5 cost about 1.2 s per
+  fit on Dirac-3. Cap 120 s, enforced between seeds with a 9 s planning
+  high per call. Balance 8,320 s (read 2026-12-11,
+  `experiments/results/allocation_reads.json`). About 15 minutes of
+  session time plus queue.
+- Option 2: 0 s.
+**Recommendation: 1.** The smallest block, with the sharpest question:
+an exact answer is already known, so any gap is the device's.
+**Options.**
+
+1. Approve: 10 calls on Dirac-3S, seconds unknown (B5: about 1.2 s per fit on Dirac-3), cap 120 s.
+2. Do not run F208 this sprint.
+
+## D12. Is F206's device block approved (Task M, the SPECTRA proxy pools on Dirac-3S)?
+Asked 2026-12-11 at Sprint 37 execution, after F206's dry run
+(`experiments/phase2/results/f206_device_dry_run.json`). Criterion H.
+**What.** Forty calls on Dirac-3S, seeds 42-51 on each of
+energy_steel (833 variables), maintenance_ai4i (298), oilgas_gasturbine
+(575) and telecom_churn (833), under amendment P2-A25. Each call
+receives the F157 proxy lane's own problem. The dry run rebuilt seeds 42
+and 43 of each dataset: all 8 reproduce the stored proxy AUPRC exactly
+and all 8 pass A31's resolution screen.
+**Why it matters.** It asks whether the device scores like the exact
+solve on pools of four sizes and four datasets. A yes lets the SPECTRA
+comparison pages stand for the device; a no is a measured device effect
+by pool size.
+**Kind per option.**
+- Option 1: planned work (Task M).
+- Option 2: none.
+**Cost per option.**
+- Option 1: 40 calls; `qpu_cost_model.quote` gives 21-31 s per call at
+  833 and 575 variables and 21-22 s at 298, so 840-1,150 s for the
+  block. Cap 1,300 s. Balance 8,320 s. About 2 hours of session time
+  (each unit rebuilds its pool before its call), mostly unattended.
+- Option 2: 0 s.
+**Recommendation: 1.** The dry run shows every built unit is the lane's
+own problem and passes the screen; the block is the largest of the six,
+so it runs after the smaller ones.
+**Options.**
+
+1. Approve: 40 calls on Dirac-3S, 840-1,150 s quoted, cap 1,300 s.
+2. Do not run F206 this sprint.
+
+## D13. Is F161's device block approved (Task N, B4's ten cells on Dirac-3S)?
+Asked 2026-12-11 at Sprint 37 execution, after F161's dry run
+(`experiments/phase2/results/f161_b4_device_dry_run.json`). Criterion H.
+**What.** Ten calls on Dirac-3S: B4's cells telecom_churn (816
+variables) and oilgas_gasturbine (560), seeds 42-46, label `target`,
+under amendment P2-A27. Built by F142's B4 builder with seeded weak
+learners and scored by F142's scorer (B4's in-segment edge against the
+matched random control) plus outcome blocks. The dry run built all ten:
+every unit passes A31's resolution screen, and seeds 42 and 43 of each
+cell rebuild to the same problem.
+**Why it matters.** It asks whether Dirac-3S changes B4's null or
+negative in-segment edges from Dirac-3. A no closes the SPECTRA
+in-segment lane for the device on both generations; a yes means Phase
+1's B4 reading is Dirac-3's only. F162 and F157 (the proxy below the RBF
+SVM on both datasets) predict no.
+**Kind per option.**
+- Option 1: planned work (Task N; the team lead's D1 selection answers
+  the card's run condition 1, and the balance answers condition 2).
+- Option 2: none.
+**Cost per option.**
+- Option 1: 10 calls, `qpu_cost_model.quote` 21-31 s each, 210-310 s.
+  Cap 340 s. Balance 8,320 s. About 30 minutes of session time.
+- Option 2: 0 s.
+**Recommendation: 1.** The card was selected for this sprint, both run
+conditions hold, and the dry run found nothing that blocks a send.
+**Options.**
+
+1. Approve: 10 calls on Dirac-3S, 210-310 s quoted, cap 340 s.
+2. Do not run F161 this sprint.
+
+## D11. Is F204's device block approved, and with the resolution screen enforced or reported (Task L, the ULB proxy pool on Dirac-3S)?
+Asked 2026-12-11 at Sprint 37 execution, after F204's dry run
+(`experiments/phase2/results/f204_device_dry_run.json`). Criterion H.
+**What.** Ten calls on Dirac-3S, seeds 42-51, each receiving the ULB
+proxy lane's own problem (833 variables), under amendment P2-A24. The
+dry run rebuilt seeds 42 and 43: both reproduce F166's stored test
+AUPRC exactly (0.824489 and 0.782858), and both FAIL A31's resolution
+screen: the off-diagonal spread of J is 0.014 and 0.007 of the step the
+device is modeled to resolve (pass needs at least 1). P2-A24 says each
+unit must pass the screen before it is sent, so as written the block
+sends nothing.
+**Why it matters.**
+- The screen is a model (A31: about 200:1 resolution). F221 (this
+  sprint) found that model not supported for the continuous mode: with
+  no rounding the emulator lands on Dirac-3S's samples on all six F218
+  instances, held-out distance 1.2e-07 against 0.0024 for the 200:1
+  model. F142 reported, not enforced, this screen for the ULB pool (its
+  B2 unit).
+- Sending with the screen reported tests the screen itself: if the
+  device still matches the exact solve, the screen is too strict for
+  this mode; if not, the screen was right.
+- Not sending keeps P2-A24 as written and leaves the ULB device lane
+  open.
+**Kind per option.**
+- Option 1: Prevention (a dated supplement to P2-A24 written before the
+  first call, and the module's ULB card set to report the screen, so the
+  rule changes in the record, not silently).
+- Option 2: none; the lane stays open.
+**Cost per option.**
+- Option 1: 10 calls, `qpu_cost_model.quote` 21-31 s each, 210-310 s.
+  Cap 340 s. Balance 8,320 s. About 30 minutes of session time plus
+  about 15 minutes for the supplement and the module change.
+- Option 2: 0 s.
+**Recommendation: 1.** F221's evidence says the screen's model does not
+describe the continuous mode, and the run measures that directly on a
+problem whose exact answer is known.
+**Options.**
+
+1. Approve with the screen reported, not enforced: a dated supplement to P2-A24 first, then 10 calls on Dirac-3S, 210-310 s quoted, cap 340 s.
+2. Do not run F204 this sprint (P2-A24 as written; the screen fails, so nothing is sent).
+
+## D14. Is F143's device block approved (Task O, telecom_churn with all 18 features on Dirac-3S)?
+Asked 2026-12-11 at Sprint 37 execution, after F143's dry run
+(`experiments/phase2/results/f143_b4_device_dry_run.json`). Criterion H.
+**What.** Five calls on Dirac-3S: B4's telecom_churn cell with the
+`age` drop lifted (18 features), seeds 42-46, under amendment P2-A28.
+**The dry run built 969 variables, not the 987 the card and P2-A28
+state** (B4's builder, schedule 3, makes 969 learners from 18
+features). Every unit passes the screen, and seeds 42 and 43 rebuild to
+the same problem.
+**Why it matters.** It asks whether the dropped feature caused B4's
+negative edges on telecom_churn. F157 (the proxy below the RBF SVM on
+this dataset) and B4's negative edges predict no change.
+**Kind per option.**
+- Option 1: planned work (Task O), run at the size the builder makes.
+- Option 2: none.
+**Cost per option.**
+- Option 1: 5 calls; `qpu_cost_model.quote(969, 8)` gives 21-31 s per
+  call from 3 anchors, 105-155 s, but 969 is above the largest anchor
+  (833), so the high figure is a floor, not a bound. Cap 600 s, checked
+  between units. Balance 8,320 s. About 20 minutes of session time.
+- Option 2: 0 s.
+**Recommendation: 1.** The size differs from the card's figure but the
+question is the same, and the cap bounds the unknown high end.
+**Options.**
+
+1. Approve: 5 calls on Dirac-3S at 969 variables, 105-155 s quoted (high end a floor), cap 600 s.
+2. Do not run F143 this sprint.

@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Quantum Computing Expert Version
 
-**Version 1.8**, 2026-12-02 (Sprint 36, card F178). For readers with
+**Version 1.9**, 2026-12-11 (Sprint 37, card F178). For readers with
 undergraduate-or-above or professional quantum computing experience,
 not necessarily in machine learning. Acronyms and common terms link to
 the [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md);
@@ -13,6 +13,20 @@ The appendix here holds only what neither defines.
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.9, 2026-12-11**: no metered [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) time. F218's stored
+  [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s) samples, recomputed, sit within 0.00037 per weight of the
+  unrounded optimum of a strongly convex form on 6 of 6 instances, and
+  the continuous-mode emulator matches them once its 200:1 rounding is
+  removed. The equal-weight cardinality form is non-convex on 3 of 6
+  instances, but annealing and swap descent close its gap below greedy
+  in seconds. B5's quantum support vector machine on the [Dirac-3](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3)
+  emulator scores above its device rows, with no reliable gap. Free
+  simulators agree with our reference, no exact optimizer removes a
+  two-qubit gate, and a Riemannian, measurement-free model compiles to
+  depth 90,273 at two steps on 4 rows. Sections 2, 3 and 4 give the
+  tagged claims. (Non-convex form F240, emulator fit F221, emulated B5
+  F207, windows F231, simulators F244, optimizers F245, Riemannian
+  model F224; Sprint 37.)
 - **1.8, 2026-12-02**: the [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) arm ran: six [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s) calls, 43.0
   metered seconds, on the continuous form with the native sum
   constraint, which F223 chose because it keeps the most data after
@@ -255,6 +269,40 @@ nothing.
   twin on the same device, but both fail the resolution screen, so
   the test is weak; the 45-variable fits have only Dirac-3 history.
   67.0 metered seconds (`docs/phase2/F95_SCHEDULE4.md`).
+- [SIM] F240 part 1 (Sprint 37), recomputed from F218's stored Dirac-3S
+  output: the form F218 sent is strongly convex, with smallest
+  eigenvalue of J 2.000 on every instance (lam = 2.0). Every sample lies
+  within 0.00037 per weight of the unrounded optimum, against 0.0023 to
+  0.0025 from the rounded problem's optimum and a rounding step of
+  0.015; the finest step in the samples is 1e-7. The device's reading
+  equals the convex optimum's on 6 of 6 instances. These figures replace
+  F218's unverified ones, including the 5 of 6 in section 3
+  (`docs/phase2/F240_NONCONVEX.md`,
+  `experiments/phase2/results/f240_nonconvex.json`).
+- [SIM] F221 (Sprint 37, exploratory): the continuous-mode emulator
+  fitted to F218's Dirac-3S samples. With no coefficient rounding and
+  2,000 steps it lands on the device's best sample on all six
+  instances; held out (seed 44), the mean largest per-weight distance
+  is 1.2e-07, against 0.0024 for the current setting (rounding to 1/200
+  of the largest coefficient, 200 steps). The fit is monotone in the
+  rounding: about 0.0024 at 1/200, 0.0004 at 1/1000 and 0.0001 at
+  1/5000. The device's 8 samples sat at one point on every instance.
+  A31's 200:1 resolution model is not supported for the continuous mode
+  here. Inferred: the instances are strongly convex, so any converged
+  solver reaches the same point, and the match does not show that the
+  emulator predicts the device on non-convex instances
+  (`docs/phase2/F221_EMULATOR_FIT.md`).
+- [HW, SIM] F207 (Sprint 37, exploratory, emulated): B5's quantum
+  support vector machine (13 features, 27 variables) with Dirac-3
+  replaced by the emulator scores a mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) of 0.300 (t95% 0.203
+  to 0.397), against 0.2213 for B5's device rows on the same ten seeds.
+  The emulator equals the exact optimum to 1e-6 per weight on 10 of 10
+  seeds, and that optimum is a vertex: all weight on one negated
+  feature. Inferred: the problem does not explain the device's lower
+  mean. Either Dirac-3 did not reach the vertex (11 of B5's 12
+  Hamiltonians exceed the resolution limit) or it reached another
+  point; F208 on Dirac-3S and B5's stored responses can tell them apart
+  (`docs/phase2/algorithms/ULB_QSVM_EMULATED.md`).
 
 ### What outside research says
 
@@ -381,6 +429,27 @@ design has room, but the best classical gain below greedy is under
   the device's reading on 5 of 6 instances, the confirmatory one
   included. On this form the device acted as a convex solver whose
   answer was computable in advance (`docs/phase2/F218_DEVICE.md`).
+- [SIM] F240 part 2 (Sprint 37, exploratory, zero metered): the
+  equal-weight cardinality form (binary x, exactly m learners) is
+  non-convex on 3 of 6 instances, with 2 or 3 local minima from 100
+  starts, and P2-A19's rule is met there: the best energy is below
+  greedy's and the rounded relaxation's by more than 1e-6. But on those
+  three the gap below greedy is 1.7e-6 to 6.1e-5 in an energy near -0.70
+  or -0.82 (44/free, which counts as convex, is 6.4e-5 below greedy),
+  and all three annealing seeds, or swap descent from greedy, reach the
+  same best in seconds. The continuous relaxation bound sits 0.05 to
+  0.16 below the best, too loose to say whether it is the global
+  optimum. An exact mixed-integer solve with [SCIP](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-scip) answers that at zero
+  metered cost; decision D8 asks whether it comes before a device card
+  (`docs/phase2/F240_NONCONVEX.md`).
+- [SIM] F231 (Sprint 37, exploratory): J and C averaged over three
+  overlapping windows instead of the latest one change every selected
+  support, but move month-5 [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) by under 0.001 on average for
+  greedy, swap search and the emulator: no evidence either way. The
+  emulator arm ran the old default (rounding to 1/200, 200 steps), which
+  F221 put about 0.0024 per weight from Dirac-3S, and it scored below
+  greedy and swap search on five of six instances; part of that gap is
+  inferred to be the rounding (`docs/phase2/F231_WINDOWS.md`).
 
 ### What outside research says
 
@@ -444,6 +513,39 @@ to simulate through many non-Clifford gates.
   and the rank changes on 2 seeds. [Recall](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-recall) at the 0.5% budget moves by at
   most one fraud per seed. Qiskit Aer's sampler agreed with the exact
   values within 0.055 (`docs/phase2/F236_SIMULATORS.md`).
+- [SIM] F244 (Sprint 37): F106's seed-42 circuit (8 qubits, 48
+  two-qubit gates) on one test row, against the NumPy reference.
+  PennyLane `default.qubit` and `lightning.qubit`, and Qiskit Aer's
+  statevector, density-matrix and matrix-product-state methods, all
+  reach fidelity 1 within rounding (floor 1 - 1e-10). Seven noiseless
+  shot-based cloud runs (qBraid `qir-sv`, the IonQ simulator, QPerfect
+  `mimiq-sv` and `mimiq-mps`) stay within 5 standard errors per outcome,
+  with a balance change of 0.0 credits. IonQ's simulator gives a total
+  variation distance of 0.005 at 8,192 shots, where Aer gives 0.058 and
+  the other cloud simulators 0.056 to 0.063; inferred: its counts carry
+  little or no sampling noise. The `IQM Garnet` noise model, a 2022
+  static calibration, moves the distribution by 0.18 after transpiling
+  to depth 145: a noise prediction, not a measurement. Shot caps:
+  `qir-sv` 2,000 and Quobly 1,000 (`docs/phase2/F244_SUITE.md`).
+- [SIM] F245 (Sprint 37): no exact optimizer removes a two-qubit gate.
+  F106's circuit keeps 48, the same architecture 72 at 12 qubits and 96
+  at 16; each Z-Z rotation needs two, and the ring is already minimal
+  in this gate set. Qiskit level 1 is the smallest on all 10 circuits:
+  456 gates to 216 on F106's circuit, depth 120 to 90, a 53% cut, at
+  fidelity within 1e-14 of 1. On a device the lever is the Z-Z ring
+  itself, not the optimizer (`docs/phase2/F245_OPTIMIZER.md`).
+- [SIM] F224 (Sprint 37, exploratory): Riemannian, measurement-free
+  training on F157's 8 encoded features, simulated exactly. Mean test
+  [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.128 and 0.126 for the two encodings against 0.175 for F106's
+  circuit; the loss fell at every step, but only from 0.50 to between
+  0.433 and 0.464 in 60 steps, so it is undertrained. The compiled step
+  grows fast in the step count k: depth 5,029 (4 rows) and 10,037 (8
+  rows) at k = 1, but 90,273 and 340,769 at k = 2, because each oracle
+  nests the whole previous step. The product formula keeps state
+  fidelity to the exact update between 0.9977 and 0.99991, and one shot
+  pass gave 0.4291 against the exact 0.4194. Inferred: on a device this
+  training is limited by depth after one or two steps
+  (`docs/phase2/F224_RIEMANNIAN.md`).
 
 ### What outside research says
 

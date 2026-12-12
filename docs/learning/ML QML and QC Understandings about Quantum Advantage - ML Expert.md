@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Machine Learning Expert Version
 
-**Version 1.8**, 2026-12-02 (Sprint 36, card F178). For readers with
+**Version 1.9**, 2026-12-11 (Sprint 37, card F178). For readers with
 undergraduate-or-above or professional machine learning and data-science
 experience. Acronyms and common terms link to the
 [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md),
@@ -13,6 +13,21 @@ covers the [devices](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Ad
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.9, 2026-12-11**: eight runs and one intake, no metered device
+  time. Experiment 5b's segment S acceptance does not hold on months 5
+  and 6: the cluster interval crosses zero on month 5 and the edge
+  reverses on month 6, so routing S to the proxy is closed. B5's
+  [QSVM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qsvm) with the device replaced by the emulator scores above B5's
+  device rows, with no reliable gap, and its optimum is a one-feature
+  vertex. A Riemannian, measurement-free [QML](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qml) model was undertrained and
+  below F106's circuit. The non-convex selection form leaves a gap
+  below greedy that cheap classical search closes. Free simulators
+  agree with our reference, no exact optimizer removes a two-qubit
+  gate, and most [QML](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qml) packages wait on the NumPy pin. An intake of a
+  tabular foundation model article is in section 3. (Held-out check
+  F238, emulated B5 F207, Riemannian model F224, non-convex form F240,
+  windows F231, simulators F244, optimizers and packages F245, intake
+  F239; Sprint 37.)
 - **1.8, 2026-12-02**: Experiment 5b ran on the stored scores, with no
   device time. The proxy is accepted on segment S and nowhere else;
   the entry predicted no acceptance, so the run is exploratory and is
@@ -370,6 +385,22 @@ deterministic lanes decided more readings than any model choice.
 - The same paper says the weighted features could explain decisions but
   did not examine it (EvidenceBasedDB `emami-explainability-not-examined`,
   high).
+- A tabular foundation model ([TFM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-tfm)) is pretrained once, typically on
+  millions of synthetic tables, and returns probabilities for an unseen
+  table in one forward pass, with no gradient steps and no
+  hyperparameter search (EvidenceBasedDB `mancilla-tfm-definition`,
+  high).
+- One public credit benchmark gives every model the same 2,000
+  training and 1,000 validation clients and scores once on a frozen
+  4,500-client test set, with three seeds and
+  [paired bootstrap intervals](#ml2-paired-bootstrap) against XGBoost (EvidenceBasedDB `mancilla-underwritebench-protocol`,
+  high). Its author states that the [TFM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-tfm) edge has not been measured at
+  production training sizes (EvidenceBasedDB
+  `mancilla-scale-not-measured`, low), and that a quantum credit claim
+  without a [TFM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-tfm) baseline is incomplete (EvidenceBasedDB
+  `mancilla-quantum-baseline-incomplete-without-tfm`, low). Our [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis)
+  training fold is about 410,600 rows, far above that regime (our
+  reading, from `docs/phase2/F239_TFM_INTAKE.md`).
 
 ## 4. Ceilings: how much is left to find
 
@@ -471,6 +502,36 @@ classical pool build is the cost that grows fastest.
   the same 86 S frauds (a cluster bootstrap, outside the entry, gives
   [-0.0013, 0.39]), and that the gain lies below the budget's top
   ranks (`docs/phase2/EXP5B_ROUTER.md`).
+- [SIM] F238 (Sprint 37, exploratory): segment S on held-out months,
+  under P2-A18's fixed rule (mean edge at least 0.01 and the 99% cluster
+  interval's lower end above 0). Month 5 (2,925 S rows, 138 frauds, 579
+  card-address clusters): mean in-segment [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) edge +0.0831, positive
+  on 10 of 10 seeds (seed 99% interval 0.0586 to 0.1076), but the 99%
+  cluster interval is -0.0394 to 0.2265, so the rule fails. Month 6
+  (185 rows, 29 frauds): -0.1650, negative on every seed. Inside the
+  global 0.5% budget on month 5 the champion catches a mean 29.1 S
+  frauds to the proxy's 20.2, and it leads recall at 0.5% and 5% on
+  both months. All 20 refits reproduced F174's month-4 scores exactly.
+  Routing S to the proxy is closed (`docs/phase2/F238_S_HELDOUT.md`,
+  `experiments/phase2/results/f238_s_heldout.json`).
+- [SIM] F240 (Sprint 37, exploratory): Experiment 3's equal-weight
+  cardinality form (binary x, exactly m learners) is non-convex on 3 of
+  6 instances, and P2-A19's rule is met there, but there the best energy
+  beats greedy by only 1.7e-6 to 6.1e-5, and annealing or swap descent from
+  greedy reaches it in seconds. Month-5 recall at 0.5%, best against
+  greedy: 0.143 against 0.137, 0.189 against 0.172, and 0.127 against
+  0.127. On the convex instances the rounded relaxation's selection can
+  score above the lowest-energy one (0.138 against 0.126), so a lower
+  energy does not always catch more fraud
+  (`docs/phase2/F240_NONCONVEX.md`).
+- [SIM] F231 (Sprint 37, exploratory): averaging J and C over three
+  overlapping windows (days 90-149) instead of the latest window (days
+  120-149) changes every selected support on all six instances, for
+  greedy, swap search and the emulator, but moves month-5 [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) by
+  under 0.001 on average (greedy 0.0009, swap search 0.0008, emulator
+  0.0007), higher on 3 or 4 of 6 against a lead threshold of 5. No
+  evidence either way; single-window selection stays
+  (`docs/phase2/F231_WINDOWS.md`).
 
 ## 6. Quantum machine learning
 
@@ -514,6 +575,44 @@ not on those three properties.
   [qubits](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-qubit) it is exactly simulable by statevector, and on [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis) it is
   dequantized (`experiments/phase2/src/f106_dequant.py`,
   `docs/phase2/F157_QNN_IEEE.md`).
+- [HW, SIM] F207 (Sprint 37, exploratory, emulated): B5's [QSVM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qsvm)
+  (sign-augmented primal, 13 features, 27 variables) with the device
+  replaced by the Dirac-3 emulator, seeds 42-51: mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.300
+  (t95% 0.203 to 0.397), against 0.2213 for B5's device rows on the same
+  seeds. The interval's lower end is below the device level and 6 of 10
+  seeds beat their device row, so no reliable gap is claimed. The
+  emulator equals the exact optimum on 10 of 10 seeds, and the optimum
+  is a vertex: all weight on one negated feature (-V3 on 8 seeds, -V12
+  on 2), a one-feature ranking with recall 0.267, 0.532 and 0.752 at the
+  0.1%, 0.5% and 5% budgets. The recomputed mutual-information feature
+  lists drifted from B5's on 7 of 10 seeds; rerun on B5's recorded
+  lists, every score is identical
+  (`docs/phase2/algorithms/ULB_QSVM_EMULATED.md`,
+  `experiments/phase2/results/f207_qsvm_emulated.json`).
+- [SIM] F224 (Sprint 37, exploratory): a Riemannian, measurement-free
+  model on F157's 8 encoded [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis) features, month 4, seeds 42-46:
+  mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.128 (encoding A) and 0.126 (encoding B, with a
+  Z-Z ring), against 0.175 for F106's circuit and 0.129 for logistic
+  regression on the same rows; mean test [AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) 0.630 and 0.627. The
+  loss fell at every step, but only from 0.50 to between 0.433 and
+  0.464 in 60 steps, and was still falling, with the chosen step size
+  at the top of its grid (1.0). It is undertrained, so whether the 8
+  features are the limit is not settled (`docs/phase2/F224_RIEMANNIAN.md`).
+- [SIM] F244 (Sprint 37, simulated): five exact local simulators match
+  the NumPy reference for F106's circuit at fidelity 1 within rounding,
+  and seven noiseless cloud shot runs stay within a 5-standard-error
+  sampling bound, all at zero cost. IonQ's simulator returns counts
+  closer to exact than sampling allows (total variation distance 0.005
+  at 8,192 shots, against Aer's 0.058); we infer it adds little or no
+  shot noise, so it is not used where shot noise is the question
+  (`docs/phase2/F244_SUITE.md`).
+- [SIM] F245 (Sprint 37, simulated): no exact optimizer removes a
+  two-qubit gate from F106's circuit (48 kept); Qiskit level 1 cuts the
+  total gate count from 456 to 216 (53%), every removed gate a one-qubit
+  gate. Qiskit Machine Learning, sQUlearn,
+  PennyLane 0.45.1 and Qiskit 2.6.3 declare `numpy>=2.0`, so the
+  repository's `numpy<2.0` pin blocks them; no [QML](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qml) framework was added
+  (`docs/phase2/F245_OPTIMIZER.md`, `docs/phase2/F245_QML_PACKAGES.md`).
 
 ### What outside research says
 
