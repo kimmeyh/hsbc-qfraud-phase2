@@ -447,6 +447,8 @@ stated; if it shows the best is optimal, the lane closes with evidence.
 2. Card F250 as in option 1, and F251, Dirac-3S on the 3 non-convex instances in integer mode (3 calls, seconds quoted at refinement, Criterion H), priority 28, targeted at Sprint 38.
 3. No cards; the device lane on this selection closes with F240's write-up.
 
+**Changed since asked (2026-12-11, Sprint 37 Phase 5 review).** Two figures in What are corrected in `docs/phase2/F240_NONCONVEX.md`: on the 3 instances where the rule is met the gap is 1.7e-6 to 6.1e-5 (6.4e-5 is 44 free, which does not meet it); and not every method reaches the best: on 42 free and 43 free swap descent from greedy stays at greedy's energy, and on 44 mid only annealing seed 0 and swap descent reach it. The options and the recommendation are unchanged; the corrections strengthen the case for an exact solve before any device run.
+
 ## D10. Is F208's device block approved (Task K, B5's QSVM on Dirac-3S)?
 Asked 2026-12-11 at Sprint 37 execution, after F208's dry run
 (`experiments/phase2/results/f208_qsvm_device_dry_run.json`). Criterion
