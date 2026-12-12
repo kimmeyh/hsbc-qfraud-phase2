@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **feat**: device-lane module `experiments/phase2/src/f157_device_lanes.py` for F205 (IEEE-CIS), F204 (ULB) and F206 (SPECTRA) under P2-A23 to P2-A25: the proxy lane's own fit runs with its simplex solve intercepted, so Dirac-3S receives exactly the lane's problem; the dry run rebuilds seeds 42 and 43 per dataset, must reproduce the stored proxy AUPRC, screens and quotes the block; the metered run sends one attempt per unit through `device_store` and stops at the cap. Refusals for a different problem, a failed screen and a non-reproducing build, each with a red proof (Issues #175, #185, #186, Sprint 37 Tasks B, L and M).
+
 - **docs**: F224 result `docs/phase2/F224_RIEMANNIAN.md`: the Riemannian, shape-free model reaches mean month-4 AUPRC 0.128 (encoding A) and 0.126 (B) against F106's circuit at 0.175 on the same seeds; the loss fell at every step but only to about 0.44 of 0.50 in 60 steps, so the model is undertrained and the question stays open; one compiled step at k = 2 reaches depth 340,769 for 8 rows (Issue #181, F224, Sprint 37 Task H).
 
 - **test**: F221's plan reference: a setting that copies the device's answers on the fitted instances wins the fit and is not kept on the held-out ones (shown red with the comparison reversed). `docs/phase2/F231_WINDOWS.md` now states the emulator arm's rounding and its lower scores instead of an unsupported "near the optimum"; the F187 card limits the 20-qubit cloud use to evaluation (Issues #180, #182, #189, Sprint 37).
