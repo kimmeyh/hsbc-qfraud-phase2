@@ -63,8 +63,8 @@ only at 0.1% on month 5.
 ## Drivers and entities (seed 42, month 5)
 
 - **Proxy**: setting `uid_TransactionAmt_std` to its training median
-  drops the proxy's S AUPRC by 0.056 (the champion's by 0.036). No
-  other proxy feature drops it by more than 0.011.
+  drops the proxy's S AUPRC by 0.056 (the champion's by 0.036). The
+  next largest drop is 0.010 (V201).
 - **Champion**: its largest mean contributions on S's frauds are V156,
   V257, V139 (negative), V201 and V70.
 - **Entities**: the proxy ranks 45 S frauds above every S negative,

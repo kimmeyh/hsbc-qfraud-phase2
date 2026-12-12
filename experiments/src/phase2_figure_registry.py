@@ -411,4 +411,40 @@ REGISTERED: dict[str, dict[str, str]] = {
         "17.7": "the 20-qubit fit projection, as registered for "
                 "F236_SIMULATORS.md",
     },
+    "F238_S_HELDOUT.md": {
+        **{f: "a ten-seed mean of per-seed values in f238_s_heldout.json "
+              "(per_seed AUPRC, s_frauds_in_budget, or an outcome block's "
+              "recall); recomputed 2026-12-11"
+           for f in ("0.023", "0.111", "0.4063", "0.479", "0.4894", "0.558",
+                     "0.794", "20.2", "29.1")},
+    },
+    "F239_TFM_INTAKE.md": {
+        **{f: "a model version, license version or parameter count quoted "
+              "from the model's own page (TabPFN 2.5 and 2.6, OpenMDW-1.1, "
+              "Seldon's 213.5M); not ours"
+           for f in ("1.1", "2.5", "2.6", "213.5")},
+        **{f: "an arXiv identifier, quoted; not a figure"
+           for f in ("2511.08667", "2611.23001", "2611.32257")},
+    },
+    "F240_NONCONVEX.md": {
+        **{f: "a difference of two method energies in f240_nonconvex.json "
+              "(classical_gap), written as a mantissa with its power of "
+              "ten; recomputed 2026-12-11"
+           for f in ("-9.5", "-6.9", "-6.4", "-6.1", "-4.2", "-1.9", "-1.7",
+                     "-1.0", "1.7", "6.4")},
+        "0.017": "seed 43 free's recall at 0.5%, best_local_minimum minus "
+                 "greedy (0.189 - 0.172) in f240_nonconvex.json; "
+                 "recomputed 2026-12-11",
+    },
+    "F245_QML_PACKAGES.md": {
+        **{f: _PYPI for f in ("0.45", "0.9", "2.0", "2.6", "3.10", "3.12",
+                              "3.13", "3.7", "3.9")},
+        "2307.10120": "an arXiv identifier, quoted; not a figure",
+    },
+    "algorithms/ULB_QSVM_EMULATED.md": {
+        **{f: "a ten-seed mean of the emulator rows' recall in "
+              "f207_qsvm_emulated.json (at_budget_on_test, "
+              "at_high_budget_on_test); recomputed 2026-12-11"
+           for f in ("0.532", "0.752")},
+    },
 }

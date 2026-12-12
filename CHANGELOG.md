@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **fix**: the Phase 2 figure guard failed five new documents. Derived figures (ten-seed means, energy differences) and quoted versions and arXiv ids are registered with reasons in `phase2_figure_registry.py`; one figure was wrong and is corrected instead (F238's next-largest feature drop is 0.010, not 0.011) (Issues #174, #176, #177, #183, #190).
+
 - **docs**: F245 part 1 result `docs/phase2/F245_OPTIMIZER.md`: no optimizer removes a two-qubit gate from F106's circuit or its 12- and 16-qubit versions; Qiskit level 1 halves the single-qubit gates on all 10 circuits, every result exact (Issue #190, F245, Sprint 37 Task Q).
 
 - **docs**: F240 result `docs/phase2/F240_NONCONVEX.md` and decision D8: F218's device samples lie within 0.00037 of the convex optimum (smallest eigenvalue of J 2.000; reading matches on 6 of 6); the cardinality form is non-convex on 3 of 6 instances and P2-A19's rule is met there, but the gap (at most 6.4e-5) is closed by every annealing seed; D8 proposes an exact solve before any device card (Issue #176, F240, Sprint 37 Task C).
