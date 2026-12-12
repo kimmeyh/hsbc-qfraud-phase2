@@ -450,7 +450,7 @@ REGISTERED: dict[str, dict[str, str]] = {
               "(classical_gap), written as a mantissa with its power of "
               "ten; recomputed 2026-12-11"
            for f in ("-9.5", "-6.9", "-6.4", "-6.1", "-4.2", "-1.9", "-1.7",
-                     "-1.0", "1.7", "6.4")},
+                     "-1.0", "1.7", "6.1", "6.4")},
         "0.017": "seed 43 free's recall at 0.5%, best_local_minimum minus "
                  "greedy (0.189 - 0.172) in f240_nonconvex.json; "
                  "recomputed 2026-12-11",

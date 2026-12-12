@@ -14,18 +14,25 @@ m=10 and mid n=136 m=25, lam 2.0), the same six F218 sent to Dirac-3S.
   is 2.000 on every instance (lam = 2.0). Every device sample lies within
   **0.00037** per weight of the unrounded optimum, closer than to the
   optimum of the rounded problem (0.0023 to 0.0025), and far inside the
-  rounding step (0.015). The finest step in the samples is 1e-7. The
+  rounding step (0.015). The samples are stored to 7 decimals, so 1e-7 is the serialization
+  precision, not a measured device resolution (Unverified). The
   device's reading equals the convex optimum's reading on **6 of 6**
   instances. These replace F218's Unverified figures.
 - **Part 2, measured [SIM].** The equal-weight cardinality form (binary
   x, exactly m learners) is non-convex on **3 of 6** instances (2 or 3
-  local minima from 100 starts). On those 3, P2-A19's rule is met: the
+  local minima under 1-swap moves from 100 starts; a multimodality
+  heuristic that counts distinct supports, so equal-energy ties count
+  separately: on 42 free two of the three have the same energy). On those 3, P2-A19's rule is met: the
   best energy found is below greedy's and the rounded relaxation's by
   more than 1e-6.
-- **But the gap is small, and classical methods close it.** The best
-  beats greedy by 1.7e-6 to 6.4e-5 in an energy near -0.70 or -0.82.
-  All three annealing seeds, or swap descent from greedy, reach the same
-  best in seconds. The fraud value of the difference is up to +0.017
+- **But the gap is small, and classical methods close it.** On those 3
+  the best beats greedy by 1.7e-6 to 6.1e-5 in an energy near -0.70 or
+  -0.82 (44 free, which does not meet the rule, has the largest greedy
+  gap, 6.4e-5). The best is reached in seconds, but not by every method:
+  on 42 free and 43 free annealing reaches it and swap descent from
+  greedy stays at greedy's energy; on 44 mid only annealing seed 0 and
+  swap descent reach it, and 44 mid clears the 1e-6 margin by 0.7e-6
+  with the same recall (Corrected 2026-12-11, Sprint 37 review). The fraud value of the difference is up to +0.017
   recall at 0.5% (seed 43 free: 0.189 against greedy's 0.172), and 0
   elsewhere.
 - **Not known.** Whether the best found is the global optimum: the
@@ -57,7 +64,7 @@ cannot beat it. That is why F240 looked for a non-convex form.
 | 42 | mid | 1 | greedy | 0 | -4.2e-4 | 0.054 | No |
 | 43 | free | 2 | annealing | -1.9e-5 | -1.0e-3 | 0.157 | Yes |
 | 43 | mid | 1 | greedy | 0 | -6.9e-4 | 0.055 | No |
-| 44 | free | 1 | swap descent | -6.4e-5 | -1.7e-4 | 0.157 | No (convex by the count) |
+| 44 | free | 1 | swap descent | -6.4e-5 | -1.7e-4 | 0.157 | No (one local minimum found) |
 | 44 | mid | 2 | swap descent | -1.7e-6 | -1.0e-3 | 0.055 | Yes |
 
 Recall at the 0.5% budget on the next month (month 5), best against

@@ -123,12 +123,12 @@ def f207_exact(seed: int) -> float:
 
 
 # ------------------------------------------------------------- dry run
-def dry_run() -> dict:
+def dry_run(replace: str | None = None) -> dict:
     import data
     import f207_qsvm_emulated as f207
     import provenance
     import run_hardware_b5 as b5
-    rid, _ = provenance.start(DRY, resumable=False)
+    rid, _ = provenance.start(DRY, resumable=False, replace=replace)
     df = data.load_ulb()
     rows = []
     for seed in SEEDS:
@@ -143,6 +143,7 @@ def dry_run() -> dict:
             ex = scored(f"f208_dry_exact_{seed}", seed, f207.fit_arm("exact", d["Xtr"], d["y"]), d)
             require_reproduces(ex["test_auprc"], f207_exact(seed))
             row["exact_test_auprc"] = ex["test_auprc"]
+            row["exact_outcome"] = ex["outcome"]
         rows.append(row)
         print(seed, n, prob["sha256"][:12], row.get("exact_test_auprc"), flush=True)
     if len(rows) != len(SEEDS):
@@ -158,7 +159,8 @@ def dry_run() -> dict:
                               "bounded by call count",
                      "planning_high_s_per_call": per["high_s"]},
            "complete": True}
-    return provenance.write_result(DRY, doc, __file__, list(SEEDS), rid)
+    return provenance.write_result(DRY, doc, __file__, list(SEEDS), rid,
+                                   replace=replace)
 
 
 # -------------------------------------------------------------- metered
@@ -248,6 +250,8 @@ def run_metered(make_client=None, balance=None) -> int:
     if not done:
         print("REFUSING to mark complete: not every seed was read", flush=True)
     save(complete=done)
+    if done:
+        print("complete", flush=True)
     return 0
 
 
@@ -256,9 +260,10 @@ def main(argv=None) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry-run", action="store_true")
     g.add_argument("--metered", action="store_true")
+    ap.add_argument("--replace", default=None)
     a = ap.parse_args(argv)
     if a.dry_run:
-        print(json.dumps(dry_run()["block"]))
+        print(json.dumps(dry_run(a.replace)["block"]))
         return 0
     return run_metered()
 

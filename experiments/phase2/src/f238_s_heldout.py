@@ -199,6 +199,16 @@ def month_summary(y, seg_col, lanes: dict, champs: dict, clusters) -> dict:
 
 
 # ------------------------------------------------------------------ data
+SCORED = frozenset({f"month_{m}" for m in HELD_OUT} | {"pooled_5_6"})
+
+
+def all_scored(months: dict) -> bool:
+    """Every held-out month and the pooled pair were scored (the
+    completeness check before `complete`; Sprint 37 review: the first
+    version compared against months 4-6 and refused every rerun)."""
+    return set(months) == SCORED
+
+
 def build(tmp: Path) -> dict:
     """One fold: train months 0-3, eval months 4-6, through F174's
     `fold_data` (features and item-4 controls fitted on training rows)."""
@@ -358,8 +368,8 @@ def run(replace: str | None = None) -> dict:
                                              if len(top) else None)}
     s5_frauds = s5[y[s5] == 1]
     entity["all_s_frauds_share_unseen_uid"] = float(d["uid_unseen"][s5_frauds].mean())
-    if set(months) != {f"month_{m}" for m in MONTHS}:
-        raise RuntimeError(f"months scored {sorted(months)}, expected {list(MONTHS)}")
+    if not all_scored(months):
+        raise RuntimeError(f"scored {sorted(months)}, expected {sorted(SCORED)}")
     primary = months[f"month_{PRIMARY}"]
     doc = {"card": "F238", "sprint": 37, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "dataset": "ieee_cis",

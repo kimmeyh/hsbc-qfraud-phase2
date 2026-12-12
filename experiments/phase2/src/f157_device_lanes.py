@@ -423,6 +423,8 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
     if not done:
         print("REFUSING to mark complete: not every unit was read", flush=True)
     save(complete=done)
+    if done:
+        print("complete", flush=True)
     return 0
 
 

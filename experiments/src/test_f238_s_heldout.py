@@ -178,3 +178,15 @@ def test_the_cluster_term_can_fail():
            "    return bool(mean_edge >= MIN_EDGE)",
            "test_a_cluster_interval_reaching_zero_does_not_hold",
            "cluster term dropped")
+
+
+def test_a_run_missing_a_scored_month_is_refused():
+    """The completeness check reads the months `run` actually writes."""
+    assert f238.all_scored({"month_5": 0, "month_6": 0, "pooled_5_6": 0})
+    assert not f238.all_scored({"month_5": 0, "pooled_5_6": 0})
+
+
+def test_the_scored_months_check_can_fail():
+    _proof('    return set(months) == SCORED', '    return True',
+           "test_a_run_missing_a_scored_month_is_refused",
+           "a run missing a scored month accepted")

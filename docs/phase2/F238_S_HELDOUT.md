@@ -20,8 +20,10 @@ seconds; run time 24.9 minutes, under the 30-minute cap.
 - **At the operating budget the proxy catches fewer of S's frauds**:
   inside the global 0.5% budget on month 5, a mean of 20.2 S frauds
   for the proxy against 29.1 for the champion.
-- **Reading (P2-A18)**: month 4's S acceptance was specific to month 4's
-  frauds; routing S to the proxy is closed. F205 runs either way (team
+- **Reading (P2-A18)**: month 4's S acceptance is not shown to hold on
+  a later month (month 5's cluster interval crosses 0; month 6's
+  interval, -0.408 to 0.042, includes 0 too); routing S to the proxy is
+  closed. F205 runs either way (team
   lead, 2026-12-09).
 
 ## Reproduction check
@@ -57,8 +59,10 @@ month 5. On month 6 the difference is -0.031 (-0.077 to 0.015).
 | 6 | Proxy | 0.023 | 0.106 | 0.466 |
 | 6 | Champion | 0.023 | 0.111 | 0.558 |
 
-The champion leads at 0.5% and 5% on both months; the proxy is ahead
-only at 0.1% on month 5.
+The champion leads at 0.5% and 5% on both months. At 0.1% on month 5
+the proxy's recall is higher, but its tied scores make it flag 91 to
+169 rows against the budget's 87, so that figure is inflated by ties
+(Corrected 2026-12-11, Sprint 37 review).
 
 ## Drivers and entities (seed 42, month 5)
 
@@ -74,11 +78,14 @@ only at 0.1% on month 5.
 ## What this teaches
 
 - The month-4 acceptance rested on a ranking edge that a fresh month
-  does not keep once the fraud clusters are resampled, and that
-  reverses on month 6.
-- The proxy's AUPRC edge on S on month 5 sits below the operating
-  budget's top ranks: the champion still catches more S frauds inside
-  0.5%. That was the third caveat of Experiment 5b's review, and it
+  does not keep once the fraud clusters are resampled; month 6's mean
+  edge is negative, but its interval includes 0, so it is not shown to
+  reverse either.
+- Within S the proxy ranks more frauds above every S negative (45
+  against 24), yet inside the global 0.5% budget the champion catches
+  more S frauds: the proxy's S scores sit lower against the other
+  segments' scores, so fewer S rows reach the global budget. The
+  deficit is where S lands across segments, not weak ranking within S. That was the third caveat of Experiment 5b's review, and it
   holds on a new month.
 - Routing S to the proxy is closed. The learning documents record it
   as a lead that did not survive held-out months.
