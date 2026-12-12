@@ -964,3 +964,50 @@ B5 feature list, unchanged otherwise, to
 same learning question like for like; B5's comparison mean for it is
 B5's ten stratified rows (0.2213), not the 12-fit mean 0.212, which
 includes the temporal fit. The primary result is kept as run.
+
+### P2-A21. 2026-12-11: Learner selection over overlapping time windows (F231)
+
+- **Filed section**: 6, Experiment 3's selection (F153, F176), run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F231 code or run (Sprint 37 Task I, #182). Source:
+EvidenceBasedDB `qci-applications-portfolio-optimization-on-dirac-3`
+(`dirac3-portfolio-average-over-overlapping-periods`, high): QCi's
+portfolio work averages its statistics over overlapping periods. Zero
+metered seconds. Labeled exploratory.
+
+**Learning question, before any run (P2-A10).** **Does a selection
+whose statistics (J and C) are averaged over overlapping windows of
+past months hold up better on the next month than one built from the
+latest window alone?** Yes: the device formulation (F25, F218) builds
+its instance from averaged windows. No: single-window selection stays.
+
+**Fixed now.**
+- **Pool**: for each seed 42-44 and each instance size (`free` n=60
+  m=10, `mid` n=136 m=25), F176's pool build (`f25_emulator.
+  build_instances`'s recipe: the same features, learners and seeded weak
+  parameters), but fitted on **months 0-2** only, so months 3 and 4 are
+  out of sample for the pool. Both arms use this one pool.
+- **Single window (control)**: J and C from the pool's predictions on
+  month 4 (`exp3_controls.problem`, lam 2.0).
+- **Averaged windows**: three overlapping 30-day windows, days 90-119
+  (month 3), 105-134 and 120-149 (month 4); J and C computed on each and
+  averaged with equal weight.
+- **Refusal**: every window must end before the scored month (day 150);
+  `require_windows_before` refuses otherwise, with a test and red proof.
+- **Selection methods**, on each arm's (J, C): greedy, swap descent from
+  greedy (`exp3_controls`), and the emulator's best of 8 reading
+  (`dirac3_emulator`, `f223_forms.reading`).
+- **Measure**: each selection, weights solved on its support, scored on
+  month 5 (days 150-179), never used to fit or select, with the outcome
+  block (0.1%, 0.5%, 5%) and test AUPRC; per instance, averaged minus
+  single.
+- **Reported**: per method, the mean over the six instances of the
+  AUPRC and the 0.5% recall difference, with the number of instances
+  where averaged is higher. No pass rule; with six instances, a
+  direction on 5 or 6 of 6 is read as a lead, anything else as no
+  evidence.
+- **Cap**: 45 minutes. Module
+  `experiments/phase2/src/f231_windows.py`; result
+  `experiments/phase2/results/f231_windows.json`.
