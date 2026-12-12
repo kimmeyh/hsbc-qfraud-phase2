@@ -1011,3 +1011,63 @@ its instance from averaged windows. No: single-window selection stays.
 - **Cap**: 45 minutes. Module
   `experiments/phase2/src/f231_windows.py`; result
   `experiments/phase2/results/f231_windows.json`.
+
+### P2-A22. 2026-12-11: Riemannian, measurement-free QML on encoded IEEE-CIS rows, simulated (F224)
+
+- **Filed section**: 7, the gate-based arm, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F224 code or run (Sprint 37 Task H, #181). Source:
+Srimahajariyapong et al., arXiv 2611.27815 (2026-11-20), as summarized
+on card F224 (main text read 2026-11-30). Zero metered seconds. Labeled
+exploratory. The alert budgets are recorded (CLAUDE.md) but are not this
+card's question (team lead, 2026-11-30).
+
+**Learning question, before any run (P2-A10).** On the same 8 features
+and training rows as F157's QNN (IEEE-CIS month 4 fold: 295 positives
+and 6,000 negatives per seed), **does training over the whole unitary
+group, with no circuit shape chosen, learn more than F106's circuit and
+its classical twins?** More: the circuit shape limited the QNN, and a
+shape-free quantum model is worth a lane. Not more: the limit is the 8
+encoded features, and further quantum-classifier lanes on them are
+deprioritized. Second question (part 2): how fast does the compiled
+depth grow with the number of steps k?
+
+**Part 1, fixed now.**
+- **Data**: `f157_qnn_ieee.prepare(seed)` unchanged (features, rows,
+  test month 4), seeds 42-46. Each feature min-max scaled on the
+  training rows and clipped to [0, 1].
+- **Encoding A**: `RY(pi x_j)` on qubit j (8 qubits), plus a label qubit
+  in |+>: 9 qubits, dimension 512. **Encoding B**: A, then one ring of
+  `RZZ(pi x_j x_{j+1})`, as a contrast.
+- **Model**: a unitary U on 512 dimensions, U_0 = I. The score of a row
+  is the probability that the label qubit reads 1 after U.
+- **Loss** (linear in the class probabilities, the paper's Theorem 1
+  form): L(U) = sum_i c_i <psi_i| U' O_i U |psi_i>, with O_i the
+  projector on the wrong label and c_i = 1 / (2 n_class(y_i)), so both
+  classes weigh equally.
+- **Step**: U <- exp(-s G) U with G = sum_i c_i [O_i, U rho_i U'] (the
+  Riemannian gradient, anti-Hermitian). The step s is fixed per run: the
+  largest of {1, 0.3, 0.1, 0.03} for which the loss falls on each of the
+  first 5 steps of seed 42, encoding A; Theorem 2's bound itself is
+  **Unverified** here (not re-read). 60 steps.
+- **Checks, each with a test and a red proof**: the update against
+  exact enumeration on a 3-qubit case (G against a finite-difference
+  derivative of L); the loss falls at every step of a small case.
+- **Report**: train loss by step; test ROC AUC, average precision and
+  balanced accuracy at 0.5; beside F157's stored circuit, twins and
+  logistic regression on the same seeds; outcome blocks.
+
+**Part 2, fixed now** (Qiskit cross-check, small). One step's unitary
+exp(-s G) for a mini-batch of 4 and of 8 rows, by the group-commutator
+product formula: exp(s[A, B]) approximated by exp(i r A) exp(i r B)
+exp(-i r A) exp(-i r B), r = sqrt(s), one factor per row, with
+exp(-i t O) a phase on the label qubit and exp(-i t rho_i) built as the
+encoding's inverse, a multi-controlled phase, and the encoding. k = 1
+and 2 (k = 2 nests step 1's circuit inside each oracle). Recorded: gate
+count and depth after transpiling to (cx, rz, sx, x) against k and
+batch size, and the state fidelity against part 1's exact update on one
+input. One shot-based pass (Aer, 8,192 shots) on k = 1.
+
+- **Cap**: 2 hours. Module `experiments/phase2/src/f224_riemannian.py`;
+  result `experiments/phase2/results/f224_riemannian.json`.
