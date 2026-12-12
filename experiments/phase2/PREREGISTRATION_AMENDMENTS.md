@@ -1175,3 +1175,43 @@ fidelity.
 - **Cost and cap**: 40 calls, quoted per dataset size in the dry run; the
   plan's 840-1,240 s. Cap 1,300 s.
 - Result `experiments/phase2/results/f206_device.json`.
+
+### P2-A26. 2026-12-11: B5's QSVM fitted on Dirac-3S, ULB, ten seeds (F208)
+
+- **Filed section**: 7, the device arm; F157's QSVM lane, run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F208 device call (Sprint 37 Task K, #184), after
+F207's emulator result (P2-A20 and its supplement). Labeled exploratory.
+
+**Learning question, before any call (P2-A10).** F207 found the
+emulator equal to the exact solver on all 10 seeds, at a vertex of the
+simplex, with mean test AUPRC 0.300 against B5's Dirac-3 device 0.2213
+on the same seeds and features. **Does Dirac-3S return the exact
+vertex, or does it reproduce B5's lower Dirac-3 scores?** Exact: B5's
+shortfall was Dirac-3's, and the QSVM lane reads at the exact solver's
+level on Dirac-3S. B5's level: the device, not the problem, sets the
+lane's score.
+
+**Fixed now.**
+- **Units**: seeds 42-51, one call each, 10 calls; B5's problem exactly
+  (`run_hardware_b5`: sign-augmented primal QSVM, the 13 features B5
+  recorded per stratified seed, 27 variables, relaxation schedule 2, one
+  sample) through `QSVMClassifier` on Dirac-3S.
+- **Reference**: the dry run builds every seed offline (27 variables
+  each, `require_n`); seeds 42 and 43 solved exactly must reproduce
+  F207's exact-arm AUPRC to 1e-9 (`require_reproduces`). The metered run
+  refuses a seed whose rebuilt problem differs from the dry run's hash.
+- **Primary metric**: per seed, the device's test AUPRC minus F207's
+  exact arm. The device reproduces the exact solver when the 95%
+  t-interval of the mean lies within +/-0.005. Reported beside: the
+  device minus B5's Dirac-3 AUPRC per seed, the weight support (vertex
+  or not), and outcome blocks (0.1%, 0.5%, 5%).
+- **Cost and cap**: `qpu_cost_model` has no Dirac-3S anchor within 2x of
+  27 variables, so the block is bounded by call count (10 calls) and its
+  seconds are stated as unknown; B5 cost about 1.2 s per fit on Dirac-3.
+  Cap 120 s; the run stops between seeds before a call whose planning
+  high estimate (9 s, F218's price floor) would pass it.
+- Module `experiments/phase2/src/f208_qsvm_device.py`; result
+  `experiments/phase2/results/f208_qsvm_device.json`.
