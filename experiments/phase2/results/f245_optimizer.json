@@ -1,0 +1,682 @@
+{
+ "card": "F245",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "label": "simulated, not device evidence",
+ "basis": [
+  "cx",
+  "rz",
+  "sx",
+  "x"
+ ],
+ "fidelity_min": 0.9999999999,
+ "rows": [
+  {
+   "name": "f106_seed42_row5083",
+   "qubits": 8,
+   "original": {
+    "gates": 456,
+    "two_qubit": 48,
+    "depth": 120
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 456,
+     "two_qubit": 48,
+     "depth": 120,
+     "compile_s": 0.017,
+     "fidelity": 0.9999999999999996,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 216,
+     "two_qubit": 48,
+     "depth": 90,
+     "compile_s": 0.004,
+     "fidelity": 1.0000000000000009,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 248,
+     "two_qubit": 48,
+     "depth": 106,
+     "compile_s": 0.02,
+     "fidelity": 1.0000000000000018,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 248,
+     "two_qubit": 48,
+     "depth": 106,
+     "compile_s": 0.007,
+     "fidelity": 1.0000000000000018,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 328,
+     "two_qubit": 48,
+     "depth": 188,
+     "compile_s": 1.965,
+     "fidelity": 0.9999999999999998,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 336,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 2.521,
+     "fidelity": 0.9999999999999998,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "f106_seed43_row28784",
+   "qubits": 8,
+   "original": {
+    "gates": 456,
+    "two_qubit": 48,
+    "depth": 120
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 456,
+     "two_qubit": 48,
+     "depth": 120,
+     "compile_s": 0.002,
+     "fidelity": 0.9999999999999958,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 216,
+     "two_qubit": 48,
+     "depth": 90,
+     "compile_s": 0.005,
+     "fidelity": 0.9999999999999951,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 246,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.007,
+     "fidelity": 0.9999999999999949,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 246,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.007,
+     "fidelity": 0.9999999999999949,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 328,
+     "two_qubit": 48,
+     "depth": 188,
+     "compile_s": 0.81,
+     "fidelity": 0.9999999999999953,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 336,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.083,
+     "fidelity": 0.9999999999999936,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "f106_seed44_row37985",
+   "qubits": 8,
+   "original": {
+    "gates": 456,
+    "two_qubit": 48,
+    "depth": 120
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 456,
+     "two_qubit": 48,
+     "depth": 120,
+     "compile_s": 0.002,
+     "fidelity": 0.999999999999996,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 216,
+     "two_qubit": 48,
+     "depth": 90,
+     "compile_s": 0.003,
+     "fidelity": 0.9999999999999962,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 244,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.006,
+     "fidelity": 0.9999999999999987,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 244,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.006,
+     "fidelity": 0.9999999999999987,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 328,
+     "two_qubit": 48,
+     "depth": 188,
+     "compile_s": 0.847,
+     "fidelity": 0.9999999999999991,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 336,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.014,
+     "fidelity": 0.999999999999998,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "f106_seed45_row52663",
+   "qubits": 8,
+   "original": {
+    "gates": 456,
+    "two_qubit": 48,
+    "depth": 120
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 456,
+     "two_qubit": 48,
+     "depth": 120,
+     "compile_s": 0.002,
+     "fidelity": 1.0,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 216,
+     "two_qubit": 48,
+     "depth": 90,
+     "compile_s": 0.003,
+     "fidelity": 1.0000000000000004,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 244,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.006,
+     "fidelity": 1.0000000000000009,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 244,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.006,
+     "fidelity": 1.0000000000000009,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 328,
+     "two_qubit": 48,
+     "depth": 188,
+     "compile_s": 0.814,
+     "fidelity": 1.0,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 336,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.014,
+     "fidelity": 1.0,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "f106_seed46_row28630",
+   "qubits": 8,
+   "original": {
+    "gates": 456,
+    "two_qubit": 48,
+    "depth": 120
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 456,
+     "two_qubit": 48,
+     "depth": 120,
+     "compile_s": 0.002,
+     "fidelity": 1.0000000000000004,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 216,
+     "two_qubit": 48,
+     "depth": 90,
+     "compile_s": 0.003,
+     "fidelity": 0.9999999999999982,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 242,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.007,
+     "fidelity": 1.0000000000000013,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 242,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.006,
+     "fidelity": 1.0000000000000013,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 328,
+     "two_qubit": 48,
+     "depth": 188,
+     "compile_s": 0.82,
+     "fidelity": 0.9999999999999996,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 336,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.014,
+     "fidelity": 0.9999999999999987,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "f106_seed47_row5546",
+   "qubits": 8,
+   "original": {
+    "gates": 456,
+    "two_qubit": 48,
+    "depth": 120
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 456,
+     "two_qubit": 48,
+     "depth": 120,
+     "compile_s": 0.002,
+     "fidelity": 1.000000000000003,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 216,
+     "two_qubit": 48,
+     "depth": 90,
+     "compile_s": 0.003,
+     "fidelity": 1.0000000000000009,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 244,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.006,
+     "fidelity": 1.0,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 244,
+     "two_qubit": 48,
+     "depth": 104,
+     "compile_s": 0.006,
+     "fidelity": 1.0,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 328,
+     "two_qubit": 48,
+     "depth": 188,
+     "compile_s": 0.828,
+     "fidelity": 1.0,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 336,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.014,
+     "fidelity": 1.0000000000000009,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "f106_seed48_row7405",
+   "qubits": 8,
+   "original": {
+    "gates": 456,
+    "two_qubit": 48,
+    "depth": 120
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 456,
+     "two_qubit": 48,
+     "depth": 120,
+     "compile_s": 0.002,
+     "fidelity": 0.9999999999999996,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 216,
+     "two_qubit": 48,
+     "depth": 90,
+     "compile_s": 0.003,
+     "fidelity": 1.0000000000000018,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 247,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.006,
+     "fidelity": 1.0000000000000018,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 247,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.006,
+     "fidelity": 1.0000000000000018,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 328,
+     "two_qubit": 48,
+     "depth": 188,
+     "compile_s": 0.833,
+     "fidelity": 1.0,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 336,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.015,
+     "fidelity": 1.0,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "f106_seed49_row2420",
+   "qubits": 8,
+   "original": {
+    "gates": 456,
+    "two_qubit": 48,
+    "depth": 120
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 456,
+     "two_qubit": 48,
+     "depth": 120,
+     "compile_s": 0.002,
+     "fidelity": 1.0000000000000018,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 216,
+     "two_qubit": 48,
+     "depth": 90,
+     "compile_s": 0.003,
+     "fidelity": 0.9999999999999989,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 243,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.006,
+     "fidelity": 0.9999999999999998,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 243,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.006,
+     "fidelity": 0.9999999999999998,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 328,
+     "two_qubit": 48,
+     "depth": 188,
+     "compile_s": 0.84,
+     "fidelity": 1.0,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 336,
+     "two_qubit": 48,
+     "depth": 105,
+     "compile_s": 0.014,
+     "fidelity": 0.9999999999999984,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "architecture_12q",
+   "qubits": 12,
+   "original": {
+    "gates": 684,
+    "two_qubit": 72,
+    "depth": 156
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 684,
+     "two_qubit": 72,
+     "depth": 156,
+     "compile_s": 0.002,
+     "fidelity": 1.0000000000000062,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 324,
+     "two_qubit": 72,
+     "depth": 126,
+     "compile_s": 0.003,
+     "fidelity": 1.000000000000007,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 362,
+     "two_qubit": 72,
+     "depth": 148,
+     "compile_s": 0.007,
+     "fidelity": 1.0000000000000062,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 362,
+     "two_qubit": 72,
+     "depth": 148,
+     "compile_s": 0.007,
+     "fidelity": 1.0000000000000062,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 492,
+     "two_qubit": 72,
+     "depth": 272,
+     "compile_s": 1.247,
+     "fidelity": 1.0000000000000013,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 504,
+     "two_qubit": 72,
+     "depth": 141,
+     "compile_s": 0.023,
+     "fidelity": 1.0000000000000053,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  },
+  {
+   "name": "architecture_16q",
+   "qubits": 16,
+   "original": {
+    "gates": 912,
+    "two_qubit": 96,
+    "depth": 192
+   },
+   "optimizers": {
+    "qiskit_0": {
+     "gates": 912,
+     "two_qubit": 96,
+     "depth": 192,
+     "compile_s": 0.002,
+     "fidelity": 0.9999999999999971,
+     "equivalent": true
+    },
+    "qiskit_1": {
+     "gates": 432,
+     "two_qubit": 96,
+     "depth": 162,
+     "compile_s": 0.004,
+     "fidelity": 0.9999999999999998,
+     "equivalent": true
+    },
+    "qiskit_2": {
+     "gates": 474,
+     "two_qubit": 96,
+     "depth": 184,
+     "compile_s": 0.008,
+     "fidelity": 0.9999999999999984,
+     "equivalent": true
+    },
+    "qiskit_3": {
+     "gates": 474,
+     "two_qubit": 96,
+     "depth": 184,
+     "compile_s": 0.008,
+     "fidelity": 0.9999999999999984,
+     "equivalent": true
+    },
+    "tket_full_peephole": {
+     "gates": 656,
+     "two_qubit": 96,
+     "depth": 356,
+     "compile_s": 1.71,
+     "fidelity": 1.0000000000000022,
+     "equivalent": true
+    },
+    "pennylane_compile": {
+     "gates": 672,
+     "two_qubit": 96,
+     "depth": 177,
+     "compile_s": 0.032,
+     "fidelity": 0.9999999999999973,
+     "equivalent": true
+    }
+   },
+   "smallest": "qiskit_1",
+   "two_qubit_cut": 0.0,
+   "gate_cut": 0.5263157894736843
+  }
+ ],
+ "summary": {
+  "smallest_counts": {
+   "qiskit_0": 0,
+   "qiskit_1": 10,
+   "qiskit_2": 0,
+   "qiskit_3": 0,
+   "tket_full_peephole": 0,
+   "pennylane_compile": 0
+  },
+  "mean_two_qubit_cut": 0.0,
+  "mean_gate_cut": 0.5263157894736843,
+  "refused_or_failed": []
+ },
+ "seconds": 191.2,
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f245_optimizer.py",
+  "generator_commit": "883b2d548d3ece578a6afa9715b78c540ab5e242",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   245
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "6cc92ac8aa07431a8de556aa6f3ebf9e"
+ }
+}

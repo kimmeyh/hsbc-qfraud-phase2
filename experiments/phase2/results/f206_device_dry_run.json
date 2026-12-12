@@ -1,0 +1,714 @@
+{
+ "card": "F206",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "kind": "dry run",
+ "device_type": "dirac-3s",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A25",
+ "settings": {
+  "sum_constraint": 1.0,
+  "relaxation_schedule": 2,
+  "num_samples": 8
+ },
+ "config": "full",
+ "dry_seeds": [
+  42,
+  43
+ ],
+ "rows": [
+  {
+   "unit": "energy_steel_42",
+   "dataset": "energy_steel",
+   "seed": 42,
+   "n_variables": 833,
+   "n_learners": 833,
+   "body_n_variables": 833,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 47.21588026382547,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "problem_sha256": "3b02e62d021933abd1e8869503150b0fe937228cd1d4252c6e230eacfd9c7bfa",
+   "exact": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.9042983086157251,
+     "outcome": {
+      "name": "f206_exact_energy_steel_test",
+      "seed": 42,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1746,
+        "tp": 36
+       },
+       "recall": 0.020202020202020204,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5220,
+        "fp": 6,
+        "fn": 1437,
+        "tp": 345
+       },
+       "recall": 0.1936026936026936,
+       "precision": 0.9829059829059829
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_exact_energy_steel_test_42.npz",
+       "sha256": "b23c1af1a127fa7878419265b640c1c138aa01792c9e936833566179a3835e0f",
+       "n_rows": 7008
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.9042983086157251,
+   "seconds": 47.5
+  },
+  {
+   "unit": "energy_steel_43",
+   "dataset": "energy_steel",
+   "seed": 43,
+   "n_variables": 833,
+   "n_learners": 833,
+   "body_n_variables": 833,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 46.92415017757483,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "problem_sha256": "6c8975e08b237f7fe4db10555491dc439af0ad34077e1b092ee694a9284b9c15",
+   "exact": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.8957544810640391,
+     "outcome": {
+      "name": "f206_exact_energy_steel_test",
+      "seed": 43,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5225,
+        "fp": 1,
+        "fn": 1747,
+        "tp": 35
+       },
+       "recall": 0.01964085297418631,
+       "precision": 0.9722222222222222
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5220,
+        "fp": 6,
+        "fn": 1437,
+        "tp": 345
+       },
+       "recall": 0.1936026936026936,
+       "precision": 0.9829059829059829
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_exact_energy_steel_test_43.npz",
+       "sha256": "b11fcb35f3bc5581f5e728272ca10ecbec09cd4461eed4d718cd71c74ff8aed2",
+       "n_rows": 7008
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.8957544810640391,
+   "seconds": 46.9
+  },
+  {
+   "unit": "maintenance_ai4i_42",
+   "dataset": "maintenance_ai4i",
+   "seed": 42,
+   "n_variables": 298,
+   "n_learners": 298,
+   "body_n_variables": 298,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.711111111111114,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "problem_sha256": "2f8481a938e1cd1213816399c9b9f93c73fddb59278f062f6bc536ac95881893",
+   "exact": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5317940958598478,
+     "outcome": {
+      "name": "f206_exact_maintenance_ai4i_test",
+      "seed": 42,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1762,
+        "fp": 3,
+        "fn": 228,
+        "tp": 7
+       },
+       "recall": 0.029787234042553193,
+       "precision": 0.7
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1729,
+        "fp": 36,
+        "fn": 171,
+        "tp": 64
+       },
+       "recall": 0.2723404255319149,
+       "precision": 0.64
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_exact_maintenance_ai4i_test_42.npz",
+       "sha256": "0111f9b51b25a5af517037129fa1c303230c8749e782f0f80c827cb6686976e8",
+       "n_rows": 2000
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.5317940958598478,
+   "seconds": 6.4
+  },
+  {
+   "unit": "maintenance_ai4i_43",
+   "dataset": "maintenance_ai4i",
+   "seed": 43,
+   "n_variables": 298,
+   "n_learners": 298,
+   "body_n_variables": 298,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.688888888888886,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "problem_sha256": "ef1a0a53e6a254b71df423cc21c0c715be165eba7598b4573bf231747a26130c",
+   "exact": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5536786979915825,
+     "outcome": {
+      "name": "f206_exact_maintenance_ai4i_test",
+      "seed": 43,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1762,
+        "fp": 3,
+        "fn": 228,
+        "tp": 7
+       },
+       "recall": 0.029787234042553193,
+       "precision": 0.7
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1730,
+        "fp": 35,
+        "fn": 170,
+        "tp": 65
+       },
+       "recall": 0.2765957446808511,
+       "precision": 0.65
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_exact_maintenance_ai4i_test_43.npz",
+       "sha256": "6684455f655bd119dd84c9e80b00397790022b389cb13c8def8306e14daf893d",
+       "n_rows": 2000
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.5536786979915825,
+   "seconds": 6.3
+  },
+  {
+   "unit": "oilgas_gasturbine_42",
+   "dataset": "oilgas_gasturbine",
+   "seed": 42,
+   "n_variables": 575,
+   "n_learners": 575,
+   "body_n_variables": 575,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "problem_sha256": "09012509b3221024c9a01088cdbc902d658da94d59f000dc6cc570b78316ed18",
+   "exact": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8524103004956286,
+     "outcome": {
+      "name": "f206_exact_oilgas_gasturbine_test",
+      "seed": 42,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5295,
+        "fp": 2,
+        "fn": 1684,
+        "tp": 366
+       },
+       "recall": 0.17853658536585365,
+       "precision": 0.9945652173913043
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_exact_oilgas_gasturbine_test_42.npz",
+       "sha256": "5f51f08b055a08583430c0d30b165f50df9535e7feb608853ba8bc3822710f40",
+       "n_rows": 7347
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.8524103004956286,
+   "seconds": 50.3
+  },
+  {
+   "unit": "oilgas_gasturbine_43",
+   "dataset": "oilgas_gasturbine",
+   "seed": 43,
+   "n_variables": 575,
+   "n_learners": 575,
+   "body_n_variables": 575,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "problem_sha256": "95deb57ab1d7f144d987fa6b8b5d40305587ab048cd1ddf2d620399dfacde072",
+   "exact": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8414988028981922,
+     "outcome": {
+      "name": "f206_exact_oilgas_gasturbine_test",
+      "seed": 43,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5294,
+        "fp": 3,
+        "fn": 1685,
+        "tp": 365
+       },
+       "recall": 0.17804878048780487,
+       "precision": 0.9918478260869565
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_exact_oilgas_gasturbine_test_43.npz",
+       "sha256": "51a87db5330b0211d3d51d26e3209f43494bef935549a158e760a4ef6ee56b63",
+       "n_rows": 7347
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.8414988028981922,
+   "seconds": 48.8
+  },
+  {
+   "unit": "telecom_churn_42",
+   "dataset": "telecom_churn",
+   "seed": 42,
+   "n_variables": 833,
+   "n_learners": 833,
+   "body_n_variables": 833,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.69664902998236,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "problem_sha256": "f2025b663523b019402d926ae25a0b7dd179b7a5e429a3183a2960c2a522e315",
+   "exact": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.7583453602841942,
+     "outcome": {
+      "name": "f206_exact_telecom_churn_test",
+      "seed": 42,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 148,
+        "tp": 4
+       },
+       "recall": 0.02631578947368421,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 474,
+        "fp": 4,
+        "fn": 124,
+        "tp": 28
+       },
+       "recall": 0.18421052631578946,
+       "precision": 0.875
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_exact_telecom_churn_test_42.npz",
+       "sha256": "182ba9034623b2655b50676e00cd00371afc042bbc7c5124eb0f9711deef9c49",
+       "n_rows": 630
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.7583453602841942,
+   "seconds": 6.5
+  },
+  {
+   "unit": "telecom_churn_43",
+   "dataset": "telecom_churn",
+   "seed": 43,
+   "n_variables": 833,
+   "n_learners": 833,
+   "body_n_variables": 833,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.414462081128754,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "problem_sha256": "ad9e4e1198571e9afbf0b01490766e265de9b2518f580103a22e3d0532a12f17",
+   "exact": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.7352545307733568,
+     "outcome": {
+      "name": "f206_exact_telecom_churn_test",
+      "seed": 43,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 148,
+        "tp": 4
+       },
+       "recall": 0.02631578947368421,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 471,
+        "fp": 7,
+        "fn": 127,
+        "tp": 25
+       },
+       "recall": 0.16447368421052633,
+       "precision": 0.78125
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_exact_telecom_churn_test_43.npz",
+       "sha256": "c5e5fcd64362048ca0b9d366f2d77d33a53f08a9a7f6f61f7f0b60887c9b5f6c",
+       "n_rows": 630
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.7352545307733568,
+   "seconds": 6.3
+  }
+ ],
+ "block": {
+  "calls": 40,
+  "per_dataset": {
+   "energy_steel": {
+    "n_variables": 833,
+    "quote": {
+     "known": true,
+     "n_anchors": 3,
+     "low_s": 21.0,
+     "high_s": 31.0,
+     "basis": "3 measured call(s), degree 2, within 2x size",
+     "device": "dirac-3s"
+    }
+   },
+   "maintenance_ai4i": {
+    "n_variables": 298,
+    "quote": {
+     "known": true,
+     "n_anchors": 2,
+     "low_s": 21.0,
+     "high_s": 22.0,
+     "basis": "2 measured call(s), degree 2, within 2x size",
+     "device": "dirac-3s"
+    }
+   },
+   "oilgas_gasturbine": {
+    "n_variables": 575,
+    "quote": {
+     "known": true,
+     "n_anchors": 3,
+     "low_s": 21.0,
+     "high_s": 31.0,
+     "basis": "3 measured call(s), degree 2, within 2x size",
+     "device": "dirac-3s"
+    }
+   },
+   "telecom_churn": {
+    "n_variables": 833,
+    "quote": {
+     "known": true,
+     "n_anchors": 3,
+     "low_s": 21.0,
+     "high_s": 31.0,
+     "basis": "3 measured call(s), degree 2, within 2x size",
+     "device": "dirac-3s"
+    }
+   }
+  },
+  "quote_low_s": 840.0,
+  "quote_high_s": 1150.0,
+  "cap_s": 1300.0
+ },
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f157_device_lanes.py",
+  "generator_commit": "e880a70372585992d9daae2cba5f27b8a9685863",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "dce05192b1b94f2d911ea94c73f5d03d"
+ }
+}

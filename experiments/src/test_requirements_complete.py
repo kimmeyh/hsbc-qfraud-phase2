@@ -22,7 +22,10 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parents[1]
-FIRST_PARTY_DIRS = (SRC, ROOT / "scripts", ROOT / "experiments" / "phase2" / "src")
+# .claude/hooks joined in Sprint 37 (F237): test_block_recursive_grep.py
+# imports its hook as a module.
+FIRST_PARTY_DIRS = (SRC, ROOT / "scripts", ROOT / "experiments" / "phase2" / "src",
+                    ROOT / ".claude" / "hooks")
 REQS = ROOT / "experiments" / "requirements.txt"
 
 # import name -> distribution name, where they differ.
@@ -36,6 +39,7 @@ ALIASES = {
     "PIL": "pillow",
     "imblearn": "imbalanced-learn",
     "qiskit_aer": "qiskit-aer",          # F236, Sprint 36
+    "qbraid_core": "qbraid-core",        # F244, Sprint 37
 }
 
 # Imports that are legitimately absent from requirements.txt.

@@ -780,3 +780,504 @@ approved 2026-12-01 (Sprint 36 D3 option 1).
   rounding model F223 assumed, not the device. Why the device's output
   shows no 200:1 rounding is unverified.
 - Exploratory except the confirmatory instance; not evidence of benefit.
+
+### P2-A18. 2026-12-11: Experiment 5b's segment S on later months (F238)
+
+- **Filed section**: 6, Experiment 5b (entries P2-A3, P2-A16), run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F238 run (Sprint 37 Task A, #174). Experiment 5b
+accepted the CVQBoost proxy on ProductCD segment S of month 4, which
+fired P2-A3's falsifier (P2-A16). Its review found three caveats: the
+matched control came mostly from W; the 10 seeds share one set of 86 S
+frauds in 26 card and address clusters; and the gain sits below the
+operating budget's top ranks. Zero metered seconds.
+
+**Learning question, before any run (P2-A10).** **Does the proxy's
+average-precision edge over the champion on segment S hold on months
+the proxy and the champion never trained or tuned on, with an interval
+that covers the sample of fraud clusters?**
+- It holds: S is a lead worth one more check (F205's device lane is
+  scored on S too), and the drivers say what the proxy finds there.
+- It does not hold: month 4's S acceptance was specific to month 4's
+  frauds, and routing S to the proxy is closed. F205 runs either way
+  (team lead, 2026-12-09: "Run regardless of results in F238").
+The answer changes F205's write-up and whether routing stays an open
+question in the learning documents.
+
+**Fixed now.**
+- **Models**: F174's lanes as chosen, unchanged: for each seed 42-51,
+  the champion (LightGBM) with its stored `chosen_params`, and the proxy
+  with config `full`, each fitted on months 0-3 exactly as F174's test
+  refit (`f174_ieee_algorithms.make` and `proxy_fit`, the same features
+  and item-4 controls). No tuning and no refit choice is made here.
+- **Reproduction check, first**: each refit scores month 4, and its
+  scores must match F174's stored month-4 scores (largest absolute
+  difference at most 1e-6 per row). A miss stops the run before any
+  later month is scored.
+- **Held-out months**: month 5 (days 150-179) and month 6 (days 180 and
+  later), each with its features fitted on months 0-3 only, and both
+  pooled. Month 5 is the primary reading; month 6 is small and is
+  reported beside it.
+- **Segment edge**: within ProductCD S, a lane's AUPRC
+  (`f197_saturation.segment_auprc`) minus the champion's, per seed.
+- **Intervals**: the seed 99% t interval of the mean edge; and a 99%
+  percentile interval from 2,000 bootstrap resamples of S's (card1,
+  addr1) clusters, with every seed's edge recomputed on each resample
+  and averaged (`numpy.random.default_rng(238)`).
+- **Matched control**: P2-A3's edge minus a matched control, the control
+  drawn from segments C, R and H only (not W): 20 draws per seed of S's
+  size and fraud count, `default_rng([seed, 238])`. 99% t interval over
+  seeds of edge minus mean control edge.
+- **Budget**: each lane's outcome block on months 5 and 6
+  (`outcome_record.record`, 0.1%, 0.5% and 5%); and S's frauds caught
+  inside the global 0.5% budget, per lane and seed.
+- **Drivers** (seed 42, month 5): for each of the proxy's 17 features,
+  the drop in S's AUPRC for each lane when that feature is set to its
+  training median; the champion's 10 largest mean contributions
+  (LightGBM `pred_contrib`) on S's frauds.
+- **Entity check**: for the S frauds each lane ranks above every S
+  negative (seed 42, month 5), the share whose `uid` (from
+  `ieee_features.compute_uid`) never appears in months 0-3.
+- **Reading, fixed now**: S's edge **holds** on a month when its mean
+  edge is at least 0.01 and the lower end of its 99% cluster interval is
+  above 0; otherwise it **does not hold**. No confirmatory claim is made
+  either way: the run is labeled exploratory (P2-A16's falsifier fired).
+- **Cap**: 30 minutes of run time, with the 10 proxy refits run five at
+  a time; the first seed's time is recorded. Module
+  `experiments/phase2/src/f238_s_heldout.py`; result
+  `experiments/phase2/results/f238_s_heldout.json`.
+
+### P2-A19. 2026-12-11: a non-convex selection form for Dirac-3S, checked before any device time (F240)
+
+- **Filed section**: 7, Experiment 3 (entries P2-A11, P2-A13, P2-A17),
+  run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F240 run (Sprint 37 Task C, #176). F218 sent a
+strictly convex problem, so its one optimum was computable classically
+and the run could not show an advantage (P2-A17). Zero metered seconds;
+no device call is made under this entry.
+
+**Learning question, before any run (P2-A10).** **Is there a form of
+Experiment 3's selection, on F218's six instances, that is non-convex
+and on which the best classical methods leave a gap a device could
+close?**
+- Yes on some instance: a device run is proposed as its own card, under
+  its own Criterion H block, with this check attached.
+- No: Experiment 3's selection problem gives Dirac-3S nothing to win,
+  and further device time on it is not proposed.
+
+**Fixed now.**
+- **Instances**: F218's six (seeds 42-44, `free` n=60 m=10 and `mid`
+  n=136 m=25), rebuilt by `f25_emulator.build_instances` exactly as
+  F218 and F223 did; (J, C) from `exp3_controls.problem`.
+- **Part 1, F218's Unverified figures, recomputed with provenance**: the
+  smallest eigenvalue of J; the unrounded problem's optimum
+  (`exp3_controls.solve_on_support` over every learner); the rounded
+  problem's optimum (`dirac3_emulator.round_shared`, then the same
+  solve); each stored device sample's largest per-weight distance to
+  each; and whether the unrounded optimum's top-m reading equals the
+  device's reading. The device's output resolution is read from these
+  distances (the finest step the samples show), and stated as
+  Unverified where QCi's documentation does not give it.
+- **Part 2, the cardinality form**: binary x, exactly m ones, energy
+  E(x) = (x/m)' J (x/m) + C'(x/m), the equal-weight selection a device
+  receives as an integer problem with levels {0, 1} and sum m.
+  - **Convexity check**: the smallest eigenvalue of J (the continuous
+    relaxation), and the number of distinct 1-swap local minima found by
+    swap descent from 100 random starts (`numpy.random.default_rng(240)`).
+    The form is **non-convex** on an instance when that number is at
+    least 2.
+  - **Classical methods**: greedy on E; swap descent from greedy;
+    simulated annealing on E (swap moves, 3 seeds, 20,000 steps each);
+    the relaxation rounded (top m of the continuous optimum over x in
+    [0, 1] with sum m); the continuous relaxation's value as a lower
+    bound on E.
+  - **Gap**: the best E found minus the relaxation's lower bound (room
+    no method has shown closed), and greedy's E minus the best E found
+    (what a heuristic trap costs).
+  - **Fraud**: each method's selection read with P2-A11's reading and
+    scored on the next month with the outcome block (0.1%, 0.5%, 5%).
+- **Recommendation rule, fixed now**: a device run is worth proposing on
+  an instance when the form is non-convex there AND the best E found is
+  below both greedy's and the rounded relaxation's by more than 1e-6.
+  Otherwise it is not proposed.
+- **Refusal**: a later device design for this selection that does not
+  carry this check's record (`convexity` with the local-minimum count
+  and the classical gap) is refused (`f240_nonconvex.require_checked`).
+- **Cap**: 20 minutes of run time. Module
+  `experiments/phase2/src/f240_nonconvex.py`; result
+  `experiments/phase2/results/f240_nonconvex.json`. Labeled exploratory.
+
+### P2-A20. 2026-12-11: B5's QSVM on the Dirac-3 emulator, ULB (F207)
+
+- **Filed section**: 7, the F157 QSVM lane, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F207 result (Sprint 37 Task J, #183). A 5-minute
+spike on 2026-12-11 timed one emulated fit (seed 42): 0.3 s for the fit,
+23.5 s to load ULB; it is a timing, not a result. Zero metered seconds.
+
+**Learning question, before any run (P2-A10).** **Can Phase 1's
+sign-augmented primal QSVM (B5) score above B5's device mean, 0.212 test
+AUPRC, when the device is replaced by the fitted emulator, and does the
+emulator's answer differ from the exact optimum of the same problem?**
+- Above 0.212 and close to exact: F208's device block can be read
+  against a known emulated and exact level.
+- At or below 0.212, or far from exact: F208's device result is read as
+  a check of the device against both, not as a route to a better model.
+F208 runs under its own approval either way.
+
+**Fixed now.**
+- **Problem**: B5 unchanged (`experiments/src/run_hardware_b5.py`): ULB,
+  `data.stratified_split(df, seed)`, `data.top_k_features` k=13 on the
+  training rows, `sign_augment`, eqc-models' `QSVMClassifier` with
+  `relaxation_schedule` 2, `num_samples` 1, 27 variables; score
+  clip((predict_raw + 1) / 2, 0, 1).
+- **Arms**: the emulator (`dirac3_emulator.emulated_solver("emulate")`)
+  and the exact optimum of the same problem
+  (`emulated_solver("exact")`), each on seeds 42-51.
+- **Measures, per seed and arm**: test AUPRC and the outcome block
+  (`outcome_record.record` with the validation scores; 0.1%, 0.5% and
+  5%); the weight vector's support; the emulator's distance to exact
+  (the largest per-weight difference and the test AUPRC difference).
+- **Reported**: per arm, the mean test AUPRC with its 95% t interval,
+  beside B5's device mean 0.212; the number of seeds where the emulator
+  equals exact within 1e-6 per weight. No pass rule; labeled
+  exploratory and emulated, not device evidence.
+- **Cap**: 45 minutes. Module
+  `experiments/phase2/src/f207_qsvm_emulated.py`; result
+  `experiments/phase2/results/f207_qsvm_emulated.json`; write-up
+  `docs/phase2/algorithms/ULB_QSVM_EMULATED.md`.
+
+**P2-A20 supplement, 2026-12-11, written after the primary result and
+before the supplement's run.** The primary run recomputed
+`data.top_k_features` and got a different 13-feature list from the one
+B5 recorded (`experiments/results/b5_hardware.json`, `features_used`)
+on 7 of the 10 stratified seeds; the mutual-information ranking has
+drifted since Phase 1's environment. So the primary run is not B5's
+exact problem. The supplement reruns both arms on each seed's recorded
+B5 feature list, unchanged otherwise, to
+`experiments/phase2/results/f207_qsvm_b5_features.json`. It answers the
+same learning question like for like; B5's comparison mean for it is
+B5's ten stratified rows (0.2213), not the 12-fit mean 0.212, which
+includes the temporal fit. The primary result is kept as run.
+
+### P2-A21. 2026-12-11: Learner selection over overlapping time windows (F231)
+
+- **Filed section**: 6, Experiment 3's selection (F153, F176), run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F231 code or run (Sprint 37 Task I, #182). Source:
+EvidenceBasedDB `qci-applications-portfolio-optimization-on-dirac-3`
+(`dirac3-portfolio-average-over-overlapping-periods`, high): QCi's
+portfolio work averages its statistics over overlapping periods. Zero
+metered seconds. Labeled exploratory.
+
+**Learning question, before any run (P2-A10).** **Does a selection
+whose statistics (J and C) are averaged over overlapping windows of
+past months hold up better on the next month than one built from the
+latest window alone?** Yes: the device formulation (F25, F218) builds
+its instance from averaged windows. No: single-window selection stays.
+
+**Fixed now.**
+- **Pool**: for each seed 42-44 and each instance size (`free` n=60
+  m=10, `mid` n=136 m=25), F176's pool build (`f25_emulator.
+  build_instances`'s recipe: the same features, learners and seeded weak
+  parameters), but fitted on **months 0-2** only, so months 3 and 4 are
+  out of sample for the pool. Both arms use this one pool.
+- **Single window (control)**: J and C from the pool's predictions on
+  month 4 (`exp3_controls.problem`, lam 2.0).
+- **Averaged windows**: three overlapping 30-day windows, days 90-119
+  (month 3), 105-134 and 120-149 (month 4); J and C computed on each and
+  averaged with equal weight.
+- **Refusal**: every window must end before the scored month (day 150);
+  `require_windows_before` refuses otherwise, with a test and red proof.
+- **Selection methods**, on each arm's (J, C): greedy, swap descent from
+  greedy (`exp3_controls`), and the emulator's best of 8 reading
+  (`dirac3_emulator`, `f223_forms.reading`).
+- **Measure**: each selection, weights solved on its support, scored on
+  month 5 (days 150-179), never used to fit or select, with the outcome
+  block (0.1%, 0.5%, 5%) and test AUPRC; per instance, averaged minus
+  single.
+- **Reported**: per method, the mean over the six instances of the
+  AUPRC and the 0.5% recall difference, with the number of instances
+  where averaged is higher. No pass rule; with six instances, a
+  direction on 5 or 6 of 6 is read as a lead, anything else as no
+  evidence.
+- **Cap**: 45 minutes. Module
+  `experiments/phase2/src/f231_windows.py`; result
+  `experiments/phase2/results/f231_windows.json`.
+
+### P2-A22. 2026-12-11: Riemannian, measurement-free QML on encoded IEEE-CIS rows, simulated (F224)
+
+- **Filed section**: 7, the gate-based arm, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F224 code or run (Sprint 37 Task H, #181). Source:
+Srimahajariyapong et al., arXiv 2611.27815 (2026-11-20), as summarized
+on card F224 (main text read 2026-11-30). Zero metered seconds. Labeled
+exploratory. The alert budgets are recorded (CLAUDE.md) but are not this
+card's question (team lead, 2026-11-30).
+
+**Learning question, before any run (P2-A10).** On the same 8 features
+and training rows as F157's QNN (IEEE-CIS month 4 fold: 295 positives
+and 6,000 negatives per seed), **does training over the whole unitary
+group, with no circuit shape chosen, learn more than F106's circuit and
+its classical twins?** More: the circuit shape limited the QNN, and a
+shape-free quantum model is worth a lane. Not more: the limit is the 8
+encoded features, and further quantum-classifier lanes on them are
+deprioritized. Second question (part 2): how fast does the compiled
+depth grow with the number of steps k?
+
+**Part 1, fixed now.**
+- **Data**: `f157_qnn_ieee.prepare(seed)` unchanged (features, rows,
+  test month 4), seeds 42-46. Each feature min-max scaled on the
+  training rows and clipped to [0, 1].
+- **Encoding A**: `RY(pi x_j)` on qubit j (8 qubits), plus a label qubit
+  in |+>: 9 qubits, dimension 512. **Encoding B**: A, then one ring of
+  `RZZ(pi x_j x_{j+1})`, as a contrast.
+- **Model**: a unitary U on 512 dimensions, U_0 = I. The score of a row
+  is the probability that the label qubit reads 1 after U.
+- **Loss** (linear in the class probabilities, the paper's Theorem 1
+  form): L(U) = sum_i c_i <psi_i| U' O_i U |psi_i>, with O_i the
+  projector on the wrong label and c_i = 1 / (2 n_class(y_i)), so both
+  classes weigh equally.
+- **Step**: U <- exp(-s G) U with G = sum_i c_i [O_i, U rho_i U'] (the
+  Riemannian gradient, anti-Hermitian). The step s is fixed per run: the
+  largest of {1, 0.3, 0.1, 0.03} for which the loss falls on each of the
+  first 5 steps of seed 42, encoding A; Theorem 2's bound itself is
+  **Unverified** here (not re-read). 60 steps.
+- **Checks, each with a test and a red proof**: the update against
+  exact enumeration on a 3-qubit case (G against a finite-difference
+  derivative of L); the loss falls at every step of a small case.
+- **Report**: train loss by step; test ROC AUC, average precision and
+  balanced accuracy at 0.5; beside F157's stored circuit, twins and
+  logistic regression on the same seeds; outcome blocks.
+
+**Part 2, fixed now** (Qiskit cross-check, small). One step's unitary
+exp(-s G) for a mini-batch of 4 and of 8 rows, by the group-commutator
+product formula: exp(s[A, B]) approximated by exp(i r A) exp(i r B)
+exp(-i r A) exp(-i r B), r = sqrt(s), one factor per row, with
+exp(-i t O) a phase on the label qubit and exp(-i t rho_i) built as the
+encoding's inverse, a multi-controlled phase, and the encoding. k = 1
+and 2 (k = 2 nests step 1's circuit inside each oracle). Recorded: gate
+count and depth after transpiling to (cx, rz, sx, x) against k and
+batch size, and the state fidelity against part 1's exact update on one
+input. One shot-based pass (Aer, 8,192 shots) on k = 1.
+
+- **Cap**: 2 hours. Module `experiments/phase2/src/f224_riemannian.py`;
+  result `experiments/phase2/results/f224_riemannian.json`.
+
+### P2-A23. 2026-12-11: CVQBoost proxy pool fitted on Dirac-3S, IEEE-CIS, ten seeds (F205)
+
+- **Filed section**: 7, the device arm; F157's device lane, run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F205 device call (Sprint 37 Task B, #175). The team
+lead (2026-12-09): "Run regardless of results in F238 - need to run as
+an experiment". Labeled exploratory.
+
+**Learning question, before any call (P2-A10).** **Does Dirac-3S,
+given the proxy lane's own problem, return weights that score like the
+exact solve of that problem, overall and on segment S?** Yes: the device
+lane reads as the proxy lane, and F238's S result (the proxy's S edge
+does not hold on month 5) applies to the device unchanged. No: the
+device changes the ranking, and the size and direction of that change is
+the finding. F144 (+0.0002 AUPRC, device minus its own exact solve) and
+F218 (the device returned the convex problem's one optimum) predict yes.
+
+**Fixed now.**
+- **Units**: seeds 42-51, one call each, 10 calls. The pool is the IEEE
+  proxy lane's chosen configuration (`full`: 17 features, 833 learners),
+  built by `f174_ieee_algorithms.proxy_fit` on months 0-3 with F174's
+  features; the lane's simplex solve is intercepted
+  (`f157_device_lanes.capturing`), so the device receives J = HH'/n + 2I
+  and C = -2Hy/n, the lane's own Hamiltonian over n_train.
+- **Settings**: Dirac-3S, sum constraint 1, relaxation schedule 2, 8
+  samples. The reading is the best sample by objective on the real
+  problem, clipped at 0 and renormalized to sum 1.
+- **Reference (the proxy beside itself)**: the dry run rebuilds seeds 42
+  and 43 and must reproduce the lane's stored month-4 test AUPRC to
+  1e-9 (`require_reproduces`); each unit must pass A31's resolution
+  screen before it is sent (`require_screen`).
+- **Primary metric and margin**: per seed, month-4 test AUPRC of the
+  device's weights minus that of the exact solve on the same pool. The
+  device reproduces the proxy when the 95% t-interval of the mean over
+  the 10 seeds lies within +/-0.005.
+- **Also reported, not tested**: the same difference on month 5 and on
+  segment S in months 4 and 5; the device's objective gap to the exact
+  solve; outcome blocks (0.1%, 0.5%, 5%) for every scored set.
+- **Cost and cap**: `qpu_cost_model.quote(833, 8)`, re-read in the dry
+  run; the plan's 210-310 s. Cap 340 s; the run stops between units
+  before a call whose high estimate would pass it. One attempt per
+  unit; a paid call is never repeated.
+- Module `experiments/phase2/src/f157_device_lanes.py`; result
+  `experiments/phase2/results/f205_device.json`.
+
+### P2-A24. 2026-12-11: CVQBoost proxy pool fitted on Dirac-3S, ULB, ten seeds (F204)
+
+- **Filed section**: 7, the device arm; F157's device lane, run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F204 device call (Sprint 37 Task L). Labeled
+exploratory.
+
+**Learning question.** As P2-A23, on ULB: does the device's fit of the
+ULB proxy pool score like the exact solve? Yes: the ULB comparison page's
+proxy row stands for the device. No: the device row is added beside it.
+
+**Fixed now.** As P2-A23, with these differences:
+- **Pool**: the ULB proxy lane's `full` configuration (833 learners),
+  built by `f166_ulb_algorithms.fit_proxy` with F166's own build plan
+  (`parallel_ok`, F159's equal pools), on F166's split.
+- **Primary metric and margin**: per seed, test AUPRC of the device
+  minus the exact solve; reproduces when the 95% t-interval of the mean
+  over 10 seeds lies within +/-0.005.
+- **Reference**: seeds 42 and 43 must reproduce F166's stored test
+  AUPRC to 1e-9.
+- **Cost and cap**: 10 calls, `quote(833, 8)`; cap 340 s.
+- Result `experiments/phase2/results/f204_device.json`.
+
+### P2-A25. 2026-12-11: CVQBoost proxy pool fitted on Dirac-3S, SPECTRA, four datasets (F206)
+
+- **Filed section**: 7, the device arm; F157's device lane, run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F206 device call (Sprint 37 Task M). Labeled
+exploratory.
+
+**Learning question.** As P2-A23, on SPECTRA's four datasets (label
+`target`): does the device score like the exact solve on pools of other
+sizes and other data? The sizes differ (833, 298, 575 and 833
+learners), so the answer also says whether size changes the device's
+fidelity.
+
+**Fixed now.** As P2-A23, with these differences:
+- **Units**: energy_steel, maintenance_ai4i, oilgas_gasturbine and
+  telecom_churn, seeds 42-51: 40 calls. Pool: the SPECTRA proxy lane's
+  `full` configuration, built by `f174_ieee_algorithms.proxy_fit` on
+  `f157_spectra_algorithms.data(name, seed)`'s training fold.
+- **Primary metric and margin**: per dataset, as P2-A24 (+/-0.005 on the
+  mean over 10 seeds), each dataset read on its own; no correction is
+  applied, since no claim of benefit is made.
+- **Reference**: seeds 42 and 43 of each dataset must reproduce F157's
+  stored test AUPRC to 1e-9.
+- **Overlap**: oilgas_gasturbine and telecom_churn are also in F161
+  (B4's configuration, a different pool); both run, and each result names
+  the other.
+- **Cost and cap**: 40 calls, quoted per dataset size in the dry run; the
+  plan's 840-1,240 s. Cap 1,300 s.
+- Result `experiments/phase2/results/f206_device.json`.
+
+### P2-A26. 2026-12-11: B5's QSVM fitted on Dirac-3S, ULB, ten seeds (F208)
+
+- **Filed section**: 7, the device arm; F157's QSVM lane, run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F208 device call (Sprint 37 Task K, #184), after
+F207's emulator result (P2-A20 and its supplement). Labeled exploratory.
+
+**Learning question, before any call (P2-A10).** F207 found the
+emulator equal to the exact solver on all 10 seeds, at a vertex of the
+simplex, with mean test AUPRC 0.300 against B5's Dirac-3 device 0.2213
+on the same seeds and features. **Does Dirac-3S return the exact
+vertex, or does it reproduce B5's lower Dirac-3 scores?** Exact: B5's
+shortfall was Dirac-3's, and the QSVM lane reads at the exact solver's
+level on Dirac-3S. B5's level: the device, not the problem, sets the
+lane's score.
+
+**Fixed now.**
+- **Units**: seeds 42-51, one call each, 10 calls; B5's problem exactly
+  (`run_hardware_b5`: sign-augmented primal QSVM, the 13 features B5
+  recorded per stratified seed, 27 variables, relaxation schedule 2, one
+  sample) through `QSVMClassifier` on Dirac-3S.
+- **Reference**: the dry run builds every seed offline (27 variables
+  each, `require_n`); seeds 42 and 43 solved exactly must reproduce
+  F207's exact-arm AUPRC to 1e-9 (`require_reproduces`). The metered run
+  refuses a seed whose rebuilt problem differs from the dry run's hash.
+- **Primary metric**: per seed, the device's test AUPRC minus F207's
+  exact arm. The device reproduces the exact solver when the 95%
+  t-interval of the mean lies within +/-0.005. Reported beside: the
+  device minus B5's Dirac-3 AUPRC per seed, the weight support (vertex
+  or not), and outcome blocks (0.1%, 0.5%, 5%).
+- **Cost and cap**: `qpu_cost_model` has no Dirac-3S anchor within 2x of
+  27 variables, so the block is bounded by call count (10 calls) and its
+  seconds are stated as unknown; B5 cost about 1.2 s per fit on Dirac-3.
+  Cap 120 s; the run stops between seeds before a call whose planning
+  high estimate (9 s, F218's price floor) would pass it.
+- Module `experiments/phase2/src/f208_qsvm_device.py`; result
+  `experiments/phase2/results/f208_qsvm_device.json`.
+
+### P2-A27. 2026-12-11: B4's ten cells fitted on Dirac-3S (F161)
+
+- **Filed section**: 10's block B4, repeated on the Phase 2 device; run
+  for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F161 device call (Sprint 37 Task N, #187). Selected
+by the team lead (Sprint 37 D1), which answers the card's run condition
+(1); condition (2), a balance above 1,500 s, is checked before the block.
+Labeled exploratory.
+
+**Learning question, before any call (P2-A10).** **Does Dirac-3S
+change B4's in-segment result (negative or null edges on Dirac-3)?**
+Yes: the device generation matters for this lane, and the B4 reading in
+Phase 1 is a Dirac-3 reading only. No: B4's null stands on both devices,
+and the SPECTRA in-segment lane is closed for the device.
+
+**Fixed now.**
+- **Units**: telecom_churn and oilgas_gasturbine, seeds 42-46, label
+  `target`, 10 calls. Built by F142's B4 builder
+  (`run_dirac3s_verify._data`: the frozen cell configuration, schedule
+  3, 8 samples, relaxation schedule 2, lambda 2 x n_train, seeded weak
+  learners, so these are new pools, not Phase 1's unseeded ones) and
+  scored by F142's scorer (`_score`: the lane metrics and B4's
+  in-segment edge against the matched random control), plus outcome
+  blocks (0.1%, 0.5%, 5%).
+- **Reference**: the dry run builds seeds 42 and 43 of each cell twice
+  and the two builds must hash alike (`require_repeats`); the metered
+  run refuses a unit whose rebuilt problem differs from the dry run's.
+  A31's resolution screen is enforced, as F142 enforced it for B4.
+- **Primary metric**: per cell, the in-segment edge of each seed (F142's
+  `in_segment`), read lane against lane beside Phase 1's B4 on Dirac-3;
+  no pass rule (comparison of new pools against old, not fit against
+  fit).
+- **Overlap**: both datasets are also in F206 (the F157 proxy pool, a
+  different configuration); each result names the other.
+- **Cost and cap**: `qpu_cost_model.quote` per unit size from the dry
+  run; the plan's 210-310 s. Cap 340 s.
+- Module `experiments/phase2/src/f161_b4_device.py`; result
+  `experiments/phase2/results/f161_b4_device.json`.
+
+### P2-A28. 2026-12-11: telecom_churn with all 18 features on Dirac-3S (F143)
+
+- **Filed section**: as P2-A27
+- **Kind**: new entry
+
+Written before any F143 device call (Sprint 37 Task O, #188). Labeled
+exploratory.
+
+**Learning question.** B4 dropped `age` from telecom_churn to stay
+under Dirac-3's size ceiling. **With Dirac-3S's larger ceiling (F155:
+1,350 variables accepted), does the full feature set change the cell's
+in-segment edge?** Yes: the dropped feature mattered. No: the drop did
+not cause B4's negative edges there.
+
+**Fixed now.**
+- **Units**: telecom_churn, seeds 42-46, B4's builder with the `age`
+  drop lifted for the build only (`all_features`), 18 features, 987
+  variables, 5 calls. Scored as P2-A27.
+- **Reference and screen**: as P2-A27.
+- **Cost and cap**: 987 variables is above `qpu_cost_model`'s largest
+  Dirac-3S anchor, so its high figure is a floor, not a bound. Cap 600
+  s; the run stops between units before a call whose high estimate would
+  pass the cap.
+- Result `experiments/phase2/results/f143_b4_device.json`.

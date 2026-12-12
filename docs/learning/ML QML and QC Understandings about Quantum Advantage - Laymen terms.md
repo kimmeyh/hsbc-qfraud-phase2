@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection, in Plain Terms
 
-**Version 1.9**, 2026-12-02 (Sprint 36, card F178). Written for readers
+**Version 1.10**, 2026-12-11 (Sprint 37, card F178). Written for readers
 who know some math, science, computing, machine learning and quantum
 computing, and are expert in none of them.
 
@@ -57,6 +57,10 @@ test written down for that passed on one of six problems in November
 2026, but by about 6 parts in a million, and only against a rival
 handicapped the same way; against the ordinary computer's best answer
 the device's choice still lost. So the role stays on hold.
+When the device was run on that problem, it returned the one best
+answer, which an ordinary computer also finds. A harder form of the
+problem has a few competing answers, but ordinary search finds the best
+known one in seconds.
 
 How far to trust this: every result in the detailed sections names the
 file it came from, and a test checks that each number appears in that
@@ -488,6 +492,23 @@ about the fraud rate.
 - [ULB](#ds-ulb)'s authors say precision-recall curves must not be drawn by
   straight-line interpolation, which overstates the area
   ([handbook, threshold-free metrics](https://fraud-detection-handbook.github.io/fraud-detection-handbook/Chapter_4_PerformanceMetrics/ThresholdFree.html)).
+- A tabular foundation model ([TFM](#acr-tfm)) is trained once, often on millions of
+  made-up tables, and then scores a new table in one step, with no
+  training and no tuning on it (EvidenceBasedDB
+  `mancilla-tfm-definition`, high).
+- One public credit benchmark gives every model the same 2,000
+  training clients (EvidenceBasedDB
+  `mancilla-underwritebench-protocol`, high), from a public set of
+  30,000 clients with a 22% default rate (EvidenceBasedDB
+  `mancilla-underwritebench-setup`, high).
+- Its author states that they have not measured how these models'
+  lead behaves at the hundreds of thousands of rows that production
+  models train on (EvidenceBasedDB `mancilla-scale-not-measured`, low).
+  Our [IEEE-CIS](#ds-ieee-cis) tests train on far more rows than 2,000, so that untested
+  case is the one that would matter here.
+- The same author argues that a quantum credit result is incomplete
+  unless its comparison includes one of these models (EvidenceBasedDB
+  `mancilla-quantum-baseline-incomplete-without-tfm`, low).
 
 ## 4. Quantum computing and the hardware we used
 
@@ -589,6 +610,32 @@ them (`docs/phase2/DIRAC_UNDERSTANDINGS.md`).
   version of the problem has a single bowl-shaped valley with one
   bottom. A device can only show an advantage on a problem with many
   competing good answers (`docs/phase2/F218_DEVICE.md`).
+- [SIM] **A closer look at those six device runs showed that Dirac-3S
+  solved the problem it was sent exactly, and more finely than we had
+  assumed.** Every stored answer lies within 0.00037 per weight of the
+  problem's one best answer, far inside the rounding step of 0.015 we
+  had expected from the device's stated precision. The device's pick
+  matched the pick of that best answer on 6 of 6 problems. Because the
+  problem has a single best answer, an ordinary computer finds the same
+  one, so no device could have done better on it
+  (`docs/phase2/F240_NONCONVEX.md`,
+  `experiments/phase2/results/f240_nonconvex.json`).
+- [SIM] **Our software copy of the device now matches the device's
+  answers, once the copy stops rounding the problem.** With no rounding
+  and 2,000 solver steps, the copy landed on the device's best answer
+  on all six problems: 1.2e-07 per weight from it on the held-out
+  problems, against 0.0024 with the old setting. So the limit of about
+  1 part in 200 that we had assumed did not show in this mode of
+  Dirac-3S. These problems have one best answer, so the match does not
+  show that the copy predicts the device on harder problems
+  (`docs/phase2/F221_EMULATOR_FIT.md`).
+- [SIM] **Building the selection problem from three overlapping time
+  windows, instead of the latest one alone, changed which models were
+  picked but not how much fraud they caught.** On the next month the
+  change in [AUPRC](#acr-auprc) was less than 0.001 on average for every method,
+  and the averaged version was higher on only 3 or 4 of 6 problems.
+  This is no evidence either way, so the single window stays
+  (`docs/phase2/F231_WINDOWS.md`).
 
 ### What outside research says
 
@@ -707,6 +754,15 @@ same job as well and as fast. When a classical method can, the step is
   alert list, not the top, and that one half of the acceptance test let
   even the comparison model through. A check on a later month is planned
   (`docs/phase2/EXP5B_ROUTER.md`).
+- [SIM] **That lead did not hold on later months, so sending product
+  type S to the quantum-inspired model is closed.** On the next month
+  the quantum-inspired model still ranked S's fraud better on all 10
+  seeds, by 0.083 on average. But when the groups of related frauds
+  were resampled, the range ran from -0.039 to 0.226, so the gain is not
+  stable. On the month after that, the gain reversed to -0.165, on every
+  seed. Inside the 0.5% alert budget the usual model caught more of S's
+  frauds: 29.1 against 20.2 on average. The run is exploratory
+  (`docs/phase2/F238_S_HELDOUT.md`).
 - [SIM] **Two well-known quantum simulators, PennyLane and Qiskit, give
   exactly the same answers as our own for our 8-qubit circuit**, on all
   eight trained versions of it; the largest score difference is about 1
@@ -720,6 +776,40 @@ same job as well and as fast. When a classical method can, the step is
   caught (at most one fraud per test), but it changes the circuit's
   place among six ordinary models on 4 of 8 versions at 1,024 and 2 of 8
   at 8,192 (`docs/phase2/F236_SIMULATORS.md`).
+- [SIM] **Free simulators, on this laptop and in the cloud, also agree
+  with our own simulator for our circuit, at no cost.** Five exact
+  simulators gave the same result as ours. Seven cloud runs that read
+  the answer from repeated measurements stayed within the range that
+  random sampling allows. One cloud simulator came closer to the exact
+  answer than sampling allows; our reading is that it does not add the
+  noise of repeated measurement, so we do not use it where that noise
+  matters (`docs/phase2/F244_SUITE.md`).
+- [SIM] **Circuit optimizers shrink our circuit, but none removes a
+  two-qubit gate.** All 48 two-qubit gates stay. The best optimizer cut
+  the total gate count from 456 to 216, a 53% cut, so every gate it
+  removed was a one-qubit gate. On real hardware the
+  two-qubit gates are the costly, error-prone ones, so an optimizer is
+  not the way to make this circuit cheaper there
+  (`docs/phase2/F245_OPTIMIZER.md`).
+- [HW, SIM] **The quantum support vector machine scored higher on our
+  software copy of Dirac-3 than on the device itself, but not
+  reliably.** With the device replaced by the copy, its mean [AUPRC](#acr-auprc) was
+  0.300 over 10 seeds, against 0.2213 for the device's own runs on the
+  same seeds. The low end of the 95% range, 0.203, is below the device's
+  level, so the gap is not reliable. The copy found the exact best
+  answer on 10 of 10 seeds, and that answer puts all the weight on one
+  field: the model ranks payments by a single feature. The copy is a
+  simulation, not device evidence
+  (`docs/phase2/algorithms/ULB_QSVM_EMULATED.md`).
+- [SIM] **A newer way to train a quantum model, which does not measure
+  the circuit during training, learned less than our circuit, but it
+  was not trained long enough to settle the question.** On [IEEE-CIS](#ds-ieee-cis)'s
+  test month, over 5 seeds, its mean [AUPRC](#acr-auprc) was 0.128, against 0.175 for
+  our circuit and 0.129 for logistic regression. Its error was still
+  falling after 60 steps. Its circuit also grows deep fast: for 4
+  payments, one training step needs depth 5,029 and two need 90,273.
+  Our reading is that on a device, depth limits this method after one
+  or two steps. The run is exploratory (`docs/phase2/F224_RIEMANNIAN.md`).
 
 ### What outside research says
 
@@ -822,6 +912,16 @@ is a classical step, not the device.
   precisions, the same comparison passed in 17, never at every
   precision for any problem, and never by more than 0.000024. Three of
   the six problems never passed (`docs/phase2/F198_EXTENDED.md`).
+- [SIM] **A harder form of the selection problem has competing good
+  answers, but ordinary search finds the best known one in seconds, so
+  it leaves a device little to win.** In the form that picks exactly a
+  set number of models, 3 of the 6 problems have 2 or 3 separate low
+  points. On those 3, the best answer found beat the simple method's by
+  only 1.7e-6 to 6.1e-5, and cheap ordinary searches all reached it.
+  In fraud caught, the gain was at most 0.017 of recall at the 0.5%
+  budget (0.189 against 0.172 on one problem). Whether that best answer is
+  the true best is not known. An exact solve, which needs no device
+  time, could settle it (`docs/phase2/F240_NONCONVEX.md`).
 
 ### What outside research says
 
@@ -1056,10 +1156,15 @@ datasets.
   the CVQBoost [KNN](#acr-knn) variant (`docs/phase2/F111_LOKE_PROTOCOL.md`); [QSVM](#acr-qsvm) on
   Dirac-3 (`docs/B4_B5_HARDWARE_RESULT.md`); an 8-qubit circuit, simulated
   (`docs/phase2/F106_DEQUANTIZATION.md`); a software copy of Dirac-3
-  (`docs/phase2/F17_EMULATOR.md`).
+  (`docs/phase2/F17_EMULATOR.md`), refitted to Dirac-3S's answers
+  (`docs/phase2/F221_EMULATOR_FIT.md`); a circuit trained without
+  measurement, simulated (`docs/phase2/F224_RIEMANNIAN.md`).
 - **Platforms**: QCi Dirac-3 and Dirac-3S; a NumPy [statevector simulator](#qc-statevector-simulator)
   on a laptop; a workstation for every classical run. No gate based
-  hardware was used (`docs/phase2/F6_GATE_BASED_ARM.md`).
+  hardware was used (`docs/phase2/F6_GATE_BASED_ARM.md`). We also used PennyLane
+  and Qiskit simulators on the laptop, and free cloud simulators reached
+  through qBraid (`docs/phase2/F236_SIMULATORS.md`,
+  `docs/phase2/F244_SUITE.md`).
 
 ## About this document
 
@@ -1082,6 +1187,23 @@ Each entry says what the work did and what it found or changed. The
 card number (F...) and sprint beside it let a reader find the full
 record.
 
+- **1.10, 2026-12-11**: no paid device time; eight runs on a computer
+  and one reading of an outside article. First, the quantum-inspired
+  model's lead on one product type did not hold on later months, so
+  that lead is closed. Second, a close look at the device's stored
+  answers showed it found the one best answer of the problem it was
+  sent, at a finer resolution than we had assumed. A harder form of
+  the selection problem has a few competing answers, but ordinary
+  search finds the best known one in seconds. Third, the quantum
+  support vector machine run on our device copy scored above the
+  device's own runs, but not reliably. Fourth, a newer quantum
+  learning method learned less than our circuit in the steps we gave
+  it. Fifth, free quantum simulators gave our answers, and circuit
+  optimizers cut the simple gates but none of the two-qubit gates.
+  (Product type check F238, harder form F240, device copy F221, device
+  copy of the quantum support vector machine F207, newer method F224,
+  time windows F231, simulators F244, optimizers and packages F245,
+  article intake F239, standing update F178; Sprint 37.)
 - **1.9, 2026-12-02**: one paid device run and three runs on a computer.
   First, the quantum device was finally run on the learner-selection
   problem, in the form that kept the most of the data. Its pick was
@@ -1292,6 +1414,8 @@ record.
   quantum model could show a win; see [the dataset entry](#ds-spectra).
 - <a id="acr-svm"></a>**SVM**: support vector machine. A model that draws
   the widest possible boundary between two classes.
+- <a id="acr-tfm"></a>**TFM**: tabular foundation model. A model trained
+  once on many tables that scores a new table without training on it.
 - <a id="acr-tn"></a>**TN**: true negative. A legitimate payment the
   model passed.
 - <a id="acr-tp"></a>**TP**: true positive. A fraud the model caught.

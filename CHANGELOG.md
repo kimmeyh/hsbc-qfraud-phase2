@@ -4,19 +4,96 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-11
+
+- **fix**: Phase 5 findings. The full suite failed two guards: the three device modules now print `complete` when a run finishes (`test_long_run_resume`), and F208's dry run records the exact fit's outcome block, rerun with a stated `replace` (zero metered). A fresh-eyes review found F238's completeness check compared against months 4-6 and would refuse every rerun; it now checks the scored months (`all_scored`, with a test and a red proof). The same review corrected `docs/phase2/F238_S_HELDOUT.md` (the 0.1% proxy figure inflated by tied scores; "not shown to hold" in place of "specific" and "reverses"; the within-S and global-budget readings reconciled) and `docs/phase2/F240_NONCONVEX.md` (the gap range on the 3 instances is 1.7e-6 to 6.1e-5; which method reaches the best per instance; 1e-7 is the samples' stored precision, Unverified; the local-minima count is a 1-swap heuristic) (Issue #184, Sprint 37 Phase 5).
+
+- **fix**: CI went red on da626f7 with two guards the local gate did not select: `f244_suite.load_key` read `.env` itself and now loads it through `qci_env.load` (the repository's one reader, Sprint 26 IMP-1), its tests restoring the environment; and `fake_garnet.py` had no test, now `experiments/src/test_fake_garnet.py` (Issue #189, F244, Sprint 37 Task P).
+
+- **feat**: F161 and F143 module `experiments/phase2/src/f161_b4_device.py` under P2-A27 and P2-A28: B4's cells built and scored by F142's B4 builder and scorer, sent through `device_store` one attempt per unit with A31's screen enforced; F143 lifts B4's `age` drop for 987 variables. The F205/F204/F206 dry run now records screen failures instead of stopping; the metered run still enforces the screen (Issues #187, #188, #185, Sprint 37 Tasks N, O and L).
+
+- **feat**: F208 module `experiments/phase2/src/f208_qsvm_device.py` under P2-A26: B5's QSVM problem (27 variables, B5's recorded features) built offline per seed, seeds 42 and 43 must reproduce F207's exact AUPRC, and the metered run sends one attempt per seed through `device_store`, refusing a problem that differs from the dry run's hash (Issue #184, F208, Sprint 37 Task K).
+
+- **feat**: device-lane module `experiments/phase2/src/f157_device_lanes.py` for F205 (IEEE-CIS), F204 (ULB) and F206 (SPECTRA) under P2-A23 to P2-A25: the proxy lane's own fit runs with its simplex solve intercepted, so Dirac-3S receives exactly the lane's problem; the dry run rebuilds seeds 42 and 43 per dataset, must reproduce the stored proxy AUPRC, screens and quotes the block; the metered run sends one attempt per unit through `device_store` and stops at the cap. Refusals for a different problem, a failed screen and a non-reproducing build, each with a red proof (Issues #175, #185, #186, Sprint 37 Tasks B, L and M).
+
+- **docs**: F224 result `docs/phase2/F224_RIEMANNIAN.md`: the Riemannian, shape-free model reaches mean month-4 AUPRC 0.128 (encoding A) and 0.126 (B) against F106's circuit at 0.175 on the same seeds; the loss fell at every step but only to about 0.44 of 0.50 in 60 steps, so the model is undertrained and the question stays open; one compiled step at k = 2 reaches depth 340,769 for 8 rows (Issue #181, F224, Sprint 37 Task H).
+
+- **test**: F221's plan reference: a setting that copies the device's answers on the fitted instances wins the fit and is not kept on the held-out ones (shown red with the comparison reversed). `docs/phase2/F231_WINDOWS.md` now states the emulator arm's rounding and its lower scores instead of an unsupported "near the optimum"; the F187 card limits the 20-qubit cloud use to evaluation (Issues #180, #182, #189, Sprint 37).
+
+- **fix**: CI went red on 5190e0a: `test_complete_checked.py` found seven Sprint 37 `run()` functions (F207, F221, F224, F231, F238, F240, F245) writing `"complete": True` with no refusal before it. Each now raises unless its whole plan ran (rows per seed and arm, both fit sets, every month, every instance, every circuit). The local pre-push gate did not select this guard for these files (Issues #181, #174, #176, #180, #182, #183, #190, Sprint 37).
+
+- **feat**: F224 module `experiments/phase2/src/f224_riemannian.py` under amendment P2-A22 (committed first): a 9-qubit unitary trained by the Riemannian step exp(-s G) on F157's features and rows, two encodings, seeds 42-46, scored on month 4 beside F157's lanes; part 2 builds one step as a Qiskit circuit by the group-commutator product and records gates, depth and fidelity against the exact update. The sign is fixed by a finite-difference test (red proof) (Issue #181, F224, Sprint 37 Task H).
+
+- **docs**: F231 result `docs/phase2/F231_WINDOWS.md`: averaging J and C over three overlapping windows changes month-5 AUPRC by under 0.001 for greedy, swap search and the emulator (higher on 3 or 4 of 6 instances); no lead, single-window selection stays (Issue #182, F231, Sprint 37 Task I).
+
+- **docs**: F221 result `docs/phase2/F221_EMULATOR_FIT.md`: the emulator with no rounding and 2,000 steps lands on Dirac-3S's best sample on all six F218 instances (held-out mean distance 1.2e-07 against 0.0024 for the current setting); the change is kept as opt-in arguments, class defaults unchanged; the 200:1 resolution model is not supported for the continuous mode on these convex instances (Issue #180, F221, Sprint 37 Task G).
+
+- **docs**: F244 result `docs/phase2/F244_SUITE.md`: five exact simulators agree with the NumPy reference to within rounding; Aer and four free qBraid cloud simulators are within the sampling bound (7 cloud runs, 8 jobs, balance change 0.0); `qir-sv` caps shots at 2,000 and Quobly at 1,000; IonQ's simulator counts are closer to exact than sampling allows. F116, F117, F187 and F191 rewritten for the suite in the master plan (Issue #189, F244, Sprint 37 Task P).
+
+- **feat**: F231 module `experiments/phase2/src/f231_windows.py` under amendment P2-A21 (committed first): one pool per seed and size fitted on months 0-2; greedy, swap search and the emulator select from J and C on the latest window (days 120-149) and averaged over three overlapping windows (days 90-149); every selection scored on month 5 with outcome blocks. A window reaching into the scored month is refused (red proof) (Issue #182, F231, Sprint 37 Task I).
+
+- **fix**: `test_requirements_complete.py` maps the import `qbraid_core` to its distribution `qbraid-core`; the F244 commit was made with this guard failing (Issue #189).
+
+- **feat**: F244 module `experiments/phase2/src/f244_suite.py`: F106's seed-42 circuit on every free simulator (PennyLane default and lightning; Aer statevector, density matrix and MPS; Aer shots; a local IQM Garnet noise model ported read-only from the qbraid repository as `fake_garnet.py`; and qBraid's free cloud simulators under D5 option 1). `require_free` refuses any device that is not a simulator listed at 0 credits; `require_balance_unchanged` stops every send after a balance change; the key is read from `.env` and never printed or stored. Red proofs for each refusal (Issue #189, F244, Sprint 37 Task P).
+- **feat**: F221 module `experiments/phase2/src/f221_emulator_fit.py`: the emulator's rounding and step budget fitted to F218's device samples on seeds 42-43 and checked on seed 44; a change is kept only when the held-out distance falls (red proofs) (Issue #180, F221, Sprint 37 Task G).
+
+- **fix**: the Phase 2 figure guard failed five new documents. Derived figures (ten-seed means, energy differences) and quoted versions and arXiv ids are registered with reasons in `phase2_figure_registry.py`; one figure was wrong and is corrected instead (F238's next-largest feature drop is 0.010, not 0.011) (Issues #174, #176, #177, #183, #190).
+
+- **docs**: F245 part 1 result `docs/phase2/F245_OPTIMIZER.md`: no optimizer removes a two-qubit gate from F106's circuit or its 12- and 16-qubit versions; Qiskit level 1 halves the single-qubit gates on all 10 circuits, every result exact (Issue #190, F245, Sprint 37 Task Q).
+
+- **docs**: F240 result `docs/phase2/F240_NONCONVEX.md` and decision D8: F218's device samples lie within 0.00037 of the convex optimum (smallest eigenvalue of J 2.000; reading matches on 6 of 6); the cardinality form is non-convex on 3 of 6 instances and P2-A19's rule is met there, but the gap (at most 6.4e-5) is closed by every annealing seed; D8 proposes an exact solve before any device card (Issue #176, F240, Sprint 37 Task C).
+
+- **feat**: F245 part 1 `experiments/phase2/src/f245_optimizer.py`: F106's circuits (8 seeds) and the same architecture at 12 and 16 qubits through Qiskit's transpiler levels 0 to 3, TKET's `FullPeepholeOptimise(allow_swaps=False)` and PennyLane's `compile`, counted in one basis; a result under fidelity 1 - 1e-10 is refused and never kept as the smallest (red proofs). Dependencies: pytket 2.18.5 and qbraid 0.13.1 added to `experiments/requirements.txt`, with a dated lock-header line (Issue #190, F245, Sprint 37 Task Q; qbraid for #189, F244).
+
+- **docs**: F238 result `docs/phase2/F238_S_HELDOUT.md`: segment S's edge does not hold on held-out months by P2-A18's rule (month 5 mean edge +0.083, positive on 10 of 10 seeds, but the 99% cluster interval -0.039 to 0.226 covers 0; month 6 -0.165); inside the 0.5% budget the champion catches more S frauds than the proxy. Routing S to the proxy is closed (Issue #174, F238, Sprint 37 Task A).
+
+- **docs**: F207 result `docs/phase2/algorithms/ULB_QSVM_EMULATED.md` and the supplement result: B5's QSVM reaches mean test AUPRC 0.300 on the emulator, equal to the exact optimum on 10 of 10 seeds, against B5's device 0.2213 on the same seeds; every optimum puts all weight on one negated feature (Issue #183, F207, Sprint 37 Task J).
+- **docs**: F245 part 2 `docs/phase2/F245_QML_PACKAGES.md`: QML packages and circuit optimizers compared from primary sources; the repository's NumPy below 2.0 pin blocks PennyLane 0.45, Qiskit 2.6, Qiskit Machine Learning and sQUlearn (Issue #190, F245, Sprint 37 Task Q).
+
+- **feat**: F207 `--b5-features`, the P2-A20 supplement: both arms rerun on each seed's feature list as B5 recorded it, because the recomputed mutual-information ranking differs from B5's on 7 of 10 seeds; a seed with no single 13-feature B5 row is refused, with a red proof (Issue #183, F207).
+
+- **fix**: F240 read F218's stored samples from the wrapper `device_store` writes, not from its `response` field, and found none; it now reads `response` and refuses a file with no samples. A test reads a stored file (Issue #176, F240).
+
+- **docs**: F239 intake `docs/phase2/F239_TFM_INTAKE.md`: the article "The bar for quantum credit models moved" read through EvidenceBasedDB (27 assertions, queried read-only) and primary sources on TabPFN, TabICLv2, Kumo Tabular, Seldon, Mitra and TabDPT; four proposed cards stored as decision D7 (Issue #177, F239, Sprint 37 Task D).
+
+- **feat**: F207 module `experiments/phase2/src/f207_qsvm_emulated.py` under amendment P2-A20 (committed first, after a 0.3 s timing spike): Phase 1's B5 QSVM on ULB with the device replaced by the fitted emulator, and at the exact optimum of the same problem, ten seeds, outcome blocks, beside B5's device mean (Issue #183, F207, Sprint 37 Task J).
+
+- **feat**: F240 module `experiments/phase2/src/f240_nonconvex.py` under amendment P2-A19 (committed first): part 1 recomputes F218's Unverified figures with provenance (smallest eigenvalue of J, each device sample's distance to the unrounded and rounded optima, the convex optimum's reading, the finest step in the samples); part 2 checks the equal-weight cardinality form (exactly m learners) for local minima and a classical gap (greedy, swap descent, annealing, the rounded relaxation and its lower bound). A device design without the check is refused (`require_checked`). Tests against brute force; red proofs for each refusal and rule term (Issue #176, F240, Sprint 37 Task C).
+
+- **fix**: F238's fold has three eval months, which the shared one-month leakage check refuses; `require_no_leakage` checks the same invariant across all three (no shared row, every training month earlier, every month present), one test and red proof per condition (Issue #174).
+
+- **feat**: F238 module `experiments/phase2/src/f238_s_heldout.py` under amendment P2-A18 (committed first): one fold fitted on months 0-3 scores months 4 to 6 of IEEE-CIS; F174's chosen champion and the proxy are refit per seed; month 4 must reproduce F174's stored scores before a later month is read; segment S's edge with seed and cluster intervals, a matched control from C, R and H, the 0.5% budget, drivers and an entity check. Tests with red proofs for the refusal and both terms of the reading rule (Issue #174, F238, Sprint 37 Task A).
+
+- **fix**: a changed document selects no test in the local gate; CI's `test` job runs its guards once (`select_proofs.py --tests`; `test_us_english.py` leaves the every-run `ALWAYS` list). Measured on Sprint 36's 63 commits: 37% of the local gate's inventory-timed test seconds (45,076 of 121,257) went to tests only a document change selected. `SPRINT_CHECKLIST.md` Phase 4 says where each kind of test runs, and Phase 5's parallel run uses 12 workers (32 ran out of memory). Sprint 37 D6 option 2 written into the checklist, CLAUDE.md and the F180 proofs document: a document guard needs a red proof only for the learning documents, submission-like documents and figure guards (Issue #179, F242, Sprint 37 Task F).
+
+- **feat**: `.claude/hooks/block_recursive_grep.py` refuses a recursive search of the working tree before it runs: grep, egrep and fgrep with `-r`, `-R`, `--recursive`, `-d recurse` (grouped or after other options), `find -exec grep`, `find | xargs grep`, and PowerShell `Get-ChildItem -Recurse | Select-String`. `git grep`, grep on named files, and the text inside quotes or a heredoc body are allowed. One test per form and per look-alike, ten red proofs (`test_block_recursive_grep.py`). No override token (Issue #178, F237, Sprint 37 Task E).
+
+### 2026-12-10
+
+- **docs**: Sprint 37 decisions D2 to D5 answered and applied (`docs/sprints/SPRINT_37_DECISIONS.md`): D2 no card; F193 at priority 30 for Sprint 38; F116 and F117's simulator part off HOLD for Sprint 38 at priorities 44 and 46; F244 may send to qBraid's free cloud simulators. F239's dependency met (the article is read). D6, which document guards need a red proof, stored in full; Task F grows to 80 minutes under its recommended answer.
+
+### 2026-12-09
+
+- **docs**: Sprint 37 plan draft (`docs/sprints/SPRINT_37_PLAN.md`), from the team lead's scope (D1 as written): F238, F205, F240, F239, F237, F242, F221, F224, F231, F207, F204, F206, F208, F161, F143, and new cards F244 (a free full-gate simulator suite, adapted from the qbraid repository's free-simulator runs) and F245 (a full-gate optimizer and the QML packages compared). Card headers set; F205 runs whatever F238 finds; F116 and F117 leave HOLD through F244; F193 to priority 30; F228 leaves Sprint 37. Decisions D3 (F193's sprint), D4 (the full-gate scope) and D5 (qBraid's free cloud simulators) stored in full.
+- **docs**: backlog refinement for Sprint 37. Pass 1: Sprint 36 rolled (`docs/sprints/SPRINT_36_SUMMARY.md`; PR #170 to develop, PR #172 to main); F222, F223, F229, F233, F227, F218, F210, F197 and F236 pruned from the master plan; the status file rolled to Sprint 37; the CHANGELOG's 2026-12-01 entries regrouped by the date of the commit that wrote each (new headings 2026-12-02, 2026-12-04 and 2026-12-05). Pass 2: every open card ranked by what it can teach against its cost; scope asked as Sprint 37 D1, and whether a proof reruns when a file it mutates changes as D2 (`docs/sprints/SPRINT_37_DECISIONS.md`).
+
 ### 2026-12-08
 
 - **fix**: CI runs no red proofs and has no time limit (Sprint 36 D8 option 1, #171). The full job was cut twice by its 20-minute limit while it reran 101 proof files, because its selection took every test that names a changed document. `.github/workflows/ci.yml` keeps one job, `test` (every non-proof test on every pull request push), with no `timeout-minutes`; `scripts/select_proofs.py --run` selects only the test files the branch adds or changes, and `--sample` is gone; `.claude/hooks/verify_closeout_complete.py` requires the `test` job on the HEAD. A red proof runs once, locally, when its test is written or changed. `test_ci_workflow.py`, `test_select_proofs.py` and `test_ci_status.py` follow, each change with a red proof; `SPRINT_CHECKLIST.md` Phases 5 and 7 and `SPRINT_EXECUTION_WORKFLOW.md` say so. D9 option 1: card F242 (each document guard runs once, in CI).
 
 - **docs**: Sprint 36 retrospective (`docs/sprints/SPRINT_36_RETROSPECTIVE.md`, #171), with an investigation of the security plugin's prompt-hook timeout (the plugin's hook sets no timeout, so the 30-second default applies). Answered 2026-12-08: i2 (the figure guard at a document task's end, `SPRINT_CHECKLIST.md` Phase 4), i3 (a review's figures kept with their script, under `wip/reviews/` and then `experiments/phase2/reviews/`; `SPRINT_EXECUTION_WORKFLOW.md`, `docs/agent_prompts/fresh_eyes.md`), i4 (the Sprint 36 velocity rows with the shared review session counted once), i5 (a `TROUBLESHOOTING.md` Hooks entry) and i7 (the local backup branch deleted); i1 and i6 skipped and tracked. The master plan's Last Completed Sprint and the F218 progress entry in `CHECKLIST-Phase2.md` are updated; the short review's figure and wording findings are fixed with dated notes.
 
-### 2026-12-01
+### 2026-12-05
 
 - **fix**: PR 170 review findings (#164, #166, #161). F218's runner marks its result complete only when every unit was read, and refuses to resume over a paid row that was never read. The absolute-path guard now matches a quoted exception's longer run of backslashes, `/mnt/<drive>/` and `/tmp/pytest-of-` paths. Experiment 5b and F229 take a replace reason only from `--replace` on the command line, so a rerun with none is refused. Each change has a test and a red proof. F218's write-up relabels the independent review's figures Unverified (no result file holds them); F240 now recomputes them. F229's card notes its regeneration.
+
+### 2026-12-04
 
 - **docs**: Sprint 36 D7 option 1 (team lead, 2026-12-04): F240 carded, priority 14, ranked at the Sprint 37 refinement, zero metered. It settles Dirac-3S's output resolution, builds the cardinality-constrained (exactly m learners) form on F218's six instances, and checks before any device time that the problem is non-convex and that the best classical solvers leave a gap; a device run, if proposed, is a separate Criterion H card.
 
 - **docs**: backlog (team lead, 2026-12-04): F239 carded, priority 13, Sprint 37 if EvidenceBasedDB has read the named paper on tabular foundation models by the refinement, otherwise Sprint 38. The card names the article: "The bar for quantum credit models moved, and it is no longer XGBoost". It interprets the store's assertions, reads the paper where needed, researches TFMs from primary sources, and proposes experiment and test cards as decisions.
+
+### 2026-12-02
 
 - **docs**: backlog (team lead, 2026-12-02): F238 extended (what drives the proxy's S ranking; the edge at the 0.5% budget) and targeted at Sprint 37, priority 11; F205 (CVQBoost on Dirac-3S, IEEE-CIS, 210-310 metered s) targeted at Sprint 37, priority 12, after F238 and only if S's held-out edge holds, with S scored on device beside the proxy.
 
@@ -45,6 +122,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 - **fix**: `f218_device.stored_path` records a stored response's path relative to the results folder, as `run_dirac3s_units.py` does, so a public result names no local folder (#164). The first block's result keeps the absolute paths it was written with. Test in `test_f218_device.py`.
 
 - **docs**: F218's metered block as recorded (#164, D3 option 1, Criterion H): 6 calls on Dirac-3S, 43.0 metered seconds against 40.8 expected and the 120 s cap, every call one attempt and status ok; result `experiments/phase2/results/f218_device.json`, the 6 raw responses and intents under `device_samples/`, the call logs and the ledger entries. Committed as evidence before its interpretation, which waits for the fresh-eyes review (SPRINT_EXECUTION_WORKFLOW Phase 5). Each row's `stored` field holds an absolute local path; the runner is corrected to a relative path in the next commit, and this file is kept as written.
+
+### 2026-12-01
 
 - **docs**: Experiment 5b's result regenerated under D5 option 1 (`experiments/phase2/results/exp5b_router.json`, #166): labeled exploratory because P2-A3's falsifier fired (S accepted); the provenance block records the replaced run and the reason. Only the label, its reason and the provenance changed.
 

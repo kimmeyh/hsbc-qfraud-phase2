@@ -38,6 +38,24 @@
     }
    },
    "metered_seconds": 0.0
+  },
+  {
+   "checked_utc": "2026-12-12T01:18:37.962784+00:00",
+   "dirac_seconds": 8320,
+   "dirac_paid": true,
+   "allocations": {
+    "csample": {
+     "metered": true,
+     "seconds": 0,
+     "paid": false
+    },
+    "dirac": {
+     "metered": true,
+     "seconds": 8320,
+     "paid": true
+    }
+   },
+   "metered_seconds": 0.0
   }
  ]
 }

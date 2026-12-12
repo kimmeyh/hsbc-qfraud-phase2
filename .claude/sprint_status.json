@@ -1,216 +1,96 @@
 {
   "current_sprint": {
-    "number": 36,
-    "name": "The Dirac-3S Run Beside the Emulator, and Three Gate Simulators",
-    "branch": "feature/20261130_Sprint_36",
-    "status": "phase_7_retrospective",
-    "plan_doc": "docs/sprints/SPRINT_36_PLAN.md",
-    "pr": 170,
+    "number": 37,
+    "name": "S on a later month, six device blocks, a non-convex problem, a free gate simulator suite",
+    "branch": "feature/20261209_Sprint_37",
+    "status": "phase_4_execution",
+    "plan_doc": "docs/sprints/SPRINT_37_PLAN.md",
+    "pr": 173,
     "plan_approved": true,
     "github_issues": [
-      160,
-      161,
-      162,
-      163,
-      164,
-      165,
-      166,
-      167,
-      168,
-      169,
-      171
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
     ],
-    "task_actuals": {
-      "A": 31,
-      "C": 12,
-      "D": 52,
-      "F": 30,
-      "H": 12,
-      "I": 159,
-      "J": 39,
-      "E": 247,
-      "G": 86,
-      "B": 57,
-      "L": 88
-    },
-    "task_started": {
-      "A": "2026-12-01T11:50:07-05:00",
-      "C": "2026-12-01T12:29:15-05:00",
-      "D": "2026-12-01T12:40:22-05:00",
-      "F": "2026-12-01T13:16:20-05:00",
-      "H": "2026-12-01T14:22:20-05:00",
-      "I": "2026-12-01T14:35:27-05:00",
-      "J": "2026-12-02T00:20:49-05:00",
-      "E": "2026-12-05T11:31:25-05:00",
-      "G": "2026-12-05T11:31:28-05:00",
-      "B": "2026-12-05T11:31:29-05:00",
-      "L": "2026-12-08T22:22:09-05:00"
-    },
+    "task_actuals": {},
+    "task_started": {},
     "task_issues": {
       "A": [
-        160
+        174
       ],
       "B": [
-        161
+        175
       ],
       "C": [
-        162
+        176
       ],
       "D": [
-        163
+        177
       ],
       "E": [
-        164
+        178
       ],
       "F": [
-        165
+        179
       ],
       "G": [
-        166
+        180
       ],
       "H": [
-        167
+        181
       ],
       "I": [
-        168
+        182
       ],
       "J": [
-        169
+        183
+      ],
+      "K": [
+        184
       ],
       "L": [
-        171
+        185
+      ],
+      "M": [
+        186
+      ],
+      "N": [
+        187
+      ],
+      "O": [
+        188
+      ],
+      "P": [
+        189
+      ],
+      "Q": [
+        190
+      ],
+      "R": [
+        191
       ]
     },
-    "review_task": "E",
-    "task_actual_method": {
-      "A": "gaps over 30 min and pauses subtracted",
-      "B": "gaps over 30 min and pauses subtracted; 12 min carried from before a --reopen-task",
-      "C": "gaps over 30 min and pauses subtracted",
-      "D": "gaps over 30 min and pauses subtracted",
-      "F": "gaps over 30 min and pauses subtracted",
-      "H": "gaps over 30 min and pauses subtracted",
-      "G": "gaps over 30 min and pauses subtracted; 41 min carried from before a --reopen-task",
-      "J": "gaps over 30 min and pauses subtracted; 26 min carried from before a --reopen-task",
-      "E": "gaps over 30 min and pauses subtracted; 202 min carried from before a --reopen-task",
-      "I": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
-      "L": "gaps over 30 min and pauses subtracted; 20 min carried from before a --reopen-task"
-    },
-    "task_elapsed": {
-      "A": 31,
-      "C": 12,
-      "D": 52,
-      "F": 30,
-      "H": 12,
-      "I": 598,
-      "J": 13,
-      "E": 45,
-      "G": 45,
-      "B": 45,
-      "L": 68
-    },
-    "task_prior_actuals": {
-      "B": 12,
-      "G": 41,
-      "J": 26,
-      "E": 202,
-      "L": 20
-    },
-    "task_elapsed_prior": {
-      "B": [
-        9,
-        1,
-        2
-      ],
-      "G": [
-        10,
-        31
-      ],
-      "J": [
-        26
-      ],
-      "E": [
-        627,
-        14
-      ],
-      "L": [
-        20
-      ]
-    },
-    "task_started_prior": {
-      "B": [
-        "2026-12-01T12:20:48-05:00",
-        "2026-12-01T13:04:20-05:00",
-        "2026-12-02T01:13:14-05:00"
-      ],
-      "G": [
-        "2026-12-01T14:26:46-05:00",
-        "2026-12-01T23:34:54-05:00"
-      ],
-      "J": [
-        "2026-12-01T23:36:07-05:00"
-      ],
-      "E": [
-        "2026-12-01T13:45:29-05:00",
-        "2026-12-02T14:37:03-05:00"
-      ],
-      "L": [
-        "2026-12-08T17:57:41-05:00"
-      ]
-    },
-    "task_parallel": {
-      "F": [
-        "D"
-      ],
-      "H": [
-        "E"
-      ],
-      "I": [
-        "E",
-        "G"
-      ],
-      "J": [
-        "I"
-      ],
-      "G": [
-        "E"
-      ],
-      "B": [
-        "E",
-        "G"
-      ]
-    },
-    "task_parallel_prior": {
-      "G": [
-        [
-          "E",
-          "H"
-        ],
-        [
-          "E",
-          "I"
-        ]
-      ],
-      "J": [
-        [
-          "E",
-          "G",
-          "I"
-        ]
-      ],
-      "B": [
-        [
-          "D"
-        ]
-      ]
-    },
-    "task_estimates": {
-      "L": 60
-    }
+    "review_task": null
   },
   "last_completed_sprint": {
-    "number": 35,
-    "merged_pr": 145,
-    "main_merge_pr": null,
+    "number": 36,
+    "merged_pr": 170,
+    "main_merge_pr": 172,
     "docs_triad_complete": false
   },
   "prereg": {
@@ -218,5 +98,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-08"
+  "updated": "2026-12-11"
 }

@@ -1,0 +1,349 @@
+{
+ "card": "F221",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "label": "exploratory",
+ "device_evidence": "F218 (Dirac-3S, six instances, stored samples)",
+ "fit_seeds": [
+  42,
+  43
+ ],
+ "held_out_seeds": [
+  44
+ ],
+ "rows": [
+  {
+   "seed": 42,
+   "instance": "free",
+   "set": "fit",
+   "device_spread": 0.0,
+   "settings": {
+    "R200_steps200": {
+     "distance": 0.0024333512451129124,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R200_steps2000": {
+     "distance": 0.002434157334338965,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R1000_steps200": {
+     "distance": 0.00042294415065149385,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R1000_steps2000": {
+     "distance": 0.0004210899663035202,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R5000_steps200": {
+     "distance": 8.508328637524655e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R5000_steps2000": {
+     "distance": 8.34038263987434e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps200": {
+     "distance": 1.5564121543545657e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps2000": {
+     "distance": 1.730570081336872e-07,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    }
+   }
+  },
+  {
+   "seed": 42,
+   "instance": "mid",
+   "set": "fit",
+   "device_spread": 0.0,
+   "settings": {
+    "R200_steps200": {
+     "distance": 0.0023793317454161864,
+     "objective_gap": 0.0021549488684184936,
+     "spread": 2.0210811071175172e-05
+    },
+    "R200_steps2000": {
+     "distance": 0.0023746848354267245,
+     "objective_gap": 0.0021549488684184936,
+     "spread": 0.0
+    },
+    "R1000_steps200": {
+     "distance": 0.0004149915366854505,
+     "objective_gap": -2.5582238837085214e-05,
+     "spread": 5.560528304782153e-05
+    },
+    "R1000_steps2000": {
+     "distance": 0.00039176391175526834,
+     "objective_gap": 3.0023044210736316e-05,
+     "spread": 0.0
+    },
+    "R5000_steps200": {
+     "distance": 0.00012244662169055934,
+     "objective_gap": 0.0,
+     "spread": 0.00022605496710936812
+    },
+    "R5000_steps2000": {
+     "distance": 8.027079228367716e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps200": {
+     "distance": 9.562159788619758e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps2000": {
+     "distance": 9.996988072975182e-08,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "instance": "free",
+   "set": "fit",
+   "device_spread": 0.0,
+   "settings": {
+    "R200_steps200": {
+     "distance": 0.0023535422812867137,
+     "objective_gap": -0.0007722430957919357,
+     "spread": 0.0
+    },
+    "R200_steps2000": {
+     "distance": 0.002350994276471386,
+     "objective_gap": -0.0007722430957919357,
+     "spread": 0.0
+    },
+    "R1000_steps200": {
+     "distance": 0.00037633015605293254,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R1000_steps2000": {
+     "distance": 0.00037407853553350157,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R5000_steps200": {
+     "distance": 9.092050358495756e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R5000_steps2000": {
+     "distance": 9.114414036075474e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps200": {
+     "distance": 1.4610755735598637e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps2000": {
+     "distance": 1.8385486998031414e-07,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "instance": "mid",
+   "set": "fit",
+   "device_spread": 0.0,
+   "settings": {
+    "R200_steps200": {
+     "distance": 0.002441593903259326,
+     "objective_gap": 0.00185195944130645,
+     "spread": 0.0
+    },
+    "R200_steps2000": {
+     "distance": 0.0024271128787298197,
+     "objective_gap": 0.00185195944130645,
+     "spread": 0.0
+    },
+    "R1000_steps200": {
+     "distance": 0.00041773662106528247,
+     "objective_gap": 0.00033305471768030337,
+     "spread": 0.0
+    },
+    "R1000_steps2000": {
+     "distance": 0.0003927789773121626,
+     "objective_gap": 0.00033305471768030337,
+     "spread": 0.0
+    },
+    "R5000_steps200": {
+     "distance": 0.00013489296765163998,
+     "objective_gap": 0.00023880476533211237,
+     "spread": 0.0
+    },
+    "R5000_steps2000": {
+     "distance": 8.623096412631954e-05,
+     "objective_gap": 0.00023880476533211237,
+     "spread": 0.0
+    },
+    "Rnone_steps200": {
+     "distance": 8.759621524294706e-05,
+     "objective_gap": -0.00014374182134435642,
+     "spread": 0.0003825465866764688
+    },
+    "Rnone_steps2000": {
+     "distance": 9.919900906165801e-08,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    }
+   }
+  },
+  {
+   "seed": 44,
+   "instance": "free",
+   "set": "held_out",
+   "device_spread": 0.0,
+   "settings": {
+    "R200_steps200": {
+     "distance": 0.0022957830016683218,
+     "objective_gap": 0.0010591465230020969,
+     "spread": 0.00021562682274245404
+    },
+    "R200_steps2000": {
+     "distance": 0.0022973678976510436,
+     "objective_gap": 0.0010591465230020969,
+     "spread": 0.0
+    },
+    "R1000_steps200": {
+     "distance": 0.00045310940483572434,
+     "objective_gap": 0.000212936380329376,
+     "spread": 0.0
+    },
+    "R1000_steps2000": {
+     "distance": 0.00045147953156470183,
+     "objective_gap": 0.000212936380329376,
+     "spread": 0.0
+    },
+    "R5000_steps200": {
+     "distance": 7.879360386530191e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "R5000_steps2000": {
+     "distance": 7.468514254418968e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps200": {
+     "distance": 1.425369134217089e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps2000": {
+     "distance": 1.4098453218324564e-07,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    }
+   }
+  },
+  {
+   "seed": 44,
+   "instance": "mid",
+   "set": "held_out",
+   "device_spread": 0.0,
+   "settings": {
+    "R200_steps200": {
+     "distance": 0.00253387240030254,
+     "objective_gap": 0.0017084324468064072,
+     "spread": 0.0
+    },
+    "R200_steps2000": {
+     "distance": 0.0025209875847660556,
+     "objective_gap": 0.0017084324468064072,
+     "spread": 0.0
+    },
+    "R1000_steps200": {
+     "distance": 0.0004314720731119882,
+     "objective_gap": 8.505197337171921e-05,
+     "spread": 0.0
+    },
+    "R1000_steps2000": {
+     "distance": 0.0003970547058973783,
+     "objective_gap": 8.505197337171921e-05,
+     "spread": 0.0
+    },
+    "R5000_steps200": {
+     "distance": 0.000146498238458667,
+     "objective_gap": 0.0,
+     "spread": 8.505197337171921e-05
+    },
+    "R5000_steps2000": {
+     "distance": 8.909162909474235e-05,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    },
+    "Rnone_steps200": {
+     "distance": 9.894626085822536e-05,
+     "objective_gap": -0.0003240767905852149,
+     "spread": 0.0004091287639569341
+    },
+    "Rnone_steps2000": {
+     "distance": 1.0483740750858155e-07,
+     "objective_gap": 0.0,
+     "spread": 0.0
+    }
+   }
+  }
+ ],
+ "fit_mean_distance": {
+  "R200_steps200": 0.0024019547937687846,
+  "R200_steps2000": 0.002396737331241724,
+  "R1000_steps200": 0.00040800061611378987,
+  "R1000_steps2000": 0.00039492784772611315,
+  "R5000_steps200": 0.00010833584482560086,
+  "R5000_steps2000": 8.526243079237371e-05,
+  "Rnone_steps200": 5.3348172602072234e-05,
+  "Rnone_steps2000": 1.390201919763528e-07
+ },
+ "chosen": "Rnone_steps2000",
+ "current": "R200_steps200",
+ "held_out_mean_distance": {
+  "chosen": 1.229109698459136e-07,
+  "current": 0.0024148277009854308
+ },
+ "kept": true,
+ "seconds": 655.6,
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f221_emulator_fit.py",
+  "generator_commit": "96e396fb888b9f842a983be04f0eb3f54c9c5d31",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "7568c89f042549d8bfab6941fb196101"
+ }
+}

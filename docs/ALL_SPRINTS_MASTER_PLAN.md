@@ -49,6 +49,7 @@ Adapted 2026-08-30 from spamfilter-multi's ALL_SPRINTS_MASTER_PLAN.md structure.
 | 33 | docs/sprints/SPRINT_33_SUMMARY.md | [OK] Complete | ~3 days (Nov 16 - Nov 18, 2026) |
 | 34 | docs/sprints/SPRINT_34_SUMMARY.md | [OK] Complete | ~5 days (Nov 21 - Nov 25, 2026) |
 | 35 | docs/sprints/SPRINT_35_SUMMARY.md | [OK] Complete | ~3 days (Nov 28 - Nov 30, 2026) |
+| 36 | docs/sprints/SPRINT_36_SUMMARY.md | [OK] Complete | ~9 days (Nov 30 - Dec 8, 2026) |
 
 ## Last Completed Sprint
 
@@ -70,7 +71,8 @@ paths, and a guard); D7 option 1 (F240 carded). Retrospective: i2 to i5
 and i7 done; i1 and i6 skipped and tracked. Records:
 `SPRINT_36_PLAN.md`, `SPRINT_36_VALIDATION.md`,
 `SPRINT_36_DECISIONS.md`, `SPRINT_36_RETROSPECTIVE.md`;
-`SPRINT_36_SUMMARY.md` is written at the Sprint 37 refinement.
+`SPRINT_36_SUMMARY.md` (written 2026-12-09, at Sprint 37 refinement).
+Released to `main` by PR #172.
 
 ### Sprint 35: The 5% Alert Budget and Experiment 3's Amendment (Nov 25
 - Nov 30, 2026; PR #145). Delivered **F217** (the 5% alert budget in
@@ -502,6 +504,35 @@ scope as written**: F222, F229, F233, F223, F218, F227, F197, F210 and
 F236; F178 becomes a standing step and its card closes (Q1); F13 closed
 as complete. Plan: `docs/sprints/SPRINT_36_PLAN.md`.
 
+**Sprint 37 refinement (2026-12-09).** Pass 1: Sprint 36 merged to
+develop (PR #170) and main (PR #172); every Sprint 36 issue closed;
+Last Completed Sprint rolled; F222, F223, F229, F233, F227, F218, F210,
+F197 and F236 shipped and are pruned; `SPRINT_36_SUMMARY.md` written;
+the CHANGELOG regrouped by commit date (12-02, 12-04 and 12-05 had sat
+under 12-01). Checks: EvidenceBasedDB holds F239's article and its
+assertions (2026-12-04), so F239 is eligible; IEEE-CIS months 5 and 6
+are labeled, so F238's later month exists. Pass 2: every open card
+ranked by what it can teach against its cost (Sprint 36 D2 option 2).
+Proposed: Sprint 37 F238 10, F205 12 (only if F238's S edge holds),
+F240 14, F239 16, F237 18, F242 20; next F221 30, F224 32, F228 34,
+F232 36, F231 38; tooling F213 40, F215 42, F216 44, F214 46; then
+F186 50, F184 52, F190 54, F193 56, F192 58, F199 60, F187 62 (needs a
+rescope: one 20-qubit fit is about 17.7 hours here), F189 64, F191 66,
+F195 68, F196 70, F157 72, F207 74, F204 80, F206 84, F208 86, F161 90,
+F143 150; F150 blocked; HOLD unchanged. Card headers keep their
+priorities until the team lead answers. Selection: Sprint 37 D1 and D2
+(`docs/sprints/SPRINT_37_DECISIONS.md`).
+
+**Sprint 37 selection (team lead, 2026-12-09, D1 as written).** F238,
+F205 (run whatever F238 finds), F240, F239, F237, F242, F221, F224,
+F231, F207, F204, F206, F208, F161, F143, and two new cards: F244 (the
+free full-gate simulator suite) and F245 (a full-gate optimizer and
+the QML packages compared). F193 moves to priority 30, Sprint 38 (D3,
+2026-12-10); F116 and F117's simulator part leave HOLD for Sprint 38
+(D4). F228 is not selected and leaves Sprint 37. The other proposed
+priorities above are not applied; they are proposals for the Sprint 38
+refinement. Plan: `docs/sprints/SPRINT_37_PLAN.md`.
+
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
 (F1 classical evidence campaign and F18 Dirac-3 notes mining: COMPLETED in Sprint 3, merged via PR #13; history in SPRINT_3_SUMMARY.md. Removed from candidates per convention. F1 residual -- the section-6 CVQBoost proxy tuning -- continues as F22.)
@@ -793,7 +824,7 @@ SPRINT_33_RETROSPECTIVE.md, SPRINT_33_SUMMARY.md and CHANGELOG.md
 - **Answered 2026-10-20** (update 2026-10-21): QCi answered A1-A12 and P2; P1 was referred to the eqc-models contact and stays open. Recorded in section 4 of `DIRAC_UNDERSTANDINGS.md`. Consequences for other cards are on F143 (A1), F25 (A4), F30 (A5) and F153 (A7)
 - **P1 answered 2026-10-21** by QCi's eqc-models contact, and closed (recorded 2026-10-22, `DIRAC_UNDERSTANDINGS.md` section 4). No question is pending (corrected 2026-10-25, Sprint 29 planning: the line above still read "stays open")
 
-**F143. telecom_churn with all 18 features (987 variables) on Dirac-3S (~1h + at least 450 metered s, unmeasured at 987) Priority 150, low**
+**F143. telecom_churn with all 18 features (987 variables) on Dirac-3S (~1h + at least 450 metered s, unmeasured at 987) Priority 150, Sprint 37**
 - **Pass 3 (2026-11-05, Sprint 31 Task L): HOLD to 150, low.** The hold condition is met (F155, below). Against it: F157's SPECTRA part puts the proxy reliably below the RBF SVM on telecom_churn, 0.7254 against 0.8441 mean test AUPRC (`docs/phase2/algorithms/TELECOM_CHURN_COMPARISON.md`), B4's in-segment edges there were negative, and F162 found no proxy lead inside the pocket. The same reading as F161's run condition (1): a null justifies no device block. Refinement can raise it if the PoC brief asks for a telecom device run
 - Phase: Phase 2 (added 2026-10-13 by F139, Sprint 25)
 - Platform: SPECTRA, Dirac-3S
@@ -877,7 +908,7 @@ value. Removed from candidates.)
 - **Pass 1 (2026-10-30)**: part 1, ULB, shipped as F166 in Sprint 29 (`docs/phase2/algorithms/`, pages from `scripts/f166_docs.py`). Part 2, IEEE-CIS, carded at Pass 2 as F174
 - **Pass 1 (2026-11-04)**: part 2 shipped as F174 in Sprint 30 (`docs/phase2/algorithms/IEEE_COMPARISON.md`, 10 seeds; XGBoost, SVM and logistic regression are deterministic on fixed months, so their seeds repeat one result). Remaining: device lanes and QNN, and the other datasets already used, each a card when selected
 
-**F161. B4 re-run on Dirac-3S, all ten cells (~60m plus device time, about 210-310 metered s) Priority 90, low; decide near the end of Phase 2**
+**F161. B4 re-run on Dirac-3S, all ten cells (~60m plus device time, about 210-310 metered s) Priority 90, Sprint 37**
 - **Pass 3 (2026-11-05, Sprint 31 Task L)**: F157's SPECTRA part adds to F162's null on both B4 datasets: the RBF SVM is reliably above the proxy on oilgas_gasturbine (0.8532 against 0.8394) and telecom_churn (0.8441 against 0.7254). F95 found schedule 4 changes nothing on Dirac-3S. Run condition (1) is weaker; priority 90 unchanged, decided near the end of Phase 2 as set
 - Phase: Phase 2, late (added 2026-10-23 by the team lead, Sprint 28 Phase 6)
 - Platform: Dirac-3S
@@ -886,6 +917,7 @@ value. Removed from candidates.)
 - Cost: `qpu_cost_model.quote(560 or 816, 8, relaxation_schedule=2)` gives 21-31 s per fit from three Dirac-3S anchors, so about 210-310 s for ten fits; F142's two B4 fits on Dirac-3S measured 22.0 and 21.0 s. Re-quote at the time
 - Depends on: per-block approval (Criterion H); the run condition above
 - **Pass 1 (2026-10-25)**: F162 (Sprint 28) found the proxy not reliably above HGB or XGBoost inside the pocket on any cell, and its card said a null justifies no device block (`docs/phase2/F162_IN_POCKET.md`). Run condition (1) is judged against that result
+- **Selected 2026-12-09 (team lead, Sprint 37 D1)**: the selection answers run condition (1). Condition (2) holds: the balance read 8,363 s on 2026-11-30, less F218's 43 s; it is re-read before the block
 
 **F178. Three learning documents, versioned and updated every sprint -- CLOSED 2026-12-01 (Sprint 36 Task J, #169; Q1 option 1)**
 - Closed into a standing step of every sprint (team lead, 2026-11-30: "This (F178) should now be part of every sprint ... then F178 can be closed"). The update is now a timed task in every sprint plan, defined by `docs/SPRINT_CHECKLIST.md` Phase 5 ("Learning documents updated") and `docs/SPRINT_EXECUTION_WORKFLOW.md` Phase 5 ("The learning documents are updated every sprint, as a task of their own"), and checked by `experiments/src/test_learning_docs.py`. The documents are in `docs/learning/`; the card's first-version scope (three readers, appendices, evidence tiers, versioning) is kept in git history at the commit before this note
@@ -905,6 +937,7 @@ value. Removed from candidates.)
 - Depends on: nothing
 
 **F187. A circuit with all three quantum properties and many non-Clifford gates (~120m [no-history], simulation only, zero metered) Priority 45**
+- **Rewritten 2026-12-11 (F244)**: widths 8 to 16 on the suite F244 checked on F106's circuit (`experiments/phase2/src/f244_suite.py`, `docs/phase2/F244_SUITE.md`) (Aer statevector and MPS, both exact against the reference in F244), trained on a row sample sized from F236's timing. At 20 qubits, a trained circuit may be evaluated on `mimiq-mps` (free, 8,192 shots accepted on 8 qubits in F244); training there, one job per forward pass, is not workable, and its cost and limits at 20 qubits are unverified. Compiled with Qiskit level 1 (F245: two-qubit count unchanged, single-qubit gates halved). Priority 45
 - Phase: Phase 2 research (added 2026-11-06, Sprint 31 D18 option 1, from the team lead's A1 request for an experiment with superposition, entanglement and interference on all the datasets; draft design in the quantum computing expert learning document, section 7)
 - Platform: simulator; ULB, IEEE-CIS month 4 and SPECTRA's four datasets on the quantum-enhanced `target` label
 - Widths 8 to 20, non-Clifford count stepped past exact statevector cost; compared with the six F106 twins, HGB and a kernel surrogate. Gate-based hardware only if a circuit beats every twin, under its own approval. Related to F116 and F117 (HOLD)
@@ -927,6 +960,7 @@ value. Removed from candidates.)
 - Depends on: nothing
 
 **F191. Kernel copy and qubit sweep (~120m [no-history], zero metered) Priority 55**
+- **Rewritten 2026-12-11 (F244)**: the kernel values come from exact states on the suite F244 checked on F106's circuit (`experiments/phase2/src/f244_suite.py`, `docs/phase2/F244_SUITE.md`) (Aer statevector or `lightning.qubit`), and one width's kernel is checked against shot estimates on Aer and `mimiq-sv`. Priority 55
 - Phase: Phase 2 research (added 2026-11-06, Sprint 31 D18 option 1, from EvidenceBasedDB's ranked memo)
 - Platform: simulator, fraud features
 - A classical surrogate for any quantum kernel, and kernel concentration from 2 to 14 qubits on fraud features
@@ -940,7 +974,7 @@ value. Removed from candidates.)
 - Acceptance: measured classical times on this machine with its specification stated; the quantum figures cited to their source, marked as estimates
 - Depends on: nothing
 
-**F193. CVQBoost in the SPECTRA pocket: the FourierWall2 configuration repeated (~4h [extrapolated], zero metered for steps 1-5) Priority 32**
+**F193. CVQBoost in the SPECTRA pocket: the FourierWall2 configuration repeated (~4h [extrapolated], zero metered for steps 1-5) Priority 30, Sprint 38**
 - Phase: Phase 2 research (added 2026-11-07, requested by EvidenceBasedDB Sprint 16 Manual Validation Q4 = 1, the team lead approving the request; follows F162)
 - Platform: proxy (CVQBoost on the classical solver); SPECTRA, all 4 datasets x both labels (`target`, `target_real`)
 - Why: EvidenceBasedDB stores `cvqboost-tuned-in-segment-wins-single-run` (LOW): on the tuned SPECTRA rollout, one run, seed 20260804, CVQBoost led XGBoost inside the pocket on ROC-AUC in 5 of 7 valid cells and on PR-AUC in 6 of 7 (a 1.000 tie on energy_steel `target_real` counted as a lead). Source: `D:\Data\Harold\EvidenceBasedDB\References\2026-08_Kimmey_CVQBoost-Findings.md`, sections 10 and 11; the document calls the edge "fragile" and says "Firming it up needs repeats". F162 (`docs/phase2/F162_IN_POCKET.md`) found no reliable lead over ten seeds, but it differs from the document: `dct` weak learners (the document: XGBoost, depth 6, 100 trees, on 1 to 3 features), label `target` only, three cells (no maintenance_ai4i), XGBoost at library defaults. FourierWall2's split and XGBoost settings are not on record. So EvidenceBasedDB links neither F162 nor B4 as contradicting the claim
@@ -969,17 +1003,6 @@ value. Removed from candidates.)
 - Acceptance: the cause named with the evidence, or "not found" with what was checked; the page's sentence replaced by the finding; no result file rewritten
 - Depends on: nothing
 
-**F197. Experiment 5 re-entry: a segment measure that does not saturate (~75m for the remaining part, zero metered) Priority 22**
-- **Pass 1 (2026-11-25)**: the entry part shipped in Sprint 34 Task G: amendment P2-A3 (average precision within each ProductCD segment) and its saturation check, P2-A5 (room on every segment; W still has no matched control). **Remaining part, approved by the team lead (Sprint 34 D6 option 1)**: build and run Experiment 5b, a router module with the new measure, its per-term tests and proofs (about 60 minutes), the run on stored scores only (under 10), a short document (about 10). Acceptance for this part: the result file with provenance, outcome blocks with the 0.1% and 5% budgets (F217), W reported as not scored, and the verdict as a dated amendment entry
-- **Pass 2 (2026-11-19)**: priority 40 to 60, below F198, which feeds the filed Experiment 3
-- **Pass 2 (2026-11-16)**: priority 70 to 40, under the submission scope. Experiment 5 is a committed experiment; the report can state F121's result as it stands, so this re-entry adds a reading rather than closing a gap
-- Phase: Phase 2, Experiment 5 (added 2026-11-08, Pass 1, from F121's close)
-- Platform: IEEE-CIS
-- F121 (Sprint 31) accepted no ProductCD segment, and on C, R and S recall at the 0.5% budget saturates, so the measure could not show an edge (`docs/phase2/EXP5_ROUTER.md`). A re-entry needs a measure with room above the classical champion (for example, a smaller budget per segment or AUPRC inside the segment), written as a new experiment entry before any run
-- Acceptance: a new entry naming the measure, with a check on the recorded F121 scores that the measure does not saturate for the champion; no run until the entry is approved
-- Depends on: nothing
-- **Done 2026-12-02 (Sprint 36 Task G, #166)**: Experiment 5b ran (`experiments/phase2/results/exp5b_router.json`): the proxy is accepted on S and nowhere else, HGB nowhere, W not scored. P2-A3's falsifier fired, so the run is exploratory (D5 option 1, P2-A16); write-up `docs/phase2/EXP5B_ROUTER.md` with an independent review's three caveats. The held-out check is F238
-
 **F199. PoC report skeleton: one section per commitment, its sources and its gaps (~60m [no-history], zero metered) Priority 30**
 - **Pass 2 (2026-11-19)**: priority 10 to 30. Deferred from Sprint 33 (D3); the filed preregistration is now its main source. Its "Depends on" stays: which documents are submitted is not yet known (Sprint 33 D3, Q2)
 - Phase: Phase 2, PoC write-up (added 2026-11-16, Pass 2, from the team lead's scope: prep for submission)
@@ -989,7 +1012,7 @@ value. Removed from candidates.)
 - Acceptance: the file has the eight sections; every figure resolves to a tracked result file (`test_phase2_figures_resolve.py` reads `docs/phase2/`); `scripts/outward_readability.py` run and its hits fixed or listed; the assumptions it rests on cite the PoC draft's register ([A1] to [A8])
 - Depends on: Sprint 33 D1 (which documents are to be submitted). F13 closed as complete 2026-11-30 (team lead, Sprint 36 planning)
 
-**F204. F157 part: CVQBoost on Dirac-3S, ULB, ten seeds (~90m plus device time; 210-310 metered s) Priority 80**
+**F204. F157 part: CVQBoost on Dirac-3S, ULB, ten seeds (~90m plus device time; 210-310 metered s) Priority 80, Sprint 37**
 - Phase: Phase 2, F157 device lane (split from F157 at Sprint 34 Task H, 2026-11-22)
 - Platform: Dirac-3S
 - The ULB proxy lane's chosen configuration (full, k 17, order 3; 833 learners, `docs/phase2/algorithms/ULB_CVQBOOST_PROXY.md`) fitted on Dirac-3S on seeds 42-51, one fit per seed, 8 samples, relaxation schedule 2; scored beside the proxy and the classical lanes on `docs/phase2/algorithms/ULB_COMPARISON.md`'s protocol
@@ -997,7 +1020,7 @@ value. Removed from candidates.)
 - Acceptance: a complete experiment entry in `experiments/phase2/PREREGISTRATION_AMENDMENTS.md` before the first call (filed commitment 3; the instances, primary metric and margin, family, call count and seconds cap); every response stored (`device_store`); outcome blocks with the 0.1% budget (F201); one page under `docs/phase2/algorithms/`
 - Depends on: per-block approval (Criterion H). The F25 HOLD and Experiment 3's release rule (F200) do not govern this lane, which is not Experiment 3
 
-**F205. F157 part: CVQBoost on Dirac-3S, IEEE-CIS, ten seeds (~90m plus device time; 210-310 metered s) Priority 12, Sprint 37, only if F238's S edge holds (otherwise Priority 82)**
+**F205. F157 part: CVQBoost on Dirac-3S, IEEE-CIS, ten seeds (~90m plus device time; 210-310 metered s) Priority 12, Sprint 37, run whatever F238 finds**
 - Phase: Phase 2, F157 device lane (split from F157 at Sprint 34 Task H)
 - Platform: Dirac-3S
 - The IEEE-CIS proxy lane's chosen pool (17 features, 833 learners, `docs/phase2/algorithms/IEEE_CVQBOOST_PROXY.md`), fitted on Dirac-3S on seeds 42-51 on months 0-3, scored on month 4, as F174
@@ -1005,8 +1028,9 @@ value. Removed from candidates.)
 - Acceptance: as F204, on `docs/phase2/algorithms/IEEE_COMPARISON.md`'s protocol
 - **Targeted 2026-12-02 (team lead, confirmed "1. Yes")**: Sprint 37, after F238 and only if F238 finds S's edge holds on the later month. The device fits are also scored on segment S for month 4 and for F238's month, beside the proxy. Learning question: does the device reproduce the proxy's S ranking? F144 (device minus its own exact solve +0.0002 AUPRC) and F218 (the device returned the strictly convex problem's one optimum) predict it does, so the run tests whether the S lead survives on hardware, not a quantum advantage. Re-quote the cost and read the allocation balance at the time (owner: `experiments/results/allocation_reads.json`)
 - Depends on: per-block approval (Criterion H); F238's result
+- **Selected 2026-12-09 (team lead, Sprint 37 D1): "Run regardless of results in F238 - need to run as an experiment".** F238's result no longer decides whether it runs; it still supplies the later month on which the device fits are scored. Priority 12, Sprint 37
 
-**F206. F157 part: CVQBoost on Dirac-3S, SPECTRA, four datasets (~120m plus device time; 840-1,240 metered s) Priority 84**
+**F206. F157 part: CVQBoost on Dirac-3S, SPECTRA, four datasets (~120m plus device time; 840-1,240 metered s) Priority 84, Sprint 37**
 - Phase: Phase 2, F157 device lane (split from F157 at Sprint 34 Task H)
 - Platform: Dirac-3S; SPECTRA energy_steel, maintenance_ai4i, oilgas_gasturbine, telecom_churn
 - The F157 SPECTRA part's proxy configuration per dataset, ten seeds each (42-51), on label `target`
@@ -1014,47 +1038,28 @@ value. Removed from candidates.)
 - Acceptance: as F204, per dataset
 - Depends on: per-block approval (Criterion H); the allocation balance at the time (owner: `experiments/results/allocation_reads.json`)
 
-**F207. F157 part: QSVM on the emulator, ULB (~150m [no-history], zero metered) Priority 75**
+**F207. F157 part: QSVM on the emulator, ULB (~150m [no-history], zero metered) Priority 74, Sprint 37**
 - Phase: Phase 2, F157 QSVM lane (split from F157 at Sprint 34 Task H)
 - Platform: `experiments/phase2/src/dirac3_emulator.py` (a fitted model of the device; fitted, not measured, for any size outside its anchors)
 - Phase 1's sign-augmented primal QSVM (`experiments/src/run_hardware_b5.py`, B1's top-13 features, 27 variables) run through `eqc_models`' `QSVMClassifier` against the emulator, ten seeds; a 5-minute spike first, timing one fit, sets the runtime
 - Acceptance: the spike's time recorded before the run is sized; an entry before the first result; outcome blocks with the 0.1% budget; `docs/phase2/algorithms/ULB_QSVM_EMULATED.md`, labeled as emulated, not device evidence
 - Depends on: nothing
 
-**F208. F157 part: QSVM on Dirac-3S, ULB (~60m plus device time; seconds not quoted) Priority 86**
+**F208. F157 part: QSVM on Dirac-3S, ULB (~60m plus device time; seconds not quoted) Priority 86, Sprint 37**
 - Phase: Phase 2, F157 QSVM lane (split from F157 at Sprint 34 Task H)
 - Platform: Dirac-3S
 - B5's QSVM (27 variables) on Dirac-3S, ten seeds. Phase 1's B5 cost 13 s for 12 fits on Dirac-3 (`docs/B4_B5_HARDWARE_RESULT.md`). `qpu_cost_model.quote(27, 8)` has no Dirac-3S anchor within 2x of 27 variables, so the block is bounded by call count (10 calls) and its seconds are stated as unknown
 - Acceptance: as F204
 - Depends on: F207 (whether the lane can score above B5's 0.212 mean AUPRC on the emulator); per-block approval (Criterion H)
 
-**F221. The emulator improved from the device comparison, on held-out instances (~90m [no-history], zero metered) Priority 21**
+**F221. The emulator improved from the device comparison, on held-out instances (~90m [no-history], zero metered) Priority 30, Sprint 37**
 - Phase: Phase 2 tooling (Sprint 35 Q1 option 1, 2026-11-29: "what can we learn from it to improve the emulator algorithm(s)")
 - Platform: N/A (`experiments/phase2/src/dirac3_emulator.py`)
 - Scope: after F218, read the per-instance gaps between exact, greedy, the emulator and Dirac-3S (objective gap to exact, learners shared, spread over the 8 samples); propose emulator changes; fit them on some instances and check them on the others, so an improvement is not the emulator copying the device's answers
 - Acceptance: each change reported with its held-out gap before and after; no change kept that does not reduce the held-out gap
 - Depends on: F218 (the device results)
 
-**F222. The outcome block says when a budget was not met (~40m [no-history], zero metered) Priority 19, Sprint 36, before F218 and Experiment 5b**
-- Phase: Phase 2 reporting (team lead, 2026-11-29, Sprint 35 D3 option 1; full entry in `docs/sprints/SPRINT_35_DECISIONS.md`)
-- Platform: N/A (`experiments/phase2/src/outcome_record.py`, `experiments/src/test_outcome_record_required.py`)
-- Cause: in F25's emulator result most test rows score exactly 0, so ties made the 5% budget flag every row in 10 of 24 selections and recall read 1.0; at 0.1% and 0.5% the flagged counts also differ by method
-- Scope: each budget entry records `budget_met` (`n_flagged` at most 1.1 times `n_budget`) and precision; F154's tie rule is kept; the guard requires both fields on new blocks; existing blocks are not recomputed; write-ups read `budget_met` before a recall. Test impact: suite about +1 s (best guess)
-- Acceptance: a new block without either field fails the guard, each proven red; a block whose ties exceed 1.1 times its budget records `budget_met` false
-- Depends on: nothing
-
-**F223. Experiment 3's device formulation fixed and checked on the emulator before F218 (~45m [no-history], zero metered) Priority 19, Sprint 36, before F218**
-- Phase: Phase 2, Experiment 3 (team lead, 2026-11-29, Sprint 35 D4 option 1; full entry in `docs/sprints/SPRINT_35_DECISIONS.md`)
-- Platform: N/A (`experiments/phase2/src/f25_emulator.py`, `experiments/phase2/PREREGISTRATION_AMENDMENTS.md`)
-- Cause: P2-A12. With `T = 8m` and U = 5 (the only `mid` level count that fits 949), 25 learners cannot reach the sum target, so the cut, not the energy, chose the learners; and greedy was not scored on the integer grid, so the formulation's cost and the search's cannot be told apart
-- Scope: amendment P2-A13 first: `T = m U / 2` (half the top level each); greedy's selection scored on the same integer grid; the emulator rerun at U = 14 (`free`) and U = 5 (`mid`), with the outcome blocks. F218 then sends those settings (6 calls, 600 s cap, approved in advance in Sprint 34 D8)
-- Acceptance: P2-A13 committed before the rerun; on every instance `m U >= T`, checked by a refusal with its test and red proof; the result reports greedy's integer energy beside the emulator's
-- Depends on: F222 (the rerun's blocks carry `budget_met`)
-- **Changed 2026-11-30 (Sprint 35 D5 option 4; ~120m [no-history])**: the PR #145 review found the 200:1 rounding erased the data from P2-A11's integer problem (`experiments/phase2/results/f25_rounding.json`; P2-A12's correction). The team lead: "it only matters that we run the best possible run on Dirac-3S and as exact as possible on the emulator so we can see how they are the same or different." F223 now: (a) reads QCi's documentation for the forms Dirac-3S accepts; (b) measures `f25_emulator.rounding_kept` on the six instances for each accepted form (P2-A11's integer form, `T = m U / 2`, the continuous form with the native sum constraint and no penalty) and chooses the one that keeps the most data, with no floor that blocks the run; (c) runs the emulator on exactly what F218 sends (same form, rounding, 8 samples, schedule and sum constraint), beside the exact optimum of the same rounded problem where enumeration fits, else F176's best classical answer labeled a bound; (d) P2-A13 records the choice and the per-instance comparison (objective, learners shared, sample spread, sample energies). F218 then sends that form (6 calls, 600 s cap, D8), its block shown for approval first
-- **Changed 2026-11-30 (Sprint 35 retrospective i11 option b; ~+15m)**: the measure is made general: `dirac3_emulator` and the device submit path record `rounding_kept` (and F229's dynamic range) for every problem they receive, and print a warning when the data's correlation with its unrounded values is under 0.99. They do not refuse: under D5 option 4 the device always runs
-- **Done 2026-12-01 (Sprint 36 Task D, #163)**: P2-A13 committed before any measurement; the continuous form with the native sum constraint chosen (worst-instance kept correlation 0.880, both integer forms 0; `experiments/phase2/results/f223_forms.json`); the emulator's best of 8 reaches the rounded problem's exact optimum on all six instances; `device_resolution.rounding_kept` and its warning on every dry run and emulated solve
-
-**F224. Riemannian (measurement-free) QML trained on encoded IEEE-CIS rows, simulated classically, for learning (~2.5h [no-history], zero metered) Priority 27, Sprint 37**
+**F224. Riemannian (measurement-free) QML trained on encoded IEEE-CIS rows, simulated classically, for learning (~2.5h [no-history], zero metered) Priority 32, Sprint 37**
 - Phase: Phase 2, run for learning (team lead, 2026-11-30, Sprint 35 Manual Validation: "can we use qiskit simulator? can we encode them first or can we simulate it classically. We are trying to learn from the experiment, so not worried about the 0.5%, 0.1% and 5% alert budget"; P2-A10)
 - Source: Srimahajariyapong et al., "Autonomous quantum machine learning via Riemannian gradient-based optimization," arXiv 2611.27815 (2026-11-20), main text read 2026-11-30. The model is trained by steps `U <- exp(-s G) U` over the whole unitary group, with no parameterized circuit; with a loss linear in the class probabilities (Theorem 1), each step is a fixed circuit and needs no measurement. The authors simulated it exactly (state vector, 10 qubits, no shot noise)
 - Platform: N/A (CPU simulation; a new module beside `experiments/phase2/src/f157_qnn_ieee.py`)
@@ -1065,33 +1070,11 @@ value. Removed from candidates.)
 - Acceptance: an amendment entry (P2-A14 or the next free number) with the learning question committed before the first run; part 1's update checked against exact enumeration on a 3-qubit case, and the loss shown to fall at each step (Theorem 2), each with a test and red proof; result file with provenance; part 2's fidelity and gate counts recorded; the learning documents get a dated entry
 - Depends on: nothing (F157's data path is reused, not edited)
 
-**F236. Gate-based (full-gate) experiments on three free simulators: PennyLane, Qiskit Aer and the in-house NumPy statevector (~4h in two parts [no-history], zero metered) Priority 42, ranked at the Sprint 37 refinement**
-- Phase: Phase 2, gate-based arm, run for learning (team lead, 2026-11-30: "would like to do full-gate experiments on pennylane simulator and qiskit simulators"; P2-A10). F234 and F235 are skipped as numbers: the Sprint 35 retrospective named them for options that were not taken
-- Platform: CPU (PennyLane `default.qubit` and `lightning.qubit`, Qiskit Aer's CPU build); ULB, IEEE-CIS month 4. **Corrected 2026-11-30 at Sprint 36 planning**: the GPU builds (`pennylane-lightning-gpu`, `qiskit-aer-gpu`) ship for Linux only (cuQuantum has no Windows support), so the laptop's RTX 4070 is not usable without WSL. CPU is enough for this card: a 20-qubit statevector is about 16 MB
-- Why three: an exact statevector simulator computes superposition, entanglement and interference exactly; only its cost (memory doubling per qubit, about 28 qubits in double precision on 8 GB) separates it from a device. Two independent libraries plus F106's own NumPy simulator give a three-way check, so a result that differs between them is a bug, not physics. PennyLane brings differentiable training (adjoint gradients); Qiskit Aer brings shot sampling and noise models, including ones built from IBM device calibration data
-- Learning question: does F106's circuit, and F187's larger circuit, score the same on all three simulators (it must, for exact states), and how do shot noise and gate noise change the ranking against the classical twins? If noise helps (F117's question), noise-aware training is carded; if it only hurts, the gate-based arm's device case is weaker
-- Part 1 (~90m): add `pennylane` and `qiskit`, `qiskit-aer` (a dependency bump with its dated lock-header line; F224 part 2 uses the same); rebuild F106's 8-qubit circuit in both; check each state against the NumPy reference (fidelity at least 1 - 1e-10) and F106's recorded test scores reproduced; record time per fit for each simulator on the CPU
-- Part 2 (~150m): F187's circuit (8 to 20 qubits, many non-Clifford gates) on all three, exact and with shots (1,024 and 8,192); then the F116 ablation and F117's noise sweep on top of this harness
-- Acceptance: an amendment entry with the learning question before the first run; the fidelity check as a test with a red proof; every arm scored with the outcome block; result files with provenance; a short page under `docs/phase2/` with the timing table, labeled simulated, not device evidence
-- Not chosen (2026-11-30): Cirq with qsim (Apache-2.0, a third independent codebase, but the NumPy reference already gives the independent check), NVIDIA CUDA-Q (fast on an NVIDIA GPU, but on Windows only through WSL, and the CPU is enough at 20 qubits), and Braket's local simulator (worth adding only if a Braket device run is planned, because the same program would then run on SV1, DM1 or hardware)
-- Depends on: nothing. Feeds F116, F117, F187 and F224 part 2
-- **Done 2026-12-02 (Sprint 36 Task I, #168)**: part 1 (P2-A14): the three simulators agree on F106's circuit to fidelity at least 1 - 6.4e-15 and F106's stored scores are reproduced exactly (`experiments/phase2/results/f236_simulators.json`). Part 2 replaced under D4 option 2 by shot noise on F106's stored circuits (P2-A15, `experiments/phase2/results/f236_shots.json`): the circuit's rank among its twins changes on 4 of 8 seeds at 1,024 shots and 2 at 8,192, while recall at 0.5% moves by at most one fraud. F187 re-estimated from the 20-qubit timing. Page `docs/phase2/F236_SIMULATORS.md`, labeled simulated
-
-**F228. The two tests that fail only under parallel load, diagnosed (~45m [no-history], zero metered) Priority 22, Sprint 37**
+**F228. The two tests that fail only under parallel load, diagnosed (~45m [no-history], zero metered) Priority 34**
 - Phase: test infrastructure (Sprint 35 retrospective i4 option a, 2026-11-30)
 - Scope: reproduce Sprint 35's Phase 5 load-only failures (`test_evidence_immutability.py`, a pygments regular-expression error; `test_closeout_plan_gate.py`, a module that would not import in a hook subprocess) under `-n auto`; find each cause; fix it, or move the file to `SERIAL_FILES` with the cause written beside it. Test impact: 0 s, or a few seconds if a file moves to the serial run (best guess)
 - Acceptance: each cause recorded; three consecutive parallel runs of both files pass
 - Depends on: nothing
-
-**F229. The dynamic range of every problem sent to Dirac-3 or Dirac-3S (~30m [no-history], zero metered) Priority 19, Sprint 36, with F223, before F218**
-- Phase: Phase 2 device evidence (Sprint 35 retrospective i7 option a, 2026-11-30)
-- Source: EvidenceBasedDB `dirac3-portfolio-optimal-dynamic-range-23db` (low; QCi: Dirac-3 is designed for problems under 23 dB) and `dirac3-portfolio-dynamic-range-definition` (high; largest to smallest coefficient, in decibels)
-- Learning question: were any of our device problems (B2, B4, F142, and F223's chosen form) outside the range QCi says the device is designed for? If yes, F218's form is rescaled first and the earlier device results carry the note; if no, range is ruled out as a cause
-- Scope: compute the dynamic range of each stored device problem (`device_store`) and of F223's candidate forms; record them in one result file with provenance. Test impact: about +1 s (best guess)
-- Acceptance: every stored device problem has its range recorded; F223's choice states its range beside `rounding_kept`
-- Depends on: nothing; read by F223
-- **Done 2026-12-01 (Sprint 36 Task B, #161)**: all 32 stored responses ranged from their send-time records (`experiments/phase2/results/f229_dynamic_range.json`); no rebuild was needed, so the 30-to-60 re-estimate was not used. CVQBoost problems 4.8-9.6 dB; B5 QSVM 20.8-42.3 dB, 11 of 12 over 23 dB. F223's candidate forms are ranged in Task D with `f229_dynamic_range.dynamic_range_db`
-- **Changed 2026-12-02 (Sprint 36 Phase 5; noted 2026-12-05 from the PR 170 review)**: after F218's device run the result was regenerated: 38 stored problems, F218's six ranged from their stored arrays (5.0-5.4 dB) because they have no send-time record. A regeneration now needs its replace reason on the command line (`--replace "<reason>"`)
 
 **F232. Fraud-ring features from maximum cliques, classical first (~150m [no-history], zero metered) Priority 25, Sprint 38**
 - Phase: Phase 2, run for learning (Sprint 35 retrospective i10 option a, 2026-11-30)
@@ -1101,13 +1084,13 @@ value. Removed from candidates.)
 - Acceptance: an amendment entry with the learning question before the run; the graph's months checked by a refusal with its test and red proof; result with provenance, labeled exploratory
 - Depends on: nothing
 
-**F237. A hook refuses recursive grep before it runs (~40m [no-history], zero metered) Priority 10, Sprint 37**
+**F237. A hook refuses recursive grep before it runs (~40m [no-history], zero metered) Priority 18, Sprint 37**
 - Phase: tooling (Sprint 36 i1 option b, team lead, 2026-12-01)
 - Scope: a PreToolUse hook on the Bash and PowerShell tools, `.claude/hooks/block_recursive_grep.py`, refuses a recursive grep of the working tree and names the allowed forms (`git grep`, or the Grep tool on a narrow path). Forms refused: `grep -r`, `-R`, `--recursive`, grouped flags (`-rn`, `-Rl`, `-irn`), the flag after other options (`grep -E -r`), `egrep`/`fgrep -r`, `find ... -exec grep`, `find ... | xargs grep`, and PowerShell's `Get-ChildItem -Recurse ... | Select-String`. Allowed look-alikes: `git grep`, grep on named files, and "grep -r" inside a quoted commit message or heredoc body. The settings entry. Test impact: about +2 s per suite (best guess)
 - Acceptance: one test per refused form and per allowed look-alike, each refusal proven red
 - Depends on: nothing
 
-**F238. Experiment 5b's S acceptance on a later month, with an interval over fraud clusters, and what drives it (~150m [no-history], zero metered) Priority 11, Sprint 37**
+**F238. Experiment 5b's S acceptance on a later month, with an interval over fraud clusters, and what drives it (~150m [no-history], zero metered) Priority 10, Sprint 37**
 - Phase: Phase 2, Experiment 5 (added 2026-12-02, Sprint 36 D5 option 1)
 - Cause: Experiment 5b accepted the proxy on segment S, which fired P2-A3's falsifier, so the run is exploratory (P2-A16, `docs/phase2/EXP5B_ROUTER.md`). The acceptance rests on the mean-edge half of the rule, on 86 frauds that all 10 seeds share, and on ranks below the budget's top ranks
 - Scope: an entry written before any run; S scored on a month the proxy and the champion did not train or tune on; a 99% interval from a bootstrap over card and address clusters beside the seed interval; a matched control drawn from segments comparable to S, not mostly from W; the outcome blocks; and a check of whether the frauds S ranks first sit at an unseen-entity value of a `uid_*` column
@@ -1115,63 +1098,51 @@ value. Removed from candidates.)
 - **Extended 2026-12-02 (team lead, "please add a backlog item and target for next sprint to further explore this"; confirmed "1. Yes")**: targeted at Sprint 37, first of the two. Added to the scope: which features drive the proxy's S ranking (the learners its selection keeps on S's frauds, against the champion's), and whether its S edge also shows at the 0.5% alert budget, not only on average precision. Estimate raised from 90 to 150 minutes for the two additions. Its result decides F205's place: if S's held-out edge holds, F205 runs next in Sprint 37; if not, F205 keeps priority 82
 - Depends on: a later IEEE-CIS month with labels (to be checked at refinement)
 
-**F239. Proposed experiments and tests from a new paper on tabular foundation models (TFM), once EvidenceBasedDB has read it (~90m [no-history], zero metered) Priority 13, Sprint 37 if the paper has landed by its refinement, otherwise Sprint 38**
+**F239. Proposed experiments and tests from a new paper on tabular foundation models (TFM), once EvidenceBasedDB has read it (~90m [no-history], zero metered) Priority 16, Sprint 37**
 - Phase: research intake (team lead, 2026-12-04: "once this paper/web page is read by EDB repo, interpret the EDB DB entry assertions (and read the paper is needed), then propose backlog additions for additional experiemnts, tests... based on the new contents in the paper (especially Tabular Foundation Models (TFM)). OK to do additional research outside the paper on TFM before deciding on proposed backlog items")
 - Paper: "The bar for quantum credit models moved, and it is no longer XGBoost", a web article (team lead, 2026-12-04), https://quantumfighter.substack.com/p/the-bar-for-quantum-credit-models. On 2026-12-04 the EvidenceBasedDB store held no read of it
+- **2026-12-10 (team lead)**: "mancilla-2026-bar-quantum-credit-models-substack was read by edb so it can be included in this sprint". The dependency is met; F239 runs as Sprint 37 Task D
 - Refinement check (Sprint 37, then Sprint 38): query the store read-only (`scripts/edb_query.py`) for the paper's read. If it is not there, the card moves to the next refinement and the team lead is told; nothing is written to EvidenceBasedDB from here
 - Scope: (1) interpret the store's assertions for the paper, each read as the store tags it; (2) read the paper itself where an assertion is unclear or a figure is needed; (3) research outside the paper on TFMs from primary sources (the model papers and their documentation), starting from the TabPFN v2 notes in `docs/research-baselines-best-practices.md`, and check each model's current row and feature limits against IEEE-CIS's size; (4) propose backlog cards for experiments and tests (for example a TFM beside the champion and the proxy at the 0.5% alert budget, or a TFM as a learner in the selection pool), each with its learning question first (P2-A10), its cost and its evidence tag. The proposals are shown to the team lead as decisions; none is carded before the answer
 - Acceptance: the store's assertions listed with their tags; each outside claim cited with its source and date; the proposed cards stored in full in the sprint's decisions file and answered
 - Depends on: EvidenceBasedDB's read of the article
 
-**F240. A non-convex selection problem for Dirac-3S, checked before any device time (~120m [no-history], zero metered) Priority 14, ranked at the Sprint 37 refinement**
+**F240. A non-convex selection problem for Dirac-3S, checked before any device time (~120m [no-history], zero metered) Priority 14, Sprint 37**
 - Phase: Phase 2, Experiment 3 (Sprint 36 D7 option 1, team lead, 2026-12-04, from the A1 question "we should find non-convex problems in order to determine if Dirac-3S is better at non-convex problems (or roughly equal or worse)?")
 - Cause: F218 sent a strictly convex problem (smallest eigenvalue of J about 2.0 on all six instances), so its one optimum was computable classically and the run could not show an advantage (P2-A17, `docs/phase2/F218_DEVICE.md`). The selection the reading scores, exactly m learners, is cardinality-constrained and non-convex. P2-A13 set that form aside because F223 assumed 200:1 output rounding; F218's output shows no sign of it, and why is Unverified
 - Scope: (a) settle the device's output resolution from QCi's documentation, or design a probe for it; any metered probe is its own Criterion H block; (b) build the cardinality-constrained integer form (exactly m learners) on F218's six instances; (c) before any device time, check that the problem is non-convex and that the best classical solvers (an exact solve where small enough, simulated annealing, greedy) leave a gap a device could close; (d) report whether a device run is worth proposing, with its learning question first (P2-A10) and the fraud caught at the 0.5% budget beside the objective (F218 learning question 4); (e) recompute, with provenance, the F218 figures an independent review found and `docs/phase2/F218_DEVICE.md` labels Unverified (each sample's distance to the unrounded and rounded optima, the smallest eigenvalue of J, the convex optimum's top-m reading on 5 of 6 instances) (added 2026-12-05, PR 170 review)
 - Acceptance: an amendment entry before any run; the convexity check and the classical gap reported per instance; a refusal with its test and red proof if a later device design skips the convexity check; the recommendation stated. A device run, if proposed, is a separate card under Criterion H
 - Depends on: nothing (F218's stored arrays and F223's forms)
 
-**F242. Each document guard runs once: in CI, not also in the local gate (~60m [no-history], zero metered) Priority 16, Sprint 37**
+**F242. Each document guard runs once: in CI, not also in the local gate (~60m [no-history], zero metered) Priority 20, Sprint 37**
 - Phase: test time (Sprint 36 D9 option 1, team lead, 2026-12-08: "We should remove all duplicative testing for all documents in the sprint execution docs.")
 - Cause: a document change runs its guards twice, in the local gate (`select_proofs.py --tests`: the `ALWAYS` guards and every test that names the document) and in CI's `test` job, which runs every non-proof test on every push. Linux and Windows read a document the same way, apart from line endings and paths
 - Scope: (a) measure, for Sprint 36's commits, which test files ran both locally and in CI and the local minutes each cost; (b) take the document-only guards out of the local gate, so CI's `test` job runs them once; (c) any guard that depends on the platform handles line endings and paths itself. CI keeps every non-proof test, with no sampling (D9: sampling would have caught Sprint 36's CHANGELOG and refusal failures about 1 time in 20)
 - Acceptance: the measurement reported; the local gate's selection rule and its test changed, each change with a red proof; `SPRINT_CHECKLIST.md` Phase 4 and 5 say where each kind of test runs
 - Depends on: Sprint 36 D8 option 1 (CI runs no red proofs; done)
 
-**F233. The PR #145 review's test-depth items (~60m [no-history], zero metered) Priority 19, Sprint 36, with F223**
-- Phase: test depth (Sprint 35 retrospective i12 option a, 2026-11-30)
-- Scope: `f25_emulator.run()` wiring tested with stubbed loaders (each refusal it calls, in order); direct tests of `emulator_arm` and `instance_row` (all samples empty, the gap signs, the U de-duplication); `test_decisions_stored_in_full.py` exempts (file, id) pairs instead of whole files, reads improvements in decisions files, and matches a field only as a bold label at a line start. Test impact: about +5 s per suite and about +3 minutes of proofs on CI's full job when these files change (best guess)
-- Acceptance: each new test has a red proof; the exempt list still only shrinks
-- Depends on: nothing; before F223's rerun
+**F244. Free full-gate simulator suite: the same problem on every simulator, and every full-gate card adapted to it (~180m [no-history], zero metered, zero credits) Priority 22, Sprint 37**
+- Phase: Phase 2, gate-based arm (team lead, 2026-12-09, Sprint 37 D1: "Take all the full-gate hardware simulators off of HOLD - see what was done in the https://github.com/kimmeyh/qbraid2026illicithkimmey/ repository to run the suite of simulators at no cost, then adapt all the full-gate backlog items to use the simulators. OK with running the same problem on all the simulators. - add additional backlog items as needed")
+- Source (read-only, 2026-12-09, branch `feature/20261201_Sprint_2`): that repository ran a 2-qubit Bell circuit at 0 credits on five qBraid cloud simulators (`qbraid:qbraid:sim:qir-sv`, `ionq:ionq:sim:simulator`, `qbraid:quobly:sim:alloy-forge`, `qperfect:qperfect:sim:mimiq-sv`, `qperfect:qperfect:sim:mimiq-mps`; `experiments/f25/qbraid_free_probe.json`, 2026-12-04, balance change 0.0) and on a local IQM Garnet noise model (`experiments/src/fake_garnet.py`). `scripts/qbraid_device_prices.py` lists device prices; `scripts/qbraid_free_probe.py` measures each 0-credit device's real cost; its run path sends only to a simulator listed at 0 credits ("a QPU listed at 0 credits is not trusted"). Four Azure simulators were offline. Code is adapted here with its source named; nothing is written to that repository
+- Platform: local (the NumPy reference, PennyLane `default.qubit` and `lightning.qubit`, Qiskit Aer statevector, density matrix and MPS, a named device's noise model) and, under Sprint 37 D5, the qBraid free simulators
+- Scope: (a) pre-flight: `qbraid` (0.13.1 on PyPI) installed, and under D5 option 1 one Bell job on `qir-sv` at 0 credits; (b) one module runs one stored circuit on every simulator, with the free-only refusal and a balance read before and after each cloud job; (c) the same problem on all: F106's 8-qubit circuit with its stored parameters, exact probabilities against the NumPy reference, and counts at 1,024 and 8,192 shots; (d) F116 and F117's simulator part leave HOLD, and F116, F117, F187 (rescoped from F236's timing) and F191 are rewritten to run on the suite, each with a priority (D4); new cards for anything else the suite needs
+- Acceptance: refusals: a device that is not a simulator listed at 0 credits -> its test; a balance change after a job stops further sends -> its test; each proven red. Every simulator's result in one file with provenance, labeled simulated, not device evidence; the exact simulators agree with the reference to fidelity at least 1 - 1e-10; shot-based ones within a stated sampling bound; the card rewrites in this plan
+- Depends on: Sprint 37 D4 and D5; F236 (done)
 
-**F227. Proof mutations applied in memory, so proof runs can overlap (~90m [no-history], zero metered) Priority 18, Sprint 36**
-- Phase: test infrastructure (Sprint 35 retrospective i3 option c, 2026-11-30)
-- Scope: `injection.Mutation` on a Python module imported by name no longer writes the file. The proof's pytest process starts with a small import hook (a `-p` plugin or a `sitecustomize` on a temporary path) that reads the mutations from an environment variable and patches the module's source as it is imported. Two proof runs then never touch the working tree and can run at once. A mutation on a file that is not an imported module (a hook script, a document, the test file itself) still writes the file, and is listed. Test impact: about +1 s per proof run (best guess)
-- Acceptance: the existing proofs pass unchanged; a test shows the working tree byte-identical during an in-memory proof run; a red proof shows the hook is what applies the mutation; the list of file-writing mutations is printed
-- Depends on: nothing
+**F245. A full-gate circuit optimizer, and the QML packages compared (~180m [no-history], zero metered) Priority 24, Sprint 37**
+- Phase: Phase 2, gate-based arm (team lead, 2026-12-09, Sprint 37 D1: "implement a full-gate code optimizer for the full-gate quantum code (TKET is only one example) and analyze the QML packages available")
+- Platform: N/A (CPU); `pytket` (2.18.5 on PyPI) and the libraries F236 added
+- Scope, part 1 (optimizer): a module compiles our full-gate circuits (F106's, and F187's larger ones from F236) through several optimizers and keeps the smallest result proven equivalent: Qiskit's transpiler at optimization levels 0 to 3, TKET's `FullPeepholeOptimise`, PennyLane's compile transforms, and any other optimizer the pre-flight finds in primary sources. Per circuit: two-qubit gates, total gates and depth before and after, compile time, and the optimized circuit's state fidelity against the original
+- Scope, part 2 (QML packages): a document under `docs/phase2/` comparing the QML packages available (at least PennyLane, Qiskit Machine Learning, TensorFlow Quantum, TorchQuantum, sQUlearn, CUDA-Q and qBraid's), each from its own documentation and release history: maintained or not, Python 3.12 and Windows support, the simulators and hardware it reaches, its gradient methods, and its fit to our circuits; each claim cited with its source and date. Proposed cards go to the team lead as decisions
+- Acceptance: refusal: an optimized circuit with fidelity under 1 - 1e-10 against the original is not kept -> its test, proven red; one result file with provenance; the document; the dependency bump with its dated lock-header line
+- Depends on: nothing; F244's suite runs its optimized circuits when both have landed
 
-**F231. Learner selection built over overlapping time windows (~90m [no-history], zero metered) Priority 26, Sprint 38**
+**F231. Learner selection built over overlapping time windows (~90m [no-history], zero metered) Priority 38, Sprint 37**
 - Phase: Phase 2, run for learning (Sprint 35 retrospective i9 option a, 2026-11-30)
 - Source: EvidenceBasedDB `qci-applications-portfolio-optimization-on-dirac-3`: `dirac3-portfolio-average-over-overlapping-periods` (high), `dirac3-portfolio-window-parameters` (high), `dirac3-portfolio-model-weight-constraints` (high)
 - Learning question: does a selection whose statistics are averaged over overlapping month windows of the training data hold up better on the next month than one built from a single window? If yes, the device formulation uses it; if no, single-window selection stays
 - Scope: F25's instance builder (F176) gains a windowed mode; exact, greedy and the emulator select from both forms; each selection is scored on the next month with the outcome block. IEEE-CIS has few months, so 2 or 3 windows. Test impact: about +3 s (best guess)
 - Acceptance: an amendment entry with the learning question before the run; the windows checked to end before the scored month, by a refusal with its test and red proof; result with provenance, labeled exploratory
-- Depends on: nothing
-
-**F218. F25 part 2: the device run on Dirac-3S, after its gate and cost probes (~150m [no-history] plus device time; probes about 195 s extrapolated from Dirac-3) Priority 20**
-- Phase: Phase 2, Experiment 3 device run (split from F25 at Pass 2, 2026-11-25; released by the team lead 2026-11-24, D8 option 1)
-- Platform: Dirac-3S, integer solver
-- Scope, in D8's order: an idempotent runner with a ledger and its tests (about 60-90 minutes [no-history]); F104's gate (`device_resolution.resolution_gate`) on the P2-A11 Hamiltonians (about 15); the allocation balance re-read (about 5); the two cost probes, `probe_mid_hi` and `probe_high` (2 calls, about 195 s, extrapolated from Dirac-3 rates, approved in advance); then the first F25 run, its call count and seconds stated with their provenance after the probes and started only if within P2-A11's seconds cap (approved in advance); the result beside greedy and the emulator (F25), with the emulator measures per instance (objective gap to exact, learners shared, spread over the 8 samples; Sprint 35 Q1 option 1), so the same calls also measure the emulator against the device, and a short document (about 30)
-- Acceptance: every response stored (`device_store`); the result file with provenance and outcome blocks (0.1% and 5%); the verdict against P2-A11's metric and margin as a dated amendment entry; a later block shown for its own approval (Criterion H)
-- Depends on: F223 (the formulation fixed first, Sprint 35 D4 option 1, rescoped by D5 option 4); F229 (the dynamic range, read by F223). F25 part 1 (P2-A11, the emulator arm) and F217 (the 5% block) shipped in Sprint 35
-- **Done 2026-12-02 (Sprint 36 Task E, #164)**: 6 Dirac-3S calls, 43.0 metered seconds (D3 option 1); confirmatory test not met (42/mid 3.84e-4 worse than greedy); the device solved the strictly convex problem as sent, not the 200:1-rounded one, so its reading was computable classically (P2-A17, `docs/phase2/F218_DEVICE.md`)
-
-**F210. A refusal check at each task's end: `select_proofs.py --refusals` (~60m [no-history], zero metered) Priority 24**
-- Phase: tooling (Sprint 34 retrospective i1, option a, 2026-11-24)
-- Platform: N/A (`scripts/select_proofs.py`, `scripts/refusal_coverage.py`)
-- Today only CI runs branch coverage and `refusal_coverage.py`, so an untested refusal is found after the push. Sprint 34 shipped three (CI on 76c740b, one red round, about 40 minutes). The design rule (`SPRINT_CHECKLIST.md` Phase 4, `SPRINT_PLANNING.md`) prevents most; this card is the orchestrator's check at each task's end
-- Scope: `--refusals` runs the changed modules' own test files under `coverage run --branch`, writes the diff-cover JSON against the task's base, then runs `refusal_coverage.py` on it; the exit code is the refusal check's
-- Test impact: about 20-45 s per task that adds a refusal (one module's tests took 23 s plain and 43 s under branch coverage, 2026-11-24); the suite about +3 s (best guess, the new tests); the gate unchanged
-- Acceptance: a test that a task diff with an untested refusal is refused and one with a tested refusal passes, each proven red; the Phase 4 checklist line names the command
 - Depends on: nothing
 
 **F213. The figure check reads the amendments file (~30m [no-history], zero metered) Priority 26**
@@ -1276,14 +1247,20 @@ not a sweep correction.
 - Depends on: nothing to build; live vetting needs F141, spent (corrected 2026-10-18, Pass 1: shipped in Sprint 26) (corrected 2026-10-13, Pass 1: the F138-then-F139 gate and the F124 rank-1-first gate are both spent); live vetting needs team-lead approval (Criterion H)
 
 
-**F116. G2 entanglement ablation on the SV1 simulator (~3h [no-history]) Priority HOLD**
+**F116. G2 entanglement ablation on the SV1 simulator (~3h [no-history]) Priority 44, Sprint 38**
+- **Rewritten 2026-12-11 (F244, Sprint 37 D4 option 1)**: runs on the suite F244 checked on F106's circuit (`experiments/phase2/src/f244_suite.py`, `docs/phase2/F244_SUITE.md`): the ablation's two circuits (entangling terms on and off) as exact states on Aer statevector and PennyLane `lightning.qubit`, each held to fidelity 1 - 1e-10 against the NumPy reference, and as counts at 1,024 shots on Aer and on qBraid's free `mimiq-sv` (zero credits, through `require_free` and the balance check). Circuits compiled with Qiskit level 1 (F245). Priority 44, Sprint 38
 - Phase: Phase 2, gate-based arm (added 2026-10-03). Joint entangling terms ON against OFF, all else identical, with a paired bootstrap CI on the gap
 - HOLD until F106 shows the circuit is not dequantized. **2026-10-19 (Pass 1): F106 reported inconclusive in Sprint 27** (not shown dequantized, and level with GAM, GA2M and HGB inside wide intervals), so the hold condition is neither met nor ruled out. Whether a larger test fold should settle F106 first is a Pass 2 scope question
+- **2026-12-09 (team lead, Sprint 37 D1: "Take all the full-gate hardware simulators off of HOLD")**: leaves HOLD when F244 lands, at the priority and on the suite Sprint 37 D4 sets; F244 rewrites this card for the suite
+- **2026-12-10 (Sprint 37 D4 option 1, with the team lead's addition "take the other full-gate simulator backlog items off hold for next sprint")**: off HOLD now, priority 44, Sprint 38. F244 rewrites it for the suite in Sprint 37
 - **Changed 2026-11-30 (team lead: "full-gate experiments on pennylane simulator and qiskit simulators")**: the ablation runs on free local simulators through F236 (PennyLane, Qiskit Aer and the NumPy reference), not on SV1, so it needs no paid Braket time. Under P2-A10 an inconclusive F106 no longer holds it: the run is labeled exploratory. Its priority is set at the Sprint 37 refinement (Sprint 36 D2 option 2). Depends on: F236 part 1
 
-**F117. G4 noise as regularizer: DM1 simulator, then the cheapest hardware (~4h + paid Braket time) Priority HOLD**
+**F117. G4 noise as regularizer: DM1 simulator, then the cheapest hardware (~4h + paid Braket time) Priority 46 (simulator part), Sprint 38; hardware step HOLD**
+- **Rewritten 2026-12-11 (F244)**: the simulator part runs on the suite F244 checked on F106's circuit (`experiments/phase2/src/f244_suite.py`, `docs/phase2/F244_SUITE.md`): the error sweep as depolarizing noise on Aer's density-matrix method (checked exact against the reference in F244), plus the IQM Garnet noise model (`fake_garnet.py`) as a named-device point, whose distance from the exact distribution F244 measured (TVD 0.18 at 8,192 shots on F106's circuit). Priority 46 (simulator part), Sprint 38; the paid hardware step stays HOLD
 - Phase: Phase 2, gate-based arm (added 2026-10-03). Per-gate error rates 0.000 to 0.015; the published prediction for a tuned baseline is degradation
 - HOLD: Phase 2, needs paid Braket time and F116
+- **2026-12-09 (team lead, Sprint 37 D1: "Take all the full-gate hardware simulators off of HOLD")**: the simulator part leaves HOLD when F244 lands, at the priority and on the suite Sprint 37 D4 sets; F244 rewrites this card for the suite. The "cheapest hardware" step stays HOLD
+- **2026-12-10 (Sprint 37 D4 option 1, with the team lead's addition)**: the simulator part is off HOLD now, priority 46, Sprint 38. The paid "cheapest hardware" step stays HOLD
 - **Changed 2026-11-30 (same request as F116)**: the simulator part runs free and locally through F236: the per-gate error sweep (0.000 to 0.015) as depolarizing noise on Qiskit Aer's density-matrix method and PennyLane's `default.mixed`, the two checked against each other at a few rates. Only the "cheapest hardware" step still needs paid Braket time and stays HOLD. Priority of the simulator part set at the Sprint 37 refinement. Depends on: F236 part 1; F116
 
 **F118. Latency benchmark p50/p95/p99 against the 100-300 ms envelope (D10) (~unknown) Priority HOLD**
