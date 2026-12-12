@@ -937,6 +937,7 @@ value. Removed from candidates.)
 - Depends on: nothing
 
 **F187. A circuit with all three quantum properties and many non-Clifford gates (~120m [no-history], simulation only, zero metered) Priority 45**
+- **Rewritten 2026-12-11 (F244)**: widths 8 to 16 on the suite F244 checked on F106's circuit (`experiments/phase2/src/f244_suite.py`, `docs/phase2/F244_SUITE.md`) (Aer statevector and MPS, both exact against the reference in F244), trained on a row sample sized from F236's timing; the 20-qubit width only through a cloud simulator with no shot cap problem (`mimiq-mps`, free, up to 8,192 shots accepted). Compiled with Qiskit level 1 (F245: two-qubit count unchanged, single-qubit gates halved). Priority 45
 - Phase: Phase 2 research (added 2026-11-06, Sprint 31 D18 option 1, from the team lead's A1 request for an experiment with superposition, entanglement and interference on all the datasets; draft design in the quantum computing expert learning document, section 7)
 - Platform: simulator; ULB, IEEE-CIS month 4 and SPECTRA's four datasets on the quantum-enhanced `target` label
 - Widths 8 to 20, non-Clifford count stepped past exact statevector cost; compared with the six F106 twins, HGB and a kernel surrogate. Gate-based hardware only if a circuit beats every twin, under its own approval. Related to F116 and F117 (HOLD)
@@ -959,6 +960,7 @@ value. Removed from candidates.)
 - Depends on: nothing
 
 **F191. Kernel copy and qubit sweep (~120m [no-history], zero metered) Priority 55**
+- **Rewritten 2026-12-11 (F244)**: the kernel values come from exact states on the suite F244 checked on F106's circuit (`experiments/phase2/src/f244_suite.py`, `docs/phase2/F244_SUITE.md`) (Aer statevector or `lightning.qubit`), and one width's kernel is checked against shot estimates on Aer and `mimiq-sv`. Priority 55
 - Phase: Phase 2 research (added 2026-11-06, Sprint 31 D18 option 1, from EvidenceBasedDB's ranked memo)
 - Platform: simulator, fraud features
 - A classical surrogate for any quantum kernel, and kernel concentration from 2 to 14 qubits on fraud features
@@ -1246,6 +1248,7 @@ not a sweep correction.
 
 
 **F116. G2 entanglement ablation on the SV1 simulator (~3h [no-history]) Priority 44, Sprint 38**
+- **Rewritten 2026-12-11 (F244, Sprint 37 D4 option 1)**: runs on the suite F244 checked on F106's circuit (`experiments/phase2/src/f244_suite.py`, `docs/phase2/F244_SUITE.md`): the ablation's two circuits (entangling terms on and off) as exact states on Aer statevector and PennyLane `lightning.qubit`, each held to fidelity 1 - 1e-10 against the NumPy reference, and as counts at 1,024 shots on Aer and on qBraid's free `mimiq-sv` (zero credits, through `require_free` and the balance check). Circuits compiled with Qiskit level 1 (F245). Priority 44, Sprint 38
 - Phase: Phase 2, gate-based arm (added 2026-10-03). Joint entangling terms ON against OFF, all else identical, with a paired bootstrap CI on the gap
 - HOLD until F106 shows the circuit is not dequantized. **2026-10-19 (Pass 1): F106 reported inconclusive in Sprint 27** (not shown dequantized, and level with GAM, GA2M and HGB inside wide intervals), so the hold condition is neither met nor ruled out. Whether a larger test fold should settle F106 first is a Pass 2 scope question
 - **2026-12-09 (team lead, Sprint 37 D1: "Take all the full-gate hardware simulators off of HOLD")**: leaves HOLD when F244 lands, at the priority and on the suite Sprint 37 D4 sets; F244 rewrites this card for the suite
@@ -1253,6 +1256,7 @@ not a sweep correction.
 - **Changed 2026-11-30 (team lead: "full-gate experiments on pennylane simulator and qiskit simulators")**: the ablation runs on free local simulators through F236 (PennyLane, Qiskit Aer and the NumPy reference), not on SV1, so it needs no paid Braket time. Under P2-A10 an inconclusive F106 no longer holds it: the run is labeled exploratory. Its priority is set at the Sprint 37 refinement (Sprint 36 D2 option 2). Depends on: F236 part 1
 
 **F117. G4 noise as regularizer: DM1 simulator, then the cheapest hardware (~4h + paid Braket time) Priority 46 (simulator part), Sprint 38; hardware step HOLD**
+- **Rewritten 2026-12-11 (F244)**: the simulator part runs on the suite F244 checked on F106's circuit (`experiments/phase2/src/f244_suite.py`, `docs/phase2/F244_SUITE.md`): the error sweep as depolarizing noise on Aer's density-matrix method (checked exact against the reference in F244), plus the IQM Garnet noise model (`fake_garnet.py`) as a named-device point, whose distance from the exact distribution F244 measured (TVD 0.18 at 8,192 shots on F106's circuit). Priority 46 (simulator part), Sprint 38; the paid hardware step stays HOLD
 - Phase: Phase 2, gate-based arm (added 2026-10-03). Per-gate error rates 0.000 to 0.015; the published prediction for a tuned baseline is degradation
 - HOLD: Phase 2, needs paid Braket time and F116
 - **2026-12-09 (team lead, Sprint 37 D1: "Take all the full-gate hardware simulators off of HOLD")**: the simulator part leaves HOLD when F244 lands, at the priority and on the suite Sprint 37 D4 sets; F244 rewrites this card for the suite. The "cheapest hardware" step stays HOLD
