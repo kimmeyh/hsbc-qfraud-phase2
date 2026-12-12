@@ -6,6 +6,9 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **feat**: F244 module `experiments/phase2/src/f244_suite.py`: F106's seed-42 circuit on every free simulator (PennyLane default and lightning; Aer statevector, density matrix and MPS; Aer shots; a local IQM Garnet noise model ported read-only from the qbraid repository as `fake_garnet.py`; and qBraid's free cloud simulators under D5 option 1). `require_free` refuses any device that is not a simulator listed at 0 credits; `require_balance_unchanged` stops every send after a balance change; the key is read from `.env` and never printed or stored. Red proofs for each refusal (Issue #189, F244, Sprint 37 Task P).
+- **feat**: F221 module `experiments/phase2/src/f221_emulator_fit.py`: the emulator's rounding and step budget fitted to F218's device samples on seeds 42-43 and checked on seed 44; a change is kept only when the held-out distance falls (red proofs) (Issue #180, F221, Sprint 37 Task G).
+
 - **fix**: the Phase 2 figure guard failed five new documents. Derived figures (ten-seed means, energy differences) and quoted versions and arXiv ids are registered with reasons in `phase2_figure_registry.py`; one figure was wrong and is corrected instead (F238's next-largest feature drop is 0.010, not 0.011) (Issues #174, #176, #177, #183, #190).
 
 - **docs**: F245 part 1 result `docs/phase2/F245_OPTIMIZER.md`: no optimizer removes a two-qubit gate from F106's circuit or its 12- and 16-qubit versions; Qiskit level 1 halves the single-qubit gates on all 10 circuits, every result exact (Issue #190, F245, Sprint 37 Task Q).
