@@ -293,13 +293,14 @@ def dry_run(card: str) -> dict:
                          "problem_sha256": device_store.problem_sha256((J, C)),
                          "exact": ex, "stored_proxy_auprc": stored,
                          "seconds": round(time.perf_counter() - t0, 1)})
-            require_screen(scr)
+            # reported here; the metered run enforces it (P2-A23 to P2-A25)
             print(rows[-1]["unit"], len(C), round(ex[key]["auprc"], 6), stored,
                   scr["pass"], rows[-1]["seconds"], flush=True)
     if len(rows) != len(cfg["datasets"]) * len(DRY_SEEDS):
         raise RuntimeError(f"{len(rows)} dry-run units built")
     blk = block_quote(n_by)
     blk["cap_s"] = cfg["cap_s"]
+    blk["screen_failures"] = [r["unit"] for r in rows if not r["screen"]["pass"]]
     doc = {"card": card, "sprint": 37, "phase": 2, "evidence_tag": "SIM",
            "metered_seconds": 0, "kind": "dry run", "device_type": DEVICE,
            "entry": f"experiments/phase2/PREREGISTRATION_AMENDMENTS.md {cfg['entry']}",
