@@ -39,6 +39,7 @@ ALIASES = {
     "PIL": "pillow",
     "imblearn": "imbalanced-learn",
     "qiskit_aer": "qiskit-aer",          # F236, Sprint 36
+    "qbraid_core": "qbraid-core",        # F244, Sprint 37
 }
 
 # Imports that are legitimately absent from requirements.txt.

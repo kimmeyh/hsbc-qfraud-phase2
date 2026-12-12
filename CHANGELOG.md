@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **fix**: `test_requirements_complete.py` maps the import `qbraid_core` to its distribution `qbraid-core`; the F244 commit was made with this guard failing (Issue #189).
+
 - **feat**: F244 module `experiments/phase2/src/f244_suite.py`: F106's seed-42 circuit on every free simulator (PennyLane default and lightning; Aer statevector, density matrix and MPS; Aer shots; a local IQM Garnet noise model ported read-only from the qbraid repository as `fake_garnet.py`; and qBraid's free cloud simulators under D5 option 1). `require_free` refuses any device that is not a simulator listed at 0 credits; `require_balance_unchanged` stops every send after a balance change; the key is read from `.env` and never printed or stored. Red proofs for each refusal (Issue #189, F244, Sprint 37 Task P).
 - **feat**: F221 module `experiments/phase2/src/f221_emulator_fit.py`: the emulator's rounding and step budget fitted to F218's device samples on seeds 42-43 and checked on seed 44; a change is kept only when the held-out distance falls (red proofs) (Issue #180, F221, Sprint 37 Task G).
 
