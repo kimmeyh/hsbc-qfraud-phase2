@@ -1,0 +1,262 @@
+{
+ "card": "F208",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "kind": "dry run",
+ "device_type": "dirac-3s",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A26",
+ "rows": [
+  {
+   "seed": 42,
+   "n_variables": 27,
+   "problem_sha256": "bab5b146d7f0ed421b84ef47fa5b20765928b2697db54c1625e1b7a52fd64c23",
+   "device_type": "dirac-3s",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V3",
+    "V4",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "exact_test_auprc": 0.1748034303338435
+  },
+  {
+   "seed": 43,
+   "n_variables": 27,
+   "problem_sha256": "0feffbf77fef17fa70aacbc04cb35fea91dc01a34921384dec31a6b21ff1d91f",
+   "device_type": "dirac-3s",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V7",
+    "V9",
+    "V18",
+    "V2",
+    "V21"
+   ],
+   "exact_test_auprc": 0.5594920086475073
+  },
+  {
+   "seed": 44,
+   "n_variables": 27,
+   "problem_sha256": "fed333811349e876eeaf0e35eb4524bb758dabc41f238ca21ff6e81c07a160e8",
+   "device_type": "dirac-3s",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V7",
+    "V9",
+    "V18",
+    "V2",
+    "V6"
+   ]
+  },
+  {
+   "seed": 45,
+   "n_variables": 27,
+   "problem_sha256": "d0cfec4716f50f1baad6d2ebd5d0dc76b9f6bb261758f0b228ad85070ca5ae3d",
+   "device_type": "dirac-3s",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V5"
+   ]
+  },
+  {
+   "seed": 46,
+   "n_variables": 27,
+   "problem_sha256": "b35e65012ea557364c1afebcad1923a8ed68eee30d6e3d36c01a203214fbd364",
+   "device_type": "dirac-3s",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V21"
+   ]
+  },
+  {
+   "seed": 47,
+   "n_variables": 27,
+   "problem_sha256": "b1ff20da43a5b159a24f7a21e4ad5d0f25416ad796416b14b254c114cff52670",
+   "device_type": "dirac-3s",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V27"
+   ]
+  },
+  {
+   "seed": 48,
+   "n_variables": 27,
+   "problem_sha256": "a0bbc954eb626238d813950306321602dd169e0facbd476b3c5c633793cbb53b",
+   "device_type": "dirac-3s",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V5"
+   ]
+  },
+  {
+   "seed": 49,
+   "n_variables": 27,
+   "problem_sha256": "ef46045c0985b20dda1a66fced375dad56a1619fca90be0fc1ef88adee0e2acc",
+   "device_type": "dirac-3s",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V3",
+    "V4",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V27"
+   ]
+  },
+  {
+   "seed": 50,
+   "n_variables": 27,
+   "problem_sha256": "18369ff3653abf36cb11d1d75a9b3ff5d99f012cdb40a9e81aef59c1299dc884",
+   "device_type": "dirac-3s",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V3",
+    "V4",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V27"
+   ]
+  },
+  {
+   "seed": 51,
+   "n_variables": 27,
+   "problem_sha256": "84e6dfa7b0f2b567ed930d662f5d413145fbd4f695759888c3743e89276f9c07",
+   "device_type": "dirac-3s",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V21"
+   ]
+  }
+ ],
+ "block": {
+  "calls": 10,
+  "cap_s": 120.0,
+  "quote": "no Dirac-3S anchor within 2x of 27 variables; bounded by call count",
+  "planning_high_s_per_call": 9.0
+ },
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f208_qsvm_device.py",
+  "generator_commit": "e880a70372585992d9daae2cba5f27b8a9685863",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "ae9e5835b523469f9f21ca3036188a2b"
+ }
+}
