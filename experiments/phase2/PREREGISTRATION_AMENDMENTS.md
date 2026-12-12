@@ -1215,3 +1215,69 @@ lane's score.
   high estimate (9 s, F218's price floor) would pass it.
 - Module `experiments/phase2/src/f208_qsvm_device.py`; result
   `experiments/phase2/results/f208_qsvm_device.json`.
+
+### P2-A27. 2026-12-11: B4's ten cells fitted on Dirac-3S (F161)
+
+- **Filed section**: 10's block B4, repeated on the Phase 2 device; run
+  for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F161 device call (Sprint 37 Task N, #187). Selected
+by the team lead (Sprint 37 D1), which answers the card's run condition
+(1); condition (2), a balance above 1,500 s, is checked before the block.
+Labeled exploratory.
+
+**Learning question, before any call (P2-A10).** **Does Dirac-3S
+change B4's in-segment result (negative or null edges on Dirac-3)?**
+Yes: the device generation matters for this lane, and the B4 reading in
+Phase 1 is a Dirac-3 reading only. No: B4's null stands on both devices,
+and the SPECTRA in-segment lane is closed for the device.
+
+**Fixed now.**
+- **Units**: telecom_churn and oilgas_gasturbine, seeds 42-46, label
+  `target`, 10 calls. Built by F142's B4 builder
+  (`run_dirac3s_verify._data`: the frozen cell configuration, schedule
+  3, 8 samples, relaxation schedule 2, lambda 2 x n_train, seeded weak
+  learners, so these are new pools, not Phase 1's unseeded ones) and
+  scored by F142's scorer (`_score`: the lane metrics and B4's
+  in-segment edge against the matched random control), plus outcome
+  blocks (0.1%, 0.5%, 5%).
+- **Reference**: the dry run builds seeds 42 and 43 of each cell twice
+  and the two builds must hash alike (`require_repeats`); the metered
+  run refuses a unit whose rebuilt problem differs from the dry run's.
+  A31's resolution screen is enforced, as F142 enforced it for B4.
+- **Primary metric**: per cell, the in-segment edge of each seed (F142's
+  `in_segment`), read lane against lane beside Phase 1's B4 on Dirac-3;
+  no pass rule (comparison of new pools against old, not fit against
+  fit).
+- **Overlap**: both datasets are also in F206 (the F157 proxy pool, a
+  different configuration); each result names the other.
+- **Cost and cap**: `qpu_cost_model.quote` per unit size from the dry
+  run; the plan's 210-310 s. Cap 340 s.
+- Module `experiments/phase2/src/f161_b4_device.py`; result
+  `experiments/phase2/results/f161_b4_device.json`.
+
+### P2-A28. 2026-12-11: telecom_churn with all 18 features on Dirac-3S (F143)
+
+- **Filed section**: as P2-A27
+- **Kind**: new entry
+
+Written before any F143 device call (Sprint 37 Task O, #188). Labeled
+exploratory.
+
+**Learning question.** B4 dropped `age` from telecom_churn to stay
+under Dirac-3's size ceiling. **With Dirac-3S's larger ceiling (F155:
+1,350 variables accepted), does the full feature set change the cell's
+in-segment edge?** Yes: the dropped feature mattered. No: the drop did
+not cause B4's negative edges there.
+
+**Fixed now.**
+- **Units**: telecom_churn, seeds 42-46, B4's builder with the `age`
+  drop lifted for the build only (`all_features`), 18 features, 987
+  variables, 5 calls. Scored as P2-A27.
+- **Reference and screen**: as P2-A27.
+- **Cost and cap**: 987 variables is above `qpu_cost_model`'s largest
+  Dirac-3S anchor, so its high figure is a floor, not a bound. Cap 600
+  s; the run stops between units before a call whose high estimate would
+  pass the cap.
+- Result `experiments/phase2/results/f143_b4_device.json`.
