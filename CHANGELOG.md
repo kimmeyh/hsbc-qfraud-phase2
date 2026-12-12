@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **feat**: F224 module `experiments/phase2/src/f224_riemannian.py` under amendment P2-A22 (committed first): a 9-qubit unitary trained by the Riemannian step exp(-s G) on F157's features and rows, two encodings, seeds 42-46, scored on month 4 beside F157's lanes; part 2 builds one step as a Qiskit circuit by the group-commutator product and records gates, depth and fidelity against the exact update. The sign is fixed by a finite-difference test (red proof) (Issue #181, F224, Sprint 37 Task H).
+
 - **docs**: F231 result `docs/phase2/F231_WINDOWS.md`: averaging J and C over three overlapping windows changes month-5 AUPRC by under 0.001 for greedy, swap search and the emulator (higher on 3 or 4 of 6 instances); no lead, single-window selection stays (Issue #182, F231, Sprint 37 Task I).
 
 - **docs**: F221 result `docs/phase2/F221_EMULATOR_FIT.md`: the emulator with no rounding and 2,000 steps lands on Dirac-3S's best sample on all six F218 instances (held-out mean distance 1.2e-07 against 0.0024 for the current setting); the change is kept as opt-in arguments, class defaults unchanged; the 200:1 resolution model is not supported for the continuous mode on these convex instances (Issue #180, F221, Sprint 37 Task G).
