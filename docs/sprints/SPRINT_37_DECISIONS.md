@@ -607,3 +607,33 @@ question is the same, and the cap bounds the unknown high end.
 
 1. Approve: 5 calls on Dirac-3S at 969 variables, 105-155 s quoted (high end a floor), cap 600 s.
 2. Do not run F143 this sprint.
+
+## D9. Is F205's device block approved (Task B, the IEEE-CIS proxy pool on Dirac-3S)?
+Asked 2026-12-11 at Sprint 37 execution, after F205's dry run
+(`experiments/phase2/results/f205_device_dry_run.json`). Criterion H.
+**What.** Ten calls on Dirac-3S, seeds 42-51, each receiving the IEEE-CIS
+proxy lane's own problem (833 variables, months 0-3), under amendment
+P2-A23; each fit scored on month 4, month 5, and segment S in both. The
+dry run rebuilt seeds 42 and 43: both reproduce F174's stored month-4
+AUPRC exactly (0.460715 and 0.472459) and both pass A31's resolution
+screen.
+**Why it matters.** The team lead asked for this lane to run as an
+experiment whatever F238 found (D1). It asks whether the device scores
+like the exact solve overall and on S; F238 closed routing S on the
+proxy, and this says whether that reading carries to the device. F144
+and F218 predict yes.
+**Kind per option.**
+- Option 1: planned work (Task B).
+- Option 2: none.
+**Cost per option.**
+- Option 1: 10 calls, `qpu_cost_model.quote` 21-31 s each, 210-310 s.
+  Cap 340 s. Balance 8,320 s. About 2 hours of session time, mostly
+  unattended: each unit rebuilds its IEEE-CIS pool (about 8-14 minutes)
+  before its call.
+- Option 2: 0 s.
+**Recommendation: 1.** Selected by the team lead to run regardless, and
+the dry run shows the device would receive exactly the lane's problem.
+**Options.**
+
+1. Approve: 10 calls on Dirac-3S, 210-310 s quoted, cap 340 s.
+2. Do not run F205 this sprint.
