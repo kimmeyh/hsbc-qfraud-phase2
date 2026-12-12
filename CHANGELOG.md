@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **feat**: F231 module `experiments/phase2/src/f231_windows.py` under amendment P2-A21 (committed first): one pool per seed and size fitted on months 0-2; greedy, swap search and the emulator select from J and C on the latest window (days 120-149) and averaged over three overlapping windows (days 90-149); every selection scored on month 5 with outcome blocks. A window reaching into the scored month is refused (red proof) (Issue #182, F231, Sprint 37 Task I).
+
 - **fix**: `test_requirements_complete.py` maps the import `qbraid_core` to its distribution `qbraid-core`; the F244 commit was made with this guard failing (Issue #189).
 
 - **feat**: F244 module `experiments/phase2/src/f244_suite.py`: F106's seed-42 circuit on every free simulator (PennyLane default and lightning; Aer statevector, density matrix and MPS; Aer shots; a local IQM Garnet noise model ported read-only from the qbraid repository as `fake_garnet.py`; and qBraid's free cloud simulators under D5 option 1). `require_free` refuses any device that is not a simulator listed at 0 credits; `require_balance_unchanged` stops every send after a balance change; the key is read from `.env` and never printed or stored. Red proofs for each refusal (Issue #189, F244, Sprint 37 Task P).
