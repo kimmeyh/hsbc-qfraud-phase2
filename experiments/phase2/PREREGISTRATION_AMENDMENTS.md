@@ -1071,3 +1071,107 @@ input. One shot-based pass (Aer, 8,192 shots) on k = 1.
 
 - **Cap**: 2 hours. Module `experiments/phase2/src/f224_riemannian.py`;
   result `experiments/phase2/results/f224_riemannian.json`.
+
+### P2-A23. 2026-12-11: CVQBoost proxy pool fitted on Dirac-3S, IEEE-CIS, ten seeds (F205)
+
+- **Filed section**: 7, the device arm; F157's device lane, run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F205 device call (Sprint 37 Task B, #175). The team
+lead (2026-12-09): "Run regardless of results in F238 - need to run as
+an experiment". Labeled exploratory.
+
+**Learning question, before any call (P2-A10).** **Does Dirac-3S,
+given the proxy lane's own problem, return weights that score like the
+exact solve of that problem, overall and on segment S?** Yes: the device
+lane reads as the proxy lane, and F238's S result (the proxy's S edge
+does not hold on month 5) applies to the device unchanged. No: the
+device changes the ranking, and the size and direction of that change is
+the finding. F144 (+0.0002 AUPRC, device minus its own exact solve) and
+F218 (the device returned the convex problem's one optimum) predict yes.
+
+**Fixed now.**
+- **Units**: seeds 42-51, one call each, 10 calls. The pool is the IEEE
+  proxy lane's chosen configuration (`full`: 17 features, 833 learners),
+  built by `f174_ieee_algorithms.proxy_fit` on months 0-3 with F174's
+  features; the lane's simplex solve is intercepted
+  (`f157_device_lanes.capturing`), so the device receives J = HH'/n + 2I
+  and C = -2Hy/n, the lane's own Hamiltonian over n_train.
+- **Settings**: Dirac-3S, sum constraint 1, relaxation schedule 2, 8
+  samples. The reading is the best sample by objective on the real
+  problem, clipped at 0 and renormalized to sum 1.
+- **Reference (the proxy beside itself)**: the dry run rebuilds seeds 42
+  and 43 and must reproduce the lane's stored month-4 test AUPRC to
+  1e-9 (`require_reproduces`); each unit must pass A31's resolution
+  screen before it is sent (`require_screen`).
+- **Primary metric and margin**: per seed, month-4 test AUPRC of the
+  device's weights minus that of the exact solve on the same pool. The
+  device reproduces the proxy when the 95% t-interval of the mean over
+  the 10 seeds lies within +/-0.005.
+- **Also reported, not tested**: the same difference on month 5 and on
+  segment S in months 4 and 5; the device's objective gap to the exact
+  solve; outcome blocks (0.1%, 0.5%, 5%) for every scored set.
+- **Cost and cap**: `qpu_cost_model.quote(833, 8)`, re-read in the dry
+  run; the plan's 210-310 s. Cap 340 s; the run stops between units
+  before a call whose high estimate would pass it. One attempt per
+  unit; a paid call is never repeated.
+- Module `experiments/phase2/src/f157_device_lanes.py`; result
+  `experiments/phase2/results/f205_device.json`.
+
+### P2-A24. 2026-12-11: CVQBoost proxy pool fitted on Dirac-3S, ULB, ten seeds (F204)
+
+- **Filed section**: 7, the device arm; F157's device lane, run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F204 device call (Sprint 37 Task L). Labeled
+exploratory.
+
+**Learning question.** As P2-A23, on ULB: does the device's fit of the
+ULB proxy pool score like the exact solve? Yes: the ULB comparison page's
+proxy row stands for the device. No: the device row is added beside it.
+
+**Fixed now.** As P2-A23, with these differences:
+- **Pool**: the ULB proxy lane's `full` configuration (833 learners),
+  built by `f166_ulb_algorithms.fit_proxy` with F166's own build plan
+  (`parallel_ok`, F159's equal pools), on F166's split.
+- **Primary metric and margin**: per seed, test AUPRC of the device
+  minus the exact solve; reproduces when the 95% t-interval of the mean
+  over 10 seeds lies within +/-0.005.
+- **Reference**: seeds 42 and 43 must reproduce F166's stored test
+  AUPRC to 1e-9.
+- **Cost and cap**: 10 calls, `quote(833, 8)`; cap 340 s.
+- Result `experiments/phase2/results/f204_device.json`.
+
+### P2-A25. 2026-12-11: CVQBoost proxy pool fitted on Dirac-3S, SPECTRA, four datasets (F206)
+
+- **Filed section**: 7, the device arm; F157's device lane, run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F206 device call (Sprint 37 Task M). Labeled
+exploratory.
+
+**Learning question.** As P2-A23, on SPECTRA's four datasets (label
+`target`): does the device score like the exact solve on pools of other
+sizes and other data? The sizes differ (833, 298, 575 and 833
+learners), so the answer also says whether size changes the device's
+fidelity.
+
+**Fixed now.** As P2-A23, with these differences:
+- **Units**: energy_steel, maintenance_ai4i, oilgas_gasturbine and
+  telecom_churn, seeds 42-51: 40 calls. Pool: the SPECTRA proxy lane's
+  `full` configuration, built by `f174_ieee_algorithms.proxy_fit` on
+  `f157_spectra_algorithms.data(name, seed)`'s training fold.
+- **Primary metric and margin**: per dataset, as P2-A24 (+/-0.005 on the
+  mean over 10 seeds), each dataset read on its own; no correction is
+  applied, since no claim of benefit is made.
+- **Reference**: seeds 42 and 43 of each dataset must reproduce F157's
+  stored test AUPRC to 1e-9.
+- **Overlap**: oilgas_gasturbine and telecom_churn are also in F161
+  (B4's configuration, a different pool); both run, and each result names
+  the other.
+- **Cost and cap**: 40 calls, quoted per dataset size in the dry run; the
+  plan's 840-1,240 s. Cap 1,300 s.
+- Result `experiments/phase2/results/f206_device.json`.
