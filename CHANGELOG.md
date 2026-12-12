@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-11
 
+- **docs**: F221 result `docs/phase2/F221_EMULATOR_FIT.md`: the emulator with no rounding and 2,000 steps lands on Dirac-3S's best sample on all six F218 instances (held-out mean distance 1.2e-07 against 0.0024 for the current setting); the change is kept as opt-in arguments, class defaults unchanged; the 200:1 resolution model is not supported for the continuous mode on these convex instances (Issue #180, F221, Sprint 37 Task G).
+
 - **docs**: F244 result `docs/phase2/F244_SUITE.md`: five exact simulators agree with the NumPy reference to within rounding; Aer and four free qBraid cloud simulators are within the sampling bound (7 cloud runs, 8 jobs, balance change 0.0); `qir-sv` caps shots at 2,000 and Quobly at 1,000; IonQ's simulator counts are closer to exact than sampling allows. F116, F117, F187 and F191 rewritten for the suite in the master plan (Issue #189, F244, Sprint 37 Task P).
 
 - **feat**: F231 module `experiments/phase2/src/f231_windows.py` under amendment P2-A21 (committed first): one pool per seed and size fitted on months 0-2; greedy, swap search and the emulator select from J and C on the latest window (days 120-149) and averaged over three overlapping windows (days 90-149); every selection scored on month 5 with outcome blocks. A window reaching into the scored month is refused (red proof) (Issue #182, F231, Sprint 37 Task I).

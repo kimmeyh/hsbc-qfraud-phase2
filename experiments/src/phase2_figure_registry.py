@@ -426,6 +426,14 @@ REGISTERED: dict[str, dict[str, str]] = {
         **{f: "an arXiv identifier, quoted; not a figure"
            for f in ("2511.08667", "2611.23001", "2611.32257")},
     },
+    "F221_EMULATOR_FIT.md": {
+        "1.2": "held_out_mean_distance.chosen in f221_emulator_fit.json "
+               "(1.229e-07), written as a mantissa with its power of ten; "
+               "recomputed 2026-12-11",
+        "1.4": "fit_mean_distance.Rnone_steps2000 in f221_emulator_fit.json "
+               "(1.390e-07), written as a mantissa with its power of ten; "
+               "recomputed 2026-12-11",
+    },
     "F240_NONCONVEX.md": {
         **{f: "a difference of two method energies in f240_nonconvex.json "
               "(classical_gap), written as a mantissa with its power of "
