@@ -92,3 +92,7 @@ caught.
 - Three annealing seeds of 20,000 steps; the bound is the continuous
   relaxation, which is loose here.
 - Six instances from one dataset and one month.
+
+## Decision (team lead, 2026-12-12)
+
+Sprint 37 D8 was answered option 3: no exact-solve card and no device card. The device lane on this selection closes with this write-up. Whether the best found is the global optimum stays unknown.

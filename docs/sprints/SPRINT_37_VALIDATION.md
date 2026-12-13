@@ -43,8 +43,8 @@ handover: a pointer to a file is not a handover.
   Is the article represented fairly, and its limits stated?
 - **A6. Judge the learning-document entries.** The newest change-list
   entries in the three files under
-  `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\learning\` (Laymen
-  1.10, ML Expert 1.9, QC Expert 1.9). Is each one detailed enough for
+  `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\learning\` (each at its newest
+  version, dated 2026-12-11). Is each one detailed enough for
   its reader?
 - **A7. Answer D7 and D8** (the follow-up cards for F239 and F240).
 - **A8. Answer the six device blocks, D9 to D14.** Each one is approved

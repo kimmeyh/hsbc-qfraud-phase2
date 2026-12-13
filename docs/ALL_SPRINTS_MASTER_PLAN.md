@@ -1137,6 +1137,20 @@ value. Removed from candidates.)
 - Acceptance: refusal: an optimized circuit with fidelity under 1 - 1e-10 against the original is not kept -> its test, proven red; one result file with provenance; the document; the dependency bump with its dated lock-header line
 - Depends on: nothing; F244's suite runs its optimized circuits when both have landed
 
+**F246. A local tabular foundation model beside the champion and the proxy, IEEE-CIS month 4 (~150m [no-history], zero metered) Priority 40, Sprint 38**
+- Phase: Phase 2, run for learning (Sprint 37 D7 option 1, team lead 2026-12-12; from F239, `docs/phase2/F239_TFM_INTAKE.md`)
+- Learning question: does a no-tuning tabular foundation model (TFM) on a subsampled context (every fraud plus stratified non-frauds, at most 50,000 rows) reach LightGBM's AUPRC (0.5785) or the proxy's (0.4862) on IEEE-CIS month 4, and what is its recall at 0.5%? Above the proxy: TFMs join the default baseline set and every quantum claim must clear them. Below it: TFMs are weak at this size and prevalence.
+- Scope: TabICLv2 (BSD-3-Clause) and TabPFN v2 (Apache 2.0 weights, with attribution), local inference only; a feature cut to at most 100 features, ranked on month 3; context size and feature cut chosen on month 3; seeds 42-51 vary the context sample; outcome blocks; torch and the TFM packages added as an optional dated group in the lock file
+- Follow-ons, carded only after this card's result: F247 (the TFM edge against context size: 2,000, 10,000 and 50,000 rows, LightGBM refit on the same subsample, ~90m) and F248 (a TFM lane on segment S, or as one learner in the proxy's pool, ~60m)
+- Acceptance: an amendment entry with the learning question before the run; one result with provenance and outcome blocks; labeled exploratory where P2-A10 says so
+- Depends on: nothing
+
+**F249. A guard for TFM runs (~45m [no-history], zero metered) Priority 42, Sprint 38**
+- Phase: tooling (Sprint 37 D7 option 1, team lead 2026-12-12)
+- Scope: a test fails a TFM result whose provenance lacks the model name, the weight version and its SHA-256, and a TFM module that imports an API client (`tabpfn_client`, `neuralk`, an NIM endpoint)
+- Acceptance: each check proven red
+- Depends on: F246
+
 **F231. Learner selection built over overlapping time windows (~90m [no-history], zero metered) Priority 38, Sprint 37**
 - Phase: Phase 2, run for learning (Sprint 35 retrospective i9 option a, 2026-11-30)
 - Source: EvidenceBasedDB `qci-applications-portfolio-optimization-on-dirac-3`: `dirac3-portfolio-average-over-overlapping-periods` (high), `dirac3-portfolio-window-parameters` (high), `dirac3-portfolio-model-weight-constraints` (high)
