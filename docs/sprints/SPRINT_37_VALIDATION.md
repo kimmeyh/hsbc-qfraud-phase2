@@ -5,8 +5,8 @@
 **Scope**: F238 (A), F205 (B), F240 (C), F239 (D), F237 (E), F242 (F),
 F221 (G), F224 (H), F231 (I), F207 (J), F208 (K), F204 (L), F206 (M),
 F161 (N), F143 (O), F244 (P), F245 (Q), F178 (R).
-**Metered seconds so far**: 0. Every device block (B, K, L, M, N, O) has
-had its dry run only; each waits on its own Criterion H decision (D9 to
+**Metered seconds**: 1,926 (2026-12-12 and 13; see "Actions added"). Before the answers, every device block (B, K, L, M, N, O) had
+its dry run only, each waiting on its own Criterion H decision (D9 to
 D14).
 
 This file is the durable copy. The same items are listed to the screen at
@@ -50,6 +50,37 @@ handover: a pointer to a file is not a handover.
 - **A8. Answer the six device blocks, D9 to D14.** Each one is approved
   or declined separately. The approved blocks run after this
   validation, smallest first, with the balance read before each one.
+
+## Answers (team lead, 2026-12-12)
+
+- **A7, A8**: D7 option 1, D8 option 3, D9 option 2 (F205 not run), D10
+  to D14 option 1. Recorded under each entry in
+  `docs/sprints/SPRINT_37_DECISIONS.md`.
+
+## Actions added 2026-12-13, after the device blocks
+
+- **A9. Review the four device pages.** Is each reading fair?
+  - `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\phase2\F208_QSVM_DEVICE.md`
+  - `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\phase2\F204_DEVICE.md`
+  - `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\phase2\F206_DEVICE.md`
+  - `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\phase2\F161_B4_DEVICE.md`
+    (F161 and F143)
+- **A10. Answer D15** (F204's tenth seed).
+
+Device blocks run (Dirac-3S, 1,926 metered seconds in all; balance
+8,320 s before, 6,394 s after, the difference equal to the recorded
+total):
+- F208: 10 calls, 12 s. The device equals the exact solve on 10 of 10
+  seeds.
+- F143: 5 calls, 210 s. Restoring `age` leaves the telecom edges
+  negative.
+- F161: 10 calls, 296 s. The in-segment edge is negative on all 8
+  scoreable units.
+- F204: 9 of 10 calls, 296 s. Every unit failed the screen, and the
+  device still matched the exact optimum. The cap stopped seed 51
+  (D15).
+- F206: 40 calls, 1,112 s. The device reproduces the exact solve on
+  all four datasets.
 
 ## Information (no action)
 
