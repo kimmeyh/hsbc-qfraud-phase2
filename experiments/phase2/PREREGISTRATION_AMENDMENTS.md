@@ -1281,3 +1281,32 @@ not cause B4's negative edges there.
   s; the run stops between units before a call whose high estimate would
   pass the cap.
 - Result `experiments/phase2/results/f143_b4_device.json`.
+
+### P2-A29. 2026-12-12: supplements to P2-A24 (F204's screen) and P2-A28 (F143's size)
+
+- **Filed section**: as P2-A24 and P2-A28
+- **Kind**: supplement; P2-A24 and P2-A28 are not edited
+
+Written before any F204 or F143 device call (Sprint 37 Tasks L and O),
+after the dry runs and the team lead's answers to decisions D11 and D14
+(2026-12-12, `docs/sprints/SPRINT_37_DECISIONS.md`).
+
+**F204: the resolution screen is reported, not enforced.** P2-A24 takes
+P2-A23's rule that a unit failing A31's resolution screen is not sent.
+F204's dry run found that the ULB pool fails the screen on both checked
+seeds (off-diagonal spread 0.014 and 0.007 of the modeled step). F221
+(Sprint 37) found the screen's 200:1 model not supported for the
+continuous mode. So for F204 only, each unit's screen is computed and
+stored in its row, and the unit is sent whether it passes or not. The
+learning question gains a second part: **if the device matches the
+exact solve on problems the screen fails, the screen is too strict for
+this mode; if it does not, the screen was right.** The margin, the
+reference, the cost and the cap are unchanged. F205 and F206 still
+enforce the screen.
+
+**F143: 969 variables, not 987.** B4's builder (schedule 3) makes 969
+learners from telecom_churn's 18 features; P2-A28's 987 was an estimate
+from the card. The units, the scoring, the screen and the 600 s cap are
+unchanged. `qpu_cost_model.quote(969, 8)` gives 21-31 s per call from 3
+anchors; 969 is above the largest anchor (833), so the high figure is
+still a floor, not a bound.

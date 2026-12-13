@@ -56,9 +56,13 @@ IEEE_MONTHS = (4, 5)             # month 4 as F174; month 5 as F238
 DRY_SEEDS = (42, 43)             # built, screened and checked in the dry run
 REPRODUCE_TOL = 1e-9
 CARDS = {
-    "F205": {"datasets": ("ieee_cis",), "cap_s": 340.0, "entry": "P2-A23"},
-    "F204": {"datasets": ("ulb",), "cap_s": 340.0, "entry": "P2-A24"},
-    "F206": {"datasets": SPECTRA, "cap_s": 1300.0, "entry": "P2-A25"},
+    "F205": {"datasets": ("ieee_cis",), "cap_s": 340.0, "entry": "P2-A23",
+             "screen": "enforce"},
+    # P2-A29 (D11, 2026-12-12): F204's screen is reported, not enforced.
+    "F204": {"datasets": ("ulb",), "cap_s": 340.0, "entry": "P2-A24, P2-A29",
+             "screen": "report"},
+    "F206": {"datasets": SPECTRA, "cap_s": 1300.0, "entry": "P2-A25",
+             "screen": "enforce"},
 }
 
 
@@ -92,6 +96,18 @@ def require_screen(screen: dict) -> None:
     """A problem that fails A31's resolution screen is not sent."""
     if not screen.get("pass"):
         raise RuntimeError(f"the resolution screen fails ({screen}); nothing sent")
+
+
+def screen_gate(cfg: dict, screen: dict) -> dict:
+    """The card's screen rule: `enforce` refuses a failing unit (P2-A23);
+    `report` returns the screen to be stored and sends anyway (P2-A29).
+    A card naming neither is refused."""
+    mode = cfg.get("screen")
+    if mode == "enforce":
+        require_screen(screen)
+    elif mode != "report":
+        raise RuntimeError(f"screen rule {mode!r} is neither enforce nor report")
+    return screen
 
 
 def require_reproduces(exact: float, stored: float, tol: float = REPRODUCE_TOL) -> None:
@@ -383,7 +399,7 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
         def solver(rec):
             J, C = rec["J"], rec["C"]
             require_same_problem(J, C, sha_dry.get(unit))
-            require_screen(v.resolution_screen(J, C))
+            sent["screen"] = screen_gate(cfg, v.resolution_screen(J, C))
             f218.require_within_cap(spent, f218.price(len(C))["high_s"], cfg["cap_s"])
 
             def on_submitted(row):
@@ -415,6 +431,7 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
         row = sent["row"]
         spent += float(row.get("metered_seconds") or 0)
         row.update({"dataset": ds, "seed": seed, "status": "ok",
+                    "screen": sent["screen"],
                     "device": scored(f"{card.lower()}_device_{ds}", seed, u["tests"])})
         save()
         print(f"  {unit}: {row['metered_seconds']} s, job {row['job_id']}", flush=True)

@@ -404,6 +404,8 @@ limits are documented, where Kumo's are not.
 3. Card all four, F246 to F249, priorities 40, 42, 44 and 46, targeted at Sprint 38, with TabPFN v2 as F246's second model.
 4. No cards; F239 closes with the intake document only.
 
+**Answer (team lead, 2026-12-12): option 1** ("1"). F246 and F249 carded at priorities 40 and 42 for Sprint 38; F247 and F248 noted on F246 as follow-ons.
+
 ## D8. What follows F240's non-convex form?
 Asked 2026-12-11 at Sprint 37 execution (Task C, F240), from P2-A19's
 rule ("yes proposes a device run as its own card under Criterion H").
@@ -449,6 +451,8 @@ stated; if it shows the best is optimal, the lane closes with evidence.
 
 **Changed since asked (2026-12-11, Sprint 37 Phase 5 review).** Two figures in What are corrected in `docs/phase2/F240_NONCONVEX.md`: on the 3 instances where the rule is met the gap is 1.7e-6 to 6.1e-5 (6.4e-5 is 44 free, which does not meet it); and not every method reaches the best: on 42 free and 43 free swap descent from greedy stays at greedy's energy, and on 44 mid only annealing seed 0 and swap descent reach it. The options and the recommendation are unchanged; the corrections strengthen the case for an exact solve before any device run.
 
+**Answer (team lead, 2026-12-12): option 3** ("3"). No cards; F240's write-up records the device lane on this selection as closed.
+
 ## D10. Is F208's device block approved (Task K, B5's QSVM on Dirac-3S)?
 Asked 2026-12-11 at Sprint 37 execution, after F208's dry run
 (`experiments/phase2/results/f208_qsvm_device_dry_run.json`). Criterion
@@ -481,6 +485,8 @@ an exact answer is already known, so any gap is the device's.
 1. Approve: 10 calls on Dirac-3S, seconds unknown (B5: about 1.2 s per fit on Dirac-3), cap 120 s.
 2. Do not run F208 this sprint.
 
+**Answer (team lead, 2026-12-12): option 1** ("1"). Approved: 10 calls, cap 120 s.
+
 ## D12. Is F206's device block approved (Task M, the SPECTRA proxy pools on Dirac-3S)?
 Asked 2026-12-11 at Sprint 37 execution, after F206's dry run
 (`experiments/phase2/results/f206_device_dry_run.json`). Criterion H.
@@ -511,6 +517,8 @@ so it runs after the smaller ones.
 1. Approve: 40 calls on Dirac-3S, 840-1,150 s quoted, cap 1,300 s.
 2. Do not run F206 this sprint.
 
+**Answer (team lead, 2026-12-12): option 1** ("1"). Approved: 40 calls, cap 1,300 s.
+
 ## D13. Is F161's device block approved (Task N, B4's ten cells on Dirac-3S)?
 Asked 2026-12-11 at Sprint 37 execution, after F161's dry run
 (`experiments/phase2/results/f161_b4_device_dry_run.json`). Criterion H.
@@ -540,6 +548,8 @@ conditions hold, and the dry run found nothing that blocks a send.
 
 1. Approve: 10 calls on Dirac-3S, 210-310 s quoted, cap 340 s.
 2. Do not run F161 this sprint.
+
+**Answer (team lead, 2026-12-12): option 1** ("1"). Approved: 10 calls, cap 340 s.
 
 ## D11. Is F204's device block approved, and with the resolution screen enforced or reported (Task L, the ULB proxy pool on Dirac-3S)?
 Asked 2026-12-11 at Sprint 37 execution, after F204's dry run
@@ -582,6 +592,8 @@ problem whose exact answer is known.
 1. Approve with the screen reported, not enforced: a dated supplement to P2-A24 first, then 10 calls on Dirac-3S, 210-310 s quoted, cap 340 s.
 2. Do not run F204 this sprint (P2-A24 as written; the screen fails, so nothing is sent).
 
+**Answer (team lead, 2026-12-12): option 1** ("1"). Approved with the screen reported; the supplement to P2-A24 is written before the first call. Cap 340 s.
+
 ## D14. Is F143's device block approved (Task O, telecom_churn with all 18 features on Dirac-3S)?
 Asked 2026-12-11 at Sprint 37 execution, after F143's dry run
 (`experiments/phase2/results/f143_b4_device_dry_run.json`). Criterion H.
@@ -609,6 +621,8 @@ question is the same, and the cap bounds the unknown high end.
 
 1. Approve: 5 calls on Dirac-3S at 969 variables, 105-155 s quoted (high end a floor), cap 600 s.
 2. Do not run F143 this sprint.
+
+**Answer (team lead, 2026-12-12): option 1** ("1"). Approved: 5 calls at 969 variables, cap 600 s.
 
 ## D9. Is F205's device block approved (Task B, the IEEE-CIS proxy pool on Dirac-3S)?
 Asked 2026-12-11 at Sprint 37 execution, after F205's dry run
@@ -639,3 +653,5 @@ the dry run shows the device would receive exactly the lane's problem.
 
 1. Approve: 10 calls on Dirac-3S, 210-310 s quoted, cap 340 s.
 2. Do not run F205 this sprint.
+
+**Answer (team lead, 2026-12-12): option 2** ("2"). F205 is not run this sprint; zero metered.

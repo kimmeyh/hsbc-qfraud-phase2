@@ -116,3 +116,21 @@ def test_the_reproduce_refusal_can_fail():
     _proof("    if not abs(exact - stored) <= tol:", "    if False:",
            "test_a_problem_that_does_not_reproduce_the_lane_is_refused",
            "a problem that is not the lane's accepted")
+
+
+def test_only_f204_reports_the_screen_and_the_others_enforce_it():
+    """P2-A29: F204 sends a unit that fails the screen and stores the
+    screen; F205 and F206 still refuse it; an unnamed rule is refused."""
+    bad = {"pass": False}
+    assert lanes.screen_gate(lanes.CARDS["F204"], bad) is bad
+    for card in ("F205", "F206"):
+        with pytest.raises(RuntimeError, match="screen fails"):
+            lanes.screen_gate(lanes.CARDS[card], bad)
+    with pytest.raises(RuntimeError, match="neither"):
+        lanes.screen_gate({}, bad)
+
+
+def test_the_screen_rule_can_fail():
+    _proof('    if mode == "enforce":', "    if False:",
+           "test_only_f204_reports_the_screen_and_the_others_enforce_it",
+           "an enforcing card sent a unit that fails the screen")

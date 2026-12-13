@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-12
+
+- **feat**: the team lead answered D7 to D14 (D7 1, D8 3, D9 2, D10 to D14 1). Amendment P2-A29, written before any F204 or F143 call, supplements P2-A24 (F204's resolution screen reported, not enforced, after the dry run found both checked seeds fail it and F221 found its model unsupported for continuous mode) and P2-A28 (F143 builds 969 variables, not 987). `f157_device_lanes.py` gains a per-card screen rule (`screen_gate`: F204 reports and stores the screen, F205 and F206 enforce it), with a test and a red proof (Issue #185, F204, Sprint 37 Task L).
+
 ### 2026-12-11
 
 - **fix**: Phase 5 findings. The full suite failed two guards: the three device modules now print `complete` when a run finishes (`test_long_run_resume`), and F208's dry run records the exact fit's outcome block, rerun with a stated `replace` (zero metered). A fresh-eyes review found F238's completeness check compared against months 4-6 and would refuse every rerun; it now checks the scored months (`all_scored`, with a test and a red proof). The same review corrected `docs/phase2/F238_S_HELDOUT.md` (the 0.1% proxy figure inflated by tied scores; "not shown to hold" in place of "specific" and "reverses"; the within-S and global-budget readings reconciled) and `docs/phase2/F240_NONCONVEX.md` (the gap range on the 3 instances is 1.7e-6 to 6.1e-5; which method reaches the best per instance; 1e-7 is the samples' stored precision, Unverified; the local-minima count is a 1-swap heuristic) (Issue #184, Sprint 37 Phase 5).
