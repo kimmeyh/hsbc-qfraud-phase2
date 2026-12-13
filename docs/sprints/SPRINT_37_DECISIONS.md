@@ -655,3 +655,34 @@ the dry run shows the device would receive exactly the lane's problem.
 2. Do not run F205 this sprint.
 
 **Answer (team lead, 2026-12-12): option 2** ("2"). F205 is not run this sprint; zero metered.
+
+## D15. Is F204's tenth seed (51) run, with the cap raised for one call?
+Asked 2026-12-13 at Sprint 37 Manual Validation, after F204's block
+(`experiments/phase2/results/f204_device.json`). Criterion H.
+**What.** F204 ran 9 of its 10 approved calls (296 metered seconds).
+Before seed 51 the module's cap check refused the call: the quote model,
+having learned from this sprint's F143 and F161 calls, now quotes 46.6 s
+high at 833 variables, and 296 + 46.6 passes the 340 s cap. No call was
+sent. The 9 seeds already read clearly: device minus exact AUPRC -0.00013
+(95% t-interval -0.00020 to -0.00006), inside P2-A24's +/-0.005 margin,
+with every unit failing the screen and the device still at the exact
+optimum (`docs/phase2/F204_DEVICE.md`).
+**Why it matters.** P2-A24 fixed 10 seeds; the result has 9. A tenth seed
+cannot move an interval this narrow across the margin, so it completes
+the record rather than changing the reading.
+**Kind per option.**
+- Option 1: Workaround (completes this block only); chosen against
+  Prevention because the reading does not depend on it.
+- Option 2: none; the result stands at 9 seeds, stated as such.
+**Cost per option.**
+- Option 1: 1 call, about 33 s measured (31 to 34 s on the 9 calls),
+  46.6 s quoted high; the cap raised from 340 s to 390 s by a dated
+  supplement to P2-A24 before the call. About 15 minutes of session time,
+  most of it rebuilding the ULB pool.
+- Option 2: 0 s.
+**Recommendation: 2.** The 9 seeds answer P2-A24's question and P2-A29's
+with room to spare; the tenth seed adds a row, not information.
+**Options.**
+
+1. Run seed 51: 1 call on Dirac-3S, about 33 s, F204's cap raised from 340 s to 390 s by a dated supplement to P2-A24 first.
+2. Do not run seed 51; F204 stands at 9 of 10 seeds.
