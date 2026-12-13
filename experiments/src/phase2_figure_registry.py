@@ -460,6 +460,16 @@ REGISTERED: dict[str, dict[str, str]] = {
                 "ledger held this sprint's F143 and F161 calls; a quote, "
                 "not a result",
     },
+    "F206_DEVICE.md": {
+        **{f: "device test AUPRC in f206_device.json minus the proxy's "
+              "stored test AUPRC in f157_spectra_algorithms.json, per seed, "
+              "or per dataset its mean and 95% t-interval over 10 seeds; "
+              "recomputed 2026-12-13"
+           for f in ("-0.000061", "-0.000012", "-0.000010", "0.000002",
+                     "0.000011", "0.000033", "0.000133", "0.000277")},
+        "2.8": "the mantissa of maintenance_ai4i's largest weight gap, "
+               "2.79e-05 in f206_device.json (max_weight_gap_to_exact)",
+    },
     "F240_NONCONVEX.md": {
         **{f: "a difference of two method energies in f240_nonconvex.json "
               "(classical_gap), written as a mantissa with its power of "

@@ -1,0 +1,3894 @@
+{
+ "card": "F206",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "HW",
+ "device_type": "dirac-3s",
+ "settings": {
+  "sum_constraint": 1.0,
+  "relaxation_schedule": 2,
+  "num_samples": 8
+ },
+ "config": "full",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A25",
+ "cap_s": 1300.0,
+ "metered_seconds": 1112.0,
+ "rows": [
+  {
+   "card": "F206",
+   "unit": "energy_steel_42",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e3cede01c0036d8cda98b",
+   "metered_seconds": 37.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 60.6,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "3b02e62d021933abd1e8869503150b0fe937228cd1d4252c6e230eacfd9c7bfa",
+   "stored": "device_samples/f206_energy_steel_42_6b1e3cede01c0036d8cda98b.json",
+   "status": "ok",
+   "objective_best": -0.9968421871455666,
+   "objective_exact": -0.9968421183850115,
+   "sample_objectives": [
+    -0.9968421871455659,
+    -0.9968421871455666,
+    -0.9968421871455656,
+    -0.9968421871455586,
+    -0.9968421871455607,
+    -0.9968421871455604,
+    -0.9968421871455548,
+    -0.996842187145542
+   ],
+   "max_weight_gap_to_exact": 3.0733063700641894e-05,
+   "dataset": "energy_steel",
+   "seed": 42,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 47.21588026382547,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.9042928451018739,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 42,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1746,
+        "tp": 36
+       },
+       "recall": 0.020202020202020204,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5220,
+        "fp": 6,
+        "fn": 1437,
+        "tp": 345
+       },
+       "recall": 0.1936026936026936,
+       "precision": 0.9829059829059829
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_42.npz",
+       "sha256": "e84ae5029f24bead6dd8f7884d6fef1f750fe312a992bf2332c80b8e4e76932f",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_43",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e3d60e01c0036d8cda98c",
+   "metered_seconds": 35.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 58.9,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "6c8975e08b237f7fe4db10555491dc439af0ad34077e1b092ee694a9284b9c15",
+   "stored": "device_samples/f206_energy_steel_43_6b1e3d60e01c0036d8cda98c.json",
+   "status": "ok",
+   "objective_best": -0.9968378437922264,
+   "objective_exact": -0.9968377637895107,
+   "sample_objectives": [
+    -0.9968378437921867,
+    -0.9968378437921963,
+    -0.996837843792181,
+    -0.9968378437921923,
+    -0.9968378437921823,
+    -0.9968378437922076,
+    -0.9968378437922264,
+    -0.9968378437922152
+   ],
+   "max_weight_gap_to_exact": 2.839376026560245e-05,
+   "dataset": "energy_steel",
+   "seed": 43,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 46.92415017757483,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.8957806284427111,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 43,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5225,
+        "fp": 1,
+        "fn": 1747,
+        "tp": 35
+       },
+       "recall": 0.01964085297418631,
+       "precision": 0.9722222222222222
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5220,
+        "fp": 6,
+        "fn": 1437,
+        "tp": 345
+       },
+       "recall": 0.1936026936026936,
+       "precision": 0.9829059829059829
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_43.npz",
+       "sha256": "896186ffdf667510c99ec89f9acf5277bd7daad0f2d1f32d613866ff7f1a9399",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_44",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e3dd0e01c0036d8cda98d",
+   "metered_seconds": 36.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 58.8,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "f07853374ab842b4bd5cdf834a73aff7cf83dc18b30918452451fa5c8519e53c",
+   "stored": "device_samples/f206_energy_steel_44_6b1e3dd0e01c0036d8cda98d.json",
+   "status": "ok",
+   "objective_best": -0.9968409653188389,
+   "objective_exact": -0.9968409390396239,
+   "sample_objectives": [
+    -0.9968409653188149,
+    -0.996840965318838,
+    -0.9968409653188389,
+    -0.9968409653188206,
+    -0.9968409653188093,
+    -0.9968409653187983,
+    -0.9968409653188227,
+    -0.9968409653188219
+   ],
+   "max_weight_gap_to_exact": 1.9663857284887953e-05,
+   "dataset": "energy_steel",
+   "seed": 44,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 47.32369355657027,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.8962417907863868,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 44,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5225,
+        "fp": 1,
+        "fn": 1747,
+        "tp": 35
+       },
+       "recall": 0.01964085297418631,
+       "precision": 0.9722222222222222
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5218,
+        "fp": 8,
+        "fn": 1439,
+        "tp": 343
+       },
+       "recall": 0.19248035914702583,
+       "precision": 0.9772079772079773
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_44.npz",
+       "sha256": "32b6fd79c3d327dd0d3437d0cb9327f02c18d62b3e0107e9a9b9f72d84789efe",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_45",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e3e41e01c0036d8cda98e",
+   "metered_seconds": 37.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 60.6,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "718711091514c2e793ab8e2ff0426ad5cd58a3978e97b9114c4af600f2e4d265",
+   "stored": "device_samples/f206_energy_steel_45_6b1e3e41e01c0036d8cda98e.json",
+   "status": "ok",
+   "objective_best": -0.9968371187599159,
+   "objective_exact": -0.9968371126566018,
+   "sample_objectives": [
+    -0.9968371187599037,
+    -0.9968371187598748,
+    -0.9968371187599159,
+    -0.9968371187598817,
+    -0.9968371187599052,
+    -0.9968371187598901,
+    -0.9968371187598803,
+    -0.9968371187598802
+   ],
+   "max_weight_gap_to_exact": 7.62675891407481e-06,
+   "dataset": "energy_steel",
+   "seed": 45,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 47.418822932521564,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.911481904780884,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 45,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1746,
+        "tp": 36
+       },
+       "recall": 0.020202020202020204,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5222,
+        "fp": 4,
+        "fn": 1435,
+        "tp": 347
+       },
+       "recall": 0.1947250280583614,
+       "precision": 0.9886039886039886
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_45.npz",
+       "sha256": "6d6a49dc58bd79005c0072ee9f7c1981617cdb4d697b212180453ececc1400bb",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_46",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e3eafe01c0036d8cda98f",
+   "metered_seconds": 34.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 60.9,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "8adf6e930d41368ab70f42df8c47b5720b04ff7546fea47689722c0372f15408",
+   "stored": "device_samples/f206_energy_steel_46_6b1e3eafe01c0036d8cda98f.json",
+   "status": "ok",
+   "objective_best": -0.9968369603024829,
+   "objective_exact": -0.9968368729464062,
+   "sample_objectives": [
+    -0.9968369603024829,
+    -0.9968369603024683,
+    -0.9968369603024729,
+    -0.9968369603024778,
+    -0.9968369603024777,
+    -0.9968369603024795,
+    -0.9968369603024767,
+    -0.9968369603024758
+   ],
+   "max_weight_gap_to_exact": 3.441067242399991e-05,
+   "dataset": "energy_steel",
+   "seed": 46,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 47.089041095890416,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.9147191614843102,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 46,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1746,
+        "tp": 36
+       },
+       "recall": 0.020202020202020204,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5224,
+        "fp": 2,
+        "fn": 1433,
+        "tp": 349
+       },
+       "recall": 0.19584736251402918,
+       "precision": 0.9943019943019943
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_46.npz",
+       "sha256": "00caa5c92b3af22a234ceae7b55d3c722dec0e9aa0dc30df9a7873e9d0b0aa0c",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_47",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e3f22e01c0036d8cda990",
+   "metered_seconds": 36.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 59.0,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "7055bfa3bf37923f3bf995cf557366490cd4dcda765677d3f1faff3661688874",
+   "stored": "device_samples/f206_energy_steel_47_6b1e3f22e01c0036d8cda990.json",
+   "status": "ok",
+   "objective_best": -0.9968422104330232,
+   "objective_exact": -0.9968421423199503,
+   "sample_objectives": [
+    -0.9968422104330101,
+    -0.9968422104330232,
+    -0.9968422104330126,
+    -0.9968422104330222,
+    -0.9968422104330039,
+    -0.9968422104330051,
+    -0.9968422104330154,
+    -0.9968422104330105
+   ],
+   "max_weight_gap_to_exact": 1.9355163662203453e-05,
+   "dataset": "energy_steel",
+   "seed": 47,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 47.0636732623034,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.9371551574929742,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 47,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5225,
+        "fp": 1,
+        "fn": 1747,
+        "tp": 35
+       },
+       "recall": 0.01964085297418631,
+       "precision": 0.9722222222222222
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5225,
+        "fp": 1,
+        "fn": 1432,
+        "tp": 350
+       },
+       "recall": 0.19640852974186307,
+       "precision": 0.9971509971509972
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_47.npz",
+       "sha256": "3faf05121a6958100a6223ab33316ce47f6c94df516517cb00d0821783aa4d09",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_48",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e3f95e01c0036d8cda991",
+   "metered_seconds": 39.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 61.1,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "b0d94c91b34047ba861b8fbe7ae9344f7d6a7cddc43700784e8f48d2ce5d6c75",
+   "stored": "device_samples/f206_energy_steel_48_6b1e3f95e01c0036d8cda991.json",
+   "status": "ok",
+   "objective_best": -0.9968510646389276,
+   "objective_exact": -0.9968510508184361,
+   "sample_objectives": [
+    -0.9968510646389117,
+    -0.9968510646389199,
+    -0.9968510646389116,
+    -0.9968510646389233,
+    -0.9968510646389082,
+    -0.9968510646388902,
+    -0.9968510646389276
+   ],
+   "max_weight_gap_to_exact": 1.5836764155256815e-05,
+   "dataset": "energy_steel",
+   "seed": 48,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 49.733637747336374,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.9485357481804364,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 48,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1746,
+        "tp": 36
+       },
+       "recall": 0.020202020202020204,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5224,
+        "fp": 2,
+        "fn": 1433,
+        "tp": 349
+       },
+       "recall": 0.19584736251402918,
+       "precision": 0.9943019943019943
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_48.npz",
+       "sha256": "dd28b8a3a9b4c46f507004f32c67a5ecaa9fe96bab6deaa966801998e4be57c5",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_49",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4005e01c0036d8cda992",
+   "metered_seconds": 34.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 58.0,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "66224873c3bdbe3e041fd82e04f6d2ce6b63436b299248523a3711af2f0a3861",
+   "stored": "device_samples/f206_energy_steel_49_6b1e4005e01c0036d8cda992.json",
+   "status": "ok",
+   "objective_best": -0.9968432130543777,
+   "objective_exact": -0.9968431971164223,
+   "sample_objectives": [
+    -0.9968432130543687,
+    -0.9968432130543572,
+    -0.9968432130543669,
+    -0.9968432130543631,
+    -0.9968432130543777,
+    -0.9968432130543731,
+    -0.9968432130543728,
+    -0.9968432130543775
+   ],
+   "max_weight_gap_to_exact": 1.5901117926721633e-05,
+   "dataset": "energy_steel",
+   "seed": 49,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 49.21993911719939,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.8946695497823326,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 49,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1746,
+        "tp": 36
+       },
+       "recall": 0.020202020202020204,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5218,
+        "fp": 8,
+        "fn": 1439,
+        "tp": 343
+       },
+       "recall": 0.19248035914702583,
+       "precision": 0.9772079772079773
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_49.npz",
+       "sha256": "508e17111a6d2db46935e6858f154226a99d65b8b5a0e5ab37524a50a51613eb",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_50",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4073e01c0036d8cda993",
+   "metered_seconds": 37.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 63.2,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "7d2daa34b4858d2bcee270483dcc93194c24417b6f33372291c79fd525b25970",
+   "stored": "device_samples/f206_energy_steel_50_6b1e4073e01c0036d8cda993.json",
+   "status": "ok",
+   "objective_best": -0.9968403202940671,
+   "objective_exact": -0.9968401278576532,
+   "sample_objectives": [
+    -0.9968403202940427,
+    -0.9968403202940292,
+    -0.9968403202940167,
+    -0.9968403202940272,
+    -0.9968403202940658,
+    -0.9968403202940671,
+    -0.9968403202940407,
+    -0.9968403202940308
+   ],
+   "max_weight_gap_to_exact": 3.105111563897318e-05,
+   "dataset": "energy_steel",
+   "seed": 50,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 46.879756468797574,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.9447685098799369,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 50,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1746,
+        "tp": 36
+       },
+       "recall": 0.020202020202020204,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5223,
+        "fp": 3,
+        "fn": 1434,
+        "tp": 348
+       },
+       "recall": 0.19528619528619529,
+       "precision": 0.9914529914529915
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_50.npz",
+       "sha256": "4f4186b781452eebb088e720842921171d8b95a4a8190a04ba56f25ef1c02b70",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "energy_steel_51",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e40e0e01c0036d8cda994",
+   "metered_seconds": 37.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 57.6,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "5b217eb29864116e4404932ac7bd08fde36365fa2aa250912562252c0ef4ac6d",
+   "stored": "device_samples/f206_energy_steel_51_6b1e40e0e01c0036d8cda994.json",
+   "status": "ok",
+   "objective_best": -0.9968358547075078,
+   "objective_exact": -0.9968358297598673,
+   "sample_objectives": [
+    -0.9968358547074879,
+    -0.996835854707497,
+    -0.9968358547075009,
+    -0.9968358547074965,
+    -0.9968358547075065,
+    -0.9968358547075078,
+    -0.9968358547074911,
+    -0.9968358547074911
+   ],
+   "max_weight_gap_to_exact": 2.1076054520638112e-05,
+   "dataset": "energy_steel",
+   "seed": 51,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 49.04236428209031,
+    "linear_spread_over_resolvable": 67.8082191780822,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7008,
+     "positives": 1782,
+     "auprc": 0.9380512756630374,
+     "outcome": {
+      "name": "f206_device_energy_steel_test",
+      "seed": 51,
+      "n_test": 7008,
+      "n_positives": 1782,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 36,
+       "n_flagged": 36,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1746,
+        "tp": 36
+       },
+       "recall": 0.020202020202020204,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5226,
+        "fp": 0,
+        "fn": 1774,
+        "tp": 8
+       },
+       "recall": 0.004489337822671156,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 351,
+       "n_flagged": 351,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5223,
+        "fp": 3,
+        "fn": 1434,
+        "tp": 348
+       },
+       "recall": 0.19528619528619529,
+       "precision": 0.9914529914529915
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_energy_steel_test_51.npz",
+       "sha256": "de37b00226d0cdb3576e90117452bf7f30bfb74e827b1d191709ce532efd38dd",
+       "n_rows": 7008
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_42",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4124e01c0036d8cda995",
+   "metered_seconds": 14.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 30.5,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "2f8481a938e1cd1213816399c9b9f93c73fddb59278f062f6bc536ac95881893",
+   "stored": "device_samples/f206_maintenance_ai4i_42_6b1e4124e01c0036d8cda995.json",
+   "status": "ok",
+   "objective_best": -0.9930024440922305,
+   "objective_exact": -0.9930024354829652,
+   "sample_objectives": [
+    -0.9930024440922285,
+    -0.9930024440922305
+   ],
+   "max_weight_gap_to_exact": 1.2690709210577244e-05,
+   "dataset": "maintenance_ai4i",
+   "seed": 42,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.711111111111114,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5317848415535286,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 42,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1762,
+        "fp": 3,
+        "fn": 228,
+        "tp": 7
+       },
+       "recall": 0.029787234042553193,
+       "precision": 0.7
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1729,
+        "fp": 36,
+        "fn": 171,
+        "tp": 64
+       },
+       "recall": 0.2723404255319149,
+       "precision": 0.64
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_42.npz",
+       "sha256": "43b043bdd221558452b2aaae78392feec7cf5bad6aa5f59edd2072c072521b00",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_43",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e414ee01c0036d8cda996",
+   "metered_seconds": 15.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 32.8,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "ef1a0a53e6a254b71df423cc21c0c715be165eba7598b4573bf231747a26130c",
+   "stored": "device_samples/f206_maintenance_ai4i_43_6b1e414ee01c0036d8cda996.json",
+   "status": "ok",
+   "objective_best": -0.9930033253664989,
+   "objective_exact": -0.9930033253280646,
+   "sample_objectives": [
+    -0.9930033253664985,
+    -0.9930033253664929,
+    -0.9930033253664963,
+    -0.9930033253664989,
+    -0.9930033253664947
+   ],
+   "max_weight_gap_to_exact": 1.2744351698650968e-06,
+   "dataset": "maintenance_ai4i",
+   "seed": 43,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.688888888888886,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5536786979915825,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 43,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1762,
+        "fp": 3,
+        "fn": 228,
+        "tp": 7
+       },
+       "recall": 0.029787234042553193,
+       "precision": 0.7
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1730,
+        "fp": 35,
+        "fn": 170,
+        "tp": 65
+       },
+       "recall": 0.2765957446808511,
+       "precision": 0.65
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_43.npz",
+       "sha256": "56fb2c4a01a8df47f853d114624dd158aa68a61595e817f22a4224797c649f6f",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_44",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e417ee01c0036d8cda997",
+   "metered_seconds": 14.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 27.9,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "04ba48b406f8d1a3b9472e8e67ee133263361c15f6e4434f4e603db9ef208256",
+   "stored": "device_samples/f206_maintenance_ai4i_44_6b1e417ee01c0036d8cda997.json",
+   "status": "ok",
+   "objective_best": -0.9930036265741404,
+   "objective_exact": -0.9930036254312722,
+   "sample_objectives": [
+    -0.9930036265741404,
+    -0.9930036265741307,
+    -0.9930036265741347,
+    -0.9930036265741262
+   ],
+   "max_weight_gap_to_exact": 6.445789265580298e-06,
+   "dataset": "maintenance_ai4i",
+   "seed": 44,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.711111111111114,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5304163163496926,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 44,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1763,
+        "fp": 2,
+        "fn": 227,
+        "tp": 8
+       },
+       "recall": 0.03404255319148936,
+       "precision": 0.8
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1723,
+        "fp": 42,
+        "fn": 177,
+        "tp": 58
+       },
+       "recall": 0.24680851063829787,
+       "precision": 0.58
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_44.npz",
+       "sha256": "37a86d19cd1a80c6b79658df24721dee903777251e1d48e048f669b0f4242d0c",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_45",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e41a7e01c0036d8cda998",
+   "metered_seconds": 14.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 27.9,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "9234fdb164c02ce187649cda147291c7c876c7d8acb5b1f09912cee5ec96d3be",
+   "stored": "device_samples/f206_maintenance_ai4i_45_6b1e41a7e01c0036d8cda998.json",
+   "status": "ok",
+   "objective_best": -0.9929999150896358,
+   "objective_exact": -0.9929999064492436,
+   "sample_objectives": [
+    -0.9929999150896112,
+    -0.9929999150896358,
+    -0.9929999150896345
+   ],
+   "max_weight_gap_to_exact": 1.2394239766119817e-05,
+   "dataset": "maintenance_ai4i",
+   "seed": 45,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.711111111111114,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5408358343715107,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 45,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1763,
+        "fp": 2,
+        "fn": 227,
+        "tp": 8
+       },
+       "recall": 0.03404255319148936,
+       "precision": 0.8
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1731,
+        "fp": 34,
+        "fn": 169,
+        "tp": 66
+       },
+       "recall": 0.28085106382978725,
+       "precision": 0.66
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_45.npz",
+       "sha256": "073a978627495d47da6ea71a9df6463d144e3632bf70bee61589b312b7f84ef1",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_46",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e41d1e01c0036d8cda999",
+   "metered_seconds": 14.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 30.7,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "f405ca3b6efb2d408a6a31c99a29c621de2e479b0dac39f9e8168f8104737748",
+   "stored": "device_samples/f206_maintenance_ai4i_46_6b1e41d1e01c0036d8cda999.json",
+   "status": "ok",
+   "objective_best": -0.9929986914978679,
+   "objective_exact": -0.9929986291751356,
+   "sample_objectives": [
+    -0.9929986914978477,
+    -0.9929986914978395,
+    -0.9929986914978439,
+    -0.9929986914978679,
+    -0.9929986914978439
+   ],
+   "max_weight_gap_to_exact": 2.788270366113388e-05,
+   "dataset": "maintenance_ai4i",
+   "seed": 46,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.688888888888886,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5626854461394045,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 46,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1764,
+        "fp": 1,
+        "fn": 226,
+        "tp": 9
+       },
+       "recall": 0.03829787234042553,
+       "precision": 0.9
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1734,
+        "fp": 31,
+        "fn": 166,
+        "tp": 69
+       },
+       "recall": 0.2936170212765957,
+       "precision": 0.69
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_46.npz",
+       "sha256": "ad8c9d6b71070e0c875f25ac6cc368b7da7f651adb7e1f620ec2c4a898626d14",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_47",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e41fbe01c0036d8cda99a",
+   "metered_seconds": 14.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 30.6,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "00145b70bb42baec06c704b5918af8cf80e59a4b519e44dad348a1983201e7da",
+   "stored": "device_samples/f206_maintenance_ai4i_47_6b1e41fbe01c0036d8cda99a.json",
+   "status": "ok",
+   "objective_best": -0.9929982281434815,
+   "objective_exact": -0.9929982277434364,
+   "sample_objectives": [
+    -0.9929982281434808,
+    -0.9929982281434815,
+    -0.9929982281434815,
+    -0.9929982281434628,
+    -0.9929982281434795
+   ],
+   "max_weight_gap_to_exact": 4.636132502986584e-06,
+   "dataset": "maintenance_ai4i",
+   "seed": 47,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.711111111111114,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5735785949444389,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 47,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1763,
+        "fp": 2,
+        "fn": 227,
+        "tp": 8
+       },
+       "recall": 0.03404255319148936,
+       "precision": 0.8
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1764,
+        "fp": 1,
+        "fn": 234,
+        "tp": 1
+       },
+       "recall": 0.00425531914893617,
+       "precision": 0.5
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1732,
+        "fp": 33,
+        "fn": 168,
+        "tp": 67
+       },
+       "recall": 0.2851063829787234,
+       "precision": 0.67
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_47.npz",
+       "sha256": "5bf20cb12e0057f085ad26b95d3c9b1ea39df273ba07cf7cfe496b5ecd7ffc44",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_48",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4228e01c0036d8cda99b",
+   "metered_seconds": 14.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 30.8,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "c9e946025961996fc397d8fb8c9dc1afc0c63842b0a4cbdb6925f6264c364255",
+   "stored": "device_samples/f206_maintenance_ai4i_48_6b1e4228e01c0036d8cda99b.json",
+   "status": "ok",
+   "objective_best": -0.9930051806845701,
+   "objective_exact": -0.9930051721743409,
+   "sample_objectives": [
+    -0.9930051806845626,
+    -0.9930051806845688,
+    -0.993005180684561,
+    -0.9930051806845581,
+    -0.9930051806845701
+   ],
+   "max_weight_gap_to_exact": 1.2320757251434319e-05,
+   "dataset": "maintenance_ai4i",
+   "seed": 48,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.733333333333333,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5034943695171585,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 48,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1763,
+        "fp": 2,
+        "fn": 227,
+        "tp": 8
+       },
+       "recall": 0.03404255319148936,
+       "precision": 0.8
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1723,
+        "fp": 42,
+        "fn": 177,
+        "tp": 58
+       },
+       "recall": 0.24680851063829787,
+       "precision": 0.58
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_48.npz",
+       "sha256": "cea2d092155cf27353f76f3c58c1fd14df586472b59b103242fb736cb154e845",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_49",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4255e01c0036d8cda99c",
+   "metered_seconds": 14.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 30.9,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "640dda881644a5aea55321b3d7cfd8e477ab84b2e97c5c773a4dc77fd6f1d59e",
+   "stored": "device_samples/f206_maintenance_ai4i_49_6b1e4255e01c0036d8cda99c.json",
+   "status": "ok",
+   "objective_best": -0.9930016190141295,
+   "objective_exact": -0.9930016186257333,
+   "sample_objectives": [
+    -0.9930016190141202,
+    -0.9930016190141284,
+    -0.9930016190141278,
+    -0.9930016190141295
+   ],
+   "max_weight_gap_to_exact": 4.1464687781074885e-06,
+   "dataset": "maintenance_ai4i",
+   "seed": 49,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.688888888888886,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5049160107266634,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 49,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1761,
+        "fp": 4,
+        "fn": 229,
+        "tp": 6
+       },
+       "recall": 0.02553191489361702,
+       "precision": 0.6
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1764,
+        "fp": 1,
+        "fn": 234,
+        "tp": 1
+       },
+       "recall": 0.00425531914893617,
+       "precision": 0.5
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1726,
+        "fp": 39,
+        "fn": 174,
+        "tp": 61
+       },
+       "recall": 0.25957446808510637,
+       "precision": 0.61
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_49.npz",
+       "sha256": "09d3dac3bbcffef7320510e81d26525ef815249922d5d1a61cf31aea11020507",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_50",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4282e01c0036d8cda99d",
+   "metered_seconds": 15.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 33.7,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "6a570bc62cb30d6fcb1d466fa86076488ea260669ed13925d3c6dca429a1deed",
+   "stored": "device_samples/f206_maintenance_ai4i_50_6b1e4282e01c0036d8cda99d.json",
+   "status": "ok",
+   "objective_best": -0.9930051583965951,
+   "objective_exact": -0.9930051583683761,
+   "sample_objectives": [
+    -0.9930051583965951,
+    -0.9930051583965933,
+    -0.9930051583965906
+   ],
+   "max_weight_gap_to_exact": 1.101784635944964e-06,
+   "dataset": "maintenance_ai4i",
+   "seed": 50,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.688888888888886,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5471101108316891,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 50,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1763,
+        "fp": 2,
+        "fn": 227,
+        "tp": 8
+       },
+       "recall": 0.03404255319148936,
+       "precision": 0.8
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1764,
+        "fp": 1,
+        "fn": 234,
+        "tp": 1
+       },
+       "recall": 0.00425531914893617,
+       "precision": 0.5
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1729,
+        "fp": 36,
+        "fn": 171,
+        "tp": 64
+       },
+       "recall": 0.2723404255319149,
+       "precision": 0.64
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_50.npz",
+       "sha256": "eb5d3c3e393fb24abacc154a6f6dbc8710b77354faa3f6a4be119a553cad5f30",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "maintenance_ai4i_51",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e42aee01c0036d8cda99e",
+   "metered_seconds": 15.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 30.5,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "983a936be57f338a4a2792af5e76dd27956220f3f61bd20556627dfaa9b10b77",
+   "stored": "device_samples/f206_maintenance_ai4i_51_6b1e42aee01c0036d8cda99e.json",
+   "status": "ok",
+   "objective_best": -0.9930010305240993,
+   "objective_exact": -0.9930010219503744,
+   "sample_objectives": [
+    -0.9930010305240933,
+    -0.9930010305240917,
+    -0.9930010305240937,
+    -0.9930010305240873,
+    -0.9930010305240993,
+    -0.9930010305240935
+   ],
+   "max_weight_gap_to_exact": 1.2552353829374042e-05,
+   "dataset": "maintenance_ai4i",
+   "seed": 51,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 15.711111111111114,
+    "linear_spread_over_resolvable": 31.333333333333332,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 2000,
+     "positives": 235,
+     "auprc": 0.5382293046391374,
+     "outcome": {
+      "name": "f206_device_maintenance_ai4i_test",
+      "seed": 51,
+      "n_test": 2000,
+      "n_positives": 235,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 10,
+       "n_flagged": 10,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1763,
+        "fp": 2,
+        "fn": 227,
+        "tp": 8
+       },
+       "recall": 0.03404255319148936,
+       "precision": 0.8
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1765,
+        "fp": 0,
+        "fn": 233,
+        "tp": 2
+       },
+       "recall": 0.00851063829787234,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 100,
+       "n_flagged": 100,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1728,
+        "fp": 37,
+        "fn": 172,
+        "tp": 63
+       },
+       "recall": 0.2680851063829787,
+       "precision": 0.63
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_maintenance_ai4i_test_51.npz",
+       "sha256": "d08570c357ac1d846e301c70e43137d8552fe7c60105680b80130e3e4f623c16",
+       "n_rows": 2000
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_42",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4302e01c0036d8cda99f",
+   "metered_seconds": 23.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 45.2,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "09012509b3221024c9a01088cdbc902d658da94d59f000dc6cc570b78316ed18",
+   "stored": "device_samples/f206_oilgas_gasturbine_42_6b1e4302e01c0036d8cda99f.json",
+   "status": "ok",
+   "objective_best": -0.996420168600289,
+   "objective_exact": -0.9964201629316567,
+   "sample_objectives": [
+    -0.9964201686002868,
+    -0.996420168600289,
+    -0.9964201686002634,
+    -0.9964201686002875,
+    -0.9964201686002787,
+    -0.9964201686002817,
+    -0.9964201686002777
+   ],
+   "max_weight_gap_to_exact": 3.693855250141471e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 42,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.852413517630239,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 42,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5295,
+        "fp": 2,
+        "fn": 1684,
+        "tp": 366
+       },
+       "recall": 0.17853658536585365,
+       "precision": 0.9945652173913043
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_42.npz",
+       "sha256": "f9259e36346b46b31ec7b005dad33e8c38b935bbd3fed973460055856e66b5a7",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_43",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4361e01c0036d8cda9a0",
+   "metered_seconds": 22.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 39.5,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "95deb57ab1d7f144d987fa6b8b5d40305587ab048cd1ddf2d620399dfacde072",
+   "stored": "device_samples/f206_oilgas_gasturbine_43_6b1e4361e01c0036d8cda9a0.json",
+   "status": "ok",
+   "objective_best": -0.9964191236561637,
+   "objective_exact": -0.9964191189526361,
+   "sample_objectives": [
+    -0.9964191236561637,
+    -0.996419123656136,
+    -0.996419123656135,
+    -0.996419123656128,
+    -0.996419123656126,
+    -0.9964191236561416
+   ],
+   "max_weight_gap_to_exact": 3.099590924768599e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 43,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8415000274163553,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 43,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5294,
+        "fp": 3,
+        "fn": 1685,
+        "tp": 365
+       },
+       "recall": 0.17804878048780487,
+       "precision": 0.9918478260869565
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_43.npz",
+       "sha256": "c2c3b04166454ce4a32b099be24336ac1917ec8695b2e876eb7649dfbdbd1c0a",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_44",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e43bae01c0036d8cda9a1",
+   "metered_seconds": 23.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 42.0,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "c96d9b35ffda0c608befe6ad174b6d69c7b68245e9aa534267a2dc9e4d70828d",
+   "stored": "device_samples/f206_oilgas_gasturbine_44_6b1e43bae01c0036d8cda9a1.json",
+   "status": "ok",
+   "objective_best": -0.9964208583313149,
+   "objective_exact": -0.9964208555893024,
+   "sample_objectives": [
+    -0.9964208583313149,
+    -0.9964208583313132
+   ],
+   "max_weight_gap_to_exact": 2.087657778089948e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 44,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8232964080843039,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 44,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5292,
+        "fp": 5,
+        "fn": 1687,
+        "tp": 363
+       },
+       "recall": 0.1770731707317073,
+       "precision": 0.9864130434782609
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_44.npz",
+       "sha256": "2fbedbe7ee24975c5c568a713e3052fa3aeecfe277704b2c304867d4e8c538c9",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_45",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4415e01c0036d8cda9a2",
+   "metered_seconds": 22.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 39.3,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "c2b5f88b8fc57fe7fe3e3984454006dc0195f4fc05f569af30dfe76d0c221133",
+   "stored": "device_samples/f206_oilgas_gasturbine_45_6b1e4415e01c0036d8cda9a2.json",
+   "status": "ok",
+   "objective_best": -0.9964202406241367,
+   "objective_exact": -0.996420189845165,
+   "sample_objectives": [
+    -0.9964202406241083,
+    -0.9964202406241363,
+    -0.9964202406241336,
+    -0.9964202406241367,
+    -0.996420240624109,
+    -0.996420240624131,
+    -0.9964202406241165
+   ],
+   "max_weight_gap_to_exact": 0.00010049040469909044,
+   "dataset": "oilgas_gasturbine",
+   "seed": 45,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8327798116741566,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 45,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5295,
+        "fp": 2,
+        "fn": 2015,
+        "tp": 35
+       },
+       "recall": 0.01707317073170732,
+       "precision": 0.9459459459459459
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5287,
+        "fp": 10,
+        "fn": 1692,
+        "tp": 358
+       },
+       "recall": 0.1746341463414634,
+       "precision": 0.9728260869565217
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_45.npz",
+       "sha256": "a5d75214111207e4f245164ebf00726d911d3bf84f8328d0ae0722c4035d2847",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_46",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e446de01c0036d8cda9a3",
+   "metered_seconds": 22.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 39.8,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "7cec5cc3cafd9c40f8f722343422341657ed878227659f77fe82f16d480ee632",
+   "stored": "device_samples/f206_oilgas_gasturbine_46_6b1e446de01c0036d8cda9a3.json",
+   "status": "ok",
+   "objective_best": -0.9964203777599094,
+   "objective_exact": -0.9964202639008386,
+   "sample_objectives": [
+    -0.9964203777598906,
+    -0.9964203777599046,
+    -0.9964203777598913,
+    -0.9964203777599066,
+    -0.9964203777599094
+   ],
+   "max_weight_gap_to_exact": 9.92393804739194e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 46,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8438521328918352,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 46,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5291,
+        "fp": 6,
+        "fn": 1688,
+        "tp": 362
+       },
+       "recall": 0.17658536585365853,
+       "precision": 0.9836956521739131
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_46.npz",
+       "sha256": "d0184f00bcf98954ba4a861a7a085ce6a045a2c479560190ee6f848364b65a64",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_47",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e44c7e01c0036d8cda9a4",
+   "metered_seconds": 22.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 42.2,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "664ab80d52a0d6490998f96e1534fadc804d73a337755625772a8581906ef46a",
+   "stored": "device_samples/f206_oilgas_gasturbine_47_6b1e44c7e01c0036d8cda9a4.json",
+   "status": "ok",
+   "objective_best": -0.9964197856995602,
+   "objective_exact": -0.9964197745086256,
+   "sample_objectives": [
+    -0.9964197856995602,
+    -0.9964197856995558,
+    -0.9964197856995571,
+    -0.9964197856995424
+   ],
+   "max_weight_gap_to_exact": 3.760075553975846e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 47,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8439799488091675,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 47,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5294,
+        "fp": 3,
+        "fn": 1685,
+        "tp": 365
+       },
+       "recall": 0.17804878048780487,
+       "precision": 0.9918478260869565
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_47.npz",
+       "sha256": "ca4dae8a2533a6f8f892cb56e9c4fc3d31caf49c80edccc0684c447045544cdb",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_48",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4528e01c0036d8cda9a5",
+   "metered_seconds": 22.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 40.2,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "ef1822b45c1ea2f14fbc9a6b5f208c0e9d1b1f1036dca55808c65c204574816d",
+   "stored": "device_samples/f206_oilgas_gasturbine_48_6b1e4528e01c0036d8cda9a5.json",
+   "status": "ok",
+   "objective_best": -0.9964207491730513,
+   "objective_exact": -0.9964207425560536,
+   "sample_objectives": [
+    -0.9964207491730513,
+    -0.9964207491730458
+   ],
+   "max_weight_gap_to_exact": 4.4366953431045914e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 48,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8387588263646065,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 48,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5292,
+        "fp": 5,
+        "fn": 1687,
+        "tp": 363
+       },
+       "recall": 0.1770731707317073,
+       "precision": 0.9864130434782609
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_48.npz",
+       "sha256": "4acba684af52803691363f4c1684638136d865482cf1faf64032902024d97d9c",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_49",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4588e01c0036d8cda9a6",
+   "metered_seconds": 23.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 45.5,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "aad6b3cf72bc31234203d8029d1ef22dcaf7c09d364fd8a2a7405d10b30df081",
+   "stored": "device_samples/f206_oilgas_gasturbine_49_6b1e4588e01c0036d8cda9a6.json",
+   "status": "ok",
+   "objective_best": -0.9964204680496601,
+   "objective_exact": -0.9964204663795324,
+   "sample_objectives": [
+    -0.9964204680496167,
+    -0.9964204680496599,
+    -0.9964204680496174,
+    -0.9964204680496476,
+    -0.9964204680496601,
+    -0.9964204680496287
+   ],
+   "max_weight_gap_to_exact": 1.5036460288412904e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 49,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8404097808810308,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 49,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5293,
+        "fp": 4,
+        "fn": 1686,
+        "tp": 364
+       },
+       "recall": 0.1775609756097561,
+       "precision": 0.9891304347826086
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_49.npz",
+       "sha256": "9f3dd1b291d5cccc756a2e05411899146b60e29020cf3a76970dbc8d2b90ceec",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_50",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e45e8e01c0036d8cda9a7",
+   "metered_seconds": 23.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 41.9,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "28e9a6d7b9da99b92fb005f7d5b7a1a66470c3e85eccfce8e7021e8e6fafdf79",
+   "stored": "device_samples/f206_oilgas_gasturbine_50_6b1e45e8e01c0036d8cda9a7.json",
+   "status": "ok",
+   "objective_best": -0.9964206748256619,
+   "objective_exact": -0.9964206690435081,
+   "sample_objectives": [
+    -0.9964206748256536,
+    -0.9964206748256506,
+    -0.9964206748256619,
+    -0.9964206748256508,
+    -0.9964206748256335
+   ],
+   "max_weight_gap_to_exact": 3.5606281133067046e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 50,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8357145916809435,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 50,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5294,
+        "fp": 3,
+        "fn": 1685,
+        "tp": 365
+       },
+       "recall": 0.17804878048780487,
+       "precision": 0.9918478260869565
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_50.npz",
+       "sha256": "52ef87d755b98988758623b75208a518be061bf649f9583da7800366d44b9287",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "oilgas_gasturbine_51",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4642e01c0036d8cda9a8",
+   "metered_seconds": 22.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 43.1,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "a50a863e4645fbca870e03d1c55399f2343c3d19254e3bc0e5897c19e13c378d",
+   "stored": "device_samples/f206_oilgas_gasturbine_51_6b1e4642e01c0036d8cda9a8.json",
+   "status": "ok",
+   "objective_best": -0.9964200062479172,
+   "objective_exact": -0.9964199988385707,
+   "sample_objectives": [
+    -0.9964200062479172,
+    -0.9964200062478996,
+    -0.9964200062479014,
+    -0.9964200062479143,
+    -0.9964200062479105,
+    -0.9964200062479156
+   ],
+   "max_weight_gap_to_exact": 4.123351262818364e-05,
+   "dataset": "oilgas_gasturbine",
+   "seed": 51,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 37.206769817142344,
+    "linear_spread_over_resolvable": 74.41353963428469,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 7347,
+     "positives": 2050,
+     "auprc": 0.8412025901857458,
+     "outcome": {
+      "name": "f206_device_oilgas_gasturbine_test",
+      "seed": 51,
+      "n_test": 7347,
+      "n_positives": 2050,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 37,
+       "n_flagged": 37,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2013,
+        "tp": 37
+       },
+       "recall": 0.018048780487804877,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 8,
+       "n_flagged": 8,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5297,
+        "fp": 0,
+        "fn": 2042,
+        "tp": 8
+       },
+       "recall": 0.003902439024390244,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 368,
+       "n_flagged": 368,
+       "budget_met": true,
+       "confusion": {
+        "tn": 5288,
+        "fp": 9,
+        "fn": 1691,
+        "tp": 359
+       },
+       "recall": 0.17512195121951218,
+       "precision": 0.9755434782608695
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_oilgas_gasturbine_test_51.npz",
+       "sha256": "24320be52d2ac43aff941f6977907fafd33a32583fbfe851afc38fe71aa6c9cc",
+       "n_rows": 7347
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_42",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4677e01c0036d8cda9a9",
+   "metered_seconds": 40.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 64.7,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "f2025b663523b019402d926ae25a0b7dd179b7a5e429a3183a2960c2a522e315",
+   "stored": "device_samples/f206_telecom_churn_42_6b1e4677e01c0036d8cda9a9.json",
+   "status": "ok",
+   "objective_best": -0.9964627214888166,
+   "objective_exact": -0.9964627132126154,
+   "sample_objectives": [
+    -0.9964627214888166,
+    -0.996462721488802,
+    -0.9964627214887547,
+    -0.9964627214887976,
+    -0.9964627214887611,
+    -0.9964627214887517,
+    -0.9964627214887548
+   ],
+   "max_weight_gap_to_exact": 2.0588524904390935e-05,
+   "dataset": "telecom_churn",
+   "seed": 42,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.69664902998236,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.7583360861228637,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 42,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 148,
+        "tp": 4
+       },
+       "recall": 0.02631578947368421,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 474,
+        "fp": 4,
+        "fn": 124,
+        "tp": 28
+       },
+       "recall": 0.18421052631578946,
+       "precision": 0.875
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_42.npz",
+       "sha256": "903f2fed44734db5f4921eeba1aa6b78f4f0c77a5889a709ec8cf3179930b7bf",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_43",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e46c0e01c0036d8cda9aa",
+   "metered_seconds": 39.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 65.0,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "ad9e4e1198571e9afbf0b01490766e265de9b2518f580103a22e3d0532a12f17",
+   "stored": "device_samples/f206_telecom_churn_43_6b1e46c0e01c0036d8cda9aa.json",
+   "status": "ok",
+   "objective_best": -0.9964085050133378,
+   "objective_exact": -0.9964084905784536,
+   "sample_objectives": [
+    -0.9964085050129827,
+    -0.9964085050130623,
+    -0.996408505012889,
+    -0.9964085050129848,
+    -0.9964085050127836,
+    -0.9964085050129644,
+    -0.9964085050130204,
+    -0.9964085050133378
+   ],
+   "max_weight_gap_to_exact": 2.2468498777590616e-05,
+   "dataset": "telecom_churn",
+   "seed": 43,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.414462081128754,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.7352437652790421,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 43,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 148,
+        "tp": 4
+       },
+       "recall": 0.02631578947368421,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 471,
+        "fp": 7,
+        "fn": 127,
+        "tp": 25
+       },
+       "recall": 0.16447368421052633,
+       "precision": 0.78125
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_43.npz",
+       "sha256": "ffe40a94644495793f83c93f6bc5cbb7e2acebfebd439402c276e374d8791d01",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_44",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4708e01c0036d8cda9ab",
+   "metered_seconds": 38.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 62.4,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "843374b1e6fcf07dc4024a527a0c21a976a6a4e2a5556d96161e883e3933874b",
+   "stored": "device_samples/f206_telecom_churn_44_6b1e4708e01c0036d8cda9ab.json",
+   "status": "ok",
+   "objective_best": -0.9963714688926831,
+   "objective_exact": -0.9963714476979741,
+   "sample_objectives": [
+    -0.9963714688926831,
+    -0.9963714688926648,
+    -0.9963714688926621,
+    -0.9963714688926633,
+    -0.9963714688926675
+   ],
+   "max_weight_gap_to_exact": 1.7433507545286338e-05,
+   "dataset": "telecom_churn",
+   "seed": 44,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.414462081128754,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.7629474494062735,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 44,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 148,
+        "tp": 4
+       },
+       "recall": 0.02631578947368421,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 475,
+        "fp": 3,
+        "fn": 123,
+        "tp": 29
+       },
+       "recall": 0.19078947368421054,
+       "precision": 0.90625
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_44.npz",
+       "sha256": "d8aba0c48ca0f1432671189e711b7d3f8860bb798dca4ca9c8970470af75f1da",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_45",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4751e01c0036d8cda9ac",
+   "metered_seconds": 38.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 63.3,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "aaba0235d39d93731973a5ea56417065fe6a0e9ee89b5152da7f0aa74265a795",
+   "stored": "device_samples/f206_telecom_churn_45_6b1e4751e01c0036d8cda9ac.json",
+   "status": "ok",
+   "objective_best": -0.9963963446612286,
+   "objective_exact": -0.9963963198960865,
+   "sample_objectives": [
+    -0.996396344661213,
+    -0.996396344661219,
+    -0.996396344661228,
+    -0.9963963446612286,
+    -0.9963963446612155,
+    -0.9963963446612198,
+    -0.9963963446612154,
+    -0.9963963446612186
+   ],
+   "max_weight_gap_to_exact": 2.0055538585990344e-05,
+   "dataset": "telecom_churn",
+   "seed": 45,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 38.0246913580247,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 153,
+     "auprc": 0.6972322315089627,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 45,
+      "n_test": 630,
+      "n_positives": 153,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 476,
+        "fp": 1,
+        "fn": 150,
+        "tp": 3
+       },
+       "recall": 0.0196078431372549,
+       "precision": 0.75
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 477,
+        "fp": 0,
+        "fn": 152,
+        "tp": 1
+       },
+       "recall": 0.006535947712418301,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 473,
+        "fp": 4,
+        "fn": 125,
+        "tp": 28
+       },
+       "recall": 0.1830065359477124,
+       "precision": 0.875
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_45.npz",
+       "sha256": "cc91d3cb5903ceb882515e6a74ae7db63ee32f20e53d4330c854c0e4580f01ed",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_46",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4799e01c0036d8cda9ad",
+   "metered_seconds": 39.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 59.9,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "7c1f295a737a6de54498fe28e03ac3d28aa193bbfbce2c1ecd9371736fc64189",
+   "stored": "device_samples/f206_telecom_churn_46_6b1e4799e01c0036d8cda9ad.json",
+   "status": "ok",
+   "objective_best": -0.9964239316779451,
+   "objective_exact": -0.9964238822110805,
+   "sample_objectives": [
+    -0.9964239316779439,
+    -0.9964239316779446,
+    -0.9964239316779421,
+    -0.9964239316779315,
+    -0.996423931677932,
+    -0.9964239316779451
+   ],
+   "max_weight_gap_to_exact": 4.285166226221518e-05,
+   "dataset": "telecom_churn",
+   "seed": 46,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.414462081128754,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 153,
+     "auprc": 0.7060923116807033,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 46,
+      "n_test": 630,
+      "n_positives": 153,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 476,
+        "fp": 1,
+        "fn": 150,
+        "tp": 3
+       },
+       "recall": 0.0196078431372549,
+       "precision": 0.75
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 476,
+        "fp": 1,
+        "fn": 153,
+        "tp": 0
+       },
+       "recall": 0.0,
+       "precision": 0.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 470,
+        "fp": 7,
+        "fn": 128,
+        "tp": 25
+       },
+       "recall": 0.16339869281045752,
+       "precision": 0.78125
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_46.npz",
+       "sha256": "38d4c9df198a6f74c52b08a50152053cbb645c46d2f59957c11130cbaa82197a",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_47",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e47e1e01c0036d8cda9ae",
+   "metered_seconds": 36.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 57.7,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "9d18ed8bf5d9491ff8549c00a00796e1dc37fdc5ebe5962fdcf77b14a5c3c0a1",
+   "stored": "device_samples/f206_telecom_churn_47_6b1e47e1e01c0036d8cda9ae.json",
+   "status": "ok",
+   "objective_best": -0.9964374041874201,
+   "objective_exact": -0.9964373763140886,
+   "sample_objectives": [
+    -0.9964374041874167,
+    -0.9964374041874201,
+    -0.9964374041874056,
+    -0.9964374041874148,
+    -0.9964374041874169,
+    -0.9964374041874169,
+    -0.9964374041874163,
+    -0.9964374041874187
+   ],
+   "max_weight_gap_to_exact": 1.8939021695469412e-05,
+   "dataset": "telecom_churn",
+   "seed": 47,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.48500881834215,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 153,
+     "auprc": 0.7570926218770824,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 47,
+      "n_test": 630,
+      "n_positives": 153,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 477,
+        "fp": 0,
+        "fn": 149,
+        "tp": 4
+       },
+       "recall": 0.026143790849673203,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 477,
+        "fp": 0,
+        "fn": 152,
+        "tp": 1
+       },
+       "recall": 0.006535947712418301,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 474,
+        "fp": 3,
+        "fn": 124,
+        "tp": 29
+       },
+       "recall": 0.1895424836601307,
+       "precision": 0.90625
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_47.npz",
+       "sha256": "acbbd7d820dd1eee4864ee1558ccca1f9ecb54b8459320d6a065e32038d378be",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_48",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4825e01c0036d8cda9af",
+   "metered_seconds": 39.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 59.3,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "94183b607049acc188ad6f141d639a36e26bb578665596c23e09764cbfe0102c",
+   "stored": "device_samples/f206_telecom_churn_48_6b1e4825e01c0036d8cda9af.json",
+   "status": "ok",
+   "objective_best": -0.996426854517407,
+   "objective_exact": -0.9964268224416839,
+   "sample_objectives": [
+    -0.996426854517407,
+    -0.9964268545173927
+   ],
+   "max_weight_gap_to_exact": 2.1524077158795228e-05,
+   "dataset": "telecom_churn",
+   "seed": 48,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 34.99118165784833,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.6959925237277794,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 48,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 148,
+        "tp": 4
+       },
+       "recall": 0.02631578947368421,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 473,
+        "fp": 5,
+        "fn": 125,
+        "tp": 27
+       },
+       "recall": 0.17763157894736842,
+       "precision": 0.84375
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_48.npz",
+       "sha256": "108027d5d6049831bd49269e8e8faf451437d7ca8a4039c0eeee1d317f66e4ca",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_49",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e4868e01c0036d8cda9b0",
+   "metered_seconds": 39.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 59.8,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "df9e4ce099aaa9a0b7027ac2019eba686b628bc168e446ffc22dc72d7730f492",
+   "stored": "device_samples/f206_telecom_churn_49_6b1e4868e01c0036d8cda9b0.json",
+   "status": "ok",
+   "objective_best": -0.9964037412904211,
+   "objective_exact": -0.9964037109753321,
+   "sample_objectives": [
+    -0.9964037412904211,
+    -0.9964037412903882,
+    -0.9964037412903908,
+    -0.9964037412904059
+   ],
+   "max_weight_gap_to_exact": 2.0957056462621697e-05,
+   "dataset": "telecom_churn",
+   "seed": 49,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.06172839506173,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.7139835062154583,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 49,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 148,
+        "tp": 4
+       },
+       "recall": 0.02631578947368421,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 473,
+        "fp": 5,
+        "fn": 125,
+        "tp": 27
+       },
+       "recall": 0.17763157894736842,
+       "precision": 0.84375
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_49.npz",
+       "sha256": "62617c4e013288d4089bdf5b7ee8c79f4c53ae0f176c291eddadb15ad56aa023",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_50",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e48aee01c0036d8cda9b1",
+   "metered_seconds": 39.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 65.3,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "d2d900b5eec1372b96733f12843b5d6b6b6a63eb8ad3ad89dc10bb66b1945689",
+   "stored": "device_samples/f206_telecom_churn_50_6b1e48aee01c0036d8cda9b1.json",
+   "status": "ok",
+   "objective_best": -0.9964413310991609,
+   "objective_exact": -0.9964413048933438,
+   "sample_objectives": [
+    -0.9964413310991301,
+    -0.9964413310991218,
+    -0.9964413310991609,
+    -0.9964413310991299,
+    -0.9964413310991348,
+    -0.9964413310991561,
+    -0.9964413310991072,
+    -0.9964413310991264
+   ],
+   "max_weight_gap_to_exact": 2.0185632264287113e-05,
+   "dataset": "telecom_churn",
+   "seed": 50,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 35.48500881834215,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.7441864217114449,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 50,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 477,
+        "fp": 1,
+        "fn": 149,
+        "tp": 3
+       },
+       "recall": 0.019736842105263157,
+       "precision": 0.75
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 473,
+        "fp": 5,
+        "fn": 125,
+        "tp": 27
+       },
+       "recall": 0.17763157894736842,
+       "precision": 0.84375
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_50.npz",
+       "sha256": "74dbae0b7bd216c2c47fa25d4dc87291e1386d2d5a46f9fbafd0f9ae73122f0b",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F206",
+   "unit": "telecom_churn_51",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e48fae01c0036d8cda9b2",
+   "metered_seconds": 36.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 60.3,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "7d55ab0f16812a0032e2c9b7b95b4d77e3934d65eb4f12c3f1aadceeaf266416",
+   "stored": "device_samples/f206_telecom_churn_51_6b1e48fae01c0036d8cda9b2.json",
+   "status": "ok",
+   "objective_best": -0.996427982065427,
+   "objective_exact": -0.9964278892202837,
+   "sample_objectives": [
+    -0.9964279820654142,
+    -0.9964279820654026,
+    -0.9964279820654198,
+    -0.9964279820654262,
+    -0.996427982065407,
+    -0.9964279820654132,
+    -0.996427982065427
+   ],
+   "max_weight_gap_to_exact": 4.0536695649810474e-05,
+   "dataset": "telecom_churn",
+   "seed": 51,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 34.70899470899471,
+    "linear_spread_over_resolvable": 64.62081128747796,
+    "pass": true
+   },
+   "device": {
+    "test": {
+     "n": 630,
+     "positives": 152,
+     "auprc": 0.6830784625106702,
+     "outcome": {
+      "name": "f206_device_telecom_churn_test",
+      "seed": 51,
+      "n_test": 630,
+      "n_positives": 152,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 4,
+       "n_flagged": 4,
+       "budget_met": true,
+       "confusion": {
+        "tn": 477,
+        "fp": 1,
+        "fn": 149,
+        "tp": 3
+       },
+       "recall": 0.019736842105263157,
+       "precision": 0.75
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 1,
+       "n_flagged": 1,
+       "budget_met": true,
+       "confusion": {
+        "tn": 478,
+        "fp": 0,
+        "fn": 151,
+        "tp": 1
+       },
+       "recall": 0.006578947368421052,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 32,
+       "n_flagged": 32,
+       "budget_met": true,
+       "confusion": {
+        "tn": 468,
+        "fp": 10,
+        "fn": 130,
+        "tp": 22
+       },
+       "recall": 0.14473684210526316,
+       "precision": 0.6875
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f206_device_telecom_churn_test_51.npz",
+       "sha256": "02207fc5e6cd13059779bced98f3a31c7cfa25065494bd7aa9f376dd08773359",
+       "n_rows": 630
+      }
+     }
+    }
+   }
+  }
+ ],
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f157_device_lanes.py",
+  "generator_commit": "181145b01878ec0d41d21b99ad4fc92b35602052",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "6680f822dcc2474a9ccaa72627b1d490",
+  "later_commits": [
+   {
+    "generator_commit": "596f62641a99540acf89d62eb7f486d91feb5eca",
+    "generator_clean": true
+   },
+   {
+    "generator_commit": "cac960f561258fefbed17d0eab6a2aa929822ec1",
+    "generator_clean": true
+   }
+  ]
+ }
+}
