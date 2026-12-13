@@ -78,3 +78,36 @@ def test_the_window_refusal_can_fail():
 def test_the_cap_refusal_can_fail():
     _proof("    if elapsed_s > cap_s:", "    if False:",
            "test_a_run_over_the_cap_is_refused", "a run over the cap accepted")
+
+
+# ------------------------------------------------ the run paths' refusals
+def test_a_pool_overlapping_the_windows_is_refused(monkeypatch):
+    """A pool-month row whose day falls inside the windows: `build` refuses
+    it. The loaders are stand-ins; the raw data is not read."""
+    import pandas as pd
+    import data
+    import ieee_features
+    import ieee_loader
+    import ieee_splits
+    df = pd.DataFrame({"x": [0]})
+    monkeypatch.setattr(data, "load_ieee_cis_train", lambda: df)
+    monkeypatch.setattr(ieee_loader, "dedupe_ieee", lambda d: (d, None))
+    monkeypatch.setattr(ieee_splits, "month_of", lambda d: pd.Series([2], index=d.index))
+    monkeypatch.setattr(ieee_features, "add_day", lambda d: pd.Series([100], index=d.index))
+    with pytest.raises(RuntimeError, match="the pool's months overlap the windows"):
+        f231.build()
+
+
+def test_a_run_missing_instances_is_refused(monkeypatch):
+    """No pool is built, so `run` refuses before any summary. The fold,
+    the pools and provenance are stand-ins; nothing is written."""
+    import f25_emulator as fe
+    import provenance
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    monkeypatch.setattr(f231, "build", lambda: {"yev": np.array([0, 1]),
+                                                "day": np.array([150, 160])})
+    monkeypatch.setattr(f231, "pools", lambda f: {})
+    expected = len(fe.SEEDS) * len(fe.INSTANCES)
+    with pytest.raises(RuntimeError, match=f"0 instances, expected {expected}"):
+        f231.run()

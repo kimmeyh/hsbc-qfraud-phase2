@@ -88,3 +88,41 @@ def test_the_equivalent_only_filter_can_fail():
            "    ok = dict(results)",
            "test_the_smallest_is_chosen_among_equivalent_only",
            "a refused circuit chosen as smallest")
+
+
+# ------------------------------------------------ the run paths' refusals
+def test_an_unknown_optimizer_is_refused():
+    with pytest.raises(ValueError, match="nope"):
+        f245.optimize("nope", _small())
+
+
+def test_an_unmapped_pennylane_gate_is_refused(monkeypatch):
+    """`qml.compile` is replaced by one that returns a Hadamard, a gate the
+    mapping back to Qiskit does not know."""
+    import pennylane as qml
+    monkeypatch.setattr(qml, "compile", lambda tape: (
+        (qml.tape.QuantumScript([qml.Hadamard(0)]),), None))
+    with pytest.raises(RuntimeError, match="pennylane_compile returned Hadamard, not mapped"):
+        f245.optimize("pennylane_compile", _small())
+
+
+class _LyingList(list):
+    """Iterates its items but reports one more, and keeps that through
+    `+`, so a count check that compares the loop's output with `len()` of
+    the joined list fails."""
+
+    def __len__(self):
+        return super().__len__() + 1
+
+    def __add__(self, other):
+        return _LyingList(list(self) + list(other))
+
+
+def test_a_run_missing_circuits_is_refused(monkeypatch):
+    import provenance
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    monkeypatch.setattr(f245, "f106_circuits", lambda: _LyingList())
+    monkeypatch.setattr(f245, "wide_circuits", lambda: [])
+    with pytest.raises(RuntimeError, match="0 of 1 circuits ran"):
+        f245.run()

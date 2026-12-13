@@ -60,3 +60,86 @@ def test_the_reproduce_refusal_can_fail():
 def test_the_size_refusal_can_fail():
     _proof("    if n != expected:", "    if False:",
            "test_a_wrong_size_is_refused", "a wrong-size problem accepted")
+
+
+# ------------------------------------------------ the run paths' refusals
+# The dry run and the metered run reach their refusals with the data, the
+# build, provenance and the client replaced by stand-ins: nothing is read
+# from the raw data, nothing is sent and nothing is written in the
+# repository.
+class _LyingTuple(tuple):
+    """Iterates its items but reports one more, so a count check that
+    compares the loop's output with `len()` of the same tuple fails."""
+
+    def __len__(self):
+        return super().__len__() + 1
+
+
+def _no_writes(monkeypatch, written=None):
+    import provenance
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+
+    def write_result(path, doc, *a, **k):
+        if written is not None:
+            written.append(doc)
+        return doc
+    monkeypatch.setattr(provenance, "write_result", write_result)
+
+
+def _stub_build(monkeypatch, sha: str):
+    import data
+    monkeypatch.setattr(data, "load_ulb", lambda: None)
+    monkeypatch.setattr(f208, "prepare", lambda df, seed: {"cols": ["V1"]})
+    monkeypatch.setattr(f208, "offline_problem", lambda d: {
+        "body": {"device_type": "x"}, "arrays": (np.eye(2), np.ones(2)),
+        "sha256": sha})
+
+
+def test_a_seed_f207_did_not_record_is_refused(tmp_path, monkeypatch):
+    p = tmp_path / "f207.json"
+    p.write_text('{"rows": [{"seed": 42, "arm": "emulate", "test_auprc": 0.2}]}',
+                 encoding="utf-8")
+    monkeypatch.setattr(f208, "F207_B5", p)
+    with pytest.raises(RuntimeError, match="F207 has no exact row for seed 42"):
+        f208.f207_exact(42)
+
+
+def test_a_dry_run_that_built_too_few_seeds_is_refused(monkeypatch):
+    _no_writes(monkeypatch)
+    _stub_build(monkeypatch, "a" * 64)
+    monkeypatch.setattr(f208, "require_n", lambda n, expected: None)
+    monkeypatch.setattr(f208, "SEEDS", _LyingTuple((42,)))
+    monkeypatch.setattr(f208, "DRY_SEEDS", ())
+    with pytest.raises(RuntimeError, match="1 of 2 seeds built"):
+        f208.dry_run()
+
+
+def _metered_stubs(tmp_path, monkeypatch, rows: list, written=None):
+    import json
+    import f218_device as f218
+    dry = tmp_path / "dry.json"
+    dry.write_text(json.dumps({"rows": [{"seed": 42, "problem_sha256": "a" * 64}]}),
+                   encoding="utf-8")
+    out = tmp_path / "out.json"
+    out.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+    monkeypatch.setattr(f208, "DRY", dry)
+    monkeypatch.setattr(f208, "OUT", out)
+    monkeypatch.setattr(f208, "SEEDS", (42,))
+    monkeypatch.setattr(f218, "require_balance", lambda balance, cap: None)
+    _no_writes(monkeypatch, written)
+
+
+def test_a_seed_rebuilt_as_a_different_problem_is_refused(tmp_path, monkeypatch):
+    _metered_stubs(tmp_path, monkeypatch, [])
+    _stub_build(monkeypatch, "b" * 64)
+    with pytest.raises(SystemExit, match="REFUSING: seed 42 rebuilt a different problem"):
+        f208.run_metered(make_client=lambda: None, balance=lambda c: 1e6)
+
+
+def test_a_run_with_an_unread_seed_is_not_marked_complete(tmp_path, monkeypatch, capsys):
+    written: list = []
+    _metered_stubs(tmp_path, monkeypatch, [{"seed": 42, "status": "failed"}], written)
+    _stub_build(monkeypatch, "a" * 64)
+    assert f208.run_metered(make_client=lambda: None, balance=lambda c: 1e6) == 0
+    assert "REFUSING to mark complete: not every seed was read" in capsys.readouterr().out
+    assert written[-1]["complete"] is False

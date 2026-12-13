@@ -92,3 +92,21 @@ def test_the_tolerance_can_fail():
            "    return True",
            "test_the_emulator_equals_exact_only_within_the_tolerance",
            "every emulator answer read as exact")
+
+
+def test_a_run_with_a_repeated_row_is_refused(monkeypatch):
+    """Every seed has both arms, but one arm twice: the row count check in
+    `run` refuses it. The data, the fits and provenance are stand-ins."""
+    import data
+    import provenance
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    monkeypatch.setattr(data, "load_ulb", lambda: None)
+    rows = _rows()
+
+    def seed_rows(df, seed, b5_features):
+        mine = [r for r in rows if r["seed"] == seed]
+        return mine + mine[:1] if seed == f207.SEEDS[0] else mine
+    monkeypatch.setattr(f207, "seed_rows", seed_rows)
+    with pytest.raises(RuntimeError, match=f"21 rows, expected {2 * len(f207.SEEDS)}"):
+        f207.run()

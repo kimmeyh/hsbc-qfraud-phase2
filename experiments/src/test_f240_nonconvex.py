@@ -204,3 +204,45 @@ def test_the_relaxation_term_can_fail():
            "                )",
            "test_not_proposed_when_the_rounded_relaxation_is_as_good",
            "relaxation term dropped")
+
+
+# ------------------------------------------------ the run paths' refusals
+def test_a_missing_stored_response_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(f240, "SAMPLES", tmp_path)
+    with pytest.raises(RuntimeError, match="expected one stored response for 42/free, found 0"):
+        f240.device_samples(42, "free")
+
+
+def test_a_stored_response_with_no_samples_is_refused(tmp_path, monkeypatch):
+    (tmp_path / "f218_42_free_x.json").write_text(
+        '{"response": {"results": {"solutions": []}}}', encoding="utf-8")
+    monkeypatch.setattr(f240, "SAMPLES", tmp_path)
+    with pytest.raises(RuntimeError, match="the stored response for 42/free holds no samples"):
+        f240.device_samples(42, "free")
+
+
+class _LyingDict(dict):
+    """Iterates its items but reports one more, so a count check that
+    compares the loop's output with `len()` of the same dict fails."""
+
+    def __len__(self):
+        return super().__len__() + 1
+
+
+def test_a_run_missing_instances_is_refused(tmp_path, monkeypatch):
+    """`run` refuses when fewer rows ran than instances were built. The
+    instances, the F176 and F218 files and provenance are stand-ins."""
+    import f25_emulator as fe
+    import provenance
+    f176 = tmp_path / "f176.json"
+    f176.write_text('{"rows": [{"lam_mult": 1.0}]}', encoding="utf-8")
+    f218 = tmp_path / "f218.json"
+    f218.write_text('{"rows": []}', encoding="utf-8")
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    monkeypatch.setattr(fe, "F176_OUT", f176)
+    monkeypatch.setattr(f240, "F218_OUT", f218)
+    monkeypatch.setattr(fe, "load_folds", lambda: {})
+    monkeypatch.setattr(fe, "build_instances", lambda folds: _LyingDict())
+    with pytest.raises(RuntimeError, match="0 of 1 instances ran"):
+        f240.run()

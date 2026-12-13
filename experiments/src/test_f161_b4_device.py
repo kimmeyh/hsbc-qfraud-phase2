@@ -85,3 +85,69 @@ def test_the_same_problem_refusal_can_fail():
     _proof("    if sha != sha_dry:", "    if False:",
            "test_a_different_problem_from_the_dry_run_is_refused",
            "a different problem sent")
+
+
+# ------------------------------------------------ the run paths' refusals
+# The dry run and the metered run reach their refusals with the build,
+# provenance and the client replaced by stand-ins: nothing is read from
+# the raw data, nothing is sent and nothing is written in the repository.
+class _LyingList(list):
+    """Iterates its items but reports one more, so a count check that
+    compares the loop's output with `len()` of the same list fails."""
+
+    def __len__(self):
+        return super().__len__() + 1
+
+
+def _no_writes(monkeypatch, written=None):
+    import provenance
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+
+    def write_result(path, doc, *a, **k):
+        if written is not None:
+            written.append(doc)
+        return doc
+    monkeypatch.setattr(provenance, "write_result", write_result)
+
+
+def test_a_dry_run_that_built_too_few_units_is_refused(monkeypatch):
+    _no_writes(monkeypatch)
+    units = _LyingList([{"unit": "telecom_churn_42", "seed": 42}])
+    monkeypatch.setitem(b4.CARDS, "F161", {"units": units, "cap_s": 1.0, "entry": "x"})
+    monkeypatch.setattr(b4, "dry_path", lambda card: Path("unused"))
+    monkeypatch.setattr(b4, "offline", lambda u: {
+        "unit": u["unit"], "n_variables": 2, "screen_pass": True,
+        "quote": {"known": True}, "hamiltonian_sha256": "a"})
+    with pytest.raises(RuntimeError, match="1 of 2 units built"):
+        b4.dry_run("F161")
+
+
+def _metered_stubs(tmp_path, monkeypatch, rows: list, written=None):
+    import json
+    import f218_device as f218
+    monkeypatch.setitem(b4.CARDS, "F161", {"units": [{"unit": "telecom_churn_42"}],
+                                           "cap_s": 1.0, "entry": "x"})
+    dry = tmp_path / "dry.json"
+    dry.write_text(json.dumps({"rows": []}), encoding="utf-8")
+    out = tmp_path / "out.json"
+    out.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+    monkeypatch.setattr(b4, "dry_path", lambda card: dry)
+    monkeypatch.setattr(b4, "out_path", lambda card: out)
+    monkeypatch.setattr(f218, "require_balance", lambda balance, cap: None)
+    _no_writes(monkeypatch, written)
+
+
+def test_a_unit_paid_for_and_never_read_stops_the_run(tmp_path, monkeypatch):
+    _metered_stubs(tmp_path, monkeypatch, [{"unit": "telecom_churn_42",
+                                            "status": "submitted_reading"}])
+    with pytest.raises(SystemExit, match="REFUSING: \\['telecom_churn_42'\\] were paid"):
+        b4.run_metered("F161", make_client=lambda: None, balance=lambda c: 1e6)
+
+
+def test_a_run_with_an_unread_unit_is_not_marked_complete(tmp_path, monkeypatch, capsys):
+    written: list = []
+    _metered_stubs(tmp_path, monkeypatch,
+                   [{"unit": "telecom_churn_42", "status": "failed"}], written)
+    assert b4.run_metered("F161", make_client=lambda: None, balance=lambda c: 1e6) == 0
+    assert "REFUSING to mark complete: not every unit was read" in capsys.readouterr().out
+    assert written[-1]["complete"] is False

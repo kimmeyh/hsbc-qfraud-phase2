@@ -77,3 +77,31 @@ def test_the_keep_rule_can_fail():
     _proof("    return bool(chosen < current)", "    return bool(chosen <= current)",
            "test_a_change_is_kept_only_when_held_out_falls",
            "a change kept with no held-out gain")
+
+
+def test_a_run_with_no_held_out_instance_is_refused(tmp_path, monkeypatch):
+    """Only fit-seed instances are built, so the held-out set is empty and
+    `run` refuses before any reading. The instances, the device samples,
+    the emulator and provenance are stand-ins; nothing is written."""
+    import f223_forms as f223
+    import f240_nonconvex as f240
+    import f25_emulator as fe
+    import provenance
+    f176 = tmp_path / "f176.json"
+    f176.write_text('{"rows": [{"lam_mult": 1.0}]}', encoding="utf-8")
+    f218 = tmp_path / "f218.json"
+    f218.write_text('{"rows": []}', encoding="utf-8")
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    monkeypatch.setattr(fe, "F176_OUT", f176)
+    monkeypatch.setattr(f221, "F218_OUT", f218)
+    monkeypatch.setattr(fe, "load_folds", lambda: None)
+    monkeypatch.setattr(fe, "build_instances", lambda folds: {
+        (f221.FIT_SEEDS[0], "free"): (None, None, 1, None)})
+    monkeypatch.setattr(fe.ec, "problem", lambda H, y, lam: (np.eye(2), np.ones(2)))
+    w = np.array([0.5, 0.5])
+    monkeypatch.setattr(f240, "device_samples", lambda seed, c: [w])
+    monkeypatch.setattr(f223, "reading", lambda J, C, m, s: {"objective": 0.0})
+    monkeypatch.setattr(f221, "emulate", lambda J, C, R, steps, seed: [w])
+    with pytest.raises(RuntimeError, match="the fit or the held-out set has no instance"):
+        f221.run()

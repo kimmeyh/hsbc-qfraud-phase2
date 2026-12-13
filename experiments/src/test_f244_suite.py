@@ -131,3 +131,19 @@ def test_the_balance_refusal_can_fail():
 def test_the_exact_refusal_can_fail():
     _proof("    if not fid >= FIDELITY_MIN:", "    if False:",
            "test_an_inexact_simulator_is_refused", "an inexact simulator kept")
+
+
+def test_aer_counts_outside_the_sampling_bound_stop_the_run(monkeypatch):
+    """Noiseless Aer counts that disagree with the exact state stop `run`
+    before anything is written. The problem, the simulator and provenance
+    are stand-ins; nothing is sent (`local_only`)."""
+    import provenance
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    monkeypatch.setattr(f244, "problem", lambda: {
+        "state": np.array([0.0, 1.0]), "circuit": None, "qubits": 1, "row": 0})
+    monkeypatch.setattr(f244, "EXACT", ())
+    monkeypatch.setattr(f244, "SHOTS", (100,))
+    monkeypatch.setattr(f244, "aer_counts", lambda qc, n, noise: {"counts": {"0": n}})
+    with pytest.raises(RuntimeError, match="aer at 100 shots is outside the sampling bound"):
+        f244.run(local_only=True)

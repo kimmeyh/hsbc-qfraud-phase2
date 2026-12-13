@@ -190,3 +190,73 @@ def test_the_scored_months_check_can_fail():
     _proof('    return set(months) == SCORED', '    return True',
            "test_a_run_missing_a_scored_month_is_refused",
            "a run missing a scored month accepted")
+
+
+# ------------------------------------------------ the run paths' refusals
+def test_eval_rows_out_of_fold_order_are_refused(monkeypatch):
+    """`fold_data` returns the eval labels in another order than the rows:
+    `build` refuses. The loaders and the fold are stand-ins."""
+    import pandas as pd
+    import data as dmod
+    import f174_ieee_algorithms as f174
+    import ieee_loader
+    import ieee_splits
+    df = pd.DataFrame({"isFraud": [0, 1, 0, 0]})
+    monkeypatch.setattr(dmod, "load_ieee_cis_train", lambda: df)
+    monkeypatch.setattr(ieee_loader, "dedupe_ieee", lambda d: (d, None))
+    monkeypatch.setattr(ieee_splits, "month_of",
+                        lambda d: pd.Series([0, 4, 5, 6], index=d.index))
+    monkeypatch.setattr(f174, "fold_data", lambda d, fold: {"yev": np.array([0, 0, 1])})
+    with pytest.raises(RuntimeError, match="the eval rows are not in fold order"):
+        f238.build(Path("unused"))
+
+
+class _InProcess:
+    """Stands in for ProcessPoolExecutor: the jobs run here, in order."""
+
+    def __init__(self, *a, **k):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def map(self, fn, jobs):
+        return map(fn, jobs)
+
+
+def test_a_run_that_did_not_score_every_month_is_refused(tmp_path, monkeypatch):
+    """Month 6 is left out of the held-out months, so `run` scores month 5
+    and the pool only, and refuses before writing. The fold, the fits, the
+    stored month-4 scores, the month summaries and provenance are stand-ins;
+    nothing is read from the raw data and nothing is written."""
+    import json
+    import outcome_record as orec
+    import provenance
+    res = tmp_path / "experiments" / "phase2" / "results"
+    res.mkdir(parents=True)
+    (res / "f174_ieee_algorithms.json").write_text(json.dumps(
+        {"rows": [{"seed": 42, "lanes": {"lightgbm": {"chosen_params": {}}}}]}),
+        encoding="utf-8")
+    monkeypatch.setattr(f238, "ROOT", tmp_path)
+    monkeypatch.setattr(f238, "SEEDS", (42,))
+    monkeypatch.setattr(f238, "HELD_OUT", (5,))
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    y = np.array([0, 1, 0, 1, 0, 1, 0, 1])
+    month = np.array([4, 4, 5, 5, 5, 5, 6, 6])
+    score = np.arange(8) / 8.0
+    monkeypatch.setattr(f238, "build", lambda tmp: {
+        "y": y, "month": month, "segment": np.array(["S"] * 8),
+        "cluster": np.array(["a"] * 8), "uid_unseen": np.zeros(8, bool), "meta": {}})
+    monkeypatch.setattr(f238, "ProcessPoolExecutor", _InProcess)
+    monkeypatch.setattr(f238, "fit_seed", lambda job: {
+        "seed": job[1], "champion": score, "proxy": score, "features": [],
+        "champion_s": 0.0, "proxy_s": 0.0, "drivers": {}})
+    monkeypatch.setattr(f238, "stored_month4", lambda lane, seed: (y[:2], score[:2]))
+    monkeypatch.setattr(f238, "month_summary", lambda *a: {"holds": False})
+    monkeypatch.setattr(orec, "record", lambda *a, **k: {})
+    with pytest.raises(RuntimeError, match="scored \\['month_5', 'pooled_5_6'\\], expected"):
+        f238.run()

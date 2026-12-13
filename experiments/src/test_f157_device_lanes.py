@@ -134,3 +134,161 @@ def test_the_screen_rule_can_fail():
     _proof('    if mode == "enforce":', "    if False:",
            "test_only_f204_reports_the_screen_and_the_others_enforce_it",
            "an enforcing card sent a unit that fails the screen")
+
+
+# ------------------------------------------------ the run paths' refusals
+# Each test below reaches one refusal inside `stored_auprc`, `ieee_fold`,
+# `fit_unit`, `best_sample`, `block_quote`, `dry_run` or `run_metered`,
+# with the data loaders, the fits, provenance and the sends replaced by
+# small stand-ins: nothing is read from the raw data, nothing is sent and
+# nothing is written in the repository.
+class _LyingTuple(tuple):
+    """Iterates its items but reports one more: a count check that compares
+    the loop's output with `len()` of the same object then fails."""
+
+    def __len__(self):
+        return super().__len__() + 1
+
+
+def _no_writes(monkeypatch, written=None):
+    import provenance
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+
+    def write_result(path, doc, *a, **k):
+        if written is not None:
+            written.append(doc)
+        return doc
+    monkeypatch.setattr(provenance, "write_result", write_result)
+
+
+def test_a_unit_with_no_stored_proxy_row_is_refused(tmp_path, monkeypatch):
+    (tmp_path / "f166_ulb_algorithms.json").write_text('{"rows": []}', encoding="utf-8")
+    monkeypatch.setattr(lanes, "RESULTS", tmp_path)
+    with pytest.raises(RuntimeError, match="no stored proxy row for ulb seed 42"):
+        lanes.stored_auprc("ulb", 42)
+
+
+def test_training_months_reaching_the_scored_months_are_refused(monkeypatch):
+    import pandas as pd
+    import data as dmod
+    import ieee_loader
+    import ieee_splits
+    df = pd.DataFrame({"x": range(6)})
+    monkeypatch.setattr(lanes, "_IEEE", None)
+    monkeypatch.setattr(lanes, "IEEE_MONTHS", (2, 3))
+    monkeypatch.setattr(dmod, "load_ieee_cis_train", lambda: df)
+    monkeypatch.setattr(ieee_loader, "dedupe_ieee", lambda d: (d, None))
+    monkeypatch.setattr(ieee_splits, "month_of", lambda d: pd.Series(range(6), index=d.index))
+    with pytest.raises(RuntimeError, match="training months reach the scored months"):
+        lanes.ieee_fold()
+
+
+def test_a_fit_that_captures_no_solve_is_refused(monkeypatch):
+    import f166_ulb_algorithms as f166
+    y = np.array([0, 1])
+    monkeypatch.setattr(f166, "parallel_ok", lambda: False)
+    monkeypatch.setattr(f166, "fit_proxy", lambda *a, **k: {
+        "yte": y, "p_te": y, "yva": y, "p_va": y})
+    with pytest.raises(RuntimeError, match="0 solves captured for one unit"):
+        lanes.fit_unit("ulb", 42)
+
+
+def test_a_sample_of_the_wrong_length_is_refused():
+    resp = {"results": {"solutions": [[0.2, 0.3, 0.5]]}}
+    with pytest.raises(RuntimeError, match="a sample of length 3 for 2 variables"):
+        lanes.best_sample(np.eye(2), np.ones(2), resp)
+
+
+def test_a_size_with_no_quote_is_refused(monkeypatch):
+    import qpu_cost_model
+    monkeypatch.setattr(qpu_cost_model, "quote", lambda *a, **k: {"known": False})
+    with pytest.raises(RuntimeError, match="no quote for 833 variables"):
+        lanes.block_quote({"ulb": 833})
+
+
+def _dry_stubs(monkeypatch, sizes: dict):
+    import f218_device as f218
+    import run_dirac3s_verify as v
+    _no_writes(monkeypatch)
+    monkeypatch.setattr(lanes, "dry_path", lambda card: Path("unused"))
+
+    def fit_unit(ds, seed, solver=None):
+        n = sizes[seed]
+        return {"problem": {"J": np.eye(n), "C": np.ones(n)}, "tests": {},
+                "n_learners": n}
+    monkeypatch.setattr(lanes, "fit_unit", fit_unit)
+    monkeypatch.setattr(f218, "dry_run", lambda probs: [{"n_variables": 2,
+                                                         "device_type": "x"}])
+    monkeypatch.setattr(v, "resolution_screen", lambda J, C: {"pass": True})
+    monkeypatch.setattr(lanes, "scored", lambda *a: {"test": {"auprc": 0.5}})
+    monkeypatch.setattr(lanes, "stored_auprc", lambda ds, seed: 0.5)
+
+
+def test_a_dataset_whose_size_changes_with_the_seed_is_refused(monkeypatch):
+    _dry_stubs(monkeypatch, {42: 2, 43: 3})
+    with pytest.raises(RuntimeError, match="ulb: 3 variables on seed 43, 2 on another"):
+        lanes.dry_run("F204")
+
+
+def test_a_dry_run_that_built_too_few_units_is_refused(monkeypatch):
+    _dry_stubs(monkeypatch, {42: 2, 43: 2})
+    monkeypatch.setattr(lanes, "DRY_SEEDS", _LyingTuple((42, 43)))
+    with pytest.raises(RuntimeError, match="2 dry-run units built"):
+        lanes.dry_run("F204")
+
+
+def _metered_stubs(tmp_path, monkeypatch, rows: list, written=None):
+    import json
+    import f218_device as f218
+    dry = tmp_path / "dry.json"
+    dry.write_text(json.dumps({"rows": []}), encoding="utf-8")
+    out = tmp_path / "out.json"
+    out.write_text(json.dumps({"rows": rows}), encoding="utf-8")
+    monkeypatch.setattr(lanes, "dry_path", lambda card: dry)
+    monkeypatch.setattr(lanes, "out_path", lambda card: out)
+    monkeypatch.setattr(f218, "require_balance", lambda balance, cap: None)
+    monkeypatch.setattr(lanes, "units", lambda card: [("ulb", 42)])
+    _no_writes(monkeypatch, written)
+
+
+def test_a_unit_paid_for_and_never_read_stops_the_run(tmp_path, monkeypatch):
+    _metered_stubs(tmp_path, monkeypatch, [{"unit": "ulb_42",
+                                            "status": "submitted_reading"}])
+    with pytest.raises(SystemExit, match="REFUSING: \\['ulb_42'\\] were paid for"):
+        lanes.run_metered("F204", make_client=lambda: None, balance=lambda c: 1e6)
+
+
+def test_a_failed_send_stops_the_run_and_is_not_retried(tmp_path, monkeypatch, capsys):
+    import f218_device as f218
+    import run_dirac3s_verify as v
+    written: list = []
+    _metered_stubs(tmp_path, monkeypatch, [], written)
+    monkeypatch.setattr(v, "resolution_screen", lambda J, C: {"pass": True})
+    monkeypatch.setattr(f218, "require_within_cap", lambda *a: None)
+    monkeypatch.setattr(f218, "price", lambda n: {"high_s": 1.0})
+
+    def send(card, unit, J, C, sha, n, client, on_submitted):
+        row = {"unit": unit, "status": "failed", "error": "boom",
+               "metered_seconds": 0}
+        on_submitted(row)
+        return row
+    monkeypatch.setattr(lanes, "send", send)
+
+    def fit_unit(ds, seed, solver=None):
+        solver({"J": np.eye(2), "C": np.ones(2), "w_exact": np.array([0.5, 0.5])})
+        raise AssertionError("the solver should have refused")
+    monkeypatch.setattr(lanes, "fit_unit", fit_unit)
+    assert lanes.run_metered("F204", make_client=lambda: None,
+                             balance=lambda c: 1e6) == 1
+    assert "STOPPING at ulb_42: ulb_42 failed: boom; not retried" in capsys.readouterr().out
+    assert written and written[-1]["complete"] is False
+
+
+def test_a_run_with_an_unread_unit_is_not_marked_complete(tmp_path, monkeypatch, capsys):
+    written: list = []
+    _metered_stubs(tmp_path, monkeypatch, [{"unit": "ulb_42", "status": "failed"}],
+                   written)
+    assert lanes.run_metered("F204", make_client=lambda: None,
+                             balance=lambda c: 1e6) == 0
+    assert "REFUSING to mark complete: not every unit was read" in capsys.readouterr().out
+    assert written[-1]["complete"] is False

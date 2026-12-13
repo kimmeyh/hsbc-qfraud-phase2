@@ -117,3 +117,35 @@ def test_the_descent_refusal_can_fail():
 def test_the_cap_refusal_can_fail():
     _proof("    if elapsed_s > cap_s:", "    if False:",
            "test_a_run_over_the_cap_is_refused", "a run over the cap accepted")
+
+
+# ------------------------------------------------ the run paths' refusals
+def test_an_unknown_encoding_is_refused():
+    with pytest.raises(ValueError, match="C"):
+        f224.encode(np.zeros((1, 2)), "C")
+
+
+def test_a_grid_with_no_falling_step_is_refused(monkeypatch):
+    monkeypatch.setattr(f224, "train", lambda Psi, y, s, steps: (None, [1.0, 2.0]))
+    with pytest.raises(RuntimeError, match="no step size in the grid lowers the loss"):
+        f224.choose_step(None, None)
+
+
+def test_a_run_missing_part_2_rows_is_refused(monkeypatch):
+    """Part 1 runs in full and part 2 returns nothing: `run` refuses. The
+    seeds' rows, F157's lanes, part 2 and provenance are stand-ins."""
+    import provenance
+    monkeypatch.setattr(provenance, "start", lambda *a, **k: ("rid", False))
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    monkeypatch.setattr(f224, "SEEDS", (42,))
+    Xtr, ytr = np.zeros((8, f224.N_FEAT)), np.array([1, 0] * 4)
+
+    def seed_rows(seed, s):
+        return ([{"seed": seed, "encoding": e, "test_auprc": 0.1, "test_auroc": 0.5,
+                  "loss_fell_every_step": True} for e in f224.ENCODINGS],
+                1.0, (Xtr, ytr))
+    monkeypatch.setattr(f224, "seed_rows", seed_rows)
+    monkeypatch.setattr(f224, "f157_lanes", lambda seed: {"proxy": 0.1})
+    monkeypatch.setattr(f224, "part2", lambda X, y, s: [])
+    with pytest.raises(RuntimeError, match="2 part-1 rows and 0 part-2 rows"):
+        f224.run()
