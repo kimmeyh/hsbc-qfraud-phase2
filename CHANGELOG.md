@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-13
+
+- **fix**: CI on d2bb99c failed two tests. P2-A29's Kind line read "supplement", not one of the amendments file's kinds; it now reads "amendment", with a dated correction note in the entry. `test_f229_dynamic_range` requires every stored device response to be ranged, and the sprint's 74 new responses were not: `f229_dynamic_range.py` now also matches a stored response to its dry run's range by problem hash (`by_problem`; F161 and F143 store no arrays, and their metered runs refused any problem whose hash differed from the dry run's), with two tests and two red proofs, and its result was rerun with a stated reason (112 of 112 ranged). F208's page notes that 8 of its 10 problems sit above the 23 dB design range and the device was still exact (Issue #185, Sprint 37 Task L).
+
 ### 2026-12-12
 
 - **data**: F206 device block (D12): 40 calls on Dirac-3S, 1,112 metered seconds of the 1,300 s cap. On energy_steel, maintenance_ai4i, oilgas_gasturbine and telecom_churn the device reproduces the exact solve, every interval far inside the +/-0.005 margin (`docs/phase2/F206_DEVICE.md`); the cost ledger and the closing balance read committed (Issue #186, Sprint 37 Task M).

@@ -46,5 +46,9 @@ time including the queue.
   scores are identical row for row on the seeds checked (42 to 44). Why
   two indices give the same scores is **Unverified**; a likely reading is
   that the two variables encode the same ranking.
+- The problems' dynamic range is 21.2 to 42.7 dB, above the 23 dB design
+  figure on 8 of 10 (`experiments/phase2/results/f229_dynamic_range.json`,
+  rerun 2026-12-13). The device still returned the exact answer on all
+  10, so on this problem a range over 23 dB did not cost accuracy.
 - One sample per call, as B5. A device that sometimes misses the vertex
   would need more samples to show it.

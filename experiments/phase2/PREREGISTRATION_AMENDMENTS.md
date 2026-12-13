@@ -1285,11 +1285,13 @@ not cause B4's negative edges there.
 ### P2-A29. 2026-12-12: supplements to P2-A24 (F204's screen) and P2-A28 (F143's size)
 
 - **Filed section**: as P2-A24 and P2-A28
-- **Kind**: supplement; P2-A24 and P2-A28 are not edited
+- **Kind**: amendment
 
 Written before any F204 or F143 device call (Sprint 37 Tasks L and O),
 after the dry runs and the team lead's answers to decisions D11 and D14
-(2026-12-12, `docs/sprints/SPRINT_37_DECISIONS.md`).
+(2026-12-12, `docs/sprints/SPRINT_37_DECISIONS.md`). It supplements
+P2-A24 and P2-A28; neither is edited. (Corrected 2026-12-13: the Kind
+line first read "supplement", which is not one of this file's kinds.)
 
 **F204: the resolution screen is reported, not enforced.** P2-A24 takes
 P2-A23's rule that a unit failing A31's resolution screen is not sent.
