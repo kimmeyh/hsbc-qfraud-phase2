@@ -6,6 +6,8 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-12
 
+- **data**: three device blocks on Dirac-3S. F143 (D14): 5 calls, 210 metered seconds; restoring `age` leaves telecom_churn's in-segment edges negative. F161 (D13): 10 calls, 296 s; the device matches the classical optimum and the in-segment edge is negative on all 8 scoreable units, so the SPECTRA in-segment lane closes on both device generations (`docs/phase2/F161_B4_DEVICE.md`). F204 (D11): 9 of 10 calls, 296 s; every unit failed the resolution screen and the device still returned the exact optimum, device minus exact AUPRC -0.00013, inside the +/-0.005 margin; the cap stopped seed 51 once the quote model had learned from the new calls (`docs/phase2/F204_DEVICE.md`). F204's figures registered (Issues #185, #187, #188, Sprint 37 Tasks L, N and O).
+
 - **data**: F208 device block (D10): 10 calls on Dirac-3S, 12.0 metered seconds of the 120 s cap. The device's test AUPRC equals the exact solve's on all 10 seeds (mean 0.300 against B5's Dirac-3 0.2213); page `docs/phase2/F208_QSVM_DEVICE.md` (Issue #184, Sprint 37 Task K).
 
 - **feat**: the team lead answered D7 to D14 (D7 1, D8 3, D9 2, D10 to D14 1). Amendment P2-A29, written before any F204 or F143 call, supplements P2-A24 (F204's resolution screen reported, not enforced, after the dry run found both checked seeds fail it and F221 found its model unsupported for continuous mode) and P2-A28 (F143 builds 969 variables, not 987). `f157_device_lanes.py` gains a per-card screen rule (`screen_gate`: F204 reports and stores the screen, F205 and F206 enforce it), with a test and a red proof (Issue #185, F204, Sprint 37 Task L).
