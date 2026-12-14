@@ -59,7 +59,8 @@ CARDS = {
     "F205": {"datasets": ("ieee_cis",), "cap_s": 340.0, "entry": "P2-A23",
              "screen": "enforce"},
     # P2-A29 (D11, 2026-12-12): F204's screen is reported, not enforced.
-    "F204": {"datasets": ("ulb",), "cap_s": 340.0, "entry": "P2-A24, P2-A29",
+    # P2-A30 (D15, 2026-12-13): F204's cap is 390 s, for seed 51.
+    "F204": {"datasets": ("ulb",), "cap_s": 390.0, "entry": "P2-A24, P2-A29, P2-A30",
              "screen": "report"},
     "F206": {"datasets": SPECTRA, "cap_s": 1300.0, "entry": "P2-A25",
              "screen": "enforce"},

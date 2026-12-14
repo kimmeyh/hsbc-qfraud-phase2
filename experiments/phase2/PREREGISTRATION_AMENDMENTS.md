@@ -1312,3 +1312,23 @@ from the card. The units, the scoring, the screen and the 600 s cap are
 unchanged. `qpu_cost_model.quote(969, 8)` gives 21-31 s per call from 3
 anchors; 969 is above the largest anchor (833), so the high figure is
 still a floor, not a bound.
+
+### P2-A30. 2026-12-13: F204's cap raised to 390 s for seed 51 (supplements P2-A24)
+
+- **Filed section**: as P2-A24
+- **Kind**: amendment
+
+Written before F204's tenth device call (Sprint 37 Task L), after the
+team lead's answer to decision D15 (2026-12-13, option 1,
+`docs/sprints/SPRINT_37_DECISIONS.md`). It supplements P2-A24 and
+P2-A29; neither is edited.
+
+F204 sent 9 of its 10 approved calls (296 metered seconds). Before seed
+51, the run's cap check refused the call: the cost quote, refitted on
+this sprint's F143 and F161 calls, gives 46.6 s high at 833 variables,
+and 296 + 46.6 is above P2-A24's 340 s cap. No call was sent.
+
+**Changed.** F204's cap is 390 s, for the one remaining unit, ULB seed
+51. The cap check, the margin, the reference, the screen rule of P2-A29
+and the scoring are unchanged. The result is read on 10 seeds when the
+call succeeds, and on 9 seeds, stated as such, when it does not.

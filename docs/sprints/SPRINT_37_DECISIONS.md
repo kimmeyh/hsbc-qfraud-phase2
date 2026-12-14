@@ -686,3 +686,7 @@ with room to spare; the tenth seed adds a row, not information.
 
 1. Run seed 51: 1 call on Dirac-3S, about 33 s, F204's cap raised from 340 s to 390 s by a dated supplement to P2-A24 first.
 2. Do not run seed 51; F204 stands at 9 of 10 seeds.
+
+**Answer (team lead, 2026-12-13): option 1** ("d15. 1"). Approved: 1 call
+on Dirac-3S for seed 51, about 33 s; F204's cap raised from 340 s to
+390 s by amendment P2-A30, committed before the call.
