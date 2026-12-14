@@ -691,12 +691,16 @@ with room to spare; the tenth seed adds a row, not information.
 on Dirac-3S for seed 51, about 33 s; F204's cap raised from 340 s to
 390 s by amendment P2-A30, committed before the call.
 
-## D16. Is an exact solve of F240's selection form carded, with a larger arm where an emulator or device could compete?
+## D16. Is an exact solve of F240's selection form carded, with a larger arm that tests whether a device could have room to win?
 Asked 2026-12-14 at Sprint 37 Manual Validation, from the team lead's
 question on `docs/phase2/F240_NONCONVEX.md`: "Does [this] lead to
 further proposed experiments where the simulator could beat the best
 classical method and if so can you propose one."
-**What.** Not on F240's six instances, and not by a gate simulator:
+**What.** The plain answer is no. A simulator or an emulator runs on a
+classical computer, so it is itself a classical method and cannot beat
+the best classical method. Only the device could, and only where an
+exact solver certifies a gap that the classical heuristics leave. In
+detail:
 - A full-gate simulator cannot hold one qubit per learner at F240's
   sizes (60 and 136 learners) exactly, and any problem small enough to
   simulate exactly is small enough to solve exactly on a classical
@@ -704,10 +708,11 @@ classical method and if so can you propose one."
 - Our Dirac-3 emulator's integer mode is a randomized integer local
   search (`dirac3_emulator.solve_integer`), a classical heuristic
   simpler than F240's annealing. It cannot beat annealing by design.
-- So an emulator or a device can only win where classical methods leave
-  a gap that an exact solver certifies is there: an instance too large
-  for the exact solve to finish inside its cap. F240's sizes are
-  probably inside SCIP's reach (Unverified).
+- So a device can only win where classical heuristics leave a gap that
+  an exact solver certifies is there: an instance too large for the
+  exact solve to finish inside its cap. F240's sizes are probably
+  inside SCIP's reach (Unverified). The emulator runs in part (b) only
+  as a reference point for what the device would be compared with.
 The card proposed is F250. Part (a): SCIP (`pyscipopt` 6.2.1, in the
 lock) solves the cardinality form exactly on F240's 6 instances. Part
 (b): the same form built from F204's stored ULB problems (833 learners),
@@ -766,6 +771,11 @@ AUPRC by 0.002), seeds 42-46, the same rows and features; the step grid
 extended upward to (10, 3, 1, 0.3), keeping F224's rule (the largest
 step that lowers the loss on each of the first 5 steps); training stops
 when the loss falls by less than 1e-4 over 20 steps, or at 600 steps.
+The paper's Theorem 2 bound on the step size was not re-read for F224
+(P2-A22 marks it Unverified). So steps 10 and 3 are admitted only by
+the probe rule, and the module's check that the loss falls at every
+step stays on; F252's entry re-reads the bound first and drops any grid
+step above it.
 Learning question (P2-A10): trained until the loss stops falling, does
 the shape-free model exceed F106's circuit? Yes: the circuit's shape
 limited the QNN, and a shape-free simulated lane stays open. No: the 8

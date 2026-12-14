@@ -90,11 +90,13 @@ total):
   F204 is complete at 10 of 10 seeds, 328 s in all, and its reading is
   unchanged (`docs/phase2/F204_DEVICE.md`).
 - **A6, the learning documents.** The team lead reported seeing no
-  Sprint 37 changes. The changes were on the sprint branch, not on
-  `develop` (PR #173 is not merged), and they stopped at 2026-12-11, so
-  they held none of the device results. Each document now has a new
-  version dated 2026-12-14, with the
-  device results added.
+  Sprint 37 changes. Verified: each document did hold a Sprint 37
+  change-list entry dated 2026-12-11 (commit 4efe94f), but none of the
+  device results, which came after it. Not known: why those entries
+  were not seen. In the plain-terms document the change list is near
+  the end of the file; in the other two it is at the top. Each
+  document now has a new version dated 2026-12-14, with the device
+  results added.
 
 ## Actions added 2026-12-14
 
@@ -105,7 +107,7 @@ total):
   and the new [HW] bullets. Is each one
   detailed enough for its reader?
 - **A11. Answer D16** (an exact solve of F240's selection form, with a
-  larger arm where an emulator or device could compete).
+  larger arm that tests whether a device could have room to win).
 - **A12. Answer D17** (a longer run of F224's shape-free model).
 - **A13. Note retrospective item i1** (the cap rule for zero-metered
   runs). It is answered at the retrospective, with the others.

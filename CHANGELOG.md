@@ -8,7 +8,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 - **data**: F204's seed 51 on Dirac-3S (D15 option 1, under P2-A30): 1 call, 32 metered seconds; F204 complete at 10 of 10 seeds, 328 s, device minus exact AUPRC -0.00013 (95% t-interval -0.00019 to -0.00007), reading unchanged. The balance read is recorded (6,362 s). F229 rerun with a stated reason to range the new response (113 of 113). The three learning documents gain the Sprint 37 device results (Laymen 1.11, ML Expert and QC Expert 1.10) (Issues #185, #191, Sprint 37 Tasks L and R).
 
-- **docs**: decisions D16 (an exact solve of F240's selection form, with a larger arm where an emulator or device could compete) and D17 (a longer run of F224's model) stored, from the team lead's Manual Validation requests; `docs/sprints/SPRINT_37_RETROSPECTIVE.md` started with item i1, a default cap for zero-metered runs (the larger of 4 hours and 3 times the approved estimate, recommended). The validation file records the answers and adds A11 to A13.
+- **docs**: decisions D16 (an exact solve of F240's selection form, with a larger arm that tests whether a device could have room to win) and D17 (a longer run of F224's model) stored, from the team lead's Manual Validation requests; `docs/sprints/SPRINT_37_RETROSPECTIVE.md` started with item i1, a default cap for zero-metered runs (the larger of 4 hours and 3 times the approved estimate, recommended). The validation file records the answers and adds A11 to A13.
 
 ### 2026-12-13
 

@@ -28,36 +28,37 @@ here first, so they are not lost.
   under the 20-minute cap": "we need to adjust caps where there is zero
   metered seconds to 4 hours or 300% of approved estimate for these -
   please find the rule and propose and adjustment".
-- **The rule as found:** there is no single rule. Each amendment entry
-  sets its own cap: 60 minutes (line 729 of the amendments file), 30
-  minutes (F238), 20 minutes (F240, P2-A19), 45 minutes (twice) and 2
-  hours (F224, P2-A22). The filed Phase 2 preregistration sets a
-  120-minute size rule for some experiments ("project at 120 minutes or
-  less, they run"; `PREREGISTRATION_FINAL.md` lines 866 and 1061), and
-  F166's seeds ran "with no time cap" (Sprint 30 D4 and D5).
 - **What it prevents and/or catches:** prevents a free run from being cut
   short, or scaled down, by a cap chosen per entry with no stated basis.
   Stage: the backlog item and the sprint card (the entry is written
   from them).
-- **Prevention or control:** prevention.
-- **Extends:** the amendment entry's **Cap** line and
-  `docs/SPRINT_PLANNING.md`; new as a default, because no rule existed.
 - **Long-term value:** every zero-metered experiment from Sprint 38 on
-  uses it (F246, F250 and F252 if carded), and the cap stops being a
+  uses it (F246, and F250 and F252 if carded), and the cap stops being a
   number chosen again for each entry.
-- **Evidence:** a cap changed the design of a free run at least twice:
-  F111 (Sprint 28) projected 825 minutes against its 120-minute cap, so
-  no seed ran at full size and the seed count went to Manual
-  Validation; F166 (Sprint 30) had 3 seeds under its 120-minute cap,
-  below the 8 at which its Wilcoxon test can reject, and D4 and D5
-  removed the cap. The time these cost is not measured. In Sprint 37 no
-  cap stopped a free run (F240 743 s against 20 minutes, F224 828 s
-  against 2 hours).
+- **Evidence:**
+  - The rule as found: there is no single rule. Each amendment entry
+    sets its own cap: 60 minutes (line 729 of the amendments file), 30
+    minutes (F238), 20 minutes (F240, P2-A19), 45 minutes (twice) and 2
+    hours (F224, P2-A22). The filed Phase 2 preregistration sets a
+    120-minute size rule for some experiments ("project at 120 minutes
+    or less, they run"; `PREREGISTRATION_FINAL.md` lines 866 and 1061),
+    and F166's seeds ran "with no time cap" (Sprint 30 D4 and D5).
+  - A cap changed the design of a free run at least twice: F111
+    (Sprint 28) projected 825 minutes against its 120-minute cap, so no
+    seed ran at full size and the seed count went to Manual Validation;
+    F166 (Sprint 30) had 3 seeds under its 120-minute cap, below the 8
+    at which its Wilcoxon test can reject, and D4 and D5 removed the
+    cap. The time these cost is not measured.
+  - In Sprint 37 no cap stopped a free run (F240 743 s against 20
+    minutes, F224 828 s against 2 hours).
 - **Pros and cons:** pro: a free run is limited by what it teaches, not
   by a number set before its size was known. Con: a 4-hour run is
   longer than the sprint time target of 1 to 2 hours, so such a run must
   go in the background while other tasks continue, and a long run can
   still hold up Manual Validation.
+- **Prevention or control:** prevention.
+- **Extends:** the amendment entry's **Cap** line and
+  `docs/SPRINT_PLANNING.md`; new as a default, because no rule existed.
 - **Effort:**
   - a: 20 minutes, 2 files (`docs/SPRINT_PLANNING.md` and the
     amendments file, through its form guard
@@ -73,8 +74,8 @@ here first, so they are not lost.
     target, so it runs in the background. **(Recommendation)**
   - b. Now, at Phase 6: the cap is the SMALLER of 4 hours and 3 times
     the approved estimate. Pro: no free run passes 4 hours. Con: a run
-    with a short estimate keeps a short cap (F240 would have had 3 x its
-    estimate).
+    with a short estimate keeps a short cap (a 30-minute estimate gives
+    a 90-minute cap).
   - c. Now, at Phase 6: the cap is 3 times the approved estimate, with
     no 4-hour floor or ceiling. Pro: scales with the run. Con: a wrong
     estimate gives a wrong cap.
