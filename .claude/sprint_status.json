@@ -44,7 +44,8 @@
       "K": 84,
       "N": 100,
       "O": 100,
-      "M": 44
+      "M": 44,
+      "L": 82
     },
     "task_started": {
       "E": "2026-12-11T17:06:13-05:00",
@@ -156,7 +157,7 @@
       "R": "gaps over 30 min and pauses subtracted",
       "B": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
       "K": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
-      "L": "no activity logged during the task: elapsed less pauses; check the activity hook; 34 min carried from before a --reopen-task",
+      "L": "gaps over 30 min and pauses subtracted; 35 min carried from before a --reopen-task",
       "N": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
       "O": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
       "M": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle"
@@ -178,7 +179,8 @@
       "K": 1537,
       "N": 1778,
       "O": 1778,
-      "M": 299
+      "M": 299,
+      "L": 47
     },
     "task_parallel": {
       "C": [
@@ -309,5 +311,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

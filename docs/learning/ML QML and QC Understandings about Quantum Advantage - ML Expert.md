@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Machine Learning Expert Version
 
-**Version 1.9**, 2026-12-11 (Sprint 37, card F178). For readers with
+**Version 1.10**, 2026-12-14 (Sprint 37, card F178). For readers with
 undergraduate-or-above or professional machine learning and data-science
 experience. Acronyms and common terms link to the
 [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md),
@@ -13,6 +13,16 @@ covers the [devices](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Ad
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.10, 2026-12-14**: five device blocks on [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s), 75 calls,
+  1,958 metered seconds, each approved first. Fitted on the device, the
+  proxy's pool reproduces the exact solve on [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) and on four [SPECTRA](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-spectra)
+  datasets, so the proxy rows stand for the device; A31's resolution
+  screen failed every [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) unit the device still solved exactly. B5's
+  [QSVM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qsvm) on Dirac-3S equals the exact solve, above B5's [Dirac-3](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3) rows.
+  B4's in-segment edges stay negative on Dirac-3S, with or without the
+  dropped [feature](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-feature), so that lane closes. Sections 5 and 6 give the
+  tagged claims. (Proxy pools F204 and F206, [QSVM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qsvm) F208, in-segment
+  cells F161 and F143; Sprint 37.)
 - **1.9, 2026-12-11**: eight runs and one intake, no metered device
   time. Experiment 5b's segment S acceptance does not hold on months 5
   and 6: the cluster interval crosses zero on month 5 and the edge
@@ -532,6 +542,24 @@ classical pool build is the cost that grows fastest.
   0.0007), higher on 3 or 4 of 6 against a lead threshold of 5. No
   evidence either way; single-window selection stays
   (`docs/phase2/F231_WINDOWS.md`).
+- [HW] F204 and F206 (Sprint 37, exploratory): the proxy's pool fitted
+  on Dirac-3S instead of the exact solver. [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) (833 learners, seeds
+  42-51): mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) of device minus exact -0.00013, 95% t-interval
+  -0.00019 to -0.00007, inside the +/-0.005 margin, with every unit
+  failing A31's resolution screen. [SPECTRA](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-spectra) (298 to 833 learners, four
+  datasets, 10 seeds each): every interval far inside the margin, the
+  largest single-seed difference 0.000277. So the comparison pages'
+  proxy rows stand for the device on both families; this is
+  correctness on a [convex problem](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-convex-problem), not a benefit
+  (`docs/phase2/F204_DEVICE.md`, `docs/phase2/F206_DEVICE.md`).
+- [HW] F161 and F143 (Sprint 37, exploratory): B4's in-segment cells on
+  Dirac-3S. The device fit matches the classical optimum (weight cosine
+  at least 0.999986), and the in-segment edge against the matched
+  random control is negative on all 8 scoreable units: -0.03 to -0.14
+  [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) on telecom_churn, -0.17 to -0.22 on oilgas_gasturbine.
+  Restoring telecom's dropped feature `age` (969 variables) leaves the
+  edges negative. The in-segment lane closes on both device
+  generations (`docs/phase2/F161_B4_DEVICE.md`).
 
 ## 6. Quantum machine learning
 
@@ -613,6 +641,13 @@ not on those three properties.
   PennyLane 0.45.1 and Qiskit 2.6.3 declare `numpy>=2.0`, so the
   repository's `numpy<2.0` pin blocks them; no [QML](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qml) framework was added
   (`docs/phase2/F245_OPTIMIZER.md`, `docs/phase2/F245_QML_PACKAGES.md`).
+- [HW] F208 (Sprint 37, exploratory): B5's [QSVM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qsvm) on Dirac-3S, seeds
+  42-51. Device test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) equals the exact solve's on every seed, mean
+  0.300 (95% t-interval 0.203 to 0.397), against 0.2213 for B5's
+  Dirac-3 rows on the same seeds. So B5's shortfall was the older
+  device's. The optimum is a one-feature vertex, so the model is a
+  one-feature ranking and the match is not a benefit
+  (`docs/phase2/F208_QSVM_DEVICE.md`).
 
 ### What outside research says
 

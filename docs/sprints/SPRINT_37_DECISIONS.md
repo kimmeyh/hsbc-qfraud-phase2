@@ -690,3 +690,110 @@ with room to spare; the tenth seed adds a row, not information.
 **Answer (team lead, 2026-12-13): option 1** ("d15. 1"). Approved: 1 call
 on Dirac-3S for seed 51, about 33 s; F204's cap raised from 340 s to
 390 s by amendment P2-A30, committed before the call.
+
+## D16. Is an exact solve of F240's selection form carded, with a larger arm where an emulator or device could compete?
+Asked 2026-12-14 at Sprint 37 Manual Validation, from the team lead's
+question on `docs/phase2/F240_NONCONVEX.md`: "Does [this] lead to
+further proposed experiments where the simulator could beat the best
+classical method and if so can you propose one."
+**What.** Not on F240's six instances, and not by a gate simulator:
+- A full-gate simulator cannot hold one qubit per learner at F240's
+  sizes (60 and 136 learners) exactly, and any problem small enough to
+  simulate exactly is small enough to solve exactly on a classical
+  computer. (Inferred, a general argument.)
+- Our Dirac-3 emulator's integer mode is a randomized integer local
+  search (`dirac3_emulator.solve_integer`), a classical heuristic
+  simpler than F240's annealing. It cannot beat annealing by design.
+- So an emulator or a device can only win where classical methods leave
+  a gap that an exact solver certifies is there: an instance too large
+  for the exact solve to finish inside its cap. F240's sizes are
+  probably inside SCIP's reach (Unverified).
+The card proposed is F250. Part (a): SCIP (`pyscipopt` 6.2.1, in the
+lock) solves the cardinality form exactly on F240's 6 instances. Part
+(b): the same form built from F204's stored ULB problems (833 learners),
+m fixed in the entry before the run, solved at matched wall time by SCIP
+(its dual bound gives the certified gap), annealing, swap descent and the
+emulator's integer mode. Learning question (P2-A10): where the heuristics
+stop, does a certified gap remain that a device could close? Yes: a
+Dirac-3S block is proposed as its own Criterion H decision, with the gap
+stated. No: the device lane on selection stays closed, now with evidence.
+D8 (answered 2026-12-12, option 3) closed this lane without the exact
+solve; option 1 or 2 here reopens it at zero metered cost.
+**Why it matters.**
+- Without the exact solve, F240's closing rests on a heuristic
+  argument: the relaxation bound is 0.05 to 0.16 below the best found.
+- Part (b) is the only setting found where a non-classical solver could
+  show more than a match.
+- The fraud value of the gaps found so far is small (at most +0.017
+  recall at 0.5%, one instance), so a win on energy may not move fraud
+  caught.
+**Kind per option.**
+- Option 1: Prevention (no device time before an exact solver shows a
+  gap at a size the device accepts).
+- Option 2: Workaround (settles D8's six instances only; the size where a
+  gap could exist stays untested).
+- Option 3: none; D8's answer stands.
+**Cost per option.** Zero metered seconds in all.
+- Option 1: F250 about 120 card minutes [no-history], priority 27,
+  Sprint 38; run time inside the cap rule of retrospective i1; 1 file now
+  (the master plan).
+- Option 2: F250 part (a) only, about 60 card minutes [no-history],
+  priority 27, Sprint 38; 1 file now.
+- Option 3: 0 minutes.
+**Recommendation: 1.** It answers the team lead's question at the one
+size where an answer other than "match" is possible, for no metered
+time. Part (a) alone (option 2) would most likely confirm F240 and leave
+the question open.
+**Options.**
+
+1. Card F250 with parts (a) and (b): SCIP exact solve on F240's 6 instances, and the 833-learner ULB selection at matched wall time (SCIP, annealing, swap descent, emulator integer mode), zero metered, priority 27, Sprint 38.
+2. Card F250 with part (a) only: SCIP exact solve on F240's 6 instances, zero metered, priority 27, Sprint 38.
+3. No card; D8's answer (lane closed) stands.
+
+## D17. Is a longer run of F224's shape-free model carded?
+Asked 2026-12-14 at Sprint 37 Manual Validation, from the team lead's
+request on `docs/phase2/F224_RIEMANNIAN.md` ("can you propose a backlog
+item (or update an existing one) for this").
+**What.** F224 trained for 60 steps at step size 1.0, the largest in its
+grid, and the loss was still falling (0.50 to between 0.433 and 0.464).
+Mean test AUPRC 0.128 (encoding A) is below F106's circuit (0.175) on the
+same rows, so the learning question is not settled: the run says "60
+steps are not enough", not "the 8 features are the limit". No existing
+card covers a longer run; F224's card is done. The card proposed is
+F252 (F251 is left unused, because D8 option 2 named it for a different
+card). Scope: part 1 of F224 only, encoding A only (encoding B moved
+AUPRC by 0.002), seeds 42-46, the same rows and features; the step grid
+extended upward to (10, 3, 1, 0.3), keeping F224's rule (the largest
+step that lowers the loss on each of the first 5 steps); training stops
+when the loss falls by less than 1e-4 over 20 steps, or at 600 steps.
+Learning question (P2-A10): trained until the loss stops falling, does
+the shape-free model exceed F106's circuit? Yes: the circuit's shape
+limited the QNN, and a shape-free simulated lane stays open. No: the 8
+encoded features are the limit, and quantum-classifier lanes on them
+close.
+**Why it matters.** F224 stands as unsettled. The card is the cheapest
+way to settle it, and its "no" closes a family of lanes.
+**Kind per option.**
+- Option 1: Prevention (settles the question, so no later lane is built
+  on an undertrained result).
+- Option 2: Workaround (a longer fixed run, without the larger steps,
+  may still stop short).
+- Option 3: none; F224's reading stands as unsettled.
+**Cost per option.** Zero metered seconds in all.
+- Option 1: F252 about 60 card minutes [no-history], priority 36,
+  Sprint 38. Run time: about 3 minutes per seed at 60 steps (F224), so
+  up to about 30 minutes per seed at 600 steps, about 2.5 hours for 5
+  seeds in series, or about 35 minutes run in parallel (best guess,
+  linear in steps). 1 file now.
+- Option 2: F252 with 200 steps fixed and F224's grid, about 45 card
+  minutes, about 50 minutes of run time in series (best guess); 1 file
+  now.
+- Option 3: 0 minutes.
+**Recommendation: 1.** The stopping rule ends the run when it has
+learned what it can, and the larger steps test the one setting F224's
+grid could not reach.
+**Options.**
+
+1. Card F252: F224 part 1, encoding A, seeds 42-46, step grid (10, 3, 1, 0.3), stop at a loss fall under 1e-4 over 20 steps or at 600 steps, zero metered, priority 36, Sprint 38.
+2. Card F252: F224 part 1, encoding A, seeds 42-46, 200 steps fixed, F224's step grid, zero metered, priority 36, Sprint 38.
+3. No card; F224's reading stands as unsettled.

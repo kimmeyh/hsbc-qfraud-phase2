@@ -696,6 +696,19 @@
    "over_design": false
   },
   {
+   "file": "f204_ulb_51_6b1f7837e01c0036d8cda9b8.json",
+   "job_id": "6b1f7837e01c0036d8cda9b8",
+   "card": "F204",
+   "unit": "ulb_51",
+   "device_type": "dirac-3s",
+   "seed": 51,
+   "arrays_file": "f204_ulb_51_6b1f7837e01c0036d8cda9b8.npz",
+   "problem_sha256": "7340d7dd3809fe506b156368f0384813f113732e52b5311354d006c07bc7f66f",
+   "dynamic_range_db": 4.771875896032347,
+   "source": "device_samples/f204_ulb_51_6b1f7837e01c0036d8cda9b8.npz (the stored problem arrays)",
+   "over_design": false
+  },
+  {
    "file": "f206_energy_steel_42_6b1e3cede01c0036d8cda98b.json",
    "job_id": "6b1e3cede01c0036d8cda98b",
    "card": "F206",
@@ -1478,8 +1491,8 @@
  ],
  "summary": {
   "design_db": 23.0,
-  "n_stored": 112,
-  "n_with_range": 112,
+  "n_stored": 113,
+  "n_with_range": 113,
   "n_over_design": 19,
   "unranged": [],
   "by_card": {
@@ -1520,7 +1533,7 @@
     "n_over_design": 0
    },
    "F204": {
-    "n": 9,
+    "n": 10,
     "min_db": 4.771518695607588,
     "max_db": 4.772131057181338,
     "n_over_design": 0
@@ -1553,8 +1566,8 @@
  },
  "provenance": {
   "generator": "experiments/phase2/src/f229_dynamic_range.py",
-  "generator_commit": "d2bb99c5b71a3bed4a9016098c99cf03c1911819",
-  "generator_clean": false,
+  "generator_commit": "01f34237489c226b001f7f2887b2bc953f71e1fa",
+  "generator_clean": true,
   "seeds": [
    42,
    43,
@@ -1580,10 +1593,10 @@
    "eqc-models": "0.22.1",
    "qci-client": "5.0.3"
   },
-  "run_id": "3e5c34fc973348608a72679d632956d9",
+  "run_id": "570b2db3994e4e719d3f781805d0701d",
   "replaces": {
-   "reason": "Sprint 37: the 74 device responses stored by F208, F143, F161, F204 and F206; F143's and F161's 15 ranged from their dry runs by problem hash (by_problem). Two earlier reruns this session were not committed: one whose reason miscounted the responses as 98, and one that left those 15 unranged",
-   "previous_run_id": "8553a0883fbf4b8abb90864f3cc96779"
+   "reason": "Sprint 37 D15 option 1 (2026-12-14): F204's seed 51 device call (job 6b1f7837e01c0036d8cda9b8) added one stored response; the rerun ranges it by its dry-run problem hash, as the 2026-12-13 rerun ranged the others",
+   "previous_run_id": "3e5c34fc973348608a72679d632956d9"
   }
  }
 }

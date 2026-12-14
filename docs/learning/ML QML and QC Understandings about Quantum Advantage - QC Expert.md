@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Quantum Computing Expert Version
 
-**Version 1.9**, 2026-12-11 (Sprint 37, card F178). For readers with
+**Version 1.10**, 2026-12-14 (Sprint 37, card F178). For readers with
 undergraduate-or-above or professional quantum computing experience,
 not necessarily in machine learning. Acronyms and common terms link to
 the [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md);
@@ -13,6 +13,17 @@ The appendix here holds only what neither defines.
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.10, 2026-12-14**: five [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) blocks on [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s), 75 calls, 1,958
+  metered seconds, each approved first. On every problem sent (27 to
+  969 variables, continuous mode) the device returned the classical
+  optimum: within 1.0e-04 per weight on the proxy's pools, the exact
+  vertex on B5's problem that [Dirac-3](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3) had missed. A31's resolution
+  screen failed problems the device still solved exactly, and problems
+  above the 23 dB design range were also exact. On each problem the
+  device matched what a classical solver finds, so none shows an
+  advantage. Section 2 gives the tagged
+  claims. (B5's problem F208, proxy pools F204 and F206, in-segment
+  cells F161 and F143; Sprint 37.)
 - **1.9, 2026-12-11**: no metered [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) time. F218's stored
   [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s) samples, recomputed, sit within 0.00037 per weight of the
   unrounded optimum of a strongly convex form on 6 of 6 instances, and
@@ -303,6 +314,31 @@ nothing.
   Hamiltonians exceed the resolution limit) or it reached another
   point; F208 on Dirac-3S and B5's stored responses can tell them apart
   (`docs/phase2/algorithms/ULB_QSVM_EMULATED.md`).
+- [HW] F208 (Sprint 37, exploratory): B5's quantum support vector machine problem (27 variables)
+  on Dirac-3S, 10 calls, 12.0 metered seconds. The device returns the
+  exact vertex on every seed: mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.300, equal to the exact
+  solve, against 0.2213 for B5's Dirac-3 rows. The problems' dynamic
+  range is 21.2 to 42.7 dB, above the 23 dB design range on most of
+  them, and the device was still exact. So F207's open point is
+  settled: Dirac-3 missed the vertex
+  (`docs/phase2/F208_QSVM_DEVICE.md`).
+- [HW] F204 and F206 (Sprint 37, exploratory): the proxy's continuous
+  problem on Dirac-3S at 298, 575 and 833 variables, 50 calls, 1,440
+  metered seconds. Every answer lies within 1.0e-04 per weight of the
+  exact optimum (2e-7 on [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb)), and test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) reproduces the exact solve
+  within +/-0.005 on all five datasets. On [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) every unit failed A31's
+  resolution screen (off-diagonal spread 0.005 to 0.014 of the modeled
+  step, where a pass needs 1), and the device was still exact: with
+  F221, the 200:1 model does not hold for this mode. Calls cost 14 to
+  15 s at 298 variables, 22 to 23 s at 575 and 31 to 40 s at 833. The
+  problems are convex, so this is correctness, not an advantage
+  (`docs/phase2/F204_DEVICE.md`, `docs/phase2/F206_DEVICE.md`).
+- [HW] F161 and F143 (Sprint 37, exploratory): B4's in-segment cells on
+  Dirac-3S at 560, 816 and 969 variables, 15 calls, 506 metered
+  seconds. The device fit matches the classical optimum (weight cosine
+  at least 0.999986), and the in-segment edges stay negative, so the
+  lane closes on both device generations
+  (`docs/phase2/F161_B4_DEVICE.md`).
 
 ### What outside research says
 

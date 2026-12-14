@@ -5,7 +5,7 @@
 **Scope**: F238 (A), F205 (B), F240 (C), F239 (D), F237 (E), F242 (F),
 F221 (G), F224 (H), F231 (I), F207 (J), F208 (K), F204 (L), F206 (M),
 F161 (N), F143 (O), F244 (P), F245 (Q), F178 (R).
-**Metered seconds**: 1,926 (2026-12-12 and 13; see "Actions added"). Before the answers, every device block (B, K, L, M, N, O) had
+**Metered seconds**: 1,958 (2026-12-12 to 14; see "Actions added"). Before the answers, every device block (B, K, L, M, N, O) had
 its dry run only, each waiting on its own Criterion H decision (D9 to
 D14).
 
@@ -81,6 +81,34 @@ total):
   (D15).
 - F206: 40 calls, 1,112 s. The device reproduces the exact solve on
   all four datasets.
+
+## Answers (team lead, 2026-12-14)
+
+- **A10**: D15 option 1. Amendment P2-A30 raised F204's cap to 390 s
+  before the call. Seed 51 cost 32 metered seconds (balance 6,394 s
+  before, 6,362 s after, the difference equal to the recorded figure).
+  F204 is complete at 10 of 10 seeds, 328 s in all, and its reading is
+  unchanged (`docs/phase2/F204_DEVICE.md`).
+- **A6, the learning documents.** The team lead reported seeing no
+  Sprint 37 changes. The changes were on the sprint branch, not on
+  `develop` (PR #173 is not merged), and they stopped at 2026-12-11, so
+  they held none of the device results. Each document now has a new
+  version dated 2026-12-14, with the
+  device results added.
+
+## Actions added 2026-12-14
+
+- **A6 (again). Judge the learning-document entries** on the branch
+  `feature/20261209_Sprint_37`, in the three files under
+  `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\learning\`: the newest
+  two change-list entries in each (dated 2026-12-14 and 2026-12-11),
+  and the new [HW] bullets. Is each one
+  detailed enough for its reader?
+- **A11. Answer D16** (an exact solve of F240's selection form, with a
+  larger arm where an emulator or device could compete).
+- **A12. Answer D17** (a longer run of F224's shape-free model).
+- **A13. Note retrospective item i1** (the cap rule for zero-metered
+  runs). It is answered at the retrospective, with the others.
 
 ## Information (no action)
 

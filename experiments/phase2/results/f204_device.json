@@ -10,9 +10,9 @@
   "num_samples": 8
  },
  "config": "full",
- "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A24, P2-A29",
- "cap_s": 340.0,
- "metered_seconds": 296.0,
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A24, P2-A29, P2-A30",
+ "cap_s": 390.0,
+ "metered_seconds": 328.0,
  "rows": [
   {
    "card": "F204",
@@ -832,9 +832,100 @@
      }
     }
    }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_51",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1f7837e01c0036d8cda9b8",
+   "metered_seconds": 32.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 62.0,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "7340d7dd3809fe506b156368f0384813f113732e52b5311354d006c07bc7f66f",
+   "stored": "device_samples/f204_ulb_51_6b1f7837e01c0036d8cda9b8.json",
+   "status": "ok",
+   "objective_best": -0.9975990383968296,
+   "objective_exact": -0.997599038396777,
+   "sample_objectives": [
+    -0.9975990383968296
+   ],
+   "max_weight_gap_to_exact": 9.91782485280663e-08,
+   "dataset": "ulb",
+   "seed": 51,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.010182003309148573,
+    "linear_spread_over_resolvable": 0.010965234332926954,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7619760930959744,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 51,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 288,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56439,
+        "fp": 212,
+        "fn": 19,
+        "tp": 76
+       },
+       "recall": 0.8,
+       "precision": 0.2638888888888889
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56648,
+        "fp": 3,
+        "fn": 41,
+        "tp": 54
+       },
+       "recall": 0.5684210526315789,
+       "precision": 0.9473684210526315
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3419,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53312,
+        "fp": 3339,
+        "fn": 15,
+        "tp": 80
+       },
+       "recall": 0.8421052631578947,
+       "precision": 0.023398654577361802
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_51.npz",
+       "sha256": "d2f0022605e4afb7876b5eb80e52b6d9eb03ab5ce1064c953a101b52629cea2a",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
   }
  ],
- "complete": false,
+ "complete": true,
  "provenance": {
   "generator": "experiments/phase2/src/f157_device_lanes.py",
   "generator_commit": "181145b01878ec0d41d21b99ad4fc92b35602052",
@@ -864,6 +955,13 @@
    "eqc-models": "0.22.1",
    "qci-client": "5.0.3"
   },
-  "run_id": "ebae631b81b647848bbbf123d8af9d7d"
+  "run_id": "ebae631b81b647848bbbf123d8af9d7d",
+  "resumed": 1,
+  "later_commits": [
+   {
+    "generator_commit": "01f34237489c226b001f7f2887b2bc953f71e1fa",
+    "generator_clean": true
+   }
+  ]
  }
 }

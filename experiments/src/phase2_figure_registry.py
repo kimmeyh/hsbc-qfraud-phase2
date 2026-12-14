@@ -448,11 +448,12 @@ REGISTERED: dict[str, dict[str, str]] = {
     "F204_DEVICE.md": {
         **{f: "a per-seed difference, device test AUPRC in f204_device.json "
               "minus the proxy's stored test AUPRC in f166_ulb_algorithms.json, "
-              "or their mean and 95% t-interval over 9 seeds; recomputed "
-              "2026-12-13"
+              "or their mean and 95% t-interval over 10 seeds (and, where "
+              "the page compares, over seeds 42-50); recomputed 2026-12-14"
            for f in ("-0.000276", "-0.000235", "-0.00020", "-0.000195",
-                     "-0.000154", "-0.000143", "-0.00013", "-0.000092",
-                     "-0.000074", "-0.00006", "-0.000031", "0.000008")},
+                     "-0.000154", "-0.000143", "-0.00013", "-0.000117",
+                     "-0.000092", "-0.000074", "-0.00019", "-0.00007",
+                     "-0.00006", "-0.000031", "0.000008")},
         "-0.005": "P2-A24's margin, +/-0.005, written as its lower end",
         "9.9": "the mantissa of the weight gaps 9.89e-08 to 9.94e-08 in "
                "f204_device.json (max_weight_gap_to_exact), rounded",

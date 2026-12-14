@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection, in Plain Terms
 
-**Version 1.10**, 2026-12-11 (Sprint 37, card F178). Written for readers
+**Version 1.11**, 2026-12-14 (Sprint 37, card F178). Written for readers
 who know some math, science, computing, machine learning and quantum
 computing, and are expert in none of them.
 
@@ -61,6 +61,9 @@ When the device was run on that problem, it returned the one best
 answer, which an ordinary computer also finds. A harder form of the
 problem has a few competing answers, but ordinary search finds the best
 known one in seconds.
+In December 2026 the newer device was also run on five other problems
+from our earlier work. On every one it returned the answer an ordinary
+computer also finds, so it is accurate, but it showed no advantage.
 
 How far to trust this: every result in the detailed sections names the
 file it came from, and a test checks that each number appears in that
@@ -636,6 +639,31 @@ them (`docs/phase2/DIRAC_UNDERSTANDINGS.md`).
   and the averaged version was higher on only 3 or 4 of 6 problems.
   This is no evidence either way, so the single window stays
   (`docs/phase2/F231_WINDOWS.md`).
+- [HW] **On the model-selection problem for five datasets, Dirac-3S
+  returned the same answer as an ordinary computer.** On [ULB](#ds-ulb), over
+  10 repeats, the device's fraud scores differed from the exact answer's
+  by -0.00013 [AUPRC](#acr-auprc) on average, far inside the 0.005 we had set
+  as "the same". On four [SPECTRA](#ds-spectra) datasets, 10 repeats each, the
+  largest single difference was 0.000277. A check that was meant to
+  warn when the device cannot resolve a problem's numbers failed on
+  every [ULB](#ds-ulb) problem, yet the device was still exact, so that check is
+  too strict for this device (`docs/phase2/F204_DEVICE.md`,
+  `docs/phase2/F206_DEVICE.md`).
+- [HW] **The quantum support vector machine scored higher on the newer
+  device than on the older one, and exactly as well as an ordinary
+  computer's best answer.** Over 10 repeats its mean [AUPRC](#acr-auprc) was 0.300
+  on Dirac-3S, against 0.2213 on [Dirac-3](#qc-dirac-3). So the lower score came
+  from the older device, not the method. The best answer uses one
+  feature only, so this is not an advantage
+  (`docs/phase2/F208_QSVM_DEVICE.md`).
+- [HW] **Picking models for one customer segment still did worse than
+  a random pick of the same size, on the newer device too.** On two
+  [SPECTRA](#ds-spectra) datasets (telecom customers and gas turbines), the device
+  found the ordinary computer's answer, and the segment pick lost to
+  the random pick on all 8 repeats that had enough fraud cases to
+  score. Adding back a feature we had dropped to fit the older device
+  changed nothing. This lane is closed on both devices
+  (`docs/phase2/F161_B4_DEVICE.md`).
 
 ### What outside research says
 
@@ -1187,6 +1215,19 @@ Each entry says what the work did and what it found or changed. The
 card number (F...) and sprint beside it let a reader find the full
 record.
 
+- **1.11, 2026-12-14**: paid device time: 75 runs on Dirac-3S,
+  1,958 metered seconds, each approved first. The device was run on
+  five problems from earlier work: the model selection on five
+  datasets, the quantum support vector machine, and the segment picks
+  on two datasets. On every one it returned the answer an ordinary
+  computer also finds. The quantum support vector machine scored
+  higher than on the older device, because the older device had missed
+  that answer. A check meant to flag problems too fine for the device
+  failed on problems the device still solved exactly. The segment
+  picks still lost to random picks, so that lane is closed. None of
+  this is an advantage over an ordinary computer. (Model selection F204
+  and F206, quantum support vector machine F208, segment picks F161 and
+  F143; Sprint 37.)
 - **1.10, 2026-12-11**: no paid device time; eight runs on a computer
   and one reading of an outside article. First, the quantum-inspired
   model's lead on one product type did not hold on later months, so
