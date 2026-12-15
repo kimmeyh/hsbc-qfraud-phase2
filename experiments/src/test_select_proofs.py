@@ -109,6 +109,17 @@ def test_a_document_change_selects_no_test_locally():
     assert got == []
 
 
+def test_the_always_guards_run_on_a_document_only_change():
+    # PR 173 Copilot review: a document change selects none of its guards,
+    # but the ALWAYS guards still run on every gate.
+    src = dict(SOURCES)
+    for t in sp.ALWAYS:
+        src[t] = "x = 1\n"
+    got = sp.select_tests({"docs/learning/a.md"}, sorted(src),
+                          read=src.__getitem__)
+    assert got == sorted(sp.ALWAYS)
+
+
 def test_a_changed_test_file_is_selected_beside_a_document():
     src = dict(SOURCES)
     src["experiments/src/test_plan.py"] = 'P = "docs/SPRINT_CHECKLIST.md"\n'

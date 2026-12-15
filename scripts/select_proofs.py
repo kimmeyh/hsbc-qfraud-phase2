@@ -209,10 +209,13 @@ def is_document(path: str) -> bool:
 
 def select_tests(changed: set[str], tests: list[str] | None = None,
                  read=_read) -> list[str]:
-    """The local gate's tests. A change to a document selects nothing
-    here: CI's `test` job runs every non-proof test on every push, so a
-    document guard ran twice (F242, Sprint 37; Sprint 36 D9 option 1).
-    A changed test file is still selected, whatever it guards."""
+    """The local gate's tests. A change to a document selects none of
+    its guards here: CI's `test` job runs every non-proof test on every
+    push, so a document guard ran twice (F242, Sprint 37; Sprint 36 D9
+    option 1). The `ALWAYS` guards still run on every gate, a
+    document-only change included (PR 173 Copilot review: this line
+    first said a document change "selects nothing"). A changed test file
+    is still selected, whatever it guards."""
     tests = test_files() if tests is None else tests
     code = {c for c in changed if not is_document(c)}
     chosen = set(select(code, tests, read))
