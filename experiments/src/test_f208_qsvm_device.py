@@ -143,3 +143,53 @@ def test_a_run_with_an_unread_seed_is_not_marked_complete(tmp_path, monkeypatch,
     assert f208.run_metered(make_client=lambda: None, balance=lambda c: 1e6) == 0
     assert "REFUSING to mark complete: not every seed was read" in capsys.readouterr().out
     assert written[-1]["complete"] is False
+
+
+def test_a_seed_paid_for_and_never_read_stops_the_run(tmp_path, monkeypatch):
+    """PR 173 review: a resume over a paid, unread seed is refused (as f157)."""
+    _metered_stubs(tmp_path, monkeypatch, [{"seed": 42, "status": "submitted_reading"}])
+    with pytest.raises(SystemExit, match=r"REFUSING: seeds \[42\] were paid for"):
+        f208.run_metered(make_client=lambda: None, balance=lambda c: 1e6)
+
+
+def test_a_paid_seed_is_saved_before_its_response_is_read(monkeypatch):
+    """PR 173 review: if the read or the scoring fails after a billed call,
+    the row is already saved as paid and unread."""
+    import contextlib
+    import device_store
+    import f218_device as f218
+    import run_dirac3s_verify as v
+
+    def read_failed(saved):
+        raise RuntimeError("read failed")
+    monkeypatch.setattr(f218, "require_not_test", lambda: None)
+    monkeypatch.setattr(device_store, "saving",
+                        lambda *a: (None, {"job_id": "j", "path": None}))
+    monkeypatch.setattr(device_store, "require_saved", read_failed)
+    monkeypatch.setattr(v, "_phase2_ledger", contextlib.nullcontext)
+    monkeypatch.setattr(f208.eqc_submit, "device",
+                        lambda *a, **k: contextlib.nullcontext())
+    monkeypatch.setattr(f208.eqc_submit, "metered_fit", lambda *a, **k: {
+        "clf": object(), "job_id": "j", "metered_seconds": 1.2, "parsed": True,
+        "error": None})
+    monkeypatch.setattr(f218, "stored_path", lambda p: None)
+    seen: list = []
+    with pytest.raises(RuntimeError, match="read failed"):
+        f208.send(42, {"Xtr": None, "y": None},
+                  {"sha256": "x", "arrays": (np.eye(1), np.ones(1))}, None,
+                  lambda row: seen.append(dict(row)))
+    assert [r["status"] for r in seen] == ["submitted_reading"]
+    assert seen[0]["metered_seconds"] == 1.2
+
+
+def test_the_unread_save_rule_can_fail():
+    _proof('    row["status"] = "submitted_reading"',
+           '    row["status"] = "ok"',
+           "test_a_paid_seed_is_saved_before_its_response_is_read",
+           "unread row not saved")
+
+
+def test_the_unread_refusal_can_fail():
+    _proof("    if unread:", "    if False:",
+           "test_a_seed_paid_for_and_never_read_stops_the_run",
+           "unread seed resumed")

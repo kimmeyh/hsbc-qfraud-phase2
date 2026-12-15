@@ -112,6 +112,20 @@ total):
 - **A13. Note retrospective item i1** (the cap rule for zero-metered
   runs). It is answered at the retrospective, with the others.
 
+## Answers (team lead, 2026-12-15)
+
+- **A11**: D16 option 1, with a note that a better prediction by any
+  method counts, not only by a device. F250 carded at priority 27,
+  Sprint 38, with every solver's selection scored on held-out rows. The
+  note's question is D18.
+- **A12**: D17 option 1. F252 carded at priority 36, Sprint 38.
+- **A13**: i1 option a. Done at Phase 6.
+
+## Actions added 2026-12-15
+
+- **A14. Answer D18** (a comparison against the best published results,
+  under their own protocols).
+
 ## Information (no action)
 
 - **Suites, 2026-12-11.** The full parallel run found 2 failures

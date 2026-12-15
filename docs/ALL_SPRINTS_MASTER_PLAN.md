@@ -1151,6 +1151,22 @@ value. Removed from candidates.)
 - Acceptance: each check proven red
 - Depends on: F246
 
+**F250. An exact solve of F240's selection form, and the 833-learner ULB selection at matched wall time (~120m [no-history], zero metered) Priority 27, Sprint 38**
+- Phase: Phase 2, run for learning (Sprint 37 D16 option 1, team lead 2026-12-15; from `docs/phase2/F240_NONCONVEX.md`)
+- Learning question (P2-A10): where the heuristics stop, does a certified gap remain that a device could close, and does any solver's selection predict better? A certified gap: a Dirac-3S block is proposed as its own Criterion H decision, with the gap stated. No gap: the device lane on selection stays closed, now with evidence. A selection by any solver (the emulator included) with better held-out recall at 0.5% than annealing's: a prediction gain, labeled classical (D16's note: a gain by any method counts, kept apart from a quantum gain)
+- Scope: (a) SCIP (`pyscipopt` 6.2.1, in the lock) solves the cardinality form exactly on F240's 6 instances; (b) the same form built from F204's stored ULB problems (833 learners), m fixed in the entry before the run, solved at matched wall time by SCIP (its dual bound gives the certified gap), annealing, swap descent and the emulator's integer mode (`dirac3_emulator.solve_integer`); every solver's selection scored on held-out rows with the outcome block
+- Cap: retrospective i1's rule for zero-metered runs (Sprint 37 i1 option a)
+- Acceptance: an amendment entry with the learning question before the run; one result with provenance and outcome blocks; labeled exploratory where P2-A10 says so
+- Depends on: nothing
+
+**F252. F224's shape-free model trained until its loss stops falling (~60m [no-history], zero metered) Priority 36, Sprint 38**
+- Phase: Phase 2, run for learning (Sprint 37 D17 option 1, team lead 2026-12-15; from `docs/phase2/F224_RIEMANNIAN.md`). F251 is left unused (Sprint 37 D8 option 2 named it for a different card)
+- Learning question (P2-A10): trained until the loss stops falling, does the shape-free model exceed F106's circuit (test AUPRC 0.175)? Yes: the circuit's shape limited the QNN, and a shape-free simulated lane stays open. No: the 8 encoded features are the limit, and quantum-classifier lanes on them close
+- Scope: F224 part 1 only, encoding A only, seeds 42-46, the same rows and features; the step grid extended to (10, 3, 1, 0.3), keeping F224's rule (the largest step that lowers the loss on each of the first 5 steps); training stops when the loss falls by less than 1e-4 over 20 steps, or at 600 steps. The entry first re-reads the paper's Theorem 2 step-size bound (P2-A22 marks it Unverified) and drops any grid step above it; the module's check that the loss falls at every step stays on
+- Run time: about 3 minutes per seed at 60 steps (F224), so up to about 30 minutes per seed at 600 steps (best guess, linear in steps); seeds run in parallel. Cap: retrospective i1's rule
+- Acceptance: an amendment entry with the learning question before the run; one result with provenance and outcome blocks; labeled exploratory where P2-A10 says so
+- Depends on: nothing
+
 **F231. Learner selection built over overlapping time windows (~90m [no-history], zero metered) Priority 38, Sprint 37**
 - Phase: Phase 2, run for learning (Sprint 35 retrospective i9 option a, 2026-11-30)
 - Source: EvidenceBasedDB `qci-applications-portfolio-optimization-on-dirac-3`: `dirac3-portfolio-average-over-overlapping-periods` (high), `dirac3-portfolio-window-parameters` (high), `dirac3-portfolio-model-weight-constraints` (high)

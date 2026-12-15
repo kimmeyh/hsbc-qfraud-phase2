@@ -91,7 +91,7 @@ def run(replace: str | None = None) -> dict:
     import f240_nonconvex as f240
     import provenance
     require_disjoint(FIT_SEEDS, HELD_OUT_SEEDS)
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, _ = provenance.start(OUT, resumable=False, replace=replace)
     t0 = time.perf_counter()
     lam = json.loads(fe.F176_OUT.read_text(encoding="utf-8"))["rows"][0]["lam_mult"]
     dev_rows = {(r["seed"], r["instance"]): r

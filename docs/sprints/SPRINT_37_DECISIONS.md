@@ -755,6 +755,33 @@ the question open.
 2. Card F250 with part (a) only: SCIP exact solve on F240's 6 instances, zero metered, priority 27, Sprint 38.
 3. No card; D8's answer (lane closed) stands.
 
+**Answer (team lead, 2026-12-15): option 1**, with this note, verbatim:
+"1 Note: anything that beats currently best known using our classical
+computing methods (using a simulator) is also valuable. We are trying to
+get better predictions than currently known max (that don't include our
+work), not just by a Quantum Computer. Also looking for when a Quantum
+Computer can beat our best classical or anyone classical outside of our
+work. Does that make sense? Do we have anything that beats the best
+classical predictions outside of our work?"
+
+**Changed since asked (2026-12-15).** The What above answered a narrower
+question than the team lead's: whether a simulator can show a quantum
+advantage. The team lead's goal is wider: better predictions than the
+best known result outside this project, by any method, simulated and
+quantum-inspired lanes included. Two goals are now kept apart, each with
+its own label:
+- A prediction gain: any lane of ours (classical, simulated or
+  quantum-inspired) that beats the best published result. It is a
+  classical result unless a device produced it.
+- A quantum gain: a device that beats our best classical result, or the
+  best published classical result. It needs device evidence.
+F250 is carded for both: every solver's selection in part (b) is scored
+on held-out rows with the outcome block, not only on energy, and a
+selection by any solver (the emulator included) with better held-out
+recall at 0.5% than annealing's is recorded as a prediction gain,
+labeled classical. The question "do we have anything that beats the best
+result outside our work" is D18.
+
 ## D17. Is a longer run of F224's shape-free model carded?
 Asked 2026-12-14 at Sprint 37 Manual Validation, from the team lead's
 request on `docs/phase2/F224_RIEMANNIAN.md` ("can you propose a backlog
@@ -807,3 +834,71 @@ grid could not reach.
 1. Card F252: F224 part 1, encoding A, seeds 42-46, step grid (10, 3, 1, 0.3), stop at a loss fall under 1e-4 over 20 steps or at 600 steps, zero metered, priority 36, Sprint 38.
 2. Card F252: F224 part 1, encoding A, seeds 42-46, 200 steps fixed, F224's step grid, zero metered, priority 36, Sprint 38.
 3. No card; F224's reading stands as unsettled.
+
+**Answer (team lead, 2026-12-15): option 1** ("1"). F252 carded at
+priority 36, Sprint 38.
+
+## D18. Is a comparison against the best published results carded, under their own protocols?
+Asked 2026-12-15 at Sprint 37 Manual Validation, from the team lead's
+note on D16: "Do we have anything that beats the best classical
+predictions outside of our work?"
+**What.** The answer is no, or not shown. No lane of ours, quantum,
+simulated or quantum-inspired, beats our own tuned gradient-boosting
+models, so none beats a published best. Our classical models are near
+the published results, but no comparison was made under the same
+protocol, so "beats" cannot be read either way:
+- ULB, our best: CatBoost, mean test AUPRC 0.8329 (10 seeds,
+  `docs/phase2/algorithms/ULB_COMPARISON.md`).
+- ULB, published clean protocols: 0.776 to 0.782 (AutoXGB, protocol
+  partly undocumented; `docs/research-ulb-baseline-protocols.md`, research
+  dated 2026-09-03). Ours is higher, but on a different split (Inferred).
+- ULB, TrueLoop's tuned XGBoost: 0.8937 (`docs/PLAN.md`). Higher than
+  ours; its protocol is not recorded here.
+- ULB, the published CVQBoost-KNN 0.8108: our replication under its own
+  protocol reached 0.760 (`docs/phase2/F111_LOKE_PROTOCOL.md`).
+- IEEE-CIS, published: LightGBM 0.6480, best fusion 0.6699, on a
+  stratified random 60/20/20 split
+  (`docs/research-baselines-best-practices.md`). Ours: LightGBM 0.5785 on
+  a temporal split (month 4). Not comparable: a random split is easier.
+- oilgas_gasturbine and telecom_churn: no published result was checked.
+- EvidenceBasedDB holds no published ULB or IEEE-CIS AUPRC newer than
+  this project's own research (searched 2026-12-15). The published
+  figures above are from September 2026 research and were not re-checked
+  for newer results.
+The card proposed is F253. Part (a): a fresh primary-source search for
+the best leakage-free published AUPRC on ULB and IEEE-CIS, each result
+recorded with its protocol (split, duplicates, metric method, tuning).
+Part (b): for each result whose protocol is documented (at least the
+IEEE-CIS 60/20/20 stratified study), our best classical lane and our
+best quantum-inspired lane (the CVQBoost proxy) are run under that
+protocol, seeds 42-51, with outcome blocks. Part (c): one reference page,
+`docs/phase2/EXTERNAL_BEST.md`, that every later result compares against.
+Learning question (P2-A10): under the published protocol, does any lane
+of ours beat the published best? Yes: a prediction gain, labeled with
+its lane (classical or quantum-inspired). No: the published best is the
+bar every later lane must clear, now measured.
+**Why it matters.** The team lead's goal is better predictions than the
+best known result outside this project. Without a matched comparison, no
+result of ours can be said to beat it or not, and each later claim
+repeats this round of caveats.
+**Kind per option.**
+- Option 1: Prevention (every later "beats the published best" claim is
+  measured against one recorded bar).
+- Option 2: Workaround (the bar is recorded, but no lane of ours is run
+  under it, so the comparison stays across protocols).
+- Option 3: none.
+**Cost per option.** Zero metered seconds in all.
+- Option 1: F253 about 150 card minutes [no-history], priority 28,
+  Sprint 38; run time inside retrospective i1's cap rule; 1 file now
+  (the master plan).
+- Option 2: F253 parts (a) and (c) only, about 45 card minutes
+  [no-history], priority 28, Sprint 38; 1 file now.
+- Option 3: 0 minutes.
+**Recommendation: 1.** It is the only option that can answer the team
+lead's question with a yes or a no; option 2 records the bar but leaves
+every comparison across protocols.
+**Options.**
+
+1. Card F253: a fresh search for the best published leakage-free AUPRC on ULB and IEEE-CIS, our best classical lane and the CVQBoost proxy run under each documented published protocol (seeds 42-51, outcome blocks), and the reference page `docs/phase2/EXTERNAL_BEST.md`; zero metered, priority 28, Sprint 38.
+2. Card F253 with the search and the reference page only, no runs; zero metered, priority 28, Sprint 38.
+3. No card.

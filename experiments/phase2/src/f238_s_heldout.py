@@ -316,7 +316,7 @@ def stored_month4(lane: str, seed: int):
 def run(replace: str | None = None) -> dict:
     import outcome_record as orec
     import provenance
-    run_id, _ = provenance.start(OUT, resumable=False)
+    run_id, _ = provenance.start(OUT, resumable=False, replace=replace)
     f174_doc = json.loads((ROOT / "experiments" / "phase2" / "results"
                            / "f174_ieee_algorithms.json").read_text(encoding="utf-8"))
     params = {r["seed"]: r["lanes"]["lightgbm"]["chosen_params"]

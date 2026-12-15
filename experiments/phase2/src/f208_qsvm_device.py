@@ -195,6 +195,10 @@ def send(seed: int, d: dict, prob: dict, client, on_submitted) -> dict:
         row.update({"status": "failed", "error": fit["error"]})
         on_submitted(row)
         return row
+    # Saved before the response is read, so a failure in the read or the
+    # scoring leaves a row that a resume refuses (PR 173 review; as f157).
+    row["status"] = "submitted_reading"
+    on_submitted(row)
     device_store.require_saved(saved)
     row["status"] = "ok"
     row["device"] = scored(f"f208_device_{seed}", seed, fit["clf"], d)
@@ -212,6 +216,9 @@ def run_metered(make_client=None, balance=None) -> int:
     f218.require_balance((balance or eqc_submit._balance_or_none)(client), CAP_S)
     run_id, _ = provenance.start(OUT)
     rows = json.loads(OUT.read_text(encoding="utf-8")).get("rows", []) if OUT.exists() else []
+    unread = [r["seed"] for r in rows if r.get("status") == "submitted_reading"]
+    if unread:
+        raise SystemExit(f"REFUSING: seeds {unread} were paid for but never read")
     spent = sum(float(r.get("metered_seconds") or 0) for r in rows)
     df = data.load_ulb()
 

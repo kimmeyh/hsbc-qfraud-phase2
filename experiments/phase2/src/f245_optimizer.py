@@ -213,7 +213,7 @@ def circuit_row(c: dict) -> dict:
 def run(replace: str | None = None) -> dict:
     import provenance
     import f106_dequant as g
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, _ = provenance.start(OUT, resumable=False, replace=replace)
     t0 = time.perf_counter()
     rows = []
     circuits = f106_circuits() + wide_circuits()

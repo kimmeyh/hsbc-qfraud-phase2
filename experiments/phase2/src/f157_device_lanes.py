@@ -259,10 +259,22 @@ def best_sample(J, C, resp) -> dict:
 
 
 # ------------------------------------------------------------- dry run
+def gate_high_s(n: int) -> float:
+    """The per-call high figure the metered cap check enforces. The dry
+    run's block shows it too, so the cap approved and the cap enforced use
+    one estimator (PR 173 review: the block was sized with
+    `qpu_cost_model.quote` and gated with `f218_device.price`, so F204's
+    approved 340 s could not admit its tenth call)."""
+    import f218_device as f218
+    return float(f218.price(n)["high_s"])
+
+
 def block_quote(n_by_dataset: dict, seeds=SEEDS) -> dict:
-    """The block's quote: every unit priced from its dataset's size."""
+    """The block's quote: every unit priced from its dataset's size, with
+    the cap check's own per-call figure and the cap that admits every call
+    if each earlier call costs its quote's high figure."""
     from qpu_cost_model import quote
-    per, lo, hi = {}, 0.0, 0.0
+    per, lo, hi, need = {}, 0.0, 0.0, 0.0
     for ds, n in n_by_dataset.items():
         q = quote(n, SETTINGS["num_samples"],
                   relaxation_schedule=SETTINGS["relaxation_schedule"])
@@ -270,10 +282,14 @@ def block_quote(n_by_dataset: dict, seeds=SEEDS) -> dict:
         if not q.get("known"):
             raise RuntimeError(f"no quote for {n} variables; bound the block "
                                "by call count instead")
+        per[ds]["gate_high_s"] = gate_high_s(n)
         lo += len(seeds) * float(q["low_s"])
         hi += len(seeds) * float(q["high_s"])
+        need = max(need, gate_high_s(n) - float(q["high_s"]))
     return {"calls": len(seeds) * len(n_by_dataset), "per_dataset": per,
-            "quote_low_s": round(lo, 1), "quote_high_s": round(hi, 1)}
+            "quote_low_s": round(lo, 1), "quote_high_s": round(hi, 1),
+            "cap_check": "spent + gate_high_s of the next call <= cap",
+            "cap_admitting_every_call_s": round(hi + need, 1)}
 
 
 def dry_run(card: str) -> dict:
@@ -401,7 +417,7 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
             J, C = rec["J"], rec["C"]
             require_same_problem(J, C, sha_dry.get(unit))
             sent["screen"] = screen_gate(cfg, v.resolution_screen(J, C))
-            f218.require_within_cap(spent, f218.price(len(C))["high_s"], cfg["cap_s"])
+            f218.require_within_cap(spent, gate_high_s(len(C)), cfg["cap_s"])
 
             def on_submitted(row):
                 if row not in rows:

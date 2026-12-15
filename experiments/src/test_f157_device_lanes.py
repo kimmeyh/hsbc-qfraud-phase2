@@ -90,6 +90,44 @@ def test_the_block_quote_counts_every_seed():
     assert b["quote_low_s"] <= b["quote_high_s"]
 
 
+def test_the_block_shows_the_figure_the_cap_check_enforces():
+    """PR 173 review: the approved block and the cap check used different
+    estimators. The block now carries the gate's own per-call figure, and
+    the cap that admits every call."""
+    b = lanes.block_quote({"ulb": 833})
+    gate = lanes.gate_high_s(833)
+    assert b["per_dataset"]["ulb"]["gate_high_s"] == gate
+    per_call_high = b["per_dataset"]["ulb"]["quote"]["high_s"]
+    assert b["cap_admitting_every_call_s"] == round(
+        b["quote_high_s"] + max(0.0, gate - per_call_high), 1)
+
+
+def test_the_cap_check_uses_the_gate_figure(tmp_path, monkeypatch):
+    import f218_device as f218
+    import run_dirac3s_verify as v
+    _metered_stubs(tmp_path, monkeypatch, [])
+    monkeypatch.setattr(v, "resolution_screen", lambda J, C: {"pass": True})
+    monkeypatch.setattr(lanes, "gate_high_s", lambda n: 123.0)
+    seen: list = []
+
+    def cap(spent, high, cap_s):
+        seen.append(high)
+        raise RuntimeError("stop here")
+    monkeypatch.setattr(f218, "require_within_cap", cap)
+
+    def fit_unit(ds, seed, solver=None):
+        solver({"J": np.eye(2), "C": np.ones(2), "w_exact": np.array([0.5, 0.5])})
+    monkeypatch.setattr(lanes, "fit_unit", fit_unit)
+    lanes.run_metered("F204", make_client=lambda: None, balance=lambda c: 1e6)
+    assert seen == [123.0]
+
+
+def test_the_gate_figure_rule_can_fail():
+    _proof('f218.require_within_cap(spent, gate_high_s(len(C)), cfg["cap_s"])',
+           'f218.require_within_cap(spent, 1.0, cfg["cap_s"])',
+           "test_the_cap_check_uses_the_gate_figure", "gate figure not used")
+
+
 def test_a_send_from_a_test_process_is_refused():
     with pytest.raises(RuntimeError, match="REFUSING"):
         lanes.send("F204", "ulb_42", np.eye(2), np.ones(2), "x", 2, None,

@@ -280,7 +280,7 @@ def run(replace: str | None = None) -> dict:
     import f25_emulator as fe
     import exp3_controls as ec
     import provenance
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, _ = provenance.start(OUT, resumable=False, replace=replace)
     t0 = time.perf_counter()
     f176_doc = json.loads(fe.F176_OUT.read_text(encoding="utf-8"))
     lam = f176_doc["rows"][0]["lam_mult"]

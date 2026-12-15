@@ -139,7 +139,7 @@ def run(replace: str | None = None, b5_features: bool = False) -> dict:
     import data
     import provenance
     out = OUT_B5 if b5_features else OUT
-    rid, _ = provenance.start(out, resumable=False)
+    rid, _ = provenance.start(out, resumable=False, replace=replace)
     t0 = time.perf_counter()
     df = data.load_ulb()
     rows = []

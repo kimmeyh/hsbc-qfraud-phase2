@@ -457,9 +457,9 @@ REGISTERED: dict[str, dict[str, str]] = {
         "-0.005": "P2-A24's margin, +/-0.005, written as its lower end",
         "9.9": "the mantissa of the weight gaps 9.89e-08 to 9.94e-08 in "
                "f204_device.json (max_weight_gap_to_exact), rounded",
-        "46.6": "f218_device.price(833)['high_s'] on 2026-12-13, after the "
-                "ledger held this sprint's F143 and F161 calls; a quote, "
-                "not a result",
+        "46.6": "f218_device.price(833)['high_s'], a fixed fit over F142's "
+                "three measured points that reads no ledger; the cap "
+                "check's per-call figure; a quote, not a result",
     },
     "F206_DEVICE.md": {
         **{f: "device test AUPRC in f206_device.json minus the proxy's "

@@ -3,7 +3,7 @@
     "number": 37,
     "name": "S on a later month, six device blocks, a non-convex problem, a free gate simulator suite",
     "branch": "feature/20261209_Sprint_37",
-    "status": "phase_5_validation",
+    "status": "phase_6_push",
     "plan_doc": "docs/sprints/SPRINT_37_PLAN.md",
     "pr": 173,
     "plan_approved": true,
@@ -65,7 +65,8 @@
       "R": "2026-12-11T20:17:49-05:00",
       "P": "2026-12-11T20:22:33-05:00",
       "M": "2026-12-12T21:35:20-05:00",
-      "L": "2026-12-13T23:50:59-05:00"
+      "L": "2026-12-13T23:50:59-05:00",
+      "S": "2026-12-15T09:36:24-05:00"
     },
     "task_issues": {
       "A": [
@@ -123,7 +124,7 @@
         191
       ]
     },
-    "review_task": null,
+    "review_task": "S",
     "task_estimates": {
       "E": 40,
       "F": 80,
@@ -311,5 +312,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }

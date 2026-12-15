@@ -215,16 +215,19 @@ def cloud(prob: dict, p_exact) -> dict:   # pragma: no cover - calls qBraid
             return {"status": f"not sent: {status}"}
         before = wallet.user_credits_value()
         job = dev.run(circuit, shots=shots)
-        t0 = time.time()
-        while not job.is_terminal_state():
-            if time.time() - t0 > JOB_WAIT_S:
-                return {"job_id": str(job.id), "status": "not finished in "
-                        f"{JOB_WAIT_S} s"}
-            time.sleep(5)
-        res = job.result()
-        after = wallet.user_credits_value()
         out["jobs"] += 1
-        require_balance_unchanged(before, after)
+        # The balance is compared on every path once a job is sent: a
+        # timeout or a failed read must not skip it (PR 173 review).
+        try:
+            t0 = time.time()
+            while not job.is_terminal_state():
+                if time.time() - t0 > JOB_WAIT_S:
+                    return {"job_id": str(job.id), "status": "not finished in "
+                            f"{JOB_WAIT_S} s"}
+                time.sleep(5)
+            res = job.result()
+        finally:
+            require_balance_unchanged(before, wallet.user_credits_value())
         counts = {str(k): int(v) for k, v in res.data.get_counts().items()}
         raw = (getattr(res, "details", None) or {}).get("cost")
         return {"job_id": str(job.id), "status": str(job.status()).replace("JobStatus.", ""),
@@ -257,13 +260,14 @@ def cloud(prob: dict, p_exact) -> dict:   # pragma: no cover - calls qBraid
         out["devices"][device_id] = entry
     # Only the change is kept: the repository is public.
     out["balance_change"] = round(wallet.user_credits_value() - start_balance, 6)
+    require_balance_unchanged(start_balance, start_balance + out["balance_change"])
     return out
 
 
 # ------------------------------------------------------------------- run
 def run(local_only: bool = False, replace: str | None = None) -> dict:
     import provenance
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, _ = provenance.start(OUT, resumable=False, replace=replace)
     t0 = time.perf_counter()
     prob = problem()
     ref = prob["state"]

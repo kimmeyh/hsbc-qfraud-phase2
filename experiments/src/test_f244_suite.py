@@ -147,3 +147,72 @@ def test_aer_counts_outside_the_sampling_bound_stop_the_run(monkeypatch):
     monkeypatch.setattr(f244, "aer_counts", lambda qc, n, noise: {"counts": {"0": n}})
     with pytest.raises(RuntimeError, match="aer at 100 shots is outside the sampling bound"):
         f244.run(local_only=True)
+
+
+def _fake_qbraid(monkeypatch, balances: list, job_terminal: bool, result_error=None):
+    """Stand-ins for the qBraid client: nothing is sent."""
+    import types
+
+    class Job:
+        id = "job"
+
+        def is_terminal_state(self):
+            return job_terminal
+
+        def result(self):
+            if result_error:
+                raise result_error
+            raise AssertionError("not reached in these tests")
+
+    class Device:
+        profile = SimpleNamespace(simulator=True, pricing=FREE)
+
+        def status(self):
+            return "ONLINE"
+
+        def run(self, circuit, shots):
+            return Job()
+
+    class Provider:
+        def __init__(self, api_key):
+            pass
+
+        def get_device(self, device_id):
+            return Device()
+
+    class Wallet:
+        def __init__(self, api_key):
+            self.reads = iter(balances)
+
+        def user_credits_value(self):
+            return next(self.reads)
+    runtime = types.ModuleType("qbraid.runtime")
+    runtime.QbraidProvider = Provider
+    client = types.ModuleType("qbraid_core.client")
+    client.QbraidClientV1 = Wallet
+    monkeypatch.setitem(sys.modules, "qbraid.runtime", runtime)
+    monkeypatch.setitem(sys.modules, "qbraid_core.client", client)
+    monkeypatch.setattr(f244, "load_key", lambda: "k")
+    monkeypatch.setattr(f244, "JOB_WAIT_S", 0)
+
+
+def test_a_timed_out_job_still_has_its_balance_checked(monkeypatch):
+    """PR 173 review: a job that did not finish returned before the balance
+    was read, so a charge from it was never compared."""
+    _fake_qbraid(monkeypatch, [10.0, 10.0, 9.0], job_terminal=False)
+    with pytest.raises(RuntimeError, match="STOPPING: the balance changed"):
+        f244.cloud({"circuit": None, "qubits": 2}, None)
+
+
+def test_a_failed_read_still_has_its_balance_checked(monkeypatch):
+    _fake_qbraid(monkeypatch, [10.0, 10.0, 9.0], job_terminal=True,
+                 result_error=ValueError("bad payload"))
+    with pytest.raises(RuntimeError, match="STOPPING: the balance changed"):
+        f244.cloud({"circuit": None, "qubits": 2}, None)
+
+
+def test_the_balance_on_every_path_rule_can_fail():
+    _proof("            require_balance_unchanged(before, wallet.user_credits_value())",
+           "            pass",
+           "test_a_timed_out_job_still_has_its_balance_checked",
+           "a timed-out job's charge ignored")

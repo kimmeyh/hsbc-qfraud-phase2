@@ -142,7 +142,7 @@ def run(replace: str | None = None) -> dict:
     import provenance
     from sklearn.metrics import average_precision_score
     require_windows_before(WINDOWS, SCORED[0])
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, _ = provenance.start(OUT, resumable=False, replace=replace)
     t0 = time.perf_counter()
     f = build()
     y_pm1 = np.where(f["yev"] == 1, 1, -1)

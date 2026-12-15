@@ -38,18 +38,23 @@ exploratory.
 | 50 | 0.0086 | 9.9e-08 | 0.764757 | 0.764481 | -0.000276 | 0.800 |
 | 51 | 0.0102 | 9.9e-08 | 0.762093 | 0.761976 | -0.000117 | 0.800 |
 
-Each call cost 31 to 34 metered seconds (quoted 21 to 31 before this
-sprint's F143 and F161 calls).
+Each call cost 31 to 34 metered seconds (the block was quoted at 21 to
+31 s per call by `qpu_cost_model.quote`).
 
 ## Why seed 51 ran later
 
-The module checks, before each call, that the seconds spent plus the
-quote's high figure for the next call stay inside the cap. The quote
-learns from the ledger. After this sprint's F143 and F161 calls it
-quoted 46.6 s high at 833 variables, and 296 + 46.6 passes 340. So on
-2026-12-12 seed 51 was not sent. The team lead approved the one call
-with the cap raised to 390 s (D15 option 1, 2026-12-14), amendment
-P2-A30 was committed first, and the call cost 32 s.
+The module checks, before each call, that the seconds spent plus a
+per-call high figure stay inside the cap. That figure comes from
+`f218_device.price`, a fixed line through F142's three measured points,
+which gives 46.6 s high at 833 variables before every call; it does not
+read the ledger. The block had been sized with a different estimator
+(`qpu_cost_model.quote`), and the calls cost more than its high figure.
+After nine calls (296 s), 296 + 46.6 passes 340, so on 2026-12-12 seed
+51 was not sent. The team lead approved the one call with the cap
+raised to 390 s (D15 option 1, 2026-12-13), amendment P2-A30 was
+committed first, and the call cost 32 s. P2-A31 corrects P2-A30's
+account of the cause (PR 173 review). The module's dry-run block now
+shows the cap check's own figure.
 
 ## Limits
 

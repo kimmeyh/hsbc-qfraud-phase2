@@ -12,7 +12,8 @@ with seeded weak learners) and scored by F142's scorer (`_score`: the
 lane metrics and B4's in-segment edge against the matched random
 control), plus outcome blocks.
 F143: telecom_churn with all 18 features (B4 dropped `age`), seeds
-42-46, 987 variables; the same builder with the drop lifted
+42-46, 969 variables (P2-A28 said 987; P2-A29 corrects it); the same
+builder with the drop lifted
 (`all_features`).
 
     <venv python> experiments/phase2/src/f161_b4_device.py --card F161 --dry-run

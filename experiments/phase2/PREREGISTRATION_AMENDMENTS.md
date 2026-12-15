@@ -1332,3 +1332,23 @@ and 296 + 46.6 is above P2-A24's 340 s cap. No call was sent.
 51. The cap check, the margin, the reference, the screen rule of P2-A29
 and the scoring are unchanged. The result is read on 10 seeds when the
 call succeeds, and on 9 seeds, stated as such, when it does not.
+
+### P2-A31. 2026-12-15: Correction to P2-A30, the cause of the refusal at seed 51
+
+- **Filed section**: as P2-A24
+- **Kind**: result note
+- **Result file**: `experiments/phase2/results/f204_device.json`
+
+Corrects P2-A30 (found by the PR 173 review). P2-A30 says the cost
+quote was "refitted on this sprint's F143 and F161 calls". It was not.
+The cap check uses `f218_device.price`, a fixed least-squares line
+through F142's three measured points; it reads no ledger and gave
+46.6 s high at 833 variables before every F204 call. The block itself
+was sized with a different estimator, `qpu_cost_model.quote` (21 to
+31 s per call). So the refusal followed from the fixed gate figure and
+the real spend: the calls cost 31 to 34 s each, 296 s for nine, and
+296 + 46.6 is above 340. The figures, the cap change and the result
+are unchanged. From this entry on, the dry-run block of
+`f157_device_lanes.py` shows the cap check's own per-call figure and
+the cap that admits every call, so the cap approved and the cap
+enforced use one estimator.

@@ -45,6 +45,26 @@ REFUSED = {
     "Get-ChildItem -Recurse | Select-String":
         "Get-ChildItem -Recurse -Filter *.md | Select-String 'x'",
     "gci -r | sls": "gci -r *.md | sls x",
+    # PR 173 review: forms the first version allowed.
+    "inside a for loop": "for f in a; do grep -r x .; done",
+    "inside an if": "if true; then grep -r x .; fi",
+    "after env": "env grep -r x .",
+    "after env with an option": "env -i grep -r x .",
+    "after timeout": "timeout 5 grep -r x .",
+    "after nice -n": "nice -n 10 grep -r x .",
+    "in a subshell": "(grep -r x .)",
+    "in a command substitution": "echo $(grep -r x .)",
+    "in backticks": "echo `grep -r x .`",
+    "in bash -c": "bash -c 'grep -rn x .'",
+    "in sh -c, double-quoted": 'sh -c "grep -r x ."',
+    "abbreviated --recursive": "grep --recursiv x .",
+    "shortest --recursive": "grep --rec x .",
+    "abbreviated --dereference-recursive": "grep --deref x .",
+    "--directories recurse as two words": "grep --directories recurse x .",
+    "abbreviated --directories": "grep --dir=recurse x .",
+    "abbreviated recurse value": "grep --directories=rec x .",
+    "-d with recurse attached": "grep -drecurse x .",
+    "-d last in a group": "grep -id recurse x .",
 }
 
 ALLOWED = {
@@ -64,6 +84,16 @@ ALLOWED = {
     "git ls-files | xargs grep": "git ls-files '*.md' | xargs grep -l x",
     "Get-ChildItem without -Recurse": "Get-ChildItem docs | Select-String x",
     "grep after --": "grep -n -- -r a.md",
+    "--regexp is not --recursive": "grep --regexp=x a.md",
+    "-d read": "grep -dread x a.md",
+    # `re` abbreviates both `read` and `recurse`; GNU grep refuses it as
+    # ambiguous, so it is not a recursive search.
+    "-d with an ambiguous value": "grep -d re x a.md",
+    "-d skip": "grep -d skip x a.md",
+    "--directories=skip": "grep --directories=skip x a.md",
+    "timeout before a plain grep": "timeout 5 grep -n x a.md",
+    "bash -c with git grep": "bash -c 'git grep -n x'",
+    "parentheses in quoted text": 'echo "(grep -r x .)"',
 }
 
 
@@ -129,9 +159,68 @@ def test_the_short_option_refusal_can_fail():
 
 
 def test_the_long_option_refusal_can_fail():
-    _proof('        if tok in ("--recursive", "--dereference-recursive",',
-           '        if tok in ("--dereference-recursive",',
+    _proof('LONG_RECURSIVE = (("--recursive", 5), ("--dereference-recursive", 5))',
+           'LONG_RECURSIVE = (("--dereference-recursive", 5),)',
            'test_a_refused_form_is_refused[grep --recursive]', "--recursive")
+
+
+def test_the_long_prefix_rule_can_fail():
+    _proof("    if any(len(name) >= least and full.startswith(name)",
+           "    if any(len(name) >= least and full == name",
+           'test_a_refused_form_is_refused[abbreviated --recursive]',
+           "abbreviated long option")
+
+
+def test_the_directories_rule_can_fail():
+    _proof('        return is_recurse(value if eq else nxt)',
+           '        return False',
+           'test_a_refused_form_is_refused[--directories recurse as two words]',
+           "--directories recurse")
+
+
+def test_the_attached_d_rule_can_fail():
+    _proof('            return is_recurse(group[i + 1:] or nxt)',
+           '            return False',
+           'test_a_refused_form_is_refused[-d with recurse attached]',
+           "-d recurse attached")
+
+
+def test_the_recurse_value_rule_can_fail():
+    _proof('    return value is not None and len(value) >= 3 and "recurse".startswith(value)',
+           '    return value is not None and "recurse".startswith(value)',
+           'test_a_look_alike_is_allowed[-d with an ambiguous value]',
+           "recurse value prefix")
+
+
+def test_the_keyword_prefix_rule_can_fail():
+    _proof('            "do", "then", "else", "elif", "if", "while", "until", "!", "{"}',
+           '            "then", "else", "elif", "if", "while", "until", "!", "{"}',
+           'test_a_refused_form_is_refused[inside a for loop]', "do keyword")
+
+
+def test_the_wrapper_rule_can_fail():
+    _proof('WRAPPERS = {"env", "timeout", "nice", "stdbuf"}',
+           'WRAPPERS = {"env", "nice", "stdbuf"}',
+           'test_a_refused_form_is_refused[after timeout]', "timeout wrapper")
+
+
+def test_the_wrapper_argument_rule_can_fail():
+    _proof("            while toks and WRAPPER_ARG.match(toks[0]):",
+           "            while False:",
+           'test_a_refused_form_is_refused[after nice -n]', "wrapper arguments")
+
+
+def test_the_subshell_rule_can_fail():
+    _proof("    lines = [SUBSHELL.sub(",
+           "    lines = [(lambda new, ln: ln)(",
+           'test_a_refused_form_is_refused[in a command substitution]',
+           "command substitution")
+
+
+def test_the_shell_c_rule_can_fail():
+    _proof("    for m in SHELL_C.finditer(strip_heredoc_bodies(cmd)):",
+           "    for m in []:",
+           'test_a_refused_form_is_refused[in bash -c]', "bash -c payload")
 
 
 def test_the_egrep_refusal_can_fail():

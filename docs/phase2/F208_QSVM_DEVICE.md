@@ -1,9 +1,10 @@
 # F208: B5's QSVM on Dirac-3S
 
 Sprint 37 Task K (#184). Module `experiments/phase2/src/f208_qsvm_device.py`;
-result `experiments/phase2/results/f208_qsvm_device.json`, beside F207's
-exact and emulated lanes in
-`experiments/phase2/results/f207_qsvm_emulated.json`. **Measured [HW]**,
+result `experiments/phase2/results/f208_qsvm_device.json`, beside the
+exact solve of the same problem (B5's features) in
+`experiments/phase2/results/f207_qsvm_b5_features.json`, the module's
+reference. **Measured [HW]**,
 Dirac-3S, 10 calls, 12.0 metered seconds (cap 120 s, approved as D10 on
 2026-12-12). Amendment P2-A26. Labeled exploratory.
 
@@ -41,11 +42,13 @@ time including the queue.
 
 ## Limits
 
-- On 7 of the 10 seeds the device's chosen variable index differs from
-  the exact solve's (for example 19 against 20 on seed 42), yet the test
-  scores are identical row for row on the seeds checked (42 to 44). Why
-  two indices give the same scores is **Unverified**; a likely reading is
-  that the two variables encode the same ranking.
+- The device chose the same variable as the exact solve on all 10 seeds
+  (for example index 19 on seed 42). On seed 48 the device also set
+  index 24 to about 1e-7, which does not change the ranking. (Corrected
+  2026-12-15, PR 173 review: this bullet first compared the device with
+  the exact solve in `f207_qsvm_emulated.json`, a different problem
+  whose features differ from B5's on 9 of 10 seeds, and reported a
+  difference on 7 seeds that the device does not have.)
 - The problems' dynamic range is 21.2 to 42.7 dB, above the 23 dB design
   figure on 8 of 10 (`experiments/phase2/results/f229_dynamic_range.json`,
   rerun 2026-12-13). The device still returned the exact answer on all

@@ -338,7 +338,7 @@ def f157_lanes(seed: int) -> dict:
 
 def run(replace: str | None = None) -> dict:
     import provenance
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, _ = provenance.start(OUT, resumable=False, replace=replace)
     t0 = time.perf_counter()
     rows, s, keep = [], None, None
     for seed in SEEDS:
