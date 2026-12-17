@@ -1,0 +1,967 @@
+{
+ "card": "F204",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "HW",
+ "device_type": "dirac-3s",
+ "settings": {
+  "sum_constraint": 1.0,
+  "relaxation_schedule": 2,
+  "num_samples": 8
+ },
+ "config": "full",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A24, P2-A29, P2-A30",
+ "cap_s": 390.0,
+ "metered_seconds": 328.0,
+ "rows": [
+  {
+   "card": "F204",
+   "unit": "ulb_42",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e0ce7e01c0036d8cda982",
+   "metered_seconds": 33.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 55.1,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "20c6833744d137a999cd2e9381bea381ebdf72cde650ea3fa28b808db7069e3a",
+   "stored": "device_samples/f204_ulb_42_6b1e0ce7e01c0036d8cda982.json",
+   "status": "ok",
+   "objective_best": -0.9975990378890076,
+   "objective_exact": -0.9975990378888391,
+   "sample_objectives": [
+    -0.9975990378890076
+   ],
+   "max_weight_gap_to_exact": 1.9875320633896097e-07,
+   "dataset": "ulb",
+   "seed": 42,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.014098158428055285,
+    "linear_spread_over_resolvable": 0.017231082523183616,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.8244579955473492,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 42,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 302,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56430,
+        "fp": 221,
+        "fn": 14,
+        "tp": 81
+       },
+       "recall": 0.8526315789473684,
+       "precision": 0.2682119205298013
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56648,
+        "fp": 3,
+        "fn": 41,
+        "tp": 54
+       },
+       "recall": 0.5684210526315789,
+       "precision": 0.9473684210526315
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3327,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53409,
+        "fp": 3242,
+        "fn": 10,
+        "tp": 85
+       },
+       "recall": 0.8947368421052632,
+       "precision": 0.02554854223023745
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_42.npz",
+       "sha256": "feb1d8b213dfdee2fe6059f56390a083dfa4f61d578399bded8437824f7155fe",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_43",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e0e62e01c0036d8cda983",
+   "metered_seconds": 34.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 56.1,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "a14eba9042840c0e1cb419fda79e034a06045557b824216bf3d1d9f69bb01222",
+   "stored": "device_samples/f204_ulb_43_6b1e0e62e01c0036d8cda983.json",
+   "status": "ok",
+   "objective_best": -0.9975990387015714,
+   "objective_exact": -0.9975990387015661,
+   "sample_objectives": [
+    -0.9975990387015714
+   ],
+   "max_weight_gap_to_exact": 9.929791976084207e-08,
+   "dataset": "ulb",
+   "seed": 43,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.007049079214027643,
+    "linear_spread_over_resolvable": 0.00939877228537019,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7827840658336387,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 43,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 288,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56439,
+        "fp": 212,
+        "fn": 19,
+        "tp": 76
+       },
+       "recall": 0.8,
+       "precision": 0.2638888888888889
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56648,
+        "fp": 3,
+        "fn": 41,
+        "tp": 54
+       },
+       "recall": 0.5684210526315789,
+       "precision": 0.9473684210526315
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3425,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53307,
+        "fp": 3344,
+        "fn": 14,
+        "tp": 81
+       },
+       "recall": 0.8526315789473684,
+       "precision": 0.02364963503649635
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_43.npz",
+       "sha256": "11f86003d8f01db65300c6ff38a4301e68b020654424334b02cd390a2f07e173",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_44",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e0fbee01c0036d8cda984",
+   "metered_seconds": 33.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 58.1,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "0666cb950d06fe8aa0d3c114fedb3753b1431b1e24fe00a3ce00c2bfa95bb561",
+   "stored": "device_samples/f204_ulb_44_6b1e0fbee01c0036d8cda984.json",
+   "status": "ok",
+   "objective_best": -0.9975990385661218,
+   "objective_exact": -0.99759903856611,
+   "sample_objectives": [
+    -0.9975990385661218
+   ],
+   "max_weight_gap_to_exact": 9.929808194491033e-08,
+   "dataset": "ulb",
+   "seed": 44,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.007049079214027643,
+    "linear_spread_over_resolvable": 0.00939877228537019,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7641104383795805,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 44,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 286,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56445,
+        "fp": 206,
+        "fn": 15,
+        "tp": 80
+       },
+       "recall": 0.8421052631578947,
+       "precision": 0.27972027972027974
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56647,
+        "fp": 4,
+        "fn": 42,
+        "tp": 53
+       },
+       "recall": 0.5578947368421052,
+       "precision": 0.9298245614035088
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3340,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53395,
+        "fp": 3256,
+        "fn": 11,
+        "tp": 84
+       },
+       "recall": 0.8842105263157894,
+       "precision": 0.025149700598802394
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_44.npz",
+       "sha256": "7498f1b68a745def206074ee34112c9f6641909820caab5253b58f741b6cc9c5",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_45",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e109ae01c0036d8cda985",
+   "metered_seconds": 32.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 52.2,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "b90d0760de29c1ffa44767a038a4a02df881322b082a7fd1e6e1a7d376501e5f",
+   "stored": "device_samples/f204_ulb_45_6b1e109ae01c0036d8cda985.json",
+   "status": "ok",
+   "objective_best": -0.9975990386338551,
+   "objective_exact": -0.9975990386338296,
+   "sample_objectives": [
+    -0.9975990386338551
+   ],
+   "max_weight_gap_to_exact": 9.929800085829721e-08,
+   "dataset": "ulb",
+   "seed": 45,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.006265848190249261,
+    "linear_spread_over_resolvable": 0.007832310237813427,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.8087715404660808,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 45,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56444,
+        "fp": 207,
+        "fn": 17,
+        "tp": 78
+       },
+       "recall": 0.8210526315789474,
+       "precision": 0.2736842105263158
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56650,
+        "fp": 1,
+        "fn": 39,
+        "tp": 56
+       },
+       "recall": 0.5894736842105263,
+       "precision": 0.9824561403508771
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3357,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53376,
+        "fp": 3275,
+        "fn": 13,
+        "tp": 82
+       },
+       "recall": 0.8631578947368421,
+       "precision": 0.024426571343461424
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_45.npz",
+       "sha256": "511491cfb066155ffd7d5627aea85b3d0f4745104353944383ed78ce01b655ef",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_46",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e120de01c0036d8cda986",
+   "metered_seconds": 33.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 57.7,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "d9f2af319434be595aabf3953b9e553339fd55cc5b1518f38cc06dcb1bd5127a",
+   "stored": "device_samples/f204_ulb_46_6b1e120de01c0036d8cda986.json",
+   "status": "ok",
+   "objective_best": -0.997599038566108,
+   "objective_exact": -0.997599038566108,
+   "sample_objectives": [
+    -0.997599038566108
+   ],
+   "max_weight_gap_to_exact": 9.941811808891234e-08,
+   "dataset": "ulb",
+   "seed": 46,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.006265848190249261,
+    "linear_spread_over_resolvable": 0.007832310237813427,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7698504356122955,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 46,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 299,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56434,
+        "fp": 217,
+        "fn": 13,
+        "tp": 82
+       },
+       "recall": 0.8631578947368421,
+       "precision": 0.27424749163879597
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56647,
+        "fp": 4,
+        "fn": 42,
+        "tp": 53
+       },
+       "recall": 0.5578947368421052,
+       "precision": 0.9298245614035088
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3405,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53330,
+        "fp": 3321,
+        "fn": 11,
+        "tp": 84
+       },
+       "recall": 0.8842105263157894,
+       "precision": 0.024669603524229075
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_46.npz",
+       "sha256": "c93511e4fc194a91634fc9b1edb6de5be8e4c595baded093ed72e2afbe2092d1",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_47",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e141ce01c0036d8cda987",
+   "metered_seconds": 34.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 59.4,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "7bd623c4d41c8acfcd20bf146171718461a381b95f00ed0d6af57728a02035c0",
+   "stored": "device_samples/f204_ulb_47_6b1e141ce01c0036d8cda987.json",
+   "status": "ok",
+   "objective_best": -0.9975990385999653,
+   "objective_exact": -0.9975990385999662,
+   "sample_objectives": [
+    -0.9975990385999653
+   ],
+   "max_weight_gap_to_exact": 9.917800522312413e-08,
+   "dataset": "ulb",
+   "seed": 47,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.004699386142685095,
+    "linear_spread_over_resolvable": 0.004699386142685095,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7937034871326134,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 47,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 296,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56433,
+        "fp": 218,
+        "fn": 17,
+        "tp": 78
+       },
+       "recall": 0.8210526315789474,
+       "precision": 0.2635135135135135
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56650,
+        "fp": 1,
+        "fn": 39,
+        "tp": 56
+       },
+       "recall": 0.5894736842105263,
+       "precision": 0.9824561403508771
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3462,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53272,
+        "fp": 3379,
+        "fn": 12,
+        "tp": 83
+       },
+       "recall": 0.8736842105263158,
+       "precision": 0.023974581166955517
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_47.npz",
+       "sha256": "3af4c03ab457da163a757caafd004431b8c9363cd301a06f5f100db43b9c3617",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_48",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e15cee01c0036d8cda988",
+   "metered_seconds": 32.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 58.3,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "b7c059870d6f786518ceb30ae36e2ded2be80efd765f917dd0ab825c660ab077",
+   "stored": "device_samples/f204_ulb_48_6b1e15cee01c0036d8cda988.json",
+   "status": "ok",
+   "objective_best": -0.997599038464519,
+   "objective_exact": -0.9975990384645366,
+   "sample_objectives": [
+    -0.997599038464519
+   ],
+   "max_weight_gap_to_exact": 9.917816746812455e-08,
+   "dataset": "ulb",
+   "seed": 48,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.006265848190249261,
+    "linear_spread_over_resolvable": 0.007832310237813427,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.856549644252381,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 48,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56451,
+        "fp": 200,
+        "fn": 10,
+        "tp": 85
+       },
+       "recall": 0.8947368421052632,
+       "precision": 0.2982456140350877
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56650,
+        "fp": 1,
+        "fn": 39,
+        "tp": 56
+       },
+       "recall": 0.5894736842105263,
+       "precision": 0.9824561403508771
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3500,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53239,
+        "fp": 3412,
+        "fn": 7,
+        "tp": 88
+       },
+       "recall": 0.9263157894736842,
+       "precision": 0.025142857142857144
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_48.npz",
+       "sha256": "829abee61578d7c5b4ec172cc63699bf6717547c4d39e1a201e76f480c9187d3",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_49",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e177ce01c0036d8cda989",
+   "metered_seconds": 34.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 57.8,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "3afe3c54b572e0c9d000127e17b7ac052ce283b12ff62f266d0d61abb7d6f616",
+   "stored": "device_samples/f204_ulb_49_6b1e177ce01c0036d8cda989.json",
+   "status": "ok",
+   "objective_best": -0.9975990384306739,
+   "objective_exact": -0.9975990384306641,
+   "sample_objectives": [
+    -0.9975990384306739
+   ],
+   "max_weight_gap_to_exact": 9.917820797348403e-08,
+   "dataset": "ulb",
+   "seed": 49,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.007832310237806025,
+    "linear_spread_over_resolvable": 0.010965234332926954,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7974709163629055,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 49,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 314,
+       "budget_met": false,
+       "confusion": {
+        "tn": 56414,
+        "fp": 237,
+        "fn": 18,
+        "tp": 77
+       },
+       "recall": 0.8105263157894737,
+       "precision": 0.24522292993630573
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56648,
+        "fp": 3,
+        "fn": 41,
+        "tp": 54
+       },
+       "recall": 0.5684210526315789,
+       "precision": 0.9473684210526315
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3412,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53322,
+        "fp": 3329,
+        "fn": 12,
+        "tp": 83
+       },
+       "recall": 0.8736842105263158,
+       "precision": 0.02432590855803048
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_49.npz",
+       "sha256": "83a1e31619d5cdaec7af2040aaaa4500344b13136340f9585bf49fc8425e0f85",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_50",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1e1908e01c0036d8cda98a",
+   "metered_seconds": 31.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 56.0,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "58f422a71f5239baec75dfd020ef4aee0291b0c6a7e70e9653fce9d48e95784f",
+   "stored": "device_samples/f204_ulb_50_6b1e1908e01c0036d8cda98a.json",
+   "status": "ok",
+   "objective_best": -0.9975990380243713,
+   "objective_exact": -0.9975990380243009,
+   "sample_objectives": [
+    -0.9975990380243713
+   ],
+   "max_weight_gap_to_exact": 9.893862224722577e-08,
+   "dataset": "ulb",
+   "seed": 50,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.008615541261591808,
+    "linear_spread_over_resolvable": 0.010965234332926954,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7644805851135859,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 50,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 286,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56441,
+        "fp": 210,
+        "fn": 19,
+        "tp": 76
+       },
+       "recall": 0.8,
+       "precision": 0.26573426573426573
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56648,
+        "fp": 3,
+        "fn": 41,
+        "tp": 54
+       },
+       "recall": 0.5684210526315789,
+       "precision": 0.9473684210526315
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3456,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53278,
+        "fp": 3373,
+        "fn": 12,
+        "tp": 83
+       },
+       "recall": 0.8736842105263158,
+       "precision": 0.024016203703703703
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_50.npz",
+       "sha256": "e92316304095ff175d7390ee2bcaf326a458fa6dafbe23d44ff8574c2b8258e1",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  },
+  {
+   "card": "F204",
+   "unit": "ulb_51",
+   "device_type": "dirac-3s",
+   "evidence_tag": "HW",
+   "job_id": "6b1f7837e01c0036d8cda9b8",
+   "metered_seconds": 32.0,
+   "metered_seconds_parsed": true,
+   "wall_seconds_including_queue": 62.0,
+   "settings": {
+    "sum_constraint": 1.0,
+    "relaxation_schedule": 2,
+    "num_samples": 8
+   },
+   "problem_sha256": "7340d7dd3809fe506b156368f0384813f113732e52b5311354d006c07bc7f66f",
+   "stored": "device_samples/f204_ulb_51_6b1f7837e01c0036d8cda9b8.json",
+   "status": "ok",
+   "objective_best": -0.9975990383968296,
+   "objective_exact": -0.997599038396777,
+   "sample_objectives": [
+    -0.9975990383968296
+   ],
+   "max_weight_gap_to_exact": 9.91782485280663e-08,
+   "dataset": "ulb",
+   "seed": 51,
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.010182003309148573,
+    "linear_spread_over_resolvable": 0.010965234332926954,
+    "pass": false
+   },
+   "device": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7619760930959744,
+     "outcome": {
+      "name": "f204_device_ulb_test",
+      "seed": 51,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 288,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56439,
+        "fp": 212,
+        "fn": 19,
+        "tp": 76
+       },
+       "recall": 0.8,
+       "precision": 0.2638888888888889
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56648,
+        "fp": 3,
+        "fn": 41,
+        "tp": 54
+       },
+       "recall": 0.5684210526315789,
+       "precision": 0.9473684210526315
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3419,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53312,
+        "fp": 3339,
+        "fn": 15,
+        "tp": 80
+       },
+       "recall": 0.8421052631578947,
+       "precision": 0.023398654577361802
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_device_ulb_test_51.npz",
+       "sha256": "d2f0022605e4afb7876b5eb80e52b6d9eb03ab5ce1064c953a101b52629cea2a",
+       "n_rows": 56746
+      }
+     }
+    }
+   }
+  }
+ ],
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f157_device_lanes.py",
+  "generator_commit": "181145b01878ec0d41d21b99ad4fc92b35602052",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "ebae631b81b647848bbbf123d8af9d7d",
+  "resumed": 1,
+  "later_commits": [
+   {
+    "generator_commit": "01f34237489c226b001f7f2887b2bc953f71e1fa",
+    "generator_clean": true
+   }
+  ]
+ }
+}

@@ -591,6 +591,71 @@ def test_every_outside_claim_names_its_source():
 # Each target occurs exactly once in its document (expect_occurrences=1),
 # so a moved or repeated target refuses instead of proving nothing.
 
+# ------------------------------------- the documents follow every result
+# Sprint 37 i3 (option c): six device results landed after the learning-
+# documents task closed, and the team lead found the documents without them
+# at validation (A6). From Phase 5 on, each document's newest change-list
+# entry is dated no earlier than the newest commit of a top-level Phase 2
+# result file. Before Phase 5 the task has not run yet, so the check waits;
+# the per-entry content is still judged by reading.
+CHANGE_ENTRY = re.compile(r"^- \*\*\d+\.\d+, (\d{4}-\d\d-\d\d)\*\*", re.M)
+BEFORE_THE_TASK = ("phase_1", "phase_2", "phase_3", "phase_4")
+RESULTS_GLOB = ":(glob)experiments/phase2/results/*.json"
+
+
+def stale_doc_problems(docs: dict[str, str], newest_result: str) -> list[str]:
+    out = []
+    for doc, text in docs.items():
+        newest = max(CHANGE_ENTRY.findall(text), default="")
+        if newest < newest_result:
+            out.append(f"{doc}: newest change-list entry is "
+                       f"{newest or 'missing'}, before the newest result "
+                       f"commit, {newest_result}")
+    return out
+
+
+def _sprint_phase() -> str:
+    import json
+    path = ROOT / ".claude" / "sprint_status.json"
+    return str(json.loads(path.read_text(encoding="utf-8"))
+               .get("current_sprint", {}).get("status") or "")
+
+
+def test_the_documents_are_dated_after_the_newest_result():
+    if _sprint_phase().startswith(BEFORE_THE_TASK):
+        return                       # the sprint's task has not run yet
+    out = subprocess.run(["git", "log", "-1", "--format=%cs", "--",
+                          RESULTS_GLOB], capture_output=True, text=True,
+                         cwd=str(ROOT))
+    newest = out.stdout.strip()
+    if out.returncode != 0 or not re.fullmatch(r"\d{4}-\d\d-\d\d", newest):
+        pytest.fail(f"cannot read the newest result commit (git exited "
+                    f"{out.returncode}): {out.stderr.strip()[:200]}")
+    _none(stale_doc_problems(_docs(), newest),
+          "learning documents older than the newest result")
+
+
+def test_the_date_rule_flags_an_older_document():
+    docs = {"a.md": "- **1.2, 2026-12-14**: x\n- **1.1, 2026-12-01**: y\n",
+            "b.md": "- **1.1, 2026-12-01**: y\n",
+            "c.md": "no change list\n"}
+    assert stale_doc_problems(docs, "2026-12-14") == [
+        "b.md: newest change-list entry is 2026-12-01, before the newest "
+        "result commit, 2026-12-14",
+        "c.md: newest change-list entry is missing, before the newest "
+        "result commit, 2026-12-14"]
+
+
+def test_the_date_rule_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    assert_can_fail([Mutation(Path(__file__), "        if newest < newest_"
+                              + "result:", "        if False:",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_the_date_rule_flags_an_older_document",
+                        ROOT), "the date comparison removed")
+
+
 def _fails(doc, old, new, node, label):
     from injection import Mutation, assert_can_fail, run_pytest
     assert_can_fail([Mutation(DOCS / doc, old, new, expect_occurrences=1)],

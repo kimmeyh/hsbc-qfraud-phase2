@@ -299,6 +299,11 @@ Nothing in this stage is time-bound. Schedule on value.
         a classical solver finds the same optimum and the run could not
         show an advantage. F240 (team lead, D7
         option 1) looks for a non-convex problem before more device time
+      - **Progress 2026-12-11** (Sprint 37, F240 and F221, zero metered):
+        the non-convex cardinality form leaves a gap below greedy that
+        cheap classical search closes (`docs/phase2/F240_NONCONVEX.md`).
+        F250 (Sprint 38, D16 option 1) solves the form exactly and scores
+        every solver's selection on held-out rows
 - [ ] **C**: 4. Replication under source protocol -- H1a reproduces Loke et al.
       under their split and comparator, target AUC-PR 0.80, then re-evaluates
       under ours
@@ -328,6 +333,12 @@ Nothing in this stage is time-bound. Schedule on value.
         segment that can be scored, the champion's recall is already at the
         0.5% budget's maximum, so the measure cannot show an edge
         (`docs/phase2/EXP5_ROUTER.md`)
+      - **Progress 2026-12-13** (Sprint 37, F161 and F143 on Dirac-3S,
+        506 metered seconds, each block approved first): B4's in-segment
+        edges stay negative on Dirac-3S, with or without the dropped
+        feature, so the replication lane closes. F238: Experiment 5b's
+        segment S acceptance does not hold on months 5 and 6, so routing
+        S to the proxy is closed
 - [ ] **C**: 6. Scaling claim -- end-to-end training time against sample count,
       including Hamiltonian construction
       - Backlog: F110
@@ -347,6 +358,11 @@ Nothing in this stage is time-bound. Schedule on value.
       classical baseline, **reported whatever the outcome** (proposal section 7:
       hands-on Braket "makes a Phase 2 gate-based arm a commitment")
       - Backlog: F6, F106, F107, F116 (HOLD), F117 (HOLD)
+      - **Progress 2026-12-11** (Sprint 37, F244, F245 and F224, zero
+        credits): the free simulators agree with our reference, no exact
+        circuit optimizer removes a two-qubit gate, and the Riemannian,
+        measurement-free model was undertrained and below F106's circuit
+        (F252, Sprint 38, trains it to convergence)
 - [ ] **H+C**: Router acceptance -- at least one point of recall at the 0.5%
       budget above the classical champion alone, out of time, on prespecified
       segments, against a matched random-segment control (proposal section 5,

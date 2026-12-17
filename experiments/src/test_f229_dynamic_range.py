@@ -160,8 +160,42 @@ def test_each_refusal_can_fail():
             ("    if len(z.files) != 2:\n", "    if False:\n",
              "test_a_problem_without_a_record_is_ranged_from_its_stored_arrays",
              "stored arrays that are not (J, C)"),
-            ('        hit = rec.get(s["job_id"]) or from_arrays(s.get("arrays_file"), store)\n',
-             '        hit = rec.get(s["job_id"])\n',
+            ('        hit = (rec.get(s["job_id"]) or from_arrays(s.get("arrays_file"), store)\n',
+             '        hit = (rec.get(s["job_id"])\n',
              "test_a_problem_without_a_record_is_ranged_from_its_stored_arrays",
-             "the stored arrays not read")):
+             "the stored arrays not read"),
+            ('               or problems.get(s.get("problem_sha256")))\n',
+             '               or None)\n',
+             "test_a_problem_is_ranged_from_its_dry_run_by_hash",
+             "the dry run's range not matched by hash"),
+            ('            if sha in out and out[sha]["dynamic_range_db"] != float(v):\n',
+             "            if False:\n",
+             "test_a_problem_hash_with_two_ranges_is_refused",
+             "a problem hash recorded with two ranges")):
         _proof(old, new, node, label)
+
+
+def _dry(tmp_path, name, rows):
+    (tmp_path / name).write_text(json.dumps({"rows": rows}), encoding="utf-8")
+    return name
+
+
+def test_a_problem_is_ranged_from_its_dry_run_by_hash(tmp_path):
+    """Sprint 37: F161 and F143 store no arrays; their dry runs record the
+    range beside the problem hash every metered send was checked against."""
+    rel = _dry(tmp_path, "d.json", [{"hamiltonian_sha256": "abc",
+                                     "dynamic_range_db": 8.1}])
+    probs = f229.by_problem((rel,), tmp_path)
+    got = f229.rows([{"job_id": "j", "problem_sha256": "abc"}], {},
+                    store=tmp_path, problems=probs)[0]
+    assert got["dynamic_range_db"] == 8.1 and got["source"] == rel
+    miss = f229.rows([{"job_id": "k", "problem_sha256": "zzz"}], {},
+                     store=tmp_path, problems=probs)[0]
+    assert miss["dynamic_range_db"] is None
+
+
+def test_a_problem_hash_with_two_ranges_is_refused(tmp_path):
+    a = _dry(tmp_path, "a.json", [{"hamiltonian_sha256": "abc", "dynamic_range_db": 8.1}])
+    b = _dry(tmp_path, "b.json", [{"hamiltonian_sha256": "abc", "dynamic_range_db": 9.0}])
+    with pytest.raises(RuntimeError, match="two ranges"):
+        f229.by_problem((a, b), tmp_path)

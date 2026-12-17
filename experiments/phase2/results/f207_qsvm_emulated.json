@@ -1,0 +1,2653 @@
+{
+ "card": "F207",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "dataset": "ulb",
+ "label": "exploratory; emulated, not device evidence",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A20",
+ "spike": {
+  "date": "2026-12-11",
+  "seed": 42,
+  "fit_s": 0.3,
+  "load_s": 23.5
+ },
+ "problem": "B5: sign-augmented primal QSVM, k=13, 27 variables, relaxation_schedule 2, num_samples 1",
+ "rows": [
+  {
+   "seed": 42,
+   "arm": "emulate",
+   "features": [
+    "V17",
+    "V14",
+    "V10",
+    "V12",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V5"
+   ],
+   "n_variables": 27,
+   "fit_s": 1.28,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.1748034303338435,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 42,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56626,
+      "fp": 237,
+      "fn": 51,
+      "tp": 48
+     },
+     "recall": 0.48484848484848486,
+     "precision": 0.16842105263157894
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56824,
+      "fp": 39,
+      "fn": 81,
+      "tp": 18
+     },
+     "recall": 0.18181818181818182,
+     "precision": 0.3157894736842105
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54088,
+      "fp": 2775,
+      "fn": 25,
+      "tp": 74
+     },
+     "recall": 0.7474747474747475,
+     "precision": 0.025974025974025976
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.3766642342927648,
+      "confusion": {
+       "tn": 56841,
+       "fp": 22,
+       "fn": 88,
+       "tp": 11
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.2543471237489403,
+      "confusion": {
+       "tn": 56628,
+       "fp": 235,
+       "fn": 51,
+       "tp": 48
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_42.npz",
+     "sha256": "f807e2d899e779ec61659c8d6bf1c40457b4fffdd7a33f9dfb8c83128769a7c9",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 42,
+   "arm": "exact",
+   "features": [
+    "V17",
+    "V14",
+    "V10",
+    "V12",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V5"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.1748034303338435,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 42,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56626,
+      "fp": 237,
+      "fn": 51,
+      "tp": 48
+     },
+     "recall": 0.48484848484848486,
+     "precision": 0.16842105263157894
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56824,
+      "fp": 39,
+      "fn": 81,
+      "tp": 18
+     },
+     "recall": 0.18181818181818182,
+     "precision": 0.3157894736842105
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54088,
+      "fp": 2775,
+      "fn": 25,
+      "tp": 74
+     },
+     "recall": 0.7474747474747475,
+     "precision": 0.025974025974025976
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.3766642342927648,
+      "confusion": {
+       "tn": 56841,
+       "fp": 22,
+       "fn": 88,
+       "tp": 11
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.2543471237489403,
+      "confusion": {
+       "tn": 56628,
+       "fp": 235,
+       "fn": 51,
+       "tp": 48
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_42.npz",
+     "sha256": "f807e2d899e779ec61659c8d6bf1c40457b4fffdd7a33f9dfb8c83128769a7c9",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "arm": "emulate",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V27"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.22,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    15
+   ],
+   "test_auprc": 0.5594920086475073,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 43,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56649,
+      "fp": 214,
+      "fn": 28,
+      "tp": 71
+     },
+     "recall": 0.7171717171717171,
+     "precision": 0.24912280701754386
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56850,
+      "fp": 13,
+      "fn": 55,
+      "tp": 44
+     },
+     "recall": 0.4444444444444444,
+     "precision": 0.7719298245614035
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54095,
+      "fp": 2768,
+      "fn": 18,
+      "tp": 81
+     },
+     "recall": 0.8181818181818182,
+     "precision": 0.028431028431028432
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.3893473612064624,
+      "confusion": {
+       "tn": 56843,
+       "fp": 20,
+       "fn": 37,
+       "tp": 62
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.3426896233354924,
+      "confusion": {
+       "tn": 56635,
+       "fp": 228,
+       "fn": 28,
+       "tp": 71
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_43.npz",
+     "sha256": "fb1f87b54b6cfd4dabcc4c939809cc9fb85658041bba90b270a4ed0b0a0f6cf0",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "arm": "exact",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V27"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.22,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    15
+   ],
+   "test_auprc": 0.5594920086475073,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 43,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56649,
+      "fp": 214,
+      "fn": 28,
+      "tp": 71
+     },
+     "recall": 0.7171717171717171,
+     "precision": 0.24912280701754386
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56850,
+      "fp": 13,
+      "fn": 55,
+      "tp": 44
+     },
+     "recall": 0.4444444444444444,
+     "precision": 0.7719298245614035
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54095,
+      "fp": 2768,
+      "fn": 18,
+      "tp": 81
+     },
+     "recall": 0.8181818181818182,
+     "precision": 0.028431028431028432
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.3893473612064624,
+      "confusion": {
+       "tn": 56843,
+       "fp": 20,
+       "fn": 37,
+       "tp": 62
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.3426896233354924,
+      "confusion": {
+       "tn": 56635,
+       "fp": 228,
+       "fn": 28,
+       "tp": 71
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_43.npz",
+     "sha256": "fb1f87b54b6cfd4dabcc4c939809cc9fb85658041bba90b270a4ed0b0a0f6cf0",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 44,
+   "arm": "emulate",
+   "features": [
+    "V14",
+    "V17",
+    "V10",
+    "V12",
+    "V11",
+    "V16",
+    "V3",
+    "V4",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V6"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    19
+   ],
+   "test_auprc": 0.19617053801561107,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 44,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56628,
+      "fp": 235,
+      "fn": 49,
+      "tp": 50
+     },
+     "recall": 0.5050505050505051,
+     "precision": 0.17543859649122806
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56827,
+      "fp": 36,
+      "fn": 78,
+      "tp": 21
+     },
+     "recall": 0.21212121212121213,
+     "precision": 0.3684210526315789
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54086,
+      "fp": 2777,
+      "fn": 27,
+      "tp": 72
+     },
+     "recall": 0.7272727272727273,
+     "precision": 0.02527202527202527
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.2918650532584178,
+      "confusion": {
+       "tn": 56784,
+       "fp": 79,
+       "fn": 70,
+       "tp": 29
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.2543239662438886,
+      "confusion": {
+       "tn": 56642,
+       "fp": 221,
+       "fn": 50,
+       "tp": 49
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_44.npz",
+     "sha256": "32417f9167eee3c9a05b75b334616a5f3034de6bc69e4433f79a3cd1ba23d1d2",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 44,
+   "arm": "exact",
+   "features": [
+    "V14",
+    "V17",
+    "V10",
+    "V12",
+    "V11",
+    "V16",
+    "V3",
+    "V4",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V6"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    19
+   ],
+   "test_auprc": 0.19617053801561107,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 44,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56628,
+      "fp": 235,
+      "fn": 49,
+      "tp": 50
+     },
+     "recall": 0.5050505050505051,
+     "precision": 0.17543859649122806
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56827,
+      "fp": 36,
+      "fn": 78,
+      "tp": 21
+     },
+     "recall": 0.21212121212121213,
+     "precision": 0.3684210526315789
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54086,
+      "fp": 2777,
+      "fn": 27,
+      "tp": 72
+     },
+     "recall": 0.7272727272727273,
+     "precision": 0.02527202527202527
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.2918650532584178,
+      "confusion": {
+       "tn": 56784,
+       "fp": 79,
+       "fn": 70,
+       "tp": 29
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.2543239662438886,
+      "confusion": {
+       "tn": 56642,
+       "fp": 221,
+       "fn": 50,
+       "tp": 49
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_44.npz",
+     "sha256": "32417f9167eee3c9a05b75b334616a5f3034de6bc69e4433f79a3cd1ba23d1d2",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 45,
+   "arm": "emulate",
+   "features": [
+    "V17",
+    "V14",
+    "V10",
+    "V12",
+    "V11",
+    "V16",
+    "V3",
+    "V4",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.24,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    19
+   ],
+   "test_auprc": 0.2875166641242577,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 45,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56627,
+      "fp": 236,
+      "fn": 50,
+      "tp": 49
+     },
+     "recall": 0.494949494949495,
+     "precision": 0.17192982456140352
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56831,
+      "fp": 32,
+      "fn": 74,
+      "tp": 25
+     },
+     "recall": 0.25252525252525254,
+     "precision": 0.43859649122807015
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54088,
+      "fp": 2775,
+      "fn": 25,
+      "tp": 74
+     },
+     "recall": 0.7474747474747475,
+     "precision": 0.025974025974025976
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.5043018076648227,
+      "confusion": {
+       "tn": 56836,
+       "fp": 27,
+       "fn": 74,
+       "tp": 25
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.36496934658974356,
+      "confusion": {
+       "tn": 56649,
+       "fp": 214,
+       "fn": 51,
+       "tp": 48
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_45.npz",
+     "sha256": "13c04645023dd52f1d686760233e4fd4422bf447eac20c9d4bd618ee418df849",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 45,
+   "arm": "exact",
+   "features": [
+    "V17",
+    "V14",
+    "V10",
+    "V12",
+    "V11",
+    "V16",
+    "V3",
+    "V4",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    19
+   ],
+   "test_auprc": 0.2875166641242577,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 45,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56627,
+      "fp": 236,
+      "fn": 50,
+      "tp": 49
+     },
+     "recall": 0.494949494949495,
+     "precision": 0.17192982456140352
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56831,
+      "fp": 32,
+      "fn": 74,
+      "tp": 25
+     },
+     "recall": 0.25252525252525254,
+     "precision": 0.43859649122807015
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54088,
+      "fp": 2775,
+      "fn": 25,
+      "tp": 74
+     },
+     "recall": 0.7474747474747475,
+     "precision": 0.025974025974025976
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.5043018076648227,
+      "confusion": {
+       "tn": 56836,
+       "fp": 27,
+       "fn": 74,
+       "tp": 25
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.36496934658974356,
+      "confusion": {
+       "tn": 56649,
+       "fp": 214,
+       "fn": 51,
+       "tp": 48
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_45.npz",
+     "sha256": "13c04645023dd52f1d686760233e4fd4422bf447eac20c9d4bd618ee418df849",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 46,
+   "arm": "emulate",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V7",
+    "V9",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    15
+   ],
+   "test_auprc": 0.5346814278897032,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 46,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56647,
+      "fp": 216,
+      "fn": 30,
+      "tp": 69
+     },
+     "recall": 0.696969696969697,
+     "precision": 0.24210526315789474
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56851,
+      "fp": 12,
+      "fn": 54,
+      "tp": 45
+     },
+     "recall": 0.45454545454545453,
+     "precision": 0.7894736842105263
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54096,
+      "fp": 2767,
+      "fn": 17,
+      "tp": 82
+     },
+     "recall": 0.8282828282828283,
+     "precision": 0.028782028782028783
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.4062796686674376,
+      "confusion": {
+       "tn": 56843,
+       "fp": 20,
+       "fn": 42,
+       "tp": 57
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.35210435188338257,
+      "confusion": {
+       "tn": 56607,
+       "fp": 256,
+       "fn": 28,
+       "tp": 71
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_46.npz",
+     "sha256": "3b10e9eca5b6dbf6199c41e4123f8921fd3fba51d486d14b63f98595398582c9",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 46,
+   "arm": "exact",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V7",
+    "V9",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.24,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    15
+   ],
+   "test_auprc": 0.5346814278897032,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 46,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56647,
+      "fp": 216,
+      "fn": 30,
+      "tp": 69
+     },
+     "recall": 0.696969696969697,
+     "precision": 0.24210526315789474
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56851,
+      "fp": 12,
+      "fn": 54,
+      "tp": 45
+     },
+     "recall": 0.45454545454545453,
+     "precision": 0.7894736842105263
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54096,
+      "fp": 2767,
+      "fn": 17,
+      "tp": 82
+     },
+     "recall": 0.8282828282828283,
+     "precision": 0.028782028782028783
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.4062796686674376,
+      "confusion": {
+       "tn": 56843,
+       "fp": 20,
+       "fn": 42,
+       "tp": 57
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.35210435188338257,
+      "confusion": {
+       "tn": 56607,
+       "fp": 256,
+       "fn": 28,
+       "tp": 71
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_46.npz",
+     "sha256": "3b10e9eca5b6dbf6199c41e4123f8921fd3fba51d486d14b63f98595398582c9",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 47,
+   "arm": "emulate",
+   "features": [
+    "V17",
+    "V14",
+    "V10",
+    "V12",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.24,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.20237922548437778,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 47,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56624,
+      "fp": 239,
+      "fn": 53,
+      "tp": 46
+     },
+     "recall": 0.46464646464646464,
+     "precision": 0.16140350877192983
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56825,
+      "fp": 38,
+      "fn": 80,
+      "tp": 19
+     },
+     "recall": 0.1919191919191919,
+     "precision": 0.3333333333333333
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54087,
+      "fp": 2776,
+      "fn": 26,
+      "tp": 73
+     },
+     "recall": 0.7373737373737373,
+     "precision": 0.02562302562302562
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.3168259806565914,
+      "confusion": {
+       "tn": 56844,
+       "fp": 19,
+       "fn": 85,
+       "tp": 14
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.17934868460675749,
+      "confusion": {
+       "tn": 56607,
+       "fp": 256,
+       "fn": 53,
+       "tp": 46
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_47.npz",
+     "sha256": "f1c0a803f091fee7f3cafb523eca4bf990248608c314124a02fd4bf5f9c46af1",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 47,
+   "arm": "exact",
+   "features": [
+    "V17",
+    "V14",
+    "V10",
+    "V12",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.20237922548437778,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 47,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56624,
+      "fp": 239,
+      "fn": 53,
+      "tp": 46
+     },
+     "recall": 0.46464646464646464,
+     "precision": 0.16140350877192983
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56825,
+      "fp": 38,
+      "fn": 80,
+      "tp": 19
+     },
+     "recall": 0.1919191919191919,
+     "precision": 0.3333333333333333
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54087,
+      "fp": 2776,
+      "fn": 26,
+      "tp": 73
+     },
+     "recall": 0.7373737373737373,
+     "precision": 0.02562302562302562
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.3168259806565914,
+      "confusion": {
+       "tn": 56844,
+       "fp": 19,
+       "fn": 85,
+       "tp": 14
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.17934868460675749,
+      "confusion": {
+       "tn": 56607,
+       "fp": 256,
+       "fn": 53,
+       "tp": 46
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_47.npz",
+     "sha256": "f1c0a803f091fee7f3cafb523eca4bf990248608c314124a02fd4bf5f9c46af1",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 48,
+   "arm": "emulate",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.272454097279692,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 48,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56622,
+      "fp": 241,
+      "fn": 55,
+      "tp": 44
+     },
+     "recall": 0.4444444444444444,
+     "precision": 0.1543859649122807
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56829,
+      "fp": 34,
+      "fn": 76,
+      "tp": 23
+     },
+     "recall": 0.23232323232323232,
+     "precision": 0.40350877192982454
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54087,
+      "fp": 2776,
+      "fn": 26,
+      "tp": 73
+     },
+     "recall": 0.7373737373737373,
+     "precision": 0.02562302562302562
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.25633942367292883,
+      "confusion": {
+       "tn": 56814,
+       "fp": 49,
+       "fn": 73,
+       "tp": 26
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.17837747403798074,
+      "confusion": {
+       "tn": 56623,
+       "fp": 240,
+       "fn": 56,
+       "tp": 43
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_48.npz",
+     "sha256": "2e50560a77bf1ac513d49c5466a79550824bb5e755ebf9333f1426185a8fabf8",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 48,
+   "arm": "exact",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.272454097279692,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 48,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56622,
+      "fp": 241,
+      "fn": 55,
+      "tp": 44
+     },
+     "recall": 0.4444444444444444,
+     "precision": 0.1543859649122807
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56829,
+      "fp": 34,
+      "fn": 76,
+      "tp": 23
+     },
+     "recall": 0.23232323232323232,
+     "precision": 0.40350877192982454
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54087,
+      "fp": 2776,
+      "fn": 26,
+      "tp": 73
+     },
+     "recall": 0.7373737373737373,
+     "precision": 0.02562302562302562
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.25633942367292883,
+      "confusion": {
+       "tn": 56814,
+       "fp": 49,
+       "fn": 73,
+       "tp": 26
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.17837747403798074,
+      "confusion": {
+       "tn": 56623,
+       "fp": 240,
+       "fn": 56,
+       "tp": 43
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_48.npz",
+     "sha256": "2e50560a77bf1ac513d49c5466a79550824bb5e755ebf9333f1426185a8fabf8",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 49,
+   "arm": "emulate",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V7",
+    "V18",
+    "V9",
+    "V2",
+    "V5"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.24,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.25150256459907117,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 49,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56628,
+      "fp": 235,
+      "fn": 49,
+      "tp": 50
+     },
+     "recall": 0.5050505050505051,
+     "precision": 0.17543859649122806
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56827,
+      "fp": 36,
+      "fn": 78,
+      "tp": 21
+     },
+     "recall": 0.21212121212121213,
+     "precision": 0.3684210526315789
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54085,
+      "fp": 2778,
+      "fn": 28,
+      "tp": 71
+     },
+     "recall": 0.7171717171717171,
+     "precision": 0.02492102492102492
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.3323353270043133,
+      "confusion": {
+       "tn": 56833,
+       "fp": 30,
+       "fn": 81,
+       "tp": 18
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.25097857049175487,
+      "confusion": {
+       "tn": 56614,
+       "fp": 249,
+       "fn": 48,
+       "tp": 51
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_49.npz",
+     "sha256": "af951293b1e2c6134788af1103387398215d1207adade506d5a8e61301ffa0fc",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 49,
+   "arm": "exact",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V7",
+    "V18",
+    "V9",
+    "V2",
+    "V5"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.25150256459907117,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 49,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56628,
+      "fp": 235,
+      "fn": 49,
+      "tp": 50
+     },
+     "recall": 0.5050505050505051,
+     "precision": 0.17543859649122806
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56827,
+      "fp": 36,
+      "fn": 78,
+      "tp": 21
+     },
+     "recall": 0.21212121212121213,
+     "precision": 0.3684210526315789
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54085,
+      "fp": 2778,
+      "fn": 28,
+      "tp": 71
+     },
+     "recall": 0.7171717171717171,
+     "precision": 0.02492102492102492
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.3323353270043133,
+      "confusion": {
+       "tn": 56833,
+       "fp": 30,
+       "fn": 81,
+       "tp": 18
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.25097857049175487,
+      "confusion": {
+       "tn": 56614,
+       "fp": 249,
+       "fn": 48,
+       "tp": 51
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_49.npz",
+     "sha256": "af951293b1e2c6134788af1103387398215d1207adade506d5a8e61301ffa0fc",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 50,
+   "arm": "emulate",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.2729248375380824,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 50,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56627,
+      "fp": 236,
+      "fn": 50,
+      "tp": 49
+     },
+     "recall": 0.494949494949495,
+     "precision": 0.17192982456140352
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56831,
+      "fp": 32,
+      "fn": 74,
+      "tp": 25
+     },
+     "recall": 0.25252525252525254,
+     "precision": 0.43859649122807015
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54086,
+      "fp": 2777,
+      "fn": 27,
+      "tp": 72
+     },
+     "recall": 0.7272727272727273,
+     "precision": 0.02527202527202527
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.29089613027095573,
+      "confusion": {
+       "tn": 56773,
+       "fp": 90,
+       "fn": 65,
+       "tp": 34
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.2508521848962071,
+      "confusion": {
+       "tn": 56617,
+       "fp": 246,
+       "fn": 47,
+       "tp": 52
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_50.npz",
+     "sha256": "54910792963c379374806d5cba0ba2ea77eca0b4f6e45d94c0b80dabd1cb3eef",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 50,
+   "arm": "exact",
+   "features": [
+    "V17",
+    "V14",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V18",
+    "V9",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.22,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.2729248375380824,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 50,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56627,
+      "fp": 236,
+      "fn": 50,
+      "tp": 49
+     },
+     "recall": 0.494949494949495,
+     "precision": 0.17192982456140352
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56831,
+      "fp": 32,
+      "fn": 74,
+      "tp": 25
+     },
+     "recall": 0.25252525252525254,
+     "precision": 0.43859649122807015
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54086,
+      "fp": 2777,
+      "fn": 27,
+      "tp": 72
+     },
+     "recall": 0.7272727272727273,
+     "precision": 0.02527202527202527
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.29089613027095573,
+      "confusion": {
+       "tn": 56773,
+       "fp": 90,
+       "fn": 65,
+       "tp": 34
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.2508521848962071,
+      "confusion": {
+       "tn": 56617,
+       "fp": 246,
+       "fn": 47,
+       "tp": 52
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_50.npz",
+     "sha256": "54910792963c379374806d5cba0ba2ea77eca0b4f6e45d94c0b80dabd1cb3eef",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 51,
+   "arm": "emulate",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.23,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.24711943359295613,
+   "outcome": {
+    "name": "f207_emulate",
+    "seed": 51,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56629,
+      "fp": 234,
+      "fn": 48,
+      "tp": 51
+     },
+     "recall": 0.5151515151515151,
+     "precision": 0.17894736842105263
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56829,
+      "fp": 34,
+      "fn": 76,
+      "tp": 23
+     },
+     "recall": 0.23232323232323232,
+     "precision": 0.40350877192982454
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54086,
+      "fp": 2777,
+      "fn": 27,
+      "tp": 72
+     },
+     "recall": 0.7272727272727273,
+     "precision": 0.02527202527202527
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.30804610327284976,
+      "confusion": {
+       "tn": 56809,
+       "fp": 54,
+       "fn": 73,
+       "tp": 26
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.25042123293078994,
+      "confusion": {
+       "tn": 56620,
+       "fp": 243,
+       "fn": 46,
+       "tp": 53
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_emulate_51.npz",
+     "sha256": "406908e71f3f626b6b3213bf676f5d5a4d7a362f047f0c5b58bd9bf478bc1693",
+     "n_rows": 56962
+    }
+   }
+  },
+  {
+   "seed": 51,
+   "arm": "exact",
+   "features": [
+    "V14",
+    "V17",
+    "V12",
+    "V10",
+    "V11",
+    "V16",
+    "V4",
+    "V3",
+    "V9",
+    "V18",
+    "V7",
+    "V2",
+    "V21"
+   ],
+   "n_variables": 27,
+   "fit_s": 0.22,
+   "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "support": [
+    20
+   ],
+   "test_auprc": 0.24711943359295613,
+   "outcome": {
+    "name": "f207_exact",
+    "seed": 51,
+    "n_test": 56962,
+    "n_positives": 99,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 285,
+     "n_flagged": 285,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56629,
+      "fp": 234,
+      "fn": 48,
+      "tp": 51
+     },
+     "recall": 0.5151515151515151,
+     "precision": 0.17894736842105263
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 57,
+     "n_flagged": 57,
+     "budget_met": true,
+     "confusion": {
+      "tn": 56829,
+      "fp": 34,
+      "fn": 76,
+      "tp": 23
+     },
+     "recall": 0.23232323232323232,
+     "precision": 0.40350877192982454
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 2849,
+     "n_flagged": 2849,
+     "budget_met": true,
+     "confusion": {
+      "tn": 54086,
+      "fp": 2777,
+      "fn": 27,
+      "tp": 72
+     },
+     "recall": 0.7272727272727273,
+     "precision": 0.02527202527202527
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.30804610327284976,
+      "confusion": {
+       "tn": 56809,
+       "fp": 54,
+       "fn": 73,
+       "tp": 26
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.25042123293078994,
+      "confusion": {
+       "tn": 56620,
+       "fp": 243,
+       "fn": 46,
+       "tp": 53
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f207_exact_51.npz",
+     "sha256": "406908e71f3f626b6b3213bf676f5d5a4d7a362f047f0c5b58bd9bf478bc1693",
+     "n_rows": 56962
+    }
+   }
+  }
+ ],
+ "summary": {
+  "emulate": {
+   "mean_test_auprc": 0.2999044227505102,
+   "t95": [
+    0.20298831077399215,
+    0.3968205347270283
+   ],
+   "above_b5_device_mean": true
+  },
+  "exact": {
+   "mean_test_auprc": 0.2999044227505102,
+   "t95": [
+    0.20298831077399215,
+    0.3968205347270283
+   ],
+   "above_b5_device_mean": true
+  },
+  "emulator_equals_exact_seeds": 10,
+  "mean_auprc_emulate_minus_exact": 0.0,
+  "b5_device_mean": 0.212
+ },
+ "seconds": 237.4,
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f207_qsvm_emulated.py",
+  "generator_commit": "5ac8b562057d5066952b3b44f023be63d5eb1473",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "89c126acd90c4c56bf5c8fd23c647e5e"
+ }
+}

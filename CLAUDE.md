@@ -356,6 +356,15 @@ only in memory.
   `test_guard_discipline.py` resolving its path one directory ABOVE the
   repository, reporting a file that exists as absent and skipping. The last one
   shipped in the repository created to prevent this class.)
+  - **Scope (team lead, 2026-12-11, Sprint 37 D6 option 2).** Every guard on
+    code has a red proof. A guard on a document has one only when it guards
+    the three `docs/learning/ML QML and QC Understandings about Quantum
+    Advantage` documents, a submission-like document (`docs/paper/`,
+    `docs/submission/`, `experiments/PREREGISTRATION.md`, the Phase 2
+    preregistration and its amendments, anything sent outside the project),
+    or checks that a document's figure resolves to a result file. A format
+    guard on any other document ships without one: its failure is visible
+    on reading. `docs/SPRINT_CHECKLIST.md` Phase 4 holds the rule.
 
 - **Don't verify a background job's effect before the job has finished.** A
   mistimed check reads exactly like a passing one. (Sprint 13: a dry run

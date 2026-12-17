@@ -1,0 +1,3 @@
+2026-12-13T06:45:44.015598+00:00  INTENT f206_energy_steel_47_a1 vars=833 samples=8 expected=46.6 balance=7327 attempt=1
+2026-12-13T06:46:42.712767+00:00  OK job_id=6b1e3f22e01c0036d8cda990
+2026-12-13T06:46:42.851477+00:00  BALANCE after=7291 cost=36.0

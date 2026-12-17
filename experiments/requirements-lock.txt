@@ -59,6 +59,14 @@
 # tomlkit 0.15.3 and wheel 0.48.0. PennyLane 0.44 warns that it no longer
 # supports numpy below 2.0; the three-way state check in
 # test_f236_simulators.py is what shows it still computes correctly here.
+#
+# 2026-12-11 (Sprint 37 Tasks P and Q, F244 and F245): qbraid 0.13.1 (with
+# qbraid-core 0.6.64, pyqasm 1.4.0 and openqasm3 1.0.1) for F244's free
+# cloud simulators, and pytket 2.18.5 (with qwasm 1.0.1) for F245's circuit
+# optimizer. No figure-producing package changed: every version already
+# pinned here is unchanged (checked against pip freeze after the install).
+# Their other requirements resolved to: graphviz 0.21, jinja2 3.1.6, lark
+# 1.3.1, networkx 2.8.8, pydantic 2.14.4, sympy 1.14.0 and tornado 6.6.2.
 
 numpy==1.26.4
 pandas==2.3.3
@@ -105,3 +113,9 @@ stevedore==5.10.0
 termcolor==3.3.0
 tomlkit==0.15.3
 wheel==0.48.0
+pytket==2.18.5
+qwasm==1.0.1
+qbraid==0.13.1
+qbraid-core==0.6.64
+pyqasm==1.4.0
+openqasm3==1.0.1

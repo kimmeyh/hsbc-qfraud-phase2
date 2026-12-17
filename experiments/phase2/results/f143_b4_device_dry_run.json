@@ -1,0 +1,164 @@
+{
+ "card": "F143",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "kind": "dry run",
+ "device_type": "dirac-3s",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A28",
+ "rows": [
+  {
+   "unit": "b4_telecom_churn_42_all18",
+   "n_variables": 969,
+   "n_features": 18,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.10088542986804,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 35.69664902998236,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s",
+    "above_largest_anchor": 833,
+    "note": "969 variables is above the largest anchor (833); high_s is a floor for the high end, not a bound"
+   },
+   "hamiltonian_sha256": "baf6f6b046ac6ea662eb072d5689413155eed47381216301d9663d2708ed88a2",
+   "build_repeats": true
+  },
+  {
+   "unit": "b4_telecom_churn_43_all18",
+   "n_variables": 969,
+   "n_features": 18,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.061493370058558,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 35.41446208112875,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s",
+    "above_largest_anchor": 833,
+    "note": "969 variables is above the largest anchor (833); high_s is a floor for the high end, not a bound"
+   },
+   "hamiltonian_sha256": "d675923155a34caa18bf9d654698f53267304102df49388411b3b31913d38a53",
+   "build_repeats": true
+  },
+  {
+   "unit": "b4_telecom_churn_44_all18",
+   "n_variables": 969,
+   "n_features": 18,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.061493370058558,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 35.41446208112875,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s",
+    "above_largest_anchor": 833,
+    "note": "969 variables is above the largest anchor (833); high_s is a floor for the high end, not a bound"
+   },
+   "hamiltonian_sha256": "50eb5f614c6795637281c9b86e64bd51defbf862c4eb9277e051fe7f3af5b1e4"
+  },
+  {
+   "unit": "b4_telecom_churn_45_all18",
+   "n_variables": 969,
+   "n_features": 18,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.440270296517312,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 38.02469135802469,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s",
+    "above_largest_anchor": 833,
+    "note": "969 variables is above the largest anchor (833); high_s is a floor for the high end, not a bound"
+   },
+   "hamiltonian_sha256": "dc981407eda41c5254d39fb1c7e0cd2a8424ae9e5eb68c4d118b2e498efcd907"
+  },
+  {
+   "unit": "b4_telecom_churn_46_all18",
+   "n_variables": 969,
+   "n_features": 18,
+   "device_type": "dirac-3s",
+   "num_samples": 8,
+   "relaxation_schedule": 2,
+   "dynamic_range_db": 8.061493370058558,
+   "screen_pass": true,
+   "off_diagonal_spread_over_resolvable": 35.41446208112875,
+   "linear_spread_over_resolvable": 64.62081128747795,
+   "quote": {
+    "known": true,
+    "n_anchors": 3,
+    "low_s": 21.0,
+    "high_s": 31.0,
+    "basis": "3 measured call(s), degree 2, within 2x size",
+    "device": "dirac-3s",
+    "above_largest_anchor": 833,
+    "note": "969 variables is above the largest anchor (833); high_s is a floor for the high end, not a bound"
+   },
+   "hamiltonian_sha256": "a5e69dc08bcebf8dcca517d1c182827e93d7a4e24ddf0d024f8324a61a9a9354"
+  }
+ ],
+ "block": {
+  "calls": 5,
+  "cap_s": 600.0,
+  "screen_failures": [],
+  "quote_known": true,
+  "quote_low_s": 105.0,
+  "quote_high_s": 155.0
+ },
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f161_b4_device.py",
+  "generator_commit": "bcd6d733dd6487b420ad7e5dfbac72a77b7c83b1",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "fb575212494540879cc7bfcd99560efd"
+ }
+}
