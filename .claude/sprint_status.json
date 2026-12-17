@@ -3,7 +3,7 @@
     "number": 37,
     "name": "S on a later month, six device blocks, a non-convex problem, a free gate simulator suite",
     "branch": "feature/20261209_Sprint_37",
-    "status": "phase_6_push",
+    "status": "phase_7_close",
     "plan_doc": "docs/sprints/SPRINT_37_PLAN.md",
     "pr": 173,
     "plan_approved": true,
@@ -47,7 +47,8 @@
       "O": 100,
       "M": 44,
       "L": 82,
-      "S": 27
+      "S": 27,
+      "T": 51
     },
     "task_started": {
       "E": "2026-12-11T17:06:13-05:00",
@@ -169,7 +170,8 @@
       "N": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
       "O": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
       "M": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
-      "S": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle"
+      "S": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
+      "T": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "E": 11,
@@ -190,7 +192,8 @@
       "O": 1778,
       "M": 299,
       "L": 47,
-      "S": 2357
+      "S": 2357,
+      "T": 51
     },
     "task_parallel": {
       "C": [

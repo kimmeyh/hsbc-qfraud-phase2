@@ -230,6 +230,7 @@
 | 37 | Task Q (F245) circuit optimizers and the QML packages | research | 180m | 28m | 0.16 | measured, active |
 | 37 | Task R (F178 standing) learning documents | docs | 45m | 18m | 0.40 | measured, active; the late device results were added on 2026-12-14 in untimed work (retrospective i3) |
 | 37 | Task S PR 173 review fixes (7 findings and Copilot's item) | tooling | - | 27m | - | measured, active; the timer started at the commit, so most of the fix work before it was not timed; not planned as a task |
+| 37 | Task T retrospective improvements (i1-i6), F253 and F255 carded, close-out | tooling | 175m | 51m | 0.29 | measured, active; the estimate is the sum of the items' efforts; the two gate runs (about 12 minutes each) ran in the background inside it; not planned as a task |
 
 **Measured and judged rows (F136, Sprint 24).** From Sprint 24 on, every
 task's actual is computed from a recorded start
