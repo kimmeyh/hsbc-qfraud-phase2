@@ -343,6 +343,7 @@ here first, so they are not lost.
   - b. Backlog as F254, priority 20, Sprint 38. Pro: no time now. Con:
     one more sprint without it.
   - e. Skip, track it. Pro: no time. Con: the CI round recurs.
+- **Answer (team lead, 2026-12-17): a** ("i2. a").
 
 ### i3. The learning documents follow every result, not only the planned ones
 - **What it is:** two rule changes. In `docs/SPRINT_PLANNING.md`, the
@@ -382,6 +383,7 @@ here first, so they are not lost.
     missed. Con: a date check can pass on an entry that says nothing
     about the new result.
   - e. Skip, track it. Pro: no time. Con: A6 can recur.
+- **Answer (team lead, 2026-12-17): c** ("i3. c").
 
 ### i4. A device module's unread-row save is checked by the device guard
 - **What it is:** `experiments/src/test_device_store_required.py` gains
@@ -414,6 +416,7 @@ here first, so they are not lost.
     modules. Con: a text scan, not a behavior test. **(Recommendation)**
   - e. Skip, track it. Pro: no time. Con: the next device module may
     copy f208's old form.
+- **Answer (team lead, 2026-12-17): a** ("i4. a").
 
 ### i5. A cause stated about the code names the function it was read from
 - **What it is:** a rule in `docs/SPRINT_CHECKLIST.md` Phase 4 (the
@@ -444,6 +447,7 @@ here first, so they are not lost.
   - a. Now: the rule. Pro: cheap. Con: not enforced.
     **(Recommendation)**
   - e. Skip, track it. Pro: no time. Con: the class recurs.
+- **Answer (team lead, 2026-12-17): a** ("i5. a").
 
 ### i6. A refusal guard lists the forms it does not cover before it ships
 - **What it is:** a card acceptance line in `docs/SPRINT_PLANNING.md`
@@ -473,6 +477,7 @@ here first, so they are not lost.
   - a. Now: the acceptance line. Pro: cheap, earliest stage. Con: rule
     text only. **(Recommendation)**
   - e. Skip, track it. Pro: no time. Con: the class recurs.
+- **Answer (team lead, 2026-12-17): a** ("i6. a").
 
 ### i7. A red proof's mutation survives a stopped test run
 - **What it is:** `experiments/src/injection.py` writes each file's
@@ -515,9 +520,64 @@ here first, so they are not lost.
     a stop before then can leave a vacuous guard.
   - e. Skip, track it. Pro: no time. Con: relies on `git diff` being
     read.
+- **Changed since asked (2026-12-16):** the team lead asked for a
+  design that a stopped run cannot affect at all (prevention), with no
+  sidecar. This note adds that design as options c and d. The text
+  above is not edited.
+  - **Design:** a red proof never writes the working tree. Proofs run
+    in a disposable copy of the repository: a detached `git worktree`
+    at a short temp path, with the uncommitted files copied over it.
+    `injection.py` refuses any write to a file whose tree has no
+    `.proof_copy` marker, so a mutation of the tracked tree cannot
+    happen. A stopped run leaves only a stale copy, which the next
+    run deletes and makes again. F227's in-memory mode is not
+    changed; this covers what it cannot reach (test files, hooks,
+    documents).
+  - **Measured 2026-12-16:** one worktree takes 16 s (most of it is
+    Windows file creation), so one copy is made per gate run, not per
+    proof. The scratchpad path is too long for the device-sample
+    file names, so the copy goes at a short temp path. The proofs find
+    their files from `__file__` (sampled: the `ROOT` constants and the
+    `run_pytest` targets), so they work in the copy with no edits.
+  - **Not verified:** whether any proof needs a gitignored file (data
+    or a local configuration file) that a worktree does not hold. The
+    build runs every proof in the copy and lists any that fail.
+  - **Existing control:** the pre-push gate requires a clean committed
+    tree, so a left mutation blocks the push. The exposure is local:
+    the time between a stopped run and the next `git status`.
+  - **Effort for c and d:** about 120 minutes, 4 files
+    (`injection.py`, `select_proofs.py`, their tests), plus the fixes
+    for any proof that fails in the copy (not known until run). Test
+    impact: about 16 s per gate run.
+  - **Options added:**
+    - c. Now: the disposable copy and the write refusal. Pro: a stop
+      cannot leave a mutated tracked file; no recovery step. Con:
+      about 120 minutes now, past the 1-2 hour sprint target.
+    - d. Backlog c as F255, priority 15, Sprint 38, about 120 minutes.
+      Pro: the full prevention, planned and estimated. Con: until
+      then, only the pre-push clean-tree check catches a left
+      mutation. **(Recommendation, replaces a: the prevention you
+      asked for, at a cost that belongs in a sprint, and the push is
+      already protected until then)**
+- **Answer (team lead, 2026-12-17): d** ("i7. d"). Carded as F255.
 
 ## Improvement Decisions
 
 | # (i1-in) | Title | Alternative taken (a-z) | Effort | Decision (now/backlog/skip) |
 |---|---|---|---|---|
 | i1 | Zero-metered cap of at least 4 hours | a | 20m | now |
+| i2 | The pre-push gate runs the refusal check | a | 45m | now |
+| i3 | The learning documents follow every result | c | 60m | now |
+| i4 | The device guard checks the unread-row save | a | 30m | now |
+| i5 | A stated code cause names its function | a | 10m | now |
+| i6 | A refusal guard lists the forms it does not cover | a | 10m | now |
+| i7 | A red proof's mutation survives a stopped run | d | 120m (F255) | backlog |
+
+Answers verbatim (team lead, 2026-12-15 for i1, 2026-12-17 for the
+rest): "i1 ... a"; "i2. The pre-push gate runs the refusal check a";
+"i3. The learning documents follow every result, not only the planned
+ones c"; "i4. The device guard checks that a device module saves the
+unread row a"; "i5. A claim about why the code did something names the
+function it was read from a"; "i6. A refusal guard lists the forms it
+does not cover before it ships a"; "i7. A red proof's mutation survives
+a stopped test run d". D18: "1" (F253 carded).

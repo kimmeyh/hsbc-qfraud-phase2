@@ -4,6 +4,11 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-17
+
+- **feat**: Sprint 37 retrospective now-items. i2: a `select_proofs.py --tests` run that can be recorded for a push also runs the `--refusals` step when a measured module changed (`gate_refusals`), so the pre-push hook refuses a push whose changed refusals no test ran. i3 (option c): the learning-documents task depends on every result task and reopens for a late result (`SPRINT_PLANNING.md`, `SPRINT_CHECKLIST.md` Phase 5), and `test_learning_docs.py` fails from Phase 5 on when a document's newest change-list date is before the newest Phase 2 result commit. i4: `test_device_store_required.py` fails a metered module that does not save the unread row as `submitted_reading` or does not refuse it on resume. i1: amendment P2-A32 and `SPRINT_PLANNING.md` set the run-time cap of a zero-metered run to the larger of 4 hours and 3 times the approved estimate. i5 and i6: rule lines in `SPRINT_CHECKLIST.md` Phase 4 and `SPRINT_PLANNING.md`. Each new check has a test and a red proof (Issue #192, Sprint 37 Task T).
+- **docs**: the team lead answered D18 (option 1) and retrospective i2 to i7 (i3 c, i7 d, the rest a); i7 was revised before its answer with a design that never writes the tracked tree (options c and d). F253 (our best lanes against the best published results, under their own protocols) and F255 (red proofs in a disposable copy) carded; Sprint 37 recorded as the last completed sprint, its shipped cards pruned (F205 kept: not run, D9 option 2), the velocity rows and `CHECKLIST-Phase2.md` progress added (Issue #192, Sprint 37 Task T).
+
 ### 2026-12-15
 
 - **fix**: PR 173 Copilot review: `select_proofs.select_tests`'s docstring said a document-only change selects nothing; the `ALWAYS` guards still run. The docstring now says so, and a test asserts it (PR 173 review, Sprint 37 Task S).

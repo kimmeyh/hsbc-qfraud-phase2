@@ -902,3 +902,6 @@ every comparison across protocols.
 1. Card F253: a fresh search for the best published leakage-free AUPRC on ULB and IEEE-CIS, our best classical lane and the CVQBoost proxy run under each documented published protocol (seeds 42-51, outcome blocks), and the reference page `docs/phase2/EXTERNAL_BEST.md`; zero metered, priority 28, Sprint 38.
 2. Card F253 with the search and the reference page only, no runs; zero metered, priority 28, Sprint 38.
 3. No card.
+
+**Answer (team lead, 2026-12-17): 1** ("D18. ... 1"). F253 carded in
+`docs/ALL_SPRINTS_MASTER_PLAN.md` as option 1 states.

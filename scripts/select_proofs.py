@@ -38,6 +38,9 @@ the git directory, for `.githooks/pre-push` (`check_pre_push.py`, Sprint
 `--`, when a file other than `UNTESTED_OK` is changed or untracked (the
 tests would not have run on a committed tree), or when the tree changed
 during the run. `--base origin/<branch>` tests only what is not pushed.
+A run that can be recorded also runs the `--refusals` step when a
+measured module changed, and records the pass only when that step passes
+too (Sprint 37 i2, `gate_refusals`).
 
 A `--tests` run that could be recorded (a `--base` that is not HEAD's
 commit, nothing after `--`) refuses at once, naming the paths, when a file
@@ -315,6 +318,22 @@ def refusals(base: str, root: Path = ROOT, run=subprocess.run) -> int:
             os.chdir(cwd)
 
 
+def gate_refusals(base: str, changed: set[str], extra: list[str]) -> int:
+    """Sprint 37 i2: a `--tests` run that can be recorded for a push (a
+    base other than HEAD's commit, nothing after `--`) also runs the
+    `--refusals` step when the diff changes a measured module, so a push
+    whose changed refusals no test ran is refused by the pre-push hook,
+    not found by CI afterwards (33 lines in 11 modules in Sprint 37).
+    Returns 0 when the step is not needed or passed, else its code."""
+    if extra or names_head(base) or not measured_modules(changed):
+        return 0
+    code = refusals(base)
+    if code != 0:
+        print("--tests: not recorded for push: the refusal check "
+              f"exited {code}", file=sys.stderr)
+    return code
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     extra = argv[argv.index("--") + 1:] if "--" in argv else []
@@ -363,6 +382,8 @@ def main(argv=None) -> int:
     rc = 0 if not chosen else subprocess.run(
         [sys.executable, "-m", "pytest", "-m", marker, "-q", "-p",
          "no:cacheprovider", *extra, *chosen], cwd=ROOT).returncode
+    if args.tests and rc == 0:
+        rc = gate_refusals(args.base, changed, extra)
     if args.tests and rc == 0:
         print(note_pass(before, merge, extra), file=sys.stderr)
     return rc

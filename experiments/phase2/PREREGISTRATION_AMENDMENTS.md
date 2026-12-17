@@ -1352,3 +1352,25 @@ are unchanged. From this entry on, the dry-run block of
 `f157_device_lanes.py` shows the cap check's own per-call figure and
 the cap that admits every call, so the cap approved and the cap
 enforced use one estimator.
+
+### P2-A32. 2026-12-17: A default run-time cap for runs with zero metered seconds
+
+- **Filed section**: 1, the per-experiment template (the cap an entry states)
+- **Kind**: procedure
+
+Sprint 37 retrospective i1, option a (team lead, 2026-12-15). Before
+this entry, each amendment entry set its own run-time cap for a free run
+(20, 30, 45 and 60 minutes and 2 hours), with no stated basis, and two
+runs were scaled down by such a cap (F111, Sprint 28; F166, Sprint 30).
+
+**Changed.** For an entry written after this one, a run that spends no
+metered device time (local CPU, simulators, emulators, free cloud
+simulators at 0 credits) has a run-time cap equal to the larger of 4
+hours and 3 times the approved estimate. The approved estimate is the
+run-time estimate in the run's entry or, when the entry gives none, the
+task's estimate in the approved sprint plan. An entry may state a
+different cap only with its reason. The filed size rules that project a
+run against 120 minutes to choose its size (for example
+`PREREGISTRATION_FINAL.md` line 866) are not changed by this entry.
+Metered caps (Criterion H) are not changed. Entries already written keep
+their caps. The rule is also in `docs/SPRINT_PLANNING.md`.

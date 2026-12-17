@@ -25,7 +25,8 @@
       188,
       189,
       190,
-      191
+      191,
+      192
     ],
     "task_actuals": {
       "E": 11,
@@ -45,7 +46,8 @@
       "N": 100,
       "O": 100,
       "M": 44,
-      "L": 82
+      "L": 82,
+      "S": 27
     },
     "task_started": {
       "E": "2026-12-11T17:06:13-05:00",
@@ -66,7 +68,8 @@
       "P": "2026-12-11T20:22:33-05:00",
       "M": "2026-12-12T21:35:20-05:00",
       "L": "2026-12-13T23:50:59-05:00",
-      "S": "2026-12-15T09:36:24-05:00"
+      "S": "2026-12-15T09:36:24-05:00",
+      "T": "2026-12-17T00:53:04-05:00"
     },
     "task_issues": {
       "A": [
@@ -122,6 +125,9 @@
       ],
       "R": [
         191
+      ],
+      "T": [
+        192
       ]
     },
     "review_task": "S",
@@ -141,7 +147,8 @@
       "K": 60,
       "N": 60,
       "O": 60,
-      "R": 45
+      "R": 45,
+      "T": 175
     },
     "task_actual_method": {
       "E": "gaps over 30 min and pauses subtracted",
@@ -161,7 +168,8 @@
       "L": "gaps over 30 min and pauses subtracted; 35 min carried from before a --reopen-task",
       "N": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
       "O": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
-      "M": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle"
+      "M": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle",
+      "S": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle"
     },
     "task_elapsed": {
       "E": 11,
@@ -181,7 +189,8 @@
       "N": 1778,
       "O": 1778,
       "M": 299,
-      "L": 47
+      "L": 47,
+      "S": 2357
     },
     "task_parallel": {
       "C": [
@@ -312,5 +321,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-15"
+  "updated": "2026-12-17"
 }

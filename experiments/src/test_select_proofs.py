@@ -292,3 +292,58 @@ def test_the_git_refusal_can_fail():
                     lambda: run_pytest(
                         f"{THIS}::test_a_failed_git_command_is_refused", ROOT),
                     "a failed git command read as no changes")
+
+
+# Sprint 37 i2: the push gate runs the refusal check.
+
+def _gate(monkeypatch, code=1, head=False):
+    calls = []
+    monkeypatch.setattr(sp, "names_head", lambda base: head)
+    monkeypatch.setattr(sp, "refusals",
+                        lambda base: calls.append(base) or code)
+    return calls
+
+
+def test_the_push_gate_runs_the_refusal_check(monkeypatch):
+    calls = _gate(monkeypatch, code=1)
+    assert sp.gate_refusals("origin/b", {"scripts/x.py"}, []) == 1
+    assert calls == ["origin/b"]
+
+
+def test_the_refusal_check_is_skipped_where_it_cannot_apply(monkeypatch):
+    calls = _gate(monkeypatch)
+    assert sp.gate_refusals("origin/b", {"docs/x.md"}, []) == 0
+    assert sp.gate_refusals("origin/b", {"scripts/x.py"}, ["-k", "x"]) == 0
+    calls_head = _gate(monkeypatch, head=True)
+    assert sp.gate_refusals("HEAD", {"scripts/x.py"}, []) == 0
+    assert calls == [] and calls_head == []
+
+
+def test_a_failed_refusal_check_is_not_recorded(monkeypatch, capsys):
+    _gate(monkeypatch, code=1)
+    monkeypatch.setattr(sp, "other_changes", lambda: [])
+    monkeypatch.setattr(sp, "changed_files", lambda base: {"scripts/x.py"})
+    monkeypatch.setattr(sp, "select_tests", lambda changed: [])
+    monkeypatch.setattr(sp, "git", lambda *a: ["0" * 40])
+    monkeypatch.setattr(sp, "fingerprint", lambda rev: "f" * 64)
+    monkeypatch.setattr(sp, "note_pass", lambda *a: "NOTE_PASS_CALLED")
+    assert sp.main(["--tests", "--base", "origin/b"]) == 1
+    assert "NOTE_PASS_CALLED" not in capsys.readouterr().err
+
+
+def test_the_gate_refusal_rule_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    assert_can_fail([Mutation(SRC, "        rc = gate_refusals(args.base, "
+                              + "changed, extra)\n", "        pass\n",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_a_failed_refusal_check_is_not_recorded",
+                        ROOT), "the gate skips the refusal check")
+    assert_can_fail([Mutation(SRC, "    if extra or names_head(base) or not "
+                              + "measured_modules(changed):\n",
+                              "    if extra or names_head(base):\n",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_the_refusal_check_is_skipped_where_it_"
+                        "cannot_apply", ROOT),
+                    "the check runs on a document-only push")
