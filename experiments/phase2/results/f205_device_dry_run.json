@@ -1,0 +1,567 @@
+{
+ "card": "F205",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "kind": "dry run",
+ "device_type": "dirac-3s",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A23",
+ "settings": {
+  "sum_constraint": 1.0,
+  "relaxation_schedule": 2,
+  "num_samples": 8
+ },
+ "config": "full",
+ "dry_seeds": [
+  42,
+  43
+ ],
+ "rows": [
+  {
+   "unit": "ieee_cis_42",
+   "dataset": "ieee_cis",
+   "seed": 42,
+   "n_variables": 833,
+   "n_learners": 833,
+   "body_n_variables": 833,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 3.5275207014125716,
+    "linear_spread_over_resolvable": 5.9574606267251236,
+    "pass": true
+   },
+   "problem_sha256": "4f85f9bec3ee314f51d7d0e6db618e7a25cdca609fa60c27cd908d296ebeb13e",
+   "exact": {
+    "month_4": {
+     "n": 85302,
+     "positives": 2962,
+     "auprc": 0.46071491867376185,
+     "outcome": {
+      "name": "f205_exact_ieee_cis_month_4",
+      "seed": 42,
+      "n_test": 85302,
+      "n_positives": 2962,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 427,
+       "n_flagged": 427,
+       "budget_met": true,
+       "confusion": {
+        "tn": 82313,
+        "fp": 27,
+        "fn": 2562,
+        "tp": 400
+       },
+       "recall": 0.1350438892640108,
+       "precision": 0.936768149882904
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 86,
+       "n_flagged": 87,
+       "budget_met": true,
+       "confusion": {
+        "tn": 82328,
+        "fp": 12,
+        "fn": 2887,
+        "tp": 75
+       },
+       "recall": 0.025320729237002026,
+       "precision": 0.8620689655172413
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 4266,
+       "n_flagged": 4266,
+       "budget_met": true,
+       "confusion": {
+        "tn": 79608,
+        "fp": 2732,
+        "fn": 1428,
+        "tp": 1534
+       },
+       "recall": 0.5178933153274814,
+       "precision": 0.3595874355368026
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f205_exact_ieee_cis_month_4_42.npz",
+       "sha256": "10e4d09537ce267f3cfb77accc87b6220baf802dea0c2aa45e651fad7c62264c",
+       "n_rows": 85302
+      }
+     }
+    },
+    "month_4_S": {
+     "n": 1347,
+     "positives": 86,
+     "auprc": 0.6202079245222775,
+     "outcome": {
+      "name": "f205_exact_ieee_cis_month_4_S",
+      "seed": 42,
+      "n_test": 1347,
+      "n_positives": 86,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 7,
+       "n_flagged": 7,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1261,
+        "fp": 0,
+        "fn": 79,
+        "tp": 7
+       },
+       "recall": 0.08139534883720931,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 3,
+       "budget_met": false,
+       "confusion": {
+        "tn": 1261,
+        "fp": 0,
+        "fn": 83,
+        "tp": 3
+       },
+       "recall": 0.03488372093023256,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 68,
+       "n_flagged": 68,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1239,
+        "fp": 22,
+        "fn": 40,
+        "tp": 46
+       },
+       "recall": 0.5348837209302325,
+       "precision": 0.6764705882352942
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f205_exact_ieee_cis_month_4_S_42.npz",
+       "sha256": "8f534a84aa93bd969ec9bb17fdb0e79cbfaac7529b57bf9eef3d598424ed1527",
+       "n_rows": 1347
+      }
+     }
+    },
+    "month_5": {
+     "n": 86524,
+     "positives": 2943,
+     "auprc": 0.39427767540315534,
+     "outcome": {
+      "name": "f205_exact_ieee_cis_month_5",
+      "seed": 42,
+      "n_test": 86524,
+      "n_positives": 2943,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 433,
+       "n_flagged": 433,
+       "budget_met": true,
+       "confusion": {
+        "tn": 83529,
+        "fp": 52,
+        "fn": 2562,
+        "tp": 381
+       },
+       "recall": 0.12945973496432212,
+       "precision": 0.8799076212471132
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 87,
+       "n_flagged": 95,
+       "budget_met": true,
+       "confusion": {
+        "tn": 83564,
+        "fp": 17,
+        "fn": 2865,
+        "tp": 78
+       },
+       "recall": 0.026503567787971458,
+       "precision": 0.8210526315789474
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 4327,
+       "n_flagged": 4327,
+       "budget_met": true,
+       "confusion": {
+        "tn": 80638,
+        "fp": 2943,
+        "fn": 1559,
+        "tp": 1384
+       },
+       "recall": 0.47026843357118586,
+       "precision": 0.319852091518373
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f205_exact_ieee_cis_month_5_42.npz",
+       "sha256": "c8df2eb5c3b36999543702829fcb09055efd7e782615e8095a4c17f8d2490f17",
+       "n_rows": 86524
+      }
+     }
+    },
+    "month_5_S": {
+     "n": 2925,
+     "positives": 138,
+     "auprc": 0.4918442806802875,
+     "outcome": {
+      "name": "f205_exact_ieee_cis_month_5_S",
+      "seed": 42,
+      "n_test": 2925,
+      "n_positives": 138,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 15,
+       "n_flagged": 15,
+       "budget_met": true,
+       "confusion": {
+        "tn": 2787,
+        "fp": 0,
+        "fn": 123,
+        "tp": 15
+       },
+       "recall": 0.10869565217391304,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 3,
+       "n_flagged": 3,
+       "budget_met": true,
+       "confusion": {
+        "tn": 2787,
+        "fp": 0,
+        "fn": 135,
+        "tp": 3
+       },
+       "recall": 0.021739130434782608,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 147,
+       "n_flagged": 148,
+       "budget_met": true,
+       "confusion": {
+        "tn": 2702,
+        "fp": 85,
+        "fn": 75,
+        "tp": 63
+       },
+       "recall": 0.45652173913043476,
+       "precision": 0.42567567567567566
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f205_exact_ieee_cis_month_5_S_42.npz",
+       "sha256": "51a30253d384f8ebe5dd1ec0c4af6e17c61b3bd6ee3c5f49efa775bb831e8e58",
+       "n_rows": 2925
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.46071491867376185,
+   "seconds": 812.2
+  },
+  {
+   "unit": "ieee_cis_43",
+   "dataset": "ieee_cis",
+   "seed": 43,
+   "n_variables": 833,
+   "n_learners": 833,
+   "body_n_variables": 833,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 3.7957460626725155,
+    "linear_spread_over_resolvable": 6.713427504465012,
+    "pass": true
+   },
+   "problem_sha256": "4c21f9ac676a6ac3d43ec83d599173ca1477ca9adb3dfcabe4a4adf7e27fb05b",
+   "exact": {
+    "month_4": {
+     "n": 85302,
+     "positives": 2962,
+     "auprc": 0.4724588927057246,
+     "outcome": {
+      "name": "f205_exact_ieee_cis_month_4",
+      "seed": 43,
+      "n_test": 85302,
+      "n_positives": 2962,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 427,
+       "n_flagged": 442,
+       "budget_met": true,
+       "confusion": {
+        "tn": 82311,
+        "fp": 29,
+        "fn": 2549,
+        "tp": 413
+       },
+       "recall": 0.13943281566509116,
+       "precision": 0.9343891402714932
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 86,
+       "n_flagged": 86,
+       "budget_met": true,
+       "confusion": {
+        "tn": 82327,
+        "fp": 13,
+        "fn": 2889,
+        "tp": 73
+       },
+       "recall": 0.02464550979068197,
+       "precision": 0.8488372093023255
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 4266,
+       "n_flagged": 4266,
+       "budget_met": true,
+       "confusion": {
+        "tn": 79631,
+        "fp": 2709,
+        "fn": 1405,
+        "tp": 1557
+       },
+       "recall": 0.525658338960162,
+       "precision": 0.3649789029535865
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f205_exact_ieee_cis_month_4_43.npz",
+       "sha256": "38ad3272c428b9f4cb1301a10fa6169adc1b0303fa9b3cecf90a83b829d7ed01",
+       "n_rows": 85302
+      }
+     }
+    },
+    "month_4_S": {
+     "n": 1347,
+     "positives": 86,
+     "auprc": 0.6724561323161743,
+     "outcome": {
+      "name": "f205_exact_ieee_cis_month_4_S",
+      "seed": 43,
+      "n_test": 1347,
+      "n_positives": 86,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 7,
+       "n_flagged": 16,
+       "budget_met": false,
+       "confusion": {
+        "tn": 1261,
+        "fp": 0,
+        "fn": 70,
+        "tp": 16
+       },
+       "recall": 0.18604651162790697,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 2,
+       "n_flagged": 2,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1261,
+        "fp": 0,
+        "fn": 84,
+        "tp": 2
+       },
+       "recall": 0.023255813953488372,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 68,
+       "n_flagged": 68,
+       "budget_met": true,
+       "confusion": {
+        "tn": 1239,
+        "fp": 22,
+        "fn": 40,
+        "tp": 46
+       },
+       "recall": 0.5348837209302325,
+       "precision": 0.6764705882352942
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f205_exact_ieee_cis_month_4_S_43.npz",
+       "sha256": "48c0063990bc10642ba74eefd071292ec063cd4d809c40f69c6606fa7c9e4082",
+       "n_rows": 1347
+      }
+     }
+    },
+    "month_5": {
+     "n": 86524,
+     "positives": 2943,
+     "auprc": 0.40073326589663116,
+     "outcome": {
+      "name": "f205_exact_ieee_cis_month_5",
+      "seed": 43,
+      "n_test": 86524,
+      "n_positives": 2943,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 433,
+       "n_flagged": 433,
+       "budget_met": true,
+       "confusion": {
+        "tn": 83529,
+        "fp": 52,
+        "fn": 2562,
+        "tp": 381
+       },
+       "recall": 0.12945973496432212,
+       "precision": 0.8799076212471132
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 87,
+       "n_flagged": 91,
+       "budget_met": true,
+       "confusion": {
+        "tn": 83564,
+        "fp": 17,
+        "fn": 2869,
+        "tp": 74
+       },
+       "recall": 0.025144410465511382,
+       "precision": 0.8131868131868132
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 4327,
+       "n_flagged": 4327,
+       "budget_met": true,
+       "confusion": {
+        "tn": 80644,
+        "fp": 2937,
+        "fn": 1553,
+        "tp": 1390
+       },
+       "recall": 0.47230716955487595,
+       "precision": 0.3212387335336261
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f205_exact_ieee_cis_month_5_43.npz",
+       "sha256": "fef5cad2d879545f13c3a252949900fc9feb90f09ea60d1e4d30e8a3c0f5f100",
+       "n_rows": 86524
+      }
+     }
+    },
+    "month_5_S": {
+     "n": 2925,
+     "positives": 138,
+     "auprc": 0.488455467282742,
+     "outcome": {
+      "name": "f205_exact_ieee_cis_month_5_S",
+      "seed": 43,
+      "n_test": 2925,
+      "n_positives": 138,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 15,
+       "n_flagged": 15,
+       "budget_met": true,
+       "confusion": {
+        "tn": 2787,
+        "fp": 0,
+        "fn": 123,
+        "tp": 15
+       },
+       "recall": 0.10869565217391304,
+       "precision": 1.0
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 3,
+       "n_flagged": 7,
+       "budget_met": false,
+       "confusion": {
+        "tn": 2787,
+        "fp": 0,
+        "fn": 131,
+        "tp": 7
+       },
+       "recall": 0.050724637681159424,
+       "precision": 1.0
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 147,
+       "n_flagged": 147,
+       "budget_met": true,
+       "confusion": {
+        "tn": 2701,
+        "fp": 86,
+        "fn": 77,
+        "tp": 61
+       },
+       "recall": 0.4420289855072464,
+       "precision": 0.41496598639455784
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f205_exact_ieee_cis_month_5_S_43.npz",
+       "sha256": "c2e6205b74ac944697cac79047e4f11a897c1c6bbe3a1df81bc2069a0a241423",
+       "n_rows": 2925
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.4724588927057246,
+   "seconds": 505.5
+  }
+ ],
+ "block": {
+  "calls": 10,
+  "per_dataset": {
+   "ieee_cis": {
+    "n_variables": 833,
+    "quote": {
+     "known": true,
+     "n_anchors": 3,
+     "low_s": 21.0,
+     "high_s": 31.0,
+     "basis": "3 measured call(s), degree 2, within 2x size",
+     "device": "dirac-3s"
+    }
+   }
+  },
+  "quote_low_s": 210.0,
+  "quote_high_s": 310.0,
+  "cap_s": 340.0
+ },
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f157_device_lanes.py",
+  "generator_commit": "4efe94f5250afe69d2181b318ebeb3e0703a4077",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "ad889950a51748c78e98882eb78c81d4"
+ }
+}

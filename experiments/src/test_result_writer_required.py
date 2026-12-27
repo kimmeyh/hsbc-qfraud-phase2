@@ -405,6 +405,51 @@ def test_the_id_scan_flags_a_direct_call(tmp_path):
     assert id_callers(tmp_path) == ["f170_new.py: calls new_run_id"]
 
 
+# A function that passes a replace reason to `write_result` passes it to
+# `provenance.start` too: `start` refuses a recorded result before any work,
+# so a reason given only to `write_result` is never reached (PR 173 review:
+# eight Sprint 37 modules accepted `--replace` and refused every rerun).
+def replace_not_started(src_dir: Path = PHASE2) -> list[str]:
+    out = []
+    for p in sorted(src_dir.glob("*.py")):
+        tree = ast.parse(p.read_text(encoding="utf-8"))
+        for fn in (n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)):
+            calls = [n for n in ast.walk(fn) if isinstance(n, ast.Call)
+                     and isinstance(n.func, ast.Attribute)]
+            if not any(c.func.attr == "write_result"
+                       and any(k.arg == "replace" for k in c.keywords)
+                       for c in calls):
+                continue
+            for c in calls:
+                if (c.func.attr == "start"
+                        and getattr(c.func.value, "id", "") == "provenance"
+                        and not any(k.arg == "replace" for k in c.keywords)):
+                    out.append(f"{p.name}:{c.lineno} {fn.name}")
+    return out
+
+
+def test_a_replace_reason_reaches_start():
+    bad = replace_not_started()
+    assert not bad, f"pass replace= to provenance.start too: {bad}"
+
+
+def test_the_replace_scan_flags_a_start_without_it(tmp_path):
+    (tmp_path / "f999_new.py").write_text(
+        "import provenance\n"
+        "def run(replace=None):\n"
+        "    rid, _ = provenance.start(OUT, resumable=False)\n"
+        "    provenance.write_result(OUT, {}, __file__, [42], rid, replace=replace)\n",
+        encoding="utf-8")
+    assert replace_not_started(tmp_path) == ["f999_new.py:3 run"]
+    (tmp_path / "f999_new.py").write_text(
+        "import provenance\n"
+        "def run(replace=None):\n"
+        "    rid, _ = provenance.start(OUT, resumable=False, replace=replace)\n"
+        "    provenance.write_result(OUT, {}, __file__, [42], rid, replace=replace)\n",
+        encoding="utf-8")
+    assert replace_not_started(tmp_path) == []
+
+
 def test_the_sidecar_is_ignored():
     import subprocess
     out = subprocess.run(["git", "check-ignore", "-q",

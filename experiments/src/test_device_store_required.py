@@ -124,6 +124,55 @@ def test_phase2_device_runners_store_every_job():
                      "and device_store.require_saved")
 
 
+# Sprint 37 i4 (PR 173 review findings 4 and 5): a module that sends a
+# metered fit saves the paid row as "submitted_reading" before it reads the
+# response, and refuses such a row on resume, so a failed read neither loses
+# the paid row nor sends the call again. Matched in code text only.
+METERED = re.compile(r"metered_fit\(")
+SAVES_UNREAD = re.compile(r"""\[\s*["']status["']\s*\]\s*=\s*["']submitted_reading["']""")
+REFUSES_UNREAD = re.compile(r"""==\s*["']submitted_reading["']""")
+# Device modules that refuse a re-send another way, each with its reason.
+UNREAD_REFUSED_OTHERWISE = {
+    "run_dirac3s_units.py": "refuses every unit already in the Phase 2 "
+                            "ledger, whatever its status (_ledger_units)",
+}
+
+
+def unread_row_problems(name: str, src: str) -> list[str]:
+    """What a metered module's source lacks of the unread-row pattern."""
+    if not METERED.search(src) or name in PHASE2_SUBMIT_BEFORE_RULE \
+            or name in PHASE2_NOT_SUBMITTING:
+        return []
+    bad = []
+    if not SAVES_UNREAD.search(src):
+        bad.append(f"{name}: no row saved as submitted_reading")
+    if not REFUSES_UNREAD.search(src) and name not in UNREAD_REFUSED_OTHERWISE:
+        bad.append(f"{name}: a submitted_reading row is not refused on resume")
+    return bad
+
+
+def test_metered_modules_save_and_refuse_the_unread_row():
+    bad = []
+    for p in _modules(PHASE2):
+        bad += unread_row_problems(p.name, code_text(p.read_text(encoding="utf-8")))
+    assert not bad, bad
+    for name in UNREAD_REFUSED_OTHERWISE:
+        assert (PHASE2 / name).exists(), f"{name} is gone; remove it"
+
+
+def test_the_unread_scan_flags_each_missing_half():
+    send = "fit = eqc_submit.metered_fit(J, C)\n"
+    save = 'row["status"] = "submitted_reading"\n'
+    refuse = 'unread = [r for r in rows if r.get("status") == "submitted_reading"]\n'
+    assert unread_row_problems("f300.py", send + save + refuse) == []
+    assert unread_row_problems("f300.py", send + refuse) == [
+        "f300.py: no row saved as submitted_reading"]
+    assert unread_row_problems("f300.py", send + save) == [
+        "f300.py: a submitted_reading row is not refused on resume"]
+    assert unread_row_problems("f300.py", save) == []         # sends nothing
+    assert unread_row_problems("run_dirac3s_units.py", send + save) == []
+
+
 def test_no_new_phase1_module_submits():
     found = {p.name for p in _modules(PHASE1)
              if SUBMIT.search(code_text(p.read_text(encoding="utf-8")))}
@@ -214,6 +263,25 @@ def test_an_original_edited_to_admit_a_name_is_caught():
     _shrink_fails([(ORIG, ORIG.replace('"sample_size.py": 1', '"sample_size.py": 2')),
                    (SAMPLE, SAMPLE.replace("(1,", "(2,"))],
                   "the frozen counts edited with the table")
+
+
+def test_the_unread_save_rule_can_fail():
+    _unread_fails("        bad.append(f\"{name}: no row saved as submitted_reading\")",
+                  "        pass", "the save half not checked")
+
+
+def test_the_unread_refusal_rule_can_fail():
+    _unread_fails("    if not REFUSES_UNREAD.search(src) and name not in "
+                  + "UNREAD_REFUSED_OTHERWISE:",
+                  "    if False:", "the refusal half not checked")
+
+
+def _unread_fails(old, new, label):
+    from injection import Mutation, assert_can_fail, run_pytest
+    assert_can_fail([Mutation(SELF, old, new, expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_the_unread_scan_flags_each_missing_half",
+                        ROOT), label)
 
 
 # Whole lines, ending in a real newline, so the targets cannot match the

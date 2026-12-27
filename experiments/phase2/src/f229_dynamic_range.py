@@ -56,6 +56,16 @@ RECORDS = (                      # the result files that recorded each send
 )
 
 
+# Dry runs that record each unit's range beside its problem hash; the
+# metered runs refuse any problem whose hash differs from the dry run's
+# (f161_b4_device.require_same_problem), so a stored response is matched
+# by its `problem_sha256` (Sprint 37: F161 and F143 store no arrays).
+DRY_RUNS = (
+    "experiments/phase2/results/f161_b4_device_dry_run.json",
+    "experiments/phase2/results/f143_b4_device_dry_run.json",
+)
+
+
 def dynamic_range_db(J, C) -> float:
     """The library's figure for any (J, C)."""
     a = np.abs(np.concatenate([np.ravel(np.asarray(J, dtype=float)),
@@ -98,6 +108,22 @@ def recorded(records=RECORDS, root: Path = ROOT) -> dict:
     return out
 
 
+def by_problem(dry_runs=DRY_RUNS, root: Path = ROOT) -> dict:
+    """problem hash -> {range, source} from the dry runs; refuses a hash
+    recorded with two different ranges."""
+    out: dict = {}
+    for rel in dry_runs:
+        doc = json.loads((root / rel).read_text(encoding="utf-8"))
+        for row in doc.get("rows", []):
+            sha, v = row.get("hamiltonian_sha256"), row.get("dynamic_range_db")
+            if not sha or v is None:
+                continue
+            if sha in out and out[sha]["dynamic_range_db"] != float(v):
+                raise RuntimeError(f"problem {sha[:12]} is recorded with two ranges")
+            out.setdefault(sha, {"dynamic_range_db": float(v), "source": rel})
+    return out
+
+
 def require_one_range(job: str, vals: set) -> None:
     if len(vals) != 1:
         raise RuntimeError(f"job {job}'s row holds {len(vals)} different "
@@ -116,7 +142,8 @@ def stored(store: Path = STORE) -> list[dict]:
                     f"{d.get('dataset')}_{d.get('protocol')}_{d.get('seed')}",
                     "device_type": d.get("device_type"),  # None: Phase 1 file
                     "seed": problem_seed(d),
-                    "arrays_file": d.get("arrays_file")})
+                    "arrays_file": d.get("arrays_file"),
+                    "problem_sha256": d.get("problem_sha256")})
     return out
 
 
@@ -152,11 +179,13 @@ def from_arrays(arrays_file, store: Path = STORE) -> dict | None:
 
 
 def rows(stored_rows, rec, design_db: float = DESIGN_DB,
-         store: Path = STORE) -> list[dict]:
+         store: Path = STORE, problems: dict | None = None) -> list[dict]:
     out = []
+    problems = problems or {}
     for s in stored_rows:
         r = dict(s)
-        hit = rec.get(s["job_id"]) or from_arrays(s.get("arrays_file"), store)
+        hit = (rec.get(s["job_id"]) or from_arrays(s.get("arrays_file"), store)
+               or problems.get(s.get("problem_sha256")))
         if hit is None:
             r.update(dynamic_range_db=None, over_design=None,
                      reason="no range recorded for this job id in "
@@ -199,7 +228,7 @@ def result_doc(rs) -> dict:
                               "resolves the problem; F104's gate "
                               "(device_resolution.resolution_gate) is that "
                               "test",
-            "records": list(RECORDS), "rows": rs, "summary": summary(rs)}
+            "records": list(RECORDS), "dry_runs": list(DRY_RUNS), "rows": rs, "summary": summary(rs)}
 
 
 def replace_reason(argv) -> str | None:
@@ -214,7 +243,7 @@ def run(argv=None) -> None:
     import provenance
     reason = replace_reason(sys.argv[1:] if argv is None else argv)
     rid, _ = provenance.start(OUT, resumable=False, replace=reason)
-    rs = rows(stored(), recorded())
+    rs = rows(stored(), recorded(), problems=by_problem())
     doc = result_doc(rs)
     seeds = sorted({r["seed"] for r in rs if r["seed"] is not None})
     provenance.write_result(OUT, doc, __file__, seeds, rid,   # read, not drawn

@@ -1,0 +1,3 @@
+2026-12-13T07:14:41.891636+00:00  INTENT f206_oilgas_gasturbine_50_a1 vars=575 samples=8 expected=33.6 balance=6822 attempt=1
+2026-12-13T07:15:23.518838+00:00  OK job_id=6b1e45e8e01c0036d8cda9a7
+2026-12-13T07:15:23.634636+00:00  BALANCE after=6799 cost=23.0
