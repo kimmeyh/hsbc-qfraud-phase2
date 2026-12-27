@@ -28,7 +28,8 @@ it. No CI job runs the proofs, and there is no rotating sample.
 
 `--tests` runs the ordinary (non-proof) tests of the selected files, plus
 the repository guards in `ALWAYS` and any test file whose source names a
-changed file's directory (D17 a). CI's push job runs every non-proof test
+changed file's directory (D17 a). A changed document (`.md`) selects
+nothing locally: its guards run once, in CI (F242, Sprint 37). CI's push job runs every non-proof test
 on every push; it is the safety net for what this selection misses.
 
 A passing `--tests` run records the tree it tested and its merge base, in
@@ -37,6 +38,9 @@ the git directory, for `.githooks/pre-push` (`check_pre_push.py`, Sprint
 `--`, when a file other than `UNTESTED_OK` is changed or untracked (the
 tests would not have run on a committed tree), or when the tree changed
 during the run. `--base origin/<branch>` tests only what is not pushed.
+A run that can be recorded also runs the `--refusals` step when a
+measured module changed, and records the pass only when that step passes
+too (Sprint 37 i2, `gate_refusals`).
 
 A `--tests` run that could be recorded (a `--base` that is not HEAD's
 commit, nothing after `--`) refuses at once, naming the paths, when a file
@@ -58,8 +62,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = "experiments/src"
 # Cheap guards over the whole repository, run on every local change.
-ALWAYS = ("experiments/src/test_us_english.py",
-          "experiments/src/test_evidence_immutability.py",
+# test_us_english.py, a document-only guard, left this list with F242
+# (Sprint 37): CI's `test` job runs it on every push.
+ALWAYS = ("experiments/src/test_evidence_immutability.py",
           # A new test file or proof is checked by these, which name no
           # file; both missed a local run and failed CI on 0fdcb67.
           "experiments/src/test_test_inventory.py",
@@ -200,14 +205,27 @@ def select_proofs(changed: set[str],
     return [t for t in tests if t in changed]
 
 
+def is_document(path: str) -> bool:
+    """A markdown document. Its guards run once, in CI (F242)."""
+    return Path(path).suffix == ".md"
+
+
 def select_tests(changed: set[str], tests: list[str] | None = None,
                  read=_read) -> list[str]:
+    """The local gate's tests. A change to a document selects none of
+    its guards here: CI's `test` job runs every non-proof test on every
+    push, so a document guard ran twice (F242, Sprint 37; Sprint 36 D9
+    option 1). The `ALWAYS` guards still run on every gate, a
+    document-only change included (PR 173 Copilot review: this line
+    first said a document change "selects nothing"). A changed test file
+    is still selected, whatever it guards."""
     tests = test_files() if tests is None else tests
-    chosen = set(select(changed, tests, read))
+    code = {c for c in changed if not is_document(c)}
+    chosen = set(select(code, tests, read))
     chosen |= {t for t in ALWAYS if t in tests}
     for t in tests:
         if t not in chosen and any(names_directory(read(t), c)
-                                   for c in changed):
+                                   for c in code):
             chosen.add(t)
     return sorted(chosen)
 
@@ -300,6 +318,22 @@ def refusals(base: str, root: Path = ROOT, run=subprocess.run) -> int:
             os.chdir(cwd)
 
 
+def gate_refusals(base: str, changed: set[str], extra: list[str]) -> int:
+    """Sprint 37 i2: a `--tests` run that can be recorded for a push (a
+    base other than HEAD's commit, nothing after `--`) also runs the
+    `--refusals` step when the diff changes a measured module, so a push
+    whose changed refusals no test ran is refused by the pre-push hook,
+    not found by CI afterwards (33 lines in 11 modules in Sprint 37).
+    Returns 0 when the step is not needed or passed, else its code."""
+    if extra or names_head(base) or not measured_modules(changed):
+        return 0
+    code = refusals(base)
+    if code != 0:
+        print("--tests: not recorded for push: the refusal check "
+              f"exited {code}", file=sys.stderr)
+    return code
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     extra = argv[argv.index("--") + 1:] if "--" in argv else []
@@ -348,6 +382,8 @@ def main(argv=None) -> int:
     rc = 0 if not chosen else subprocess.run(
         [sys.executable, "-m", "pytest", "-m", marker, "-q", "-p",
          "no:cacheprovider", *extra, *chosen], cwd=ROOT).returncode
+    if args.tests and rc == 0:
+        rc = gate_refusals(args.base, changed, extra)
     if args.tests and rc == 0:
         print(note_pass(before, merge, extra), file=sys.stderr)
     return rc

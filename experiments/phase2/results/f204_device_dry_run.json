@@ -1,0 +1,223 @@
+{
+ "card": "F204",
+ "sprint": 37,
+ "phase": 2,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "kind": "dry run",
+ "device_type": "dirac-3s",
+ "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A24",
+ "settings": {
+  "sum_constraint": 1.0,
+  "relaxation_schedule": 2,
+  "num_samples": 8
+ },
+ "config": "full",
+ "dry_seeds": [
+  42,
+  43
+ ],
+ "rows": [
+  {
+   "unit": "ulb_42",
+   "dataset": "ulb",
+   "seed": 42,
+   "n_variables": 833,
+   "n_learners": 833,
+   "body_n_variables": 833,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.014098158428055285,
+    "linear_spread_over_resolvable": 0.017231082523183616,
+    "pass": false
+   },
+   "problem_sha256": "20c6833744d137a999cd2e9381bea381ebdf72cde650ea3fa28b808db7069e3a",
+   "exact": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.8244885273294417,
+     "outcome": {
+      "name": "f204_exact_ulb_test",
+      "seed": 42,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 291,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56441,
+        "fp": 210,
+        "fn": 14,
+        "tp": 81
+       },
+       "recall": 0.8526315789473684,
+       "precision": 0.27835051546391754
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56648,
+        "fp": 3,
+        "fn": 41,
+        "tp": 54
+       },
+       "recall": 0.5684210526315789,
+       "precision": 0.9473684210526315
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3286,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53450,
+        "fp": 3201,
+        "fn": 10,
+        "tp": 85
+       },
+       "recall": 0.8947368421052632,
+       "precision": 0.025867315885575167
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_exact_ulb_test_42.npz",
+       "sha256": "7c33bf11a6e3457d2aba967d28db46242809e2d6c0e752732f8aae7ffd896547",
+       "n_rows": 56746
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.8244885273294417,
+   "seconds": 149.7
+  },
+  {
+   "unit": "ulb_43",
+   "dataset": "ulb",
+   "seed": 43,
+   "n_variables": 833,
+   "n_learners": 833,
+   "body_n_variables": 833,
+   "device_type": "dirac-3s",
+   "screen": {
+    "off_diagonal_spread_over_resolvable": 0.007049079214027643,
+    "linear_spread_over_resolvable": 0.00939877228537019,
+    "pass": false
+   },
+   "problem_sha256": "a14eba9042840c0e1cb419fda79e034a06045557b824216bf3d1d9f69bb01222",
+   "exact": {
+    "test": {
+     "n": 56746,
+     "positives": 95,
+     "auprc": 0.7828583622765716,
+     "outcome": {
+      "name": "f204_exact_ulb_test",
+      "seed": 43,
+      "n_test": 56746,
+      "n_positives": 95,
+      "at_budget_on_test": {
+       "budget": 0.005,
+       "n_budget": 284,
+       "n_flagged": 285,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56442,
+        "fp": 209,
+        "fn": 19,
+        "tp": 76
+       },
+       "recall": 0.8,
+       "precision": 0.26666666666666666
+      },
+      "at_low_budget_on_test": {
+       "budget": 0.001,
+       "n_budget": 57,
+       "n_flagged": 57,
+       "budget_met": true,
+       "confusion": {
+        "tn": 56648,
+        "fp": 3,
+        "fn": 41,
+        "tp": 54
+       },
+       "recall": 0.5684210526315789,
+       "precision": 0.9473684210526315
+      },
+      "at_high_budget_on_test": {
+       "budget": 0.05,
+       "n_budget": 2838,
+       "n_flagged": 3386,
+       "budget_met": false,
+       "confusion": {
+        "tn": 53346,
+        "fp": 3305,
+        "fn": 14,
+        "tp": 81
+       },
+       "recall": 0.8526315789473684,
+       "precision": 0.023922031896042528
+      },
+      "test_scores": {
+       "path": "experiments/phase2/predictions/f204_exact_ulb_test_43.npz",
+       "sha256": "f91e9ba72d44525a148024c9a7a293ed757c7bb24ad62403bc85ae35a57dd31f",
+       "n_rows": 56746
+      }
+     }
+    }
+   },
+   "stored_proxy_auprc": 0.7828583622765716,
+   "seconds": 149.7
+  }
+ ],
+ "block": {
+  "calls": 10,
+  "per_dataset": {
+   "ulb": {
+    "n_variables": 833,
+    "quote": {
+     "known": true,
+     "n_anchors": 3,
+     "low_s": 21.0,
+     "high_s": 31.0,
+     "basis": "3 measured call(s), degree 2, within 2x size",
+     "device": "dirac-3s"
+    }
+   }
+  },
+  "quote_low_s": 210.0,
+  "quote_high_s": 310.0,
+  "cap_s": 340.0,
+  "screen_failures": [
+   "ulb_42",
+   "ulb_43"
+  ]
+ },
+ "complete": true,
+ "provenance": {
+  "generator": "experiments/phase2/src/f157_device_lanes.py",
+  "generator_commit": "bcd6d733dd6487b420ad7e5dfbac72a77b7c83b1",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "176ab8d2cc354dd3bcc839973ae78e14"
+ }
+}

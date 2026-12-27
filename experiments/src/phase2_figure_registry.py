@@ -411,4 +411,85 @@ REGISTERED: dict[str, dict[str, str]] = {
         "17.7": "the 20-qubit fit projection, as registered for "
                 "F236_SIMULATORS.md",
     },
+    "F238_S_HELDOUT.md": {
+        **{f: "a ten-seed mean of per-seed values in f238_s_heldout.json "
+              "(per_seed AUPRC, s_frauds_in_budget, or an outcome block's "
+              "recall); recomputed 2026-12-11"
+           for f in ("0.023", "0.111", "0.4063", "0.479", "0.4894", "0.558",
+                     "0.794", "20.2", "29.1")},
+    },
+    "F239_TFM_INTAKE.md": {
+        **{f: "a model version, license version or parameter count quoted "
+              "from the model's own page (TabPFN 2.5 and 2.6, OpenMDW-1.1, "
+              "Seldon's 213.5M); not ours"
+           for f in ("1.1", "2.5", "2.6", "213.5")},
+        **{f: "an arXiv identifier, quoted; not a figure"
+           for f in ("2511.08667", "2611.23001", "2611.32257")},
+    },
+    "F221_EMULATOR_FIT.md": {
+        "1.2": "held_out_mean_distance.chosen in f221_emulator_fit.json "
+               "(1.229e-07), written as a mantissa with its power of ten; "
+               "recomputed 2026-12-11",
+        "1.4": "fit_mean_distance.Rnone_steps2000 in f221_emulator_fit.json "
+               "(1.390e-07), written as a mantissa with its power of ten; "
+               "recomputed 2026-12-11",
+    },
+    "F224_RIEMANNIAN.md": {
+        "0.002": "summary.A.mean_test_auprc minus summary.B.mean_test_auprc "
+                 "in f224_riemannian.json (0.12805 - 0.12642); recomputed "
+                 "2026-12-11",
+        "0.35": "sqrt(step_size x c_i) for a balanced batch of 8, "
+                "sqrt(1.0 x 1/8), from step_size in f224_riemannian.json; "
+                "recomputed 2026-12-11",
+        "1.8": "part2 shots abs_diff / standard_error in "
+               "f224_riemannian.json (0.00969 / 0.00545); recomputed "
+               "2026-12-11",
+    },
+    "F204_DEVICE.md": {
+        **{f: "a per-seed difference, device test AUPRC in f204_device.json "
+              "minus the proxy's stored test AUPRC in f166_ulb_algorithms.json, "
+              "or their mean and 95% t-interval over 10 seeds (and, where "
+              "the page compares, over seeds 42-50); recomputed 2026-12-14"
+           for f in ("-0.000276", "-0.000235", "-0.00020", "-0.000195",
+                     "-0.000154", "-0.000143", "-0.00013", "-0.000117",
+                     "-0.000092", "-0.000074", "-0.00019", "-0.00007",
+                     "-0.00006", "-0.000031", "0.000008")},
+        "-0.005": "P2-A24's margin, +/-0.005, written as its lower end",
+        "9.9": "the mantissa of the weight gaps 9.89e-08 to 9.94e-08 in "
+               "f204_device.json (max_weight_gap_to_exact), rounded",
+        "46.6": "f218_device.price(833)['high_s'], a fixed fit over F142's "
+                "three measured points that reads no ledger; the cap "
+                "check's per-call figure; a quote, not a result",
+    },
+    "F206_DEVICE.md": {
+        **{f: "device test AUPRC in f206_device.json minus the proxy's "
+              "stored test AUPRC in f157_spectra_algorithms.json, per seed, "
+              "or per dataset its mean and 95% t-interval over 10 seeds; "
+              "recomputed 2026-12-13"
+           for f in ("-0.000061", "-0.000012", "-0.000010", "0.000002",
+                     "0.000011", "0.000033", "0.000133", "0.000277")},
+        "2.8": "the mantissa of maintenance_ai4i's largest weight gap, "
+               "2.79e-05 in f206_device.json (max_weight_gap_to_exact)",
+    },
+    "F240_NONCONVEX.md": {
+        **{f: "a difference of two method energies in f240_nonconvex.json "
+              "(classical_gap), written as a mantissa with its power of "
+              "ten; recomputed 2026-12-11"
+           for f in ("-9.5", "-6.9", "-6.4", "-6.1", "-4.2", "-1.9", "-1.7",
+                     "-1.0", "1.7", "6.1", "6.4")},
+        "0.017": "seed 43 free's recall at 0.5%, best_local_minimum minus "
+                 "greedy (0.189 - 0.172) in f240_nonconvex.json; "
+                 "recomputed 2026-12-11",
+    },
+    "F245_QML_PACKAGES.md": {
+        **{f: _PYPI for f in ("0.45", "0.9", "2.0", "2.6", "3.10", "3.12",
+                              "3.13", "3.7", "3.9")},
+        "2307.10120": "an arXiv identifier, quoted; not a figure",
+    },
+    "algorithms/ULB_QSVM_EMULATED.md": {
+        **{f: "a ten-seed mean of the emulator rows' recall in "
+              "f207_qsvm_emulated.json (at_budget_on_test, "
+              "at_high_budget_on_test); recomputed 2026-12-11"
+           for f in ("0.532", "0.752")},
+    },
 }

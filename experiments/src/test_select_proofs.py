@@ -82,18 +82,56 @@ def test_there_is_no_sample_flag():
 
 def test_local_tests_add_the_guards_and_the_directory_rule():
     src = dict(SOURCES)
-    src["experiments/src/test_us_english.py"] = "x = 1\n"
     src["experiments/src/test_evidence_immutability.py"] = "x = 1\n"
-    src["experiments/src/test_learning.py"] = 'DOCS = ROOT / "docs" / "learning"\n'
-    src["experiments/src/test_other.py"] = 'P = "docs/phase2/x.md"\n'
+    src["experiments/src/test_results.py"] = (
+        'R = ROOT / "experiments" / "phase2" / "results"\n')
+    src["experiments/src/test_other.py"] = 'P = "experiments/phase2/other/x.json"\n'
     tests = sorted(src)
-    got = sp.select_tests({"docs/learning/a.md"}, tests, read=src.__getitem__)
+    got = sp.select_tests({"experiments/phase2/results/a.json"}, tests,
+                          read=src.__getitem__)
     assert got == ["experiments/src/test_evidence_immutability.py",
-                   "experiments/src/test_learning.py",
-                   "experiments/src/test_us_english.py"]
-    got = sp.select_tests({"docs/phase2/y.md"}, tests, read=src.__getitem__)
+                   "experiments/src/test_results.py"]
+    got = sp.select_tests({"experiments/phase2/other/x.json"}, tests,
+                          read=src.__getitem__)
     assert "experiments/src/test_other.py" in got
     assert not sp.names_directory("x", "README.md")
+
+
+def test_a_document_change_selects_no_test_locally():
+    # F242 (Sprint 37): CI's test job runs every document guard on every
+    # push, so the local gate does not run them a second time.
+    src = dict(SOURCES)
+    src["experiments/src/test_learning.py"] = 'DOCS = ROOT / "docs" / "learning"\n'
+    src["experiments/src/test_plan.py"] = 'P = "docs/SPRINT_CHECKLIST.md"\n'
+    tests = sorted(src)
+    got = sp.select_tests({"docs/learning/a.md", "docs/SPRINT_CHECKLIST.md"},
+                          tests, read=src.__getitem__)
+    assert got == []
+
+
+def test_the_always_guards_run_on_a_document_only_change():
+    # PR 173 Copilot review: a document change selects none of its guards,
+    # but the ALWAYS guards still run on every gate.
+    src = dict(SOURCES)
+    for t in sp.ALWAYS:
+        src[t] = "x = 1\n"
+    got = sp.select_tests({"docs/learning/a.md"}, sorted(src),
+                          read=src.__getitem__)
+    assert got == sorted(sp.ALWAYS)
+
+
+def test_a_changed_test_file_is_selected_beside_a_document():
+    src = dict(SOURCES)
+    src["experiments/src/test_plan.py"] = 'P = "docs/SPRINT_CHECKLIST.md"\n'
+    tests = sorted(src)
+    got = sp.select_tests({"docs/SPRINT_CHECKLIST.md",
+                           "experiments/src/test_plan.py"},
+                          tests, read=src.__getitem__)
+    assert got == ["experiments/src/test_plan.py"]
+
+
+def test_the_english_guard_is_not_run_on_every_local_change():
+    assert "experiments/src/test_us_english.py" not in sp.ALWAYS
 
 
 def test_a_shallow_folder_or_a_python_file_selects_no_directory_tests():
@@ -193,6 +231,15 @@ def test_the_rules_can_fail():
              "        chosen = select(changed)\n",
              "test_a_proof_run_uses_the_changed_files_rule",
              "main's proof run bypassing the changed-files rule"),
+            ("    code = {c for c in changed if not is_document(c)}\n",
+             "    code = set(changed)\n",
+             "test_a_document_change_selects_no_test_locally",
+             "a document change selecting its guards locally"),
+            ('ALWAYS = ("experiments/src/test_evidence_immutability.py",\n',
+             'ALWAYS = ("experiments/src/test_us_english.py",\n'
+             '          "experiments/src/test_evidence_immutability.py",\n',
+             "test_the_english_guard_is_not_run_on_every_local_change",
+             "the English guard back in every local run"),
             ("    chosen |= {t for t in ALWAYS if t in tests}\n", "",
              "test_local_tests_add_the_guards_and_the_directory_rule",
              "the repository guards left out of a local run"),
@@ -245,3 +292,58 @@ def test_the_git_refusal_can_fail():
                     lambda: run_pytest(
                         f"{THIS}::test_a_failed_git_command_is_refused", ROOT),
                     "a failed git command read as no changes")
+
+
+# Sprint 37 i2: the push gate runs the refusal check.
+
+def _gate(monkeypatch, code=1, head=False):
+    calls = []
+    monkeypatch.setattr(sp, "names_head", lambda base: head)
+    monkeypatch.setattr(sp, "refusals",
+                        lambda base: calls.append(base) or code)
+    return calls
+
+
+def test_the_push_gate_runs_the_refusal_check(monkeypatch):
+    calls = _gate(monkeypatch, code=1)
+    assert sp.gate_refusals("origin/b", {"scripts/x.py"}, []) == 1
+    assert calls == ["origin/b"]
+
+
+def test_the_refusal_check_is_skipped_where_it_cannot_apply(monkeypatch):
+    calls = _gate(monkeypatch)
+    assert sp.gate_refusals("origin/b", {"docs/x.md"}, []) == 0
+    assert sp.gate_refusals("origin/b", {"scripts/x.py"}, ["-k", "x"]) == 0
+    calls_head = _gate(monkeypatch, head=True)
+    assert sp.gate_refusals("HEAD", {"scripts/x.py"}, []) == 0
+    assert calls == [] and calls_head == []
+
+
+def test_a_failed_refusal_check_is_not_recorded(monkeypatch, capsys):
+    _gate(monkeypatch, code=1)
+    monkeypatch.setattr(sp, "other_changes", lambda: [])
+    monkeypatch.setattr(sp, "changed_files", lambda base: {"scripts/x.py"})
+    monkeypatch.setattr(sp, "select_tests", lambda changed: [])
+    monkeypatch.setattr(sp, "git", lambda *a: ["0" * 40])
+    monkeypatch.setattr(sp, "fingerprint", lambda rev: "f" * 64)
+    monkeypatch.setattr(sp, "note_pass", lambda *a: "NOTE_PASS_CALLED")
+    assert sp.main(["--tests", "--base", "origin/b"]) == 1
+    assert "NOTE_PASS_CALLED" not in capsys.readouterr().err
+
+
+def test_the_gate_refusal_rule_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    assert_can_fail([Mutation(SRC, "        rc = gate_refusals(args.base, "
+                              + "changed, extra)\n", "        pass\n",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_a_failed_refusal_check_is_not_recorded",
+                        ROOT), "the gate skips the refusal check")
+    assert_can_fail([Mutation(SRC, "    if extra or names_head(base) or not "
+                              + "measured_modules(changed):\n",
+                              "    if extra or names_head(base):\n",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_the_refusal_check_is_skipped_where_it_"
+                        "cannot_apply", ROOT),
+                    "the check runs on a document-only push")

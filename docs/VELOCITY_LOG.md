@@ -211,6 +211,26 @@
 | 36 | Task I (F236) three simulators and shot noise | analysis | 240m | 159m | 0.66 | measured, active, 598m elapsed (a background wait with no tool call counts as idle) |
 | 36 | Task J (F178) learning documents | docs | 30m | 39m | 1.30 | measured, active |
 | 36 | Task L retrospective improvements (i2-i5, i7), D8 option 1 (CI without red proofs) and close-out | tooling | - | 88m | - | measured, active, over two timed runs joined by `--reopen-task` (20m, then 68m for D8, two 18-minute proof runs included); the push, CI and short review between them were not timed; not planned as a task |
+| 37 | Task A (F238) segment S on months 5 and 6 | analysis | 150m | 47m | 0.31 | measured, active, over two timed runs (46m, then 1m) |
+| 37 | Task B (F205) S on Dirac-3S, 10 fits | analysis | 90m | 90m | 1.00 | measured, active, 1,543m elapsed (approval and queue waits) |
+| 37 | Task C (F240) the non-convex cardinality form | analysis | 120m | 40m | 0.33 | measured, active |
+| 37 | Task D (F239) TFM intake from the store and primary sources | research | 90m | 27m | 0.30 | measured, active |
+| 37 | Task E (F237) the recursive-grep hook | tooling | 40m | 11m | 0.28 | measured, active |
+| 37 | Task F (F242) document guards out of the local gate | tooling | 80m | 31m | 0.39 | measured, active |
+| 37 | Task G (F221) emulator changes on held-out instances | analysis | 90m | 20m | 0.22 | measured, active |
+| 37 | Task H (F224) the shape-free QNN, simulated | analysis | 150m | 32m | 0.21 | measured, active |
+| 37 | Task I (F231) selection over time windows | analysis | 90m | 16m | 0.18 | measured, active |
+| 37 | Task J (F207) the QSVM on the emulator | analysis | 150m | 15m | 0.10 | measured, active |
+| 37 | Task K (F208) the QSVM on Dirac-3S, 12.0 metered s | analysis | 60m | 84m | 1.40 | measured, active, 1,537m elapsed (approval and queue waits) |
+| 37 | Task L (F204) the ULB proxy pool on Dirac-3S, 328 metered s | analysis | 90m | 82m | 0.91 | measured, active, over two timed runs (35m, then 47m, with D15 between) |
+| 37 | Task M (F206) SPECTRA on Dirac-3S, 1,112 metered s | analysis | 120m | 44m | 0.37 | measured, active, 299m elapsed |
+| 37 | Task N (F161) B4's cells on Dirac-3S, 296 metered s | analysis | 60m | 100m | 1.67 | measured, active, run in parallel with O; the shared time counts in full in both |
+| 37 | Task O (F143) B4 at 969 variables, 210 metered s | analysis | 60m | 100m | 1.67 | measured, active, run in parallel with N, as for N |
+| 37 | Task P (F244) the free full-gate simulator suite | tooling | 180m | 57m | 0.32 | measured, active, over two timed runs (56m, then 1m) |
+| 37 | Task Q (F245) circuit optimizers and the QML packages | research | 180m | 28m | 0.16 | measured, active |
+| 37 | Task R (F178 standing) learning documents | docs | 45m | 18m | 0.40 | measured, active; the late device results were added on 2026-12-14 in untimed work (retrospective i3) |
+| 37 | Task S PR 173 review fixes (7 findings and Copilot's item) | tooling | - | 27m | - | measured, active; the timer started at the commit, so most of the fix work before it was not timed; not planned as a task |
+| 37 | Task T retrospective improvements (i1-i6), F253 and F255 carded, close-out | tooling | 175m | 51m | 0.29 | measured, active; the estimate is the sum of the items' efforts; the two gate runs (about 12 minutes each) ran in the background inside it; not planned as a task |
 
 **Measured and judged rows (F136, Sprint 24).** From Sprint 24 on, every
 task's actual is computed from a recorded start

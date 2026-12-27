@@ -1,0 +1,115 @@
+{
+ "job_id": "6b1e04fce01c0036d8cda96e",
+ "device_type": "dirac-3s",
+ "card": "F208",
+ "unit": "qsvm_47",
+ "problem_sha256": "b1ff20da43a5b159a24f7a21e4ad5d0f25416ad796416b14b254c114cff52670",
+ "problem": {
+  "kind": "hamiltonian"
+ },
+ "saved": "2026-12-12T21:37:57",
+ "response": {
+  "job_info": {
+   "job_id": "6b1e04fce01c0036d8cda96e",
+   "job_submission": {
+    "problem_config": {
+     "normalized_qudit_hamiltonian_optimization": {
+      "polynomial_file_id": "6b1e04fa82952f40cc929e39"
+     }
+    },
+    "device_config": {
+     "dirac-3s": {
+      "num_samples": 1,
+      "relaxation_schedule": 2,
+      "sum_constraint": 1
+     }
+    }
+   },
+   "job_status": {
+    "submitted_at_rfc3339nano": "2026-12-13T02:37:48.118Z",
+    "queued_at_rfc3339nano": "2026-12-13T02:37:48.118Z",
+    "running_at_rfc3339nano": "2026-12-13T02:37:49.109Z",
+    "completed_at_rfc3339nano": "2026-12-13T02:37:51.894Z"
+   },
+   "job_result": {
+    "file_id": "6b1e04ff82952f40cc929e3b",
+    "device_usage_s": 2
+   }
+  },
+  "status": "COMPLETED",
+  "results": {
+   "counts": [
+    1
+   ],
+   "energies": [
+    -165229.671875
+   ],
+   "solutions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.9999999,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "raw_energies": [
+    -165229.671875
+   ],
+   "raw_solutions": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.9999999,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "arrays_file": "f208_qsvm_47_6b1e04fce01c0036d8cda96e.npz"
+}

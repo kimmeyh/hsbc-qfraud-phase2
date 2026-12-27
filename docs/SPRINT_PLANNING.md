@@ -28,6 +28,30 @@ Before drafting ANY external-facing document (results memo, paper section, spons
 
 A frozen or tuned configuration carried from one dataset to another is a HYPOTHESIS, not a setting. Planning any item that ports a config records where the config came from (dataset, class balance, scale) and sanity-checks it against the target's characteristics -- imbalance first. A config whose provenance data differs materially gets a cheap proxy/smoke evaluation before full runs.
 
+## Cap for a run with zero metered seconds (Sprint 37 i1)
+
+A run that spends no metered device time (local CPU, simulators,
+emulators, free cloud simulators at 0 credits) gets a run-time cap equal
+to the LARGER of 4 hours and 3 times the approved estimate. The approved
+estimate is the run-time estimate in the run's amendment entry or, when
+the entry gives none, the task's estimate in the approved sprint plan. A
+run longer than the sprint's 1 to 2 hour target runs in the background
+while other tasks continue. Metered caps (Criterion H) do not change.
+Amendment entries written before this rule (P2-A32) keep their caps.
+(Team lead, 2026-12-14: F111 in Sprint 28 and F166 in Sprint 30 were
+scaled down by caps set per entry with no stated basis.)
+
+## The learning-documents task follows every result (Sprint 37 i3)
+
+The standing learning-documents task depends on every task that
+produces a result, device blocks included. A result that lands after
+that task closes reopens it (`update_sprint_status.py --reopen-task`)
+before the next validation list is shown (`SPRINT_CHECKLIST.md` Phase
+5). `test_learning_docs.py` fails when the newest change-list date in a
+learning document is earlier than the newest Phase 2 result file's
+commit. (Sprint 37: six device results came after the task closed, and
+the team lead found the documents without them at validation, A6.)
+
 ## Capability pre-flight (mandatory for tool-dependent items)
 
 Any item that depends on an external capability (a Dirac-3/eqc-models feature, a Braket simulator behavior, a Kaggle endpoint, a library API) gets a ~5-minute spike proving the single primitive it depends on BEFORE the item is estimated or built. If the spike fails, the item is re-scoped first. Also applies to environment preconditions in validation steps: confirm the environment actually works now, do not assume.
@@ -295,6 +319,16 @@ the form its author wrote: Sprint 32's Dirac-3 rule (F181) missed a held
 literal, a keyword and an import (PR #116 review); Sprint 31 i3, the
 refusal gate missed two refusal forms; Sprint 28 IMP-2, a docstring was
 read as a call.
+
+**And for a guard that refuses a command or a pattern, list the tool's
+equivalent forms from its primary documentation (Sprint 37 i6).** The
+card's acceptance criteria name each form (for grep: abbreviated long
+options, option values, wrappers such as `env` and `timeout`, shell
+keywords, subshells and `sh -c`), and each one is either refused with a
+test or named as not covered, with the reason. Sprint 37's grep hook
+blocked the form that caused it and passed 10 equivalent forms (PR 173
+review finding 7); Sprint 36's absolute-path guard missed 3. Each cost a
+review finding and about 60 minutes of fixes.
 
 **And name each refusal in the card, with its test (Sprint 34 i1).** A
 card that adds a refusal names it in its acceptance criteria, as
