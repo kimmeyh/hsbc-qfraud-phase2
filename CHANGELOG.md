@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-27
+
+- **docs**: Sprint 38 plan draft (`docs/sprints/SPRINT_38_PLAN.md`), from the team lead's scope (D1 as written): F255, F253, F246, F249, F250, F252, F193, F116, and a new card F256 (QCi's July 2024 QBoost-against-XGBoost fraud note repeated under its own protocol, then at the real fraud rate, with an optional Dirac-3S block). D2 option 3 closes F205 and F157's index; D3 option 2 moves F199 to HOLD. The selected cards' priorities set in the master plan.
+
 ### 2026-12-26
 
 - **docs**: backlog refinement for Sprint 38. Pass 1: Sprint 37 rolled (`docs/sprints/SPRINT_37_SUMMARY.md`; PR #173 to develop, PR #193 to main); the status file rolled to Sprint 38; F178 (closed 2026-12-01) removed from the candidates by hand; F205's header corrected and its cost re-quoted from F204's measured calls (310-340 s); the F146 update's trigger recorded as met; the scripted prune at Sprint 37's close-out recorded as a deviation from 8.2 (F205 removed by mistake and restored). Pass 2: every open card ranked by what it can teach against its cost; scope asked as Sprint 38 D1, F205 as D2 and F199 as D3 (`docs/sprints/SPRINT_38_DECISIONS.md`).

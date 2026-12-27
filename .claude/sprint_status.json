@@ -1,10 +1,10 @@
 {
   "current_sprint": {
     "number": 38,
-    "name": "Scope set at the Sprint 38 refinement",
+    "name": "The External Bars, an Exact Solve, and QCi's Fraud Note Repeated",
     "branch": "feature/20261226_Sprint_38",
-    "status": "phase_1_backlog_refinement",
-    "plan_doc": "",
+    "status": "phase_3_kickoff_planning",
+    "plan_doc": "docs/sprints/SPRINT_38_PLAN.md",
     "pr": null,
     "plan_approved": false,
     "github_issues": [],
@@ -24,5 +24,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-26"
+  "updated": "2026-12-27"
 }

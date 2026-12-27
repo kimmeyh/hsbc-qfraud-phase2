@@ -74,6 +74,16 @@ Option 3 is about three to six times the target.
    (simulator part), F232, the F146 update and the learning-document
    update.
 
+**Answer (team lead, 2026-12-27), none of the three options; the scope
+as written:** "Sprint 38 Scope should include the below items": F246
+(priority 14), F249 (16), F253 (12), F255 (10), F250 (18), F252 (20),
+F193 (22) and F116 (24). And: "Can we add a backlog item for this
+sprint to match what was done here": QCi's QBoost-against-XGBoost fraud
+document (EvidenceBasedDB `qci-fraud-*`). Carded as F256 for this
+sprint. Not selected, and so out of Sprint 38 (defined-scope rule):
+F117's simulator part, F232 and the F146 update. The learning-document
+update stays, as a standing step of every sprint.
+
 ## D2. Is F205 run in Sprint 38?
 Asked 2026-12-26 at backlog refinement Pass 2 (Phase 8.4), from F205's
 card: "its sprint and priority are set at refinement".
@@ -122,6 +132,10 @@ says whether device seconds have a better use. Decide after F250.
 3. F205 closed: its question is answered by F238 and the Sprint 37
    device lanes; no device seconds spent.
 
+**Answer (team lead, 2026-12-27): option 3** ("d2. 3"). F205 is closed
+with that reason. F157's index closes with it: F205 was its last open
+part.
+
 ## D3. Does F199 (the PoC report skeleton) stay in the backlog?
 Asked 2026-12-26 at backlog refinement Pass 2 (Phase 8.4), from the
 stale-item review (F199 was carded 2026-11-16, four sprints ago).
@@ -156,3 +170,6 @@ returns when a reader is named.
 2. F199 moves to HOLD (no submission known); it returns when the team
    lead names a reader for the report.
 3. F199 closed.
+
+**Answer (team lead, 2026-12-27): option 2** ("d3. 2"). F199 moves to
+HOLD (no submission known).
