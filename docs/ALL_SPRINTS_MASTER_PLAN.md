@@ -50,6 +50,7 @@ Adapted 2026-08-30 from spamfilter-multi's ALL_SPRINTS_MASTER_PLAN.md structure.
 | 34 | docs/sprints/SPRINT_34_SUMMARY.md | [OK] Complete | ~5 days (Nov 21 - Nov 25, 2026) |
 | 35 | docs/sprints/SPRINT_35_SUMMARY.md | [OK] Complete | ~3 days (Nov 28 - Nov 30, 2026) |
 | 36 | docs/sprints/SPRINT_36_SUMMARY.md | [OK] Complete | ~9 days (Nov 30 - Dec 8, 2026) |
+| 37 | docs/sprints/SPRINT_37_SUMMARY.md | [OK] Complete | ~9 days (Dec 9 - Dec 17, 2026) |
 
 ## Last Completed Sprint
 
@@ -67,8 +68,9 @@ next versions. Manual Validation: D16 option 1 (F250), D17 option 1
 (F252), D18 option 1 (F253). Retrospective: i1 to i6 done (i1 as
 P2-A32); i7 backlogged as F255. Records: `SPRINT_37_PLAN.md`,
 `SPRINT_37_VALIDATION.md`, `SPRINT_37_DECISIONS.md`,
-`SPRINT_37_RETROSPECTIVE.md`; `SPRINT_37_SUMMARY.md` to be written at
-Sprint 38 refinement.
+`SPRINT_37_RETROSPECTIVE.md`, `SPRINT_37_SUMMARY.md` (written at the
+Sprint 38 refinement, 2026-12-26). Merged to develop by PR #173 and to
+main by PR #193.
 
 ### Sprint 36: The Dirac-3S Run Beside the Emulator, and Three Gate
 Simulators (Nov 30 - Dec 8, 2026; PR #170). Delivered **F222**
@@ -550,6 +552,29 @@ the QML packages compared). F193 moves to priority 30, Sprint 38 (D3,
 priorities above are not applied; they are proposals for the Sprint 38
 refinement. Plan: `docs/sprints/SPRINT_37_PLAN.md`.
 
+**Sprint 38 refinement (2026-12-26).** Pass 1: Sprint 37 merged to
+develop (PR #173) and main (PR #193); every Sprint 37 issue closed;
+Last Completed Sprint rolled; `SPRINT_37_SUMMARY.md` written; the
+status file rolled to Sprint 38. Deviation recorded: Sprint 37's
+close-out pruned the shipped cards with a script, against 8.2's
+by-hand rule, and removed F205 by mistake; F205 was restored the same
+day, and no section heading was lost (checked against c64a0a7). F178,
+closed 2026-12-01 and kept by no test, is removed by hand. F157 stays
+as the index of its device parts until F205 is decided (D2). The F146
+update's trigger is met (Sprint 37's device blocks). No CHANGELOG day
+is missing: the last non-merge commit is 2026-12-17. Step 8.3: N/A, no
+outward artifact depends on Sprint 37's work and the filed documents
+are locked. Pass 2: every open card ranked by what it can teach against
+its cost. Proposed: Sprint 38 F255 10, F253 12, F246 14, F249 16, F250
+18, F252 20; then F193 22, F116 24, F117 26 (simulator part), F232 28;
+F190 30, F186 40, F205 50; tooling F215 60, F213 62, F216 64, F214 66,
+F228 68; then F184 70, F192 80, F191 90, F189 100 (after F250, which
+may cover it), F195 110, F196 120, F187 130 (Too Large: rescope), F157
+140 (index); HOLD F199 (D3), F150 (blocked), F102, F146, F30, F117's
+hardware step, F118, F119, F120. Card headers keep their priorities
+until the team lead answers. Selection: Sprint 38 D1, D2 and D3
+(`docs/sprints/SPRINT_38_DECISIONS.md`).
+
 ### Experiments (Stage 3 of the master timeline; submission-ready Sep 8)
 
 (F1 classical evidence campaign and F18 Dirac-3 notes mining: COMPLETED in Sprint 3, merged via PR #13; history in SPRINT_3_SUMMARY.md. Removed from candidates per convention. F1 residual -- the section-6 CVQBoost proxy tuning -- continues as F22.)
@@ -839,6 +864,7 @@ SPRINT_33_RETROSPECTIVE.md, SPRINT_33_SUMMARY.md and CHANGELOG.md
 - **Sprint 27 Task L (2026-10-18)**: a send-ready draft of P1-P2 (follow-up) and A1-A12 is at `docs/qci_package/F146_QCI_QUESTIONS_DRAFT.md` (gitignored, not sent). None dropped: F142 bears on A3, A6 and A12 but answers none, so those three now cite the measurement. Its message body passes `scripts/outward_readability.py`; the two hits are in the notes marked for deletion. Sending is the team lead's action
 - **Sent 2026-10-18** by the team lead (filed in `docs/qci_package/`); section 4 of `DIRAC_UNDERSTANDINGS.md` records it. The next F146 update is QCi's answer
 - **Answered 2026-10-20** (update 2026-10-21): QCi answered A1-A12 and P2; P1 was referred to the eqc-models contact and stays open. Recorded in section 4 of `DIRAC_UNDERSTANDINGS.md`. Consequences for other cards are on F143 (A1), F25 (A4), F30 (A5) and F153 (A7)
+- **Update due (Pass 1, 2026-12-26)**: the trigger "a sprint finds a fact that changes an item" is met by Sprint 37: the device reproduced the exact solve on every lane (F204, F206, F208, F161, F143), F143 built 969 variables, not 987, and F221 found the 200:1 resolution model unsupported for the continuous mode. The document was last updated 2026-10-22. Offered in Sprint 38 D1 options 2 and 3 (~30m)
 - **P1 answered 2026-10-21** by QCi's eqc-models contact, and closed (recorded 2026-10-22, `DIRAC_UNDERSTANDINGS.md` section 4). No question is pending (corrected 2026-10-25, Sprint 29 planning: the line above still read "stays open")
 
 (F138 Dirac-3S research, F139 the re-run review, F113 the oracle-gap test,
@@ -902,6 +928,7 @@ value. Removed from candidates.)
 - **Pass 1 (2026-11-08)**: carried from Sprint 31 (D4, "delay to next sprint"); whether the construction request was sent is asked again as Sprint 32 D2. **Answered 2026-11-08 (D2 option 3)**: not sent and not sent now; the draft is updated as Sprint 32's last task, after F178. Still blocked
 
 **F157. Best achievable result per algorithm per dataset, every metric, one document each (~epic; size at refinement [no-history], proxy and classical first) Priority 70, SPLIT**
+- **Pass 1 (2026-12-26)**: F204, F206, F207 and F208 shipped in Sprint 37; only F205 remains. The index closes when F205 is run or closed (Sprint 38 D2)
 - **Split 2026-11-22 (Sprint 34 Task H, #142, D4 option 1)**: the remainder is carded as F204 (Dirac-3S CVQBoost, ULB), F205 (Dirac-3S CVQBoost, IEEE-CIS), F206 (Dirac-3S CVQBoost, SPECTRA), F207 (QSVM on the emulator, ULB) and F208 (QSVM on Dirac-3S, ULB). The classical and proxy lanes on ULB, IEEE-CIS and SPECTRA, and the dequantized QNN on IEEE-CIS, are done. This card stays as their index until refinement closes it; each part is selected on its own
 - **Pass 2 (2026-11-19)**: priority 50 to 70. What remains (device lanes, QSVM) needs metered approval and the PoC's terms
 - **Pass 2 (2026-11-16)**: priority 30 to 50, under the submission scope. Its classical and proxy parts are the report's reference lanes and are done; what remains (device lanes, QSVM) needs metered approval and the PoC's terms
@@ -914,9 +941,6 @@ value. Removed from candidates.)
 - Depends on: F102 for reporting; the F154 outcome rule supplies the confusion counts (corrected 2026-10-25, Pass 1: F154 is spent, shipped in Sprint 28 as a standing rule in CLAUDE.md)
 - **Pass 1 (2026-10-30)**: part 1, ULB, shipped as F166 in Sprint 29 (`docs/phase2/algorithms/`, pages from `scripts/f166_docs.py`). Part 2, IEEE-CIS, carded at Pass 2 as F174
 - **Pass 1 (2026-11-04)**: part 2 shipped as F174 in Sprint 30 (`docs/phase2/algorithms/IEEE_COMPARISON.md`, 10 seeds; XGBoost, SVM and logistic regression are deterministic on fixed months, so their seeds repeat one result). Remaining: device lanes and QNN, and the other datasets already used, each a card when selected
-
-**F178. Three learning documents, versioned and updated every sprint -- CLOSED 2026-12-01 (Sprint 36 Task J, #169; Q1 option 1)**
-- Closed into a standing step of every sprint (team lead, 2026-11-30: "This (F178) should now be part of every sprint ... then F178 can be closed"). The update is now a timed task in every sprint plan, defined by `docs/SPRINT_CHECKLIST.md` Phase 5 ("Learning documents updated") and `docs/SPRINT_EXECUTION_WORKFLOW.md` Phase 5 ("The learning documents are updated every sprint, as a task of their own"), and checked by `experiments/src/test_learning_docs.py`. The documents are in `docs/learning/`; the card's first-version scope (three readers, appendices, evidence tiers, versioning) is kept in git history at the commit before this note
 
 **F184. Data used, or usable, for fraud investigation (~90m [no-history], zero metered) Priority 25**
 - Phase: Phase 2 research (added 2026-11-06, Sprint 31 D18 option 1, from the team lead's A1 review of the learning documents)
@@ -1022,7 +1046,8 @@ value. Removed from candidates.)
 - Acceptance: an amendment entry with the learning question before the run; the graph's months checked by a refusal with its test and red proof; result with provenance, labeled exploratory
 - Depends on: nothing
 
-**F205. F157 part: CVQBoost on Dirac-3S, IEEE-CIS, ten seeds (~90m plus device time; 210-310 metered s) Priority 12, Sprint 37, run whatever F238 finds**
+**F205. F157 part: CVQBoost on Dirac-3S, IEEE-CIS, ten seeds (~90m plus device time; 310-340 metered s) Priority 12, sprint set at refinement (not run in Sprint 37)**
+- **Pass 1 (2026-12-26)**: header corrected (it still named Sprint 37 and the 210-310 s quote). Cost re-quoted from F204's measured 31-34 s per call at 833 variables: 310-340 s for ten calls; balance 6,362 s (read 2026-12-14). Sprint and priority asked as Sprint 38 D2
 - Phase: Phase 2, F157 device lane (split from F157 at Sprint 34 Task H)
 - Platform: Dirac-3S
 - The IEEE-CIS proxy lane's chosen pool (17 features, 833 learners, `docs/phase2/algorithms/IEEE_CVQBOOST_PROXY.md`), fitted on Dirac-3S on seeds 42-51 on months 0-3, scored on month 4, as F174

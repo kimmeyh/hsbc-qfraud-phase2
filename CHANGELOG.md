@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-26
+
+- **docs**: backlog refinement for Sprint 38. Pass 1: Sprint 37 rolled (`docs/sprints/SPRINT_37_SUMMARY.md`; PR #173 to develop, PR #193 to main); the status file rolled to Sprint 38; F178 (closed 2026-12-01) removed from the candidates by hand; F205's header corrected and its cost re-quoted from F204's measured calls (310-340 s); the F146 update's trigger recorded as met; the scripted prune at Sprint 37's close-out recorded as a deviation from 8.2 (F205 removed by mistake and restored). Pass 2: every open card ranked by what it can teach against its cost; scope asked as Sprint 38 D1, F205 as D2 and F199 as D3 (`docs/sprints/SPRINT_38_DECISIONS.md`).
+
 ### 2026-12-17
 
 - **feat**: Sprint 37 retrospective now-items. i2: a `select_proofs.py --tests` run that can be recorded for a push also runs the `--refusals` step when a measured module changed (`gate_refusals`), so the pre-push hook refuses a push whose changed refusals no test ran. i3 (option c): the learning-documents task depends on every result task and reopens for a late result (`SPRINT_PLANNING.md`, `SPRINT_CHECKLIST.md` Phase 5), and `test_learning_docs.py` fails from Phase 5 on when a document's newest change-list date is before the newest Phase 2 result commit. i4: `test_device_store_required.py` fails a metered module that does not save the unread row as `submitted_reading` or does not refuse it on resume. i1: amendment P2-A32 and `SPRINT_PLANNING.md` set the run-time cap of a zero-metered run to the larger of 4 hours and 3 times the approved estimate. i5 and i6: rule lines in `SPRINT_CHECKLIST.md` Phase 4 and `SPRINT_PLANNING.md`. Each new check has a test and a red proof (Issue #192, Sprint 37 Task T).

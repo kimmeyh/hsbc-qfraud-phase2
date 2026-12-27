@@ -1,0 +1,158 @@
+# Sprint 38 Decisions
+
+Every decision is written here in full before it is asked (CLAUDE.md,
+"Things Claude Should NOT Do", first entry).
+
+## D1. Which cards make up Sprint 38?
+Asked 2026-12-26 at backlog refinement Pass 2 (Phase 8.4).
+**What.** Sprint 38's scope, from the 2026-12-26 slate. Every open card
+is ranked by what it can teach against its cost (Sprint 36 D2 option 2,
+P2-A10). The team lead's earlier answers aim ten cards at Sprint 38:
+F255 (i7 option d), F253 (D18), F250 (D16), F252 (D17), F246 and F249
+(D7), F193 (Sprint 37 D3), F116 and F117's simulator part (Sprint 37
+D4), and F232 (Sprint 35 i10). The learning-document update is a
+standing timed task of every sprint. The F146 update is due: Sprint 37's
+five device blocks changed facts in `docs/phase2/DIRAC_UNDERSTANDINGS.md`
+(the device reproduced the exact solve on every lane; F143 built 969
+variables, not 987; F221 found the 200:1 resolution model unsupported
+for the continuous mode), and the document was last updated 2026-10-22.
+Card estimates, `[no-history]` unless marked: F255 120, F253 150, F250
+120, F252 60, F246 150, F249 45, F193 240 `[extrapolated]`, F116 180,
+F117 (simulator part) 240, F232 150, the F146 update 30, the learning
+documents 45. Calibration (`docs/VELOCITY_LOG.md`): Sprint 37's tasks
+with no device block ran at 342 of 1,365 estimated minutes (0.25);
+Sprint 36's tasks at 0.65. The sprint target is 1-2 hours including
+testing. F205 is asked separately as D2.
+**Why it matters.**
+- F253 measures the goal itself: whether any lane of ours beats the best
+  published result under that result's own protocol. Until it runs,
+  "better than the published best" cannot be read either way.
+- F246 measures the other external bar: a tabular foundation model
+  (TFM) with no tuning. F239's article argues it, not XGBoost, is now
+  the classical bar. F246 and F253 together say what a quantum claim
+  must beat.
+- F250 decides whether the selection form leaves a certified gap a
+  device could close. It is the only open card that can justify more
+  device time on Experiment 3.
+- F255 stops a stopped proof run from leaving a vacuous guard in the
+  tracked tree (once, 2026-12-15). Every later sprint that runs proofs
+  depends on it.
+- F252 closes F224's open question (undertrained) in about 60 minutes.
+- F193, F116, F117 and F232 are learning runs with no dependency on the
+  cards above. Leaving them one sprint costs nothing they depend on.
+**Kind per option.**
+- Option 1: planned work with prevention (F255) and the goal's
+  measurement (F253, F250).
+- Option 2: option 1, plus both external bars (F246, F249), F224's
+  open question (F252) and the F146 update.
+- Option 3: every card the team lead aimed at Sprint 38.
+**Cost per option.** Zero metered seconds in every option. Calibrated
+at 0.25 (Sprint 37); at Sprint 36's 0.65 each figure is about 2.6
+times larger.
+- Option 1: F255, F253, F250 and the learning documents: 435 card
+  minutes, about 110 calibrated, about 1.8 hours; about 12 files.
+- Option 2: option 1, plus F246, F249, F252 and the F146 update: 720
+  card minutes, about 180 calibrated, about 3 hours; about 22 files.
+- Option 3: option 2, plus F193, F116, F117 (simulator part) and F232:
+  1,530 card minutes, about 385 calibrated, about 6.4 hours; about 40
+  files.
+**Recommendation: 2.** It measures both external bars the goal is set
+against (F253, the published best; F246, a modern TFM) and runs F250,
+the one card that can justify more device time, with F255's protection
+in place first. It is over the 1-2 hour target, at about 3 hours;
+option 1 is the option inside the target and keeps F255, F253 and F250.
+Option 3 is about three to six times the target.
+**Options.**
+
+1. F255 first, then F253, F250 and the learning-document update. F246,
+   F249, F252, F193, F116, F117 (simulator part), F232 and the F146
+   update move to Sprint 39.
+2. F255 first, then F253, F246, F249, F250, F252, the F146 update and
+   the learning-document update. F193, F116, F117 (simulator part) and
+   F232 move to Sprint 39.
+3. F255 first, then F253, F246, F249, F250, F252, F193, F116, F117
+   (simulator part), F232, the F146 update and the learning-document
+   update.
+
+## D2. Is F205 run in Sprint 38?
+Asked 2026-12-26 at backlog refinement Pass 2 (Phase 8.4), from F205's
+card: "its sprint and priority are set at refinement".
+**What.** F205 fits the IEEE-CIS proxy lane's pool (833 learners) on
+Dirac-3S, seeds 42-51, and scores month 4. It was not run in Sprint 37
+(D9 option 2); its dry run passed
+(`experiments/phase2/results/f205_device_dry_run.json`). Its learning
+question was whether the device reproduces the proxy's segment S
+ranking. Since then: F238 closed routing S to the proxy (S's edge does
+not hold on months 5 and 6), and the device reproduced the exact solve
+on every lane run in Sprint 37 (F204 on ULB at 833 learners, device
+minus exact AUPRC -0.00013; F206 on four SPECTRA datasets; F208; F161).
+So the predicted answer is that the device reproduces the proxy here
+too.
+**Why it matters.**
+- Running it gives a fifth confirmation, on IEEE-CIS, that the device
+  matches the exact solve. It cannot show a quantum gain on a convex
+  problem (F218, F240).
+- Keeping the seconds leaves the balance for a block that F250 might
+  justify, where a certified gap would make a device run informative.
+- Closing it ends a card the team lead asked to run as an experiment
+  (Sprint 37 D1: "need to run as an experiment").
+**Kind per option.**
+- Option 1: planned work (an experiment run for learning, P2-A10).
+- Option 2: deferral; the card waits for F250's result.
+- Option 3: closure; the card's question is treated as answered by the
+  other lanes.
+**Cost per option.**
+- Option 1: about 90 active minutes and 310-340 metered seconds (10
+  calls at F204's measured 31-34 s per call at 833 variables), its
+  block shown for approval first (Criterion H). The balance read 6,362
+  s on 2026-12-14. About 3 files.
+- Option 2: 0 minutes now; priority 50.
+- Option 3: about 5 minutes (the card closed in the master plan, with
+  the reason).
+**Recommendation: 2.** Its learning value is low now, because S is
+closed and four lanes already show the device equals the exact solve.
+But the team lead asked for it as an experiment, and F250's result
+says whether device seconds have a better use. Decide after F250.
+**Options.**
+
+1. F205 in Sprint 38 at priority 30, after D1's cards; its block (10
+   calls, 310-340 metered s) shown for approval first.
+2. F205 stays open at priority 50, not in Sprint 38; asked again at the
+   Sprint 39 refinement with F250's result.
+3. F205 closed: its question is answered by F238 and the Sprint 37
+   device lanes; no device seconds spent.
+
+## D3. Does F199 (the PoC report skeleton) stay in the backlog?
+Asked 2026-12-26 at backlog refinement Pass 2 (Phase 8.4), from the
+stale-item review (F199 was carded 2026-11-16, four sprints ago).
+**What.** F199 drafts `docs/phase2/POC_REPORT_DRAFT.md`, one section per
+commitment in the filed proposal, for the PoC report (stage 3 of
+`docs/phase2/PHASE2_POC_PLAN_DRAFT.md`, submitted for Review and Close
+from 1 March 2027). It depends on "which documents are submitted"
+(Sprint 33 D1). On 2026-11-29 the team lead reported that the project
+was not accepted into Phase 2. Not known: whether any PoC report will
+be submitted anywhere.
+**Why it matters.**
+- If no report is submitted, the card is 60 minutes that serve no
+  reader, and it stays in every slate as noise.
+- If a report is still wanted (for the project's own record or another
+  venue), the skeleton shows its gaps before the runs, which is what
+  the card was for.
+**Kind per option.**
+- Option 1: planned work, unchanged.
+- Option 2: deferral until a reader is known.
+- Option 3: closure.
+**Cost per option.**
+- Option 1: 60 card minutes when selected; priority 120.
+- Option 2: 0 minutes; HOLD with the reason "no submission known".
+- Option 3: about 5 minutes (the card closed in the master plan, with
+  the reason).
+**Recommendation: 2.** Its dependency is not met and may never be. HOLD
+keeps the card's design without ranking it among live work, and it
+returns when a reader is named.
+**Options.**
+
+1. F199 stays open at priority 120.
+2. F199 moves to HOLD (no submission known); it returns when the team
+   lead names a reader for the report.
+3. F199 closed.
