@@ -6,8 +6,7 @@
 F193 (G), F116 (H), F256 (I), the learning documents (J).
 **Metered seconds**: 264 on Dirac-3S (F256, D4), the balance read before
 and after.
-**Status**: draft. It is handed over when CI has run on the pushed
-branch.
+**Status**: final, handed over 2026-12-30.
 
 This file is the durable copy. The same items are listed to the screen at
 handover.
@@ -71,3 +70,14 @@ action.
 - **I (F256): met.** The device block ran under D4 and stopped at its
   cap. The four unsent seeds are D6.
 - **J: met.** The three documents are at their next versions.
+
+## For information: reviews of PR #194
+
+- Two independent reviews (silent failures; test quality) found nothing
+  critical and no error in a recorded result. Their findings are fixed
+  in Task K (#205), except minor ones with no effect on recorded data.
+- The device block now shows, for approval, the cap its spending check
+  enforces. Before, F256's dry run named a cap that the check would have
+  refused to finish within.
+- **Copilot's review did not attach.** Both request routes were accepted
+  and neither appears on the pull request. The cause is not known.
