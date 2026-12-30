@@ -1499,3 +1499,60 @@ labeled classical (D16's note).
   task estimate: 6 hours.
 - Module `experiments/phase2/src/f250_exact.py`; result
   `experiments/phase2/results/f250_exact.json`.
+
+### P2-A35. 2026-12-30: Local tabular foundation models on IEEE-CIS month 4 (F246)
+
+- **Filed section**: 6, a new comparator, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F246 run (Sprint 38 Task C, #197). Labeled
+exploratory. Zero metered seconds.
+
+**Learning question (P2-A10).** Does a no-tuning tabular foundation
+model (TFM) on a subsampled context reach LightGBM's month-4 AUPRC
+(0.5785, F174) or the proxy's (0.4862), and what is its recall at 0.5%?
+Above the proxy: TFMs join the default baseline set, and every quantum
+claim must clear them. Below it: TFMs are weak at this size and
+prevalence, and the bar stays LightGBM.
+
+**Pre-flight (2026-12-30).** Both models load locally on CPU, with no
+API client and no gated download: TabPFN v2
+(`tabpfn-v2-classifier-finetuned-zk73skhh.ckpt`, SHA-256
+cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49, from
+`Prior-Labs/TabPFN-v2-clf`, not gated; license Prior Labs License 1.1,
+Apache 2.0 with an attribution clause, so results say "Built with
+PriorLabs-TabPFN") and TabICLv2 (`tabicl-classifier-v2-20260212.ckpt`
+from `jingang/TabICL`, BSD-3-Clause). Installed: `torch` 2.16.0+cpu,
+`tabpfn` 10.5.0, `tabicl` 2.2.1; no installed package changed version.
+On synthetic data of this shape, TabICL fitted a 10,000-row context in
+10 s and predicted 5,000 rows in 217 s on a loaded machine, so a
+50,000-row context, as the card first proposed, cannot be scored on
+85,302 month-4 rows within the cap on CPU.
+
+**Fixed now.**
+- **Folds**: F174's (features fitted on months 0-2 and scored on month
+  3 for the choices; refitted on months 0-3 and scored once on every
+  month-4 row).
+- **Context**: every fraud up to half the context, the rest non-frauds
+  at random from the fold's training months; the seed varies the
+  sample. Sizes 2,000 and 5,000.
+- **Features**: the top k by mutual information on a stratified
+  50,000-row sample of months 0-2, k 50 or 100; missing values filled
+  with the training median.
+- **Choice**: per model, the context size and k with the best AUPRC on
+  a stratified 10,000-row sample of month 3.
+- **Seeds**: seed 42 is timed first (`time`); the run takes 10 seeds or
+  as many as the 7.5-hour cap allows (P2-A32: 3 x 150 minutes), at least
+  3.
+- **Reading**: a TFM reaches a reference when its mean month-4 AUPRC is
+  at least the reference minus 0.005 (the preregistration's equivalence
+  margin). Reference where this must not fire: the same TFM on two
+  context seeds; if seeds 42 and 43 differ by more than 0.005, the
+  margin cannot separate the models, and the result says so.
+- **Refusal**: a context drawn from the scored month or later
+  (`require_context_before`), with a test proven red.
+- **Recorded per result** (F249): the model name, the weight version and
+  the weight file's SHA-256.
+- Outcome blocks at 0.1%, 0.5% and 5% on every month-4 row.
+- Module `experiments/phase2/src/f246_tfm.py`; results
+  `experiments/phase2/results/f246_timing.json` and `f246_tfm.json`.

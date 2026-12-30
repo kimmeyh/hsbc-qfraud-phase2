@@ -1,0 +1,68 @@
+"""F246 (Sprint 38 Task C): the context refusal, the context sample, the
+seed rule and the reading."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+THIS = Path(__file__).relative_to(ROOT).as_posix()
+SRC = ROOT / "experiments" / "phase2" / "src" / "f246_tfm.py"
+sys.path.insert(0, str(SRC.parent))
+sys.path.insert(0, str(ROOT / "experiments" / "src"))
+import f246_tfm as m  # noqa: E402
+
+NL = chr(10)
+
+
+def test_a_context_from_the_scored_month_is_refused():
+    with pytest.raises(ValueError, match="at or after the scored month 4"):
+        m.require_context_before(np.array([0, 1, 2, 3, 4]), 4)
+    m.require_context_before(np.array([0, 1, 2, 3]), 4)
+
+
+def test_the_context_takes_frauds_up_to_half():
+    y = np.array([1] * 300 + [0] * 5000)
+    c = m.context(y, 2000, 42)
+    assert len(c) == 2000 and len(set(c)) == 2000
+    assert y[c].sum() == 300                    # every fraud, under half
+    c = m.context(y, 400, 42)
+    assert y[c].sum() == 200                    # half the context
+
+
+def test_the_seed_varies_the_context():
+    y = np.array([1] * 300 + [0] * 5000)
+    assert not np.array_equal(m.context(y, 2000, 42), m.context(y, 2000, 43))
+
+
+def test_the_seed_count_follows_the_cap():
+    assert m.choose_seeds(60) == list(m.SEEDS)
+    assert len(m.choose_seeds(m.CAP_S / 5)) == 5
+    assert len(m.choose_seeds(m.CAP_S)) == m.MIN_SEEDS
+
+
+def test_reaching_a_reference_uses_the_margin():
+    row = {"lanes": {"tabicl": {"test_auprc": 0.4815, "outcome": {
+        "at_budget_on_test": {"recall": 0.2}}}}}
+    a = m.analyze([row])["tabicl"]
+    assert a["reaches"] == {"lightgbm": False, "proxy": True}
+
+
+def test_the_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    assert_can_fail(
+        [Mutation(SRC, "    if len(month_of_rows) and int(np.max(month_of_rows))"
+                       " >= test_month:" + NL, "    if False:" + NL,
+                  expect_occurrences=1)],
+        lambda: run_pytest(
+            f"{THIS}::test_a_context_from_the_scored_month_is_refused", ROOT),
+        "a context from the scored month")
+    assert_can_fail(
+        [Mutation(SRC, "    k = min(len(pos), size // 2)" + NL,
+                  "    k = min(len(pos), size)" + NL, expect_occurrences=1)],
+        lambda: run_pytest(
+            f"{THIS}::test_the_context_takes_frauds_up_to_half", ROOT),
+        "a context of frauds only")
