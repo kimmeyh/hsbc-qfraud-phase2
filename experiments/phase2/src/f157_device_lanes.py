@@ -512,13 +512,38 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
     return 0
 
 
+def analyze_f256() -> dict:
+    """F256's reading over the units read so far, written into its own
+    unfinished result. Sends nothing."""
+    import f256_qci_note as f256
+    import provenance
+    out = out_path("F256")
+    rid, _ = provenance.start(out)
+    doc = json.loads(out.read_text(encoding="utf-8"))
+    doc.pop("provenance", None)
+    ok = [r for r in doc["rows"] if r.get("status") == "ok"]
+    if len(ok) < 2:
+        raise SystemExit("REFUSING: fewer than two units read")
+    doc["analysis"] = {"seeds": [r["seed"] for r in ok],
+                       **f256.device_analysis(ok)}
+    provenance.write_result(out, doc, __file__, doc["analysis"]["seeds"], rid)
+    return doc["analysis"]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--card", required=True, choices=sorted(CARDS))
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry-run", action="store_true")
     g.add_argument("--metered", action="store_true")
+    g.add_argument("--analyze", action="store_true",
+                   help="F256 only: the reading over the units read; sends nothing")
     a = ap.parse_args(argv)
+    if a.analyze:
+        if a.card != "F256":
+            raise SystemExit("--analyze reads F256 only")
+        print(json.dumps(analyze_f256()))
+        return 0
     if a.dry_run:
         doc = dry_run(a.card)
         print(json.dumps(doc["block"]))

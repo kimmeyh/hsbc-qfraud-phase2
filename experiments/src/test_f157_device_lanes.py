@@ -151,6 +151,18 @@ def test_a_started_send_is_held_and_the_block_stays_incomplete(
     assert "HELD ulb_42" in out and "REFUSING to mark complete" in out
 
 
+def test_analyze_needs_two_units_and_reads_f256_only(tmp_path, monkeypatch):
+    import provenance
+    out = tmp_path / "out.json"
+    out.write_text('{"rows": [{"status": "ok"}]}', encoding="utf-8")
+    monkeypatch.setattr(lanes, "out_path", lambda card: out)
+    monkeypatch.setattr(provenance, "start", lambda p: ("0" * 32, True))
+    with pytest.raises(SystemExit, match="fewer than two"):
+        lanes.analyze_f256()
+    with pytest.raises(SystemExit, match="F256 only"):
+        lanes.main(["--card", "F204", "--analyze"])
+
+
 def test_the_hold_can_fail():
     _proof("        if held(sha_dry.get(unit)):", "        if False:",
            "test_a_started_send_is_held_and_the_block_stays_incomplete",
