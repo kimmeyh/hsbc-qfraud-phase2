@@ -502,7 +502,7 @@ def test_the_run_refusals_can_fail():
     for old, new, node in (
             ('        if check and out.returncode != 0:',
              '        if False:',
-             'test_a_copy_of_a_folder_that_is_not_a_repository_is_refused')):
+             'test_a_copy_of_a_folder_that_is_not_a_repository_is_refused'),):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")

@@ -89,7 +89,7 @@ def test_the_run_refusals_can_fail():
     for old, new, node in (
             ('    raise RuntimeError("no allowed step size lowers the loss")',
              '    return grid[0]',
-             'test_a_grid_with_no_descending_step_is_refused')):
+             'test_a_grid_with_no_descending_step_is_refused'),):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")

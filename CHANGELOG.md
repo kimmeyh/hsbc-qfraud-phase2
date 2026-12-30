@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-30
 
+- **test**: two of the new refusal proofs (F252, `select_proofs`) had a one-entry list with no trailing comma and could not run; fixed (#203).
 - **test**: the 19 refusal lines this sprint added without a test each have one now, one per term, with red proofs: run caps, unknown modes, models, splits and protocols, F116's rescored circuit and sampling bound, F250's stored-problem and refit checks, F252's step choice, F253's empty feature set and the proof copy's git errors. The pre-push gate found them (#196, #197, #202, #203).
 - **docs**: F253's third protocol, Uddin's random split of IEEE-CIS, all ten seeds: our LightGBM (0.776) is below their 0.874 by 0.098, so that figure is the bar there; every seed chose our tuning grid's edge, named as a possible cause. EXTERNAL_BEST and the learning documents updated (#196, #204).
 - **docs**: Sprint 38 Manual Validation list (draft) and D7, whether F252's literal "No" closes the quantum-classifier lanes on the 8 encoded features (#200).
