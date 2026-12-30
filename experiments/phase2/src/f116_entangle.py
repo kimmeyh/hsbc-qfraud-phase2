@@ -160,9 +160,16 @@ def cloud_one(qc, p_exact) -> dict:   # pragma: no cover - calls qBraid
     import f244_suite as f244
     from qbraid.runtime import QbraidProvider
     from qbraid_core.client import QbraidClientV1
+    from qbraid_core.exceptions import AuthError
     key = f244.load_key()
-    provider = QbraidProvider(api_key=key)
-    wallet = QbraidClientV1(api_key=key)
+    try:
+        provider = QbraidProvider(api_key=key)
+        wallet = QbraidClientV1(api_key=key)
+    except AuthError:
+        # The key is refused before any job exists, so nothing was sent
+        # and no credit can move. P2-A38 reports this lane; it does not
+        # require it.
+        return {"status": "not sent: qBraid refused the key"}
     dev = provider.get_device(CLOUD_DEVICE)
     f244.require_free(CLOUD_DEVICE, getattr(dev.profile, "simulator", None),
                       getattr(dev.profile, "pricing", None))
@@ -199,16 +206,30 @@ def run(local_only: bool = False) -> dict:
     import outcome_record as orec
     import provenance
     from sklearn.metrics import average_precision_score, roc_auc_score
-    rid, _ = provenance.start(OUT, resumable=False)
+    rid, resume = provenance.start(OUT)
     t0 = time.perf_counter()
     df = data.load_ulb()
-    rows, ys, on, off = [], {}, {}, {}
+    rows = json.loads(OUT.read_text(encoding="utf-8"))["rows"] if resume else []
+    ys, on, off = {}, {}, {}
     params_on42 = params_off42 = None
+    for r in rows:                      # a resume: the saved seeds' scores
+        seed = r["seed"]
+        ys[seed], on[seed] = load_scores(r["lanes"]["on"])
+        _, off[seed] = load_scores(r["lanes"]["off"])
     for seed in SEEDS:
         d = g.prepare(df, seed)
         rec = stored_on(seed)
         p_on = g.Params(float(d["ytr"].mean()), seed)
         p_on.set_flat(np.asarray(rec["params_flat"], dtype=np.float64))
+        if seed in ys:
+            if seed == 42:
+                saved = next(r for r in rows if r["seed"] == 42)
+                params_on42 = p_on
+                params_off42 = g.Params(float(d["ytr"].mean()), seed)
+                params_off42.set_flat(np.asarray(saved["off_params_flat"],
+                                                 dtype=np.float64))
+                require_off(params_off42)
+            continue
         s0 = time.perf_counter()
         p_off, trace = train(d["Ptr"], d["ytr"], seed, entangle=False)
         require_off(p_off)
@@ -233,16 +254,36 @@ def run(local_only: bool = False) -> dict:
         print(f"  s{seed} on {lanes['on']['test_auprc']:.4f} "
               f"(stored {lanes['on']['f106_stored_auprc']:.4f}) "
               f"off {lanes['off']['test_auprc']:.4f} {train_s:.0f} s", flush=True)
+        provenance.write_result(OUT, _doc(rows), __file__,
+                                [r["seed"] for r in rows], rid)
         if time.perf_counter() - t0 > CAP_S:
-            raise RuntimeError(f"over the {CAP_S} s cap")
-    doc = {"card": "F116", "sprint": 38, "phase": 2, "evidence_tag": "SIM",
-           "metered_seconds": 0, "dataset": "ulb", "label": "exploratory",
-           "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A38",
-           "on": "f106_dequant.json params_flat", "off": "lambda held at 0",
-           "rows": rows, "gap": gap_interval(SEEDS, ys, on, off),
-           "suite": suite(params_on42, params_off42, local_only),
-           "seconds": round(time.perf_counter() - t0, 1), "complete": True}
+            raise RuntimeError(f"over the {CAP_S} s cap; rerun resumes")
+    doc = _doc(rows, complete=True)
+    doc["gap"] = gap_interval(SEEDS, ys, on, off)
+    doc["suite"] = suite(params_on42, params_off42, local_only)
+    doc["seconds_last_session"] = round(time.perf_counter() - t0, 1)
     return provenance.write_result(OUT, doc, __file__, list(SEEDS), rid)
+
+
+def _doc(rows, complete: bool = False) -> dict:
+    return {"card": "F116", "sprint": 38, "phase": 2, "evidence_tag": "SIM",
+            "metered_seconds": 0, "dataset": "ulb", "label": "exploratory",
+            "entry": "experiments/phase2/PREREGISTRATION_AMENDMENTS.md P2-A38",
+            "on": "f106_dequant.json params_flat", "off": "lambda held at 0",
+            "rows": rows, "complete": complete}
+
+
+def load_scores(lane: dict):
+    """y and scores of a saved seed, from its outcome block's file, after
+    the file's SHA-256 matches the block (so a resume scores the rows the
+    block describes)."""
+    import hashlib
+    t = lane["outcome"]["test_scores"]
+    path = ROOT / t["path"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != t["sha256"]:
+        raise RuntimeError(f"{t['path']}: scores differ from the saved block")
+    z = np.load(path)
+    return np.asarray(z["y_test"]), np.asarray(z["p_test"])
 
 
 def main(argv=None) -> int:

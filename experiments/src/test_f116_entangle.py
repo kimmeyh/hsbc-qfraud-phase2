@@ -53,6 +53,41 @@ def test_the_reading():
     assert m.reading(-0.01, 0.02) == "no reliable difference"
 
 
+def _saved_lane(tmp_path, monkeypatch):
+    import hashlib
+    f = tmp_path / "s.npz"
+    np.savez_compressed(f, y_test=np.array([0, 1]), p_test=np.array([.2, .9]))
+    monkeypatch.setattr(m, "ROOT", tmp_path)
+    return f, {"outcome": {"test_scores": {
+        "path": "s.npz", "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}}}
+
+
+def test_a_resume_reads_the_saved_scores(tmp_path, monkeypatch):
+    _, lane = _saved_lane(tmp_path, monkeypatch)
+    y, p = m.load_scores(lane)
+    assert list(y) == [0, 1] and list(p) == [.2, .9]
+
+
+def test_a_resume_refuses_changed_scores(tmp_path, monkeypatch):
+    f, lane = _saved_lane(tmp_path, monkeypatch)
+    np.savez_compressed(f, y_test=np.array([0, 1]), p_test=np.array([.9, .2]))
+    with pytest.raises(RuntimeError, match="scores differ"):
+        m.load_scores(lane)
+
+
+def test_a_refused_key_sends_nothing(monkeypatch):
+    import f244_suite as f244
+    import qbraid.runtime as qr
+    from qbraid_core.exceptions import AuthError
+
+    def refuse(*a, **k):
+        raise AuthError("refused")
+    monkeypatch.setattr(f244, "load_key", lambda: "x")
+    monkeypatch.setattr(qr, "QbraidProvider", refuse)
+    out = m.cloud_one(None, np.ones(2) / 2)
+    assert out == {"status": "not sent: qBraid refused the key"}
+
+
 def test_the_rules_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     for old, new, node, label in (
@@ -61,7 +96,10 @@ def test_the_rules_can_fail():
              "OFF still trains its ring angles"),
             ("    if np.any(np.asarray(params.lam) != 0.0):" + NL,
              "    if False:" + NL, "test_a_nonzero_ring_angle_is_refused",
-             "a nonzero ring angle passed")):
+             "a nonzero ring angle passed"),
+            ("    if hashlib.sha256(path.read_bytes()).hexdigest() != t[\"sha256\"]:" + NL,
+             "    if False:" + NL, "test_a_resume_refuses_changed_scores",
+             "a resume read changed scores")):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)

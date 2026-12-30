@@ -1852,3 +1852,19 @@ sprint's other runs. Reading (b) therefore runs the `lg`, `dct` and
 `nb` pools and their union on all ten seeds, and no gp pool; reading (a)
 keeps all four types and their union. The cut is a cost limit, set
 before any reading (b) result was seen.
+
+**Supplement to P2-A38, 2026-12-30: qBraid refused the key, and the
+run now resumes.** The first full run trained all eight OFF circuits,
+then stopped at the suite's qBraid step: the service answered that the
+API key is inactive (HTTP 401 on its user check), before any job
+existed, so nothing was sent and no credit moved. The module wrote
+nothing, because it saved only at the end. Two changes, neither of
+which alters what is computed: the module now saves after each seed and
+resumes from the saved seeds (reading their scores from the files the
+outcome blocks name, after their SHA-256 matches), and a key that qBraid
+refuses is recorded as "not sent: qBraid refused the key" in place of
+the `mimiq-sv` counts. The entry reports that lane and does not require
+it; the Aer and PennyLane checks are unchanged and still required. The
+eight seeds' scores printed by the stopped run (ON equal to F106's
+stored AUPRC on every seed) were seen before the rerun; the rerun
+recomputes every row.
