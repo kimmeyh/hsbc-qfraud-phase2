@@ -128,7 +128,7 @@ def test_the_next_call_is_priced_from_the_block_when_that_is_dearer():
     assert lanes.next_call_high_s(435, []) == price
     assert lanes.next_call_high_s(435, [{"metered_seconds": 1.0}]) == price
     rows = [{"metered_seconds": 39.0}, {"metered_seconds": 42.0}]
-    assert np.isclose(lanes.next_call_high_s(435, rows), 46.2)
+    assert np.isclose(lanes.next_call_high_s(435, rows), 54.6)
 
 
 def test_a_started_send_is_held_and_the_block_stays_incomplete(
@@ -151,6 +151,53 @@ def test_a_started_send_is_held_and_the_block_stays_incomplete(
     assert "HELD ulb_42" in out and "REFUSING to mark complete" in out
 
 
+def test_the_cap_counts_unread_costs_and_held_units():
+    """Code review, 2026-12-30: a call whose cost was not read counted as
+    10 s, and a held unit as nothing."""
+    read = {"metered_seconds": 40.0, "metered_seconds_parsed": True}
+    unread = {"metered_seconds": 10.0, "metered_seconds_parsed": False}
+    assert lanes.committed_s([read], 0, 52.0) == 40.0
+    assert lanes.committed_s([read, unread], 0, 52.0) == 92.0
+    assert lanes.committed_s([read], 2, 52.0) == 144.0
+
+
+def test_the_cap_check_is_given_the_held_units(tmp_path, monkeypatch):
+    import device_store
+    import f218_device as f218
+    import run_dirac3s_verify as v
+    _metered_stubs(tmp_path, monkeypatch, [])
+    monkeypatch.setattr(lanes, "units", lambda c: [("ulb", 42), ("ulb", 43)])
+    lanes.dry_path("F204").write_text(
+        '{"rows": [{"unit": "ulb_42", "problem_sha256": "a"}]}',
+        encoding="utf-8")
+    monkeypatch.setattr(device_store, "lookup", lambda sha: {
+        "responses": [], "intents": ["x"], "unreadable": []})
+    monkeypatch.setattr(v, "resolution_screen", lambda J, C: {"pass": True})
+    monkeypatch.setattr(lanes, "gate_high_s", lambda n: 50.0)
+    seen: list = []
+
+    def cap(spent, high, cap_s):
+        seen.append((spent, high))
+        raise RuntimeError("stop here")
+    monkeypatch.setattr(f218, "require_within_cap", cap)
+    monkeypatch.setattr(lanes, "fit_unit", lambda ds, seed, solver=None: solver(
+        {"J": np.eye(2), "C": np.ones(2), "w_exact": np.array([0.5, 0.5])}))
+    lanes.run_metered("F204", make_client=lambda: None, balance=lambda c: 1e6)
+    assert seen == [(50.0, 50.0)]
+
+
+def test_the_committed_cost_can_fail():
+    _proof('total += s if r.get("metered_seconds_parsed", True) else max(s, high)',
+           "total += s", "test_the_cap_counts_unread_costs_and_held_units",
+           "an unread cost counted at its nominal figure")
+    _proof("    total = n_held * high", "    total = 0.0",
+           "test_the_cap_counts_unread_costs_and_held_units",
+           "a held unit counted as free")
+    _proof("committed_s(rows, len(holds), high)", "committed_s(rows, 0, high)",
+           "test_the_cap_check_is_given_the_held_units",
+           "held units not given to the cap check")
+
+
 def test_analyze_needs_two_units_and_reads_f256_only(tmp_path, monkeypatch):
     import provenance
     out = tmp_path / "out.json"
@@ -164,21 +211,21 @@ def test_analyze_needs_two_units_and_reads_f256_only(tmp_path, monkeypatch):
 
 
 def test_the_hold_can_fail():
-    _proof("        if held(sha_dry.get(unit)):", "        if False:",
+    _proof("        if unit in holds:", "        if False:",
            "test_a_started_send_is_held_and_the_block_stays_incomplete",
            "a started send was repeated")
 
 
 def test_the_block_price_rule_can_fail():
-    _proof("return max([gate_high_s(n)] + [1.1 * s for s in seen])",
+    _proof("return max([gate_high_s(n)] + [COST_MARGIN * s for s in seen])",
            "return gate_high_s(n)",
            "test_the_next_call_is_priced_from_the_block_when_that_is_dearer",
            "a dearer block still priced from the line")
 
 
 def test_the_gate_figure_rule_can_fail():
-    _proof("f218.require_within_cap(spent, next_call_high_s(len(C), rows),",
-           "f218.require_within_cap(spent, 1.0,",
+    _proof("            high = next_call_high_s(len(C), rows)",
+           "            high = 1.0",
            "test_the_cap_check_uses_the_gate_figure", "gate figure not used")
 
 

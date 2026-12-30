@@ -394,7 +394,7 @@ def make_copy(dest: Path | None = None, root: Path = ROOT,
     # proofs failed in the copy only).
     g("-c", "core.autocrlf=false", "worktree", "add", "--detach", str(dest),
       "HEAD")
-    changed = g("diff", "--name-only", "HEAD")
+    changed = g("diff", "--name-only", "--no-renames", "HEAD")
     changed += g("ls-files", "--others", "--exclude-standard")
     for rel in sorted(set(changed)):
         src, dst = root / rel, dest / rel

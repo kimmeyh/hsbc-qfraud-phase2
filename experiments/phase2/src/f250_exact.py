@@ -263,8 +263,8 @@ def ulb_test_matrix(seed: int, J, C) -> tuple:
     finally:
         qp.h_matrix = orig
     P = u["problem"]
-    if P["J"].shape != J.shape or not (np.allclose(P["J"], J, atol=1e-12)
-                                       and np.allclose(P["C"], C, atol=1e-12)):
+    if P["J"].shape != J.shape or not (np.allclose(P["J"], J, rtol=0, atol=1e-12)
+                                       and np.allclose(P["C"], C, rtol=0, atol=1e-12)):
         raise RuntimeError(f"seed {seed}: the refit is not F204's stored problem")
     y_te, _ = u["tests"]["test"]
     Hte = [H for H in seen if H.shape == (len(C), len(y_te))]

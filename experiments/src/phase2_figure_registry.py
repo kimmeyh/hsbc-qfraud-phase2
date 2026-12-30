@@ -504,6 +504,8 @@ REGISTERED: dict[str, dict[str, str]] = {
                   "2026-12-30",
     },
     "F246_TFM.md": {
+        "2.1": "the timed seed's two lanes in f246_timing.json (6,619.2 + "
+               "1,037.3 s) in hours; recomputed 2026-12-30",
         "0.011": "TabICL's seed 43 minus seed 42 month-4 AUPRC in "
                  "f246_tfm.json (0.4916 - 0.4808); recomputed 2026-12-30",
         "1.9": "the timed seed's seconds in f246_timing.json (seed_s "
@@ -529,7 +531,23 @@ REGISTERED: dict[str, dict[str, str]] = {
               "2026-12-30"
            for f in ("1.3", "1.7")},
     },
+    "F193_POCKET_REPEAT.md": {
+        "-0.006": "proxy minus XGBoost in-pocket ROC-AUC on telecom_churn "
+                  "target, seeds 52-61, a mean from f193_pocket_repeat.json; "
+                  "recomputed 2026-12-30",
+    },
     "F256_QCI_NOTE.md": {
+        **{f: "device minus proxy real-rate ROC-AUC over the six seeds in "
+              "f256_device.json and f256_qci_note.json, the mean and the "
+              "largest, written as a mantissa of 1e-6 or 1e-5; recomputed "
+              "2026-12-30"
+           for f in ("3.5", "1.4")},
+        **{f: "union minus XGBoost real-rate AUPRC on reading (a), ten "
+              "seeds, mean and 95% t interval, from f256_qci_note.json; "
+              "recomputed 2026-12-30"
+           for f in ("0.034", "-0.055", "0.124")},
+        "0.970": "the smoke run's XGBoost ROC-AUC, quoted from the "
+                 "disclosure to P2-A39",
         "17.7": "f218_device.price(435)'s expected seconds per call; "
                 "recomputed 2026-12-30",
         **{f: "a ten-seed mean of one lane's stored metric in "

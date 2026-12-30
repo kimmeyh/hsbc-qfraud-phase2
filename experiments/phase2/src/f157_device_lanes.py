@@ -56,6 +56,7 @@ SETTINGS = {"sum_constraint": 1.0, "relaxation_schedule": 2, "num_samples": 8}
 IEEE_MONTHS = (4, 5)             # month 4 as F174; month 5 as F238
 DRY_SEEDS = (42, 43)             # built, screened and checked in the dry run
 REPRODUCE_TOL = 1e-9
+COST_MARGIN = 1.3                # over the block's dearest call so far
 CARDS = {
     "F205": {"datasets": ("ieee_cis",), "cap_s": 340.0, "entry": "P2-A23",
              "screen": "enforce"},
@@ -290,11 +291,24 @@ def gate_high_s(n: int) -> float:
 
 def next_call_high_s(n: int, rows: list[dict]) -> float:
     """The figure the cap check uses for the next call: the price's high
-    figure, or the block's own costliest call plus 10% when that is
+    figure, or the block's own costliest call plus 30% when that is
     higher. F256's first calls cost 39 and 42 s against a high of 26.5 s,
-    so the price alone would have let the block pass its approved cap."""
+    and its third cost 24% more than the dearest before it. A call that
+    costs more than this can still end past the cap by the excess."""
     seen = [float(r.get("metered_seconds") or 0) for r in rows]
-    return max([gate_high_s(n)] + [1.1 * s for s in seen])
+    return max([gate_high_s(n)] + [COST_MARGIN * s for s in seen])
+
+
+def committed_s(rows: list[dict], n_held: int, high: float) -> float:
+    """What the block may already have cost, for the cap check: measured
+    seconds; the next call's high figure for a call whose cost was not
+    read (`metered_fit` records a nominal 10 s for it); and the same for
+    each held unit, which the vendor may have billed."""
+    total = n_held * high
+    for r in rows:
+        s = float(r.get("metered_seconds") or 0)
+        total += s if r.get("metered_seconds_parsed", True) else max(s, high)
+    return total
 
 
 def block_quote(n_by_dataset: dict, seeds=SEEDS) -> dict:
@@ -439,6 +453,9 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
     if unread:
         raise SystemExit(f"REFUSING: {unread} were paid for but never read")
     spent = sum(float(r.get("metered_seconds") or 0) for r in rows)
+    done_units = {r["unit"] for r in rows}
+    holds = {u for u in (unit_name(d, s) for d, s in units(card))
+             if u not in done_units and held(sha_dry.get(u))}
 
     def save(complete=False):
         doc = {"card": card, "sprint": cfg.get("sprint", 37), "phase": 2,
@@ -456,7 +473,7 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
         unit = unit_name(ds, seed)
         if any(r["unit"] == unit for r in rows):
             continue                                   # never pay twice
-        if held(sha_dry.get(unit)):
+        if unit in holds:
             print(f"HELD {unit}: an intent with no response; it is not sent "
                   "again without the team lead's re-approval", flush=True)
             continue
@@ -466,7 +483,8 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
             J, C = rec["J"], rec["C"]
             require_same_problem(J, C, sha_dry.get(unit))
             sent["screen"] = screen_gate(cfg, v.resolution_screen(J, C))
-            f218.require_within_cap(spent, next_call_high_s(len(C), rows),
+            high = next_call_high_s(len(C), rows)
+            f218.require_within_cap(committed_s(rows, len(holds), high), high,
                                     cfg["cap_s"])
 
             def on_submitted(row):

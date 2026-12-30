@@ -76,12 +76,13 @@ def test_a_local_tfm_module_passes():
                           + "import tabicl as t" + NL) == []
 
 
-def test_every_tfm_module_imports_no_api_client():
+def test_no_module_imports_an_api_client():
+    """Every module, not only those that import a TFM package: one that
+    used only a hosted URL or a dynamic import was never read."""
     mods = [p for d in ("experiments/phase2/src", "experiments/src", "scripts")
             for p in sorted((ROOT / d).glob("*.py"))
-            if p.name != "tfm_guard.py"
-            and g.is_tfm_module(p.read_text(encoding="utf-8"))]
-    assert any(p.name == "f246_tfm.py" for p in mods)
+            if p.name not in ("tfm_guard.py", "test_tfm_guard.py")]
+    assert any(p.name == "f246_tfm.py" for p in mods) and len(mods) > 100
     bad = {p.name: g.check_module(p.read_text(encoding="utf-8")) for p in mods}
     assert not {k: v for k, v in bad.items() if v}
 

@@ -382,6 +382,16 @@ def test_the_copy_holds_the_working_tree_and_the_marker(tmp_path):
     assert not (repo / sp.PROOF_COPY).exists()
 
 
+def test_a_staged_rename_leaves_no_old_file_in_the_copy(tmp_path):
+    import subprocess
+    repo = _repo(tmp_path)
+    subprocess.run(["git", "mv", "kept.txt", "moved.txt"], cwd=repo,
+                   check=True, capture_output=True)
+    dest = sp.make_copy(tmp_path / "copy", root=repo)
+    assert (dest / "moved.txt").is_file()
+    assert not (dest / "kept.txt").exists()
+
+
 def test_the_copy_keeps_lf_under_autocrlf(tmp_path):
     import subprocess
     repo = _repo(tmp_path)
@@ -456,6 +466,11 @@ def test_the_proof_copy_can_fail():
                     lambda: run_pytest(
                         f"{THIS}::test_the_copy_keeps_lf_under_autocrlf",
                         ROOT), "a CRLF checkout in the copy")
+    assert_can_fail([Mutation(SRC, '"--name-only", "--no-renames", "HEAD"',
+                              '"--name-only", "HEAD"', expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_a_staged_rename_leaves_no_old_file_in_"
+                        "the_copy", ROOT), "a renamed file kept in the copy")
     assert_can_fail([Mutation(SRC, "    if (Path(root) / PROOF_COPY).is_file():"
                               "\n", "    if False:\n", expect_occurrences=1)],
                     lambda: run_pytest(

@@ -65,6 +65,16 @@ def test_reaching_a_reference_uses_the_margin():
     assert a["reaches"] == {"lightgbm": False, "proxy": True}
 
 
+def test_the_reference_says_when_the_margin_cannot_separate():
+    def rows(second):
+        return [{"seed": s, "lanes": {"tabicl": {
+            "test_auprc": a, "outcome": {"at_budget_on_test": {"recall": 0.2}}}}}
+            for s, a in ((42, 0.480), (43, second))]
+    assert m.analyze(rows(0.491))["tabicl"]["margin_separates"] is False
+    assert m.analyze(rows(0.482))["tabicl"]["margin_separates"] is True
+    assert m.analyze(rows(0.482)[:1])["tabicl"]["margin_separates"] is None
+
+
 def test_the_analysis_carries_the_weight_record():
     import tfm_guard
     lane = {"test_auprc": 0.5, "model_name": "TabICLClassifier",

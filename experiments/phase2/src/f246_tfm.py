@@ -237,8 +237,9 @@ def choose_seeds(seed_s: float) -> list[int]:
 
 
 WEIGHT_FIELDS = ("model_name", "weight_version", "weight_sha256")
-REANALYZE = ("the analysis section names each model, so it carries the "
-             "weight record F249 requires; rows unchanged")
+REANALYZE = ("the analysis section carries P2-A35's reference check, the "
+             "difference between two context seeds against the margin; "
+             "rows unchanged")
 
 
 def analyze(rows: list[dict]) -> dict:
@@ -250,8 +251,15 @@ def analyze(rows: list[dict]) -> dict:
         if not v:
             continue
         mean = float(np.mean(v))
+        by = {r["seed"]: r["lanes"][name]["test_auprc"] for r in rows
+              if "seed" in r and name in r["lanes"]}
+        # P2-A35's reference: the same model on two context seeds.
+        spread = (abs(by[42] - by[43]) if {42, 43} <= set(by) else None)
         first = next(r["lanes"][name] for r in rows if name in r["lanes"])
         out[name] = {**{f: first.get(f) for f in WEIGHT_FIELDS},
+                     "seed_42_43_difference": spread,
+                     "margin_separates": (None if spread is None
+                                          else bool(spread <= MARGIN)),
                      "n": len(v), "auprc_mean": mean,
                      "auprc_min": float(min(v)), "auprc_max": float(max(v)),
                      "recall_at_0_5pct_mean": float(np.mean(rc)),
