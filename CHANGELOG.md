@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-29
+
+- **docs**: two cards for Sprint 39, from the team lead's request to implement two kit prompts with exceptions proposed for this repository: F257 (Decisions, Improvements and Requests in one method and one register per sprint, with fixed option letters; it reverses the CLAUDE.md "typing a digit" rule) and F258 (backlog refinement shown as the recommendation, every item and every item's detail). Each card lists its proposed exceptions and the rule locations it changes. Sprint 38's scope is unchanged.
+
 ### 2026-12-27
 
 - **docs**: Sprint 38 plan draft (`docs/sprints/SPRINT_38_PLAN.md`), from the team lead's scope (D1 as written): F255, F253, F246, F249, F250, F252, F193, F116, and a new card F256 (QCi's July 2024 QBoost-against-XGBoost fraud note repeated under its own protocol, then at the real fraud rate, with an optional Dirac-3S block). D2 option 3 closes F205 and F157's index; D3 option 2 moves F199 to HOLD. The selected cards' priorities set in the master plan.
