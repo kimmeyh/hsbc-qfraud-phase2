@@ -17,7 +17,8 @@
       201,
       202,
       203,
-      204
+      204,
+      205
     ],
     "task_actuals": {
       "F": 34,
@@ -27,7 +28,9 @@
       "A": 21,
       "D": 4,
       "B": 21,
-      "J": 1
+      "J": 1,
+      "I": 44,
+      "K": 15
     },
     "task_started": {
       "A": "2026-12-29T23:48:24-05:00",
@@ -39,7 +42,8 @@
       "G": "2026-12-30T00:42:16-05:00",
       "H": "2026-12-30T00:52:07-05:00",
       "I": "2026-12-30T01:01:21-05:00",
-      "J": "2026-12-30T09:42:55-05:00"
+      "J": "2026-12-30T09:42:55-05:00",
+      "K": "2026-12-30T16:24:59-05:00"
     },
     "task_issues": {
       "A": [
@@ -71,9 +75,12 @@
       ],
       "J": [
         204
+      ],
+      "K": [
+        205
       ]
     },
-    "review_task": null,
+    "review_task": "K",
     "task_estimates": {
       "A": 120,
       "B": 150,
@@ -84,17 +91,17 @@
       "G": 45,
       "H": 60,
       "I": 120,
-      "J": 60
+      "J": 60,
+      "K": 60
     },
     "task_paused": {
-      "H": "2026-12-30T08:26:25-05:00",
-      "I": "2026-12-30T10:54:35-05:00"
+      "H": "2026-12-30T08:26:25-05:00"
     },
     "task_paused_s": {
       "A": 34404,
       "B": 51681,
       "C": 27115,
-      "I": 32859,
+      "I": 52647,
       "E": 32616,
       "F": 10671,
       "H": 26649,
@@ -213,6 +220,10 @@
         [
           "2026-12-30T10:39:26-05:00",
           "2026-12-30T10:54:31-05:00"
+        ],
+        [
+          "2026-12-30T10:54:35-05:00",
+          "2026-12-30T16:24:23-05:00"
         ]
       ],
       "E": [
@@ -280,7 +291,9 @@
       "A": "gaps over 30 min and pauses subtracted; under a fifth of its 120-minute estimate: check the timer, the parallel tasks and the activity log before using it",
       "D": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it",
       "B": "gaps over 30 min and pauses subtracted; under a fifth of its 150-minute estimate: check the timer, the parallel tasks and the activity log before using it",
-      "J": "gaps over 30 min and pauses subtracted; under a fifth of its 60-minute estimate: check the timer, the parallel tasks and the activity log before using it"
+      "J": "gaps over 30 min and pauses subtracted; under a fifth of its 60-minute estimate: check the timer, the parallel tasks and the activity log before using it",
+      "I": "gaps over 30 min and pauses subtracted",
+      "K": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "F": 212,
@@ -290,7 +303,9 @@
       "A": 639,
       "D": 594,
       "B": 884,
-      "J": 298
+      "J": 298,
+      "I": 924,
+      "K": 15
     }
   },
   "last_completed_sprint": {
