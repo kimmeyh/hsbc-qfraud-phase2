@@ -65,6 +65,16 @@ def test_reaching_a_reference_uses_the_margin():
     assert a["reaches"] == {"lightgbm": False, "proxy": True}
 
 
+def test_the_analysis_carries_the_weight_record():
+    import tfm_guard
+    lane = {"test_auprc": 0.5, "model_name": "TabICLClassifier",
+            "weight_version": "w.ckpt", "weight_sha256": "a" * 64,
+            "outcome": {"at_budget_on_test": {"recall": 0.2}}}
+    doc = {"rows": [{"lanes": {"tabicl": lane}}],
+           "analysis": m.analyze([{"lanes": {"tabicl": lane}}])}
+    assert tfm_guard.check_result(doc) == []
+
+
 def test_the_rules_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     assert_can_fail(

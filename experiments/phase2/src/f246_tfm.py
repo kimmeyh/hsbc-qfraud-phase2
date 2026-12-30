@@ -236,6 +236,11 @@ def choose_seeds(seed_s: float) -> list[int]:
     return list(SEEDS[:max(MIN_SEEDS, min(len(SEEDS), n))])
 
 
+WEIGHT_FIELDS = ("model_name", "weight_version", "weight_sha256")
+REANALYZE = ("the analysis section names each model, so it carries the "
+             "weight record F249 requires; rows unchanged")
+
+
 def analyze(rows: list[dict]) -> dict:
     out = {}
     for name in MODELS:
@@ -245,7 +250,9 @@ def analyze(rows: list[dict]) -> dict:
         if not v:
             continue
         mean = float(np.mean(v))
-        out[name] = {"n": len(v), "auprc_mean": mean,
+        first = next(r["lanes"][name] for r in rows if name in r["lanes"])
+        out[name] = {**{f: first.get(f) for f in WEIGHT_FIELDS},
+                     "n": len(v), "auprc_mean": mean,
                      "auprc_min": float(min(v)), "auprc_max": float(max(v)),
                      "recall_at_0_5pct_mean": float(np.mean(rc)),
                      "reaches": {k: bool(mean >= ref - MARGIN)
@@ -316,17 +323,33 @@ def run() -> None:
     print("complete", flush=True)
 
 
+def reanalyze() -> None:
+    """Rewrite a complete result's analysis from its own rows, under
+    `replace=` (the rows, scores and blocks are not recomputed)."""
+    import provenance
+    doc = json.loads(OUT.read_text(encoding="utf-8"))
+    if doc.get("complete") is not True:
+        raise SystemExit("reanalyze needs a complete result")
+    rid, _ = provenance.start(OUT, replace=REANALYZE)
+    doc.pop("provenance", None)
+    doc["analysis"] = analyze(doc["rows"])
+    provenance.write_result(OUT, doc, __file__, [r["seed"] for r in doc["rows"]],
+                            rid, replace=REANALYZE)
+
+
 def main(argv=None) -> int:
     mode = (argv or sys.argv[1:] or [""])[0]
     if mode == "time":
         timed()
     elif mode == "run":
         run()
+    elif mode == "reanalyze":
+        reanalyze()
     elif mode == "analyze":
         doc = json.loads(OUT.read_text(encoding="utf-8"))
         print(json.dumps(analyze(doc["rows"]), indent=1))
     else:
-        raise SystemExit("mode required: time | run | analyze")
+        raise SystemExit("mode required: time | run | analyze | reanalyze")
     return 0
 
 
