@@ -90,16 +90,78 @@ def test_the_block_quote_counts_every_seed():
     assert b["quote_low_s"] <= b["quote_high_s"]
 
 
-def test_the_block_shows_the_figure_the_cap_check_enforces():
-    """PR 173 review: the approved block and the cap check used different
-    estimators. The block now carries the gate's own per-call figure, and
-    the cap that admits every call."""
-    b = lanes.block_quote({"ulb": 833})
-    gate = lanes.gate_high_s(833)
-    assert b["per_dataset"]["ulb"]["gate_high_s"] == gate
-    per_call_high = b["per_dataset"]["ulb"]["quote"]["high_s"]
-    assert b["cap_admitting_every_call_s"] == round(
-        b["quote_high_s"] + max(0.0, gate - per_call_high), 1)
+def _admitted(n_by_dataset: dict, cap: float) -> int:
+    """Calls the metered cap check admits when each costs its high figure."""
+    rows: list = []
+    for n in n_by_dataset.values():
+        for _ in lanes.SEEDS:
+            high = lanes.next_call_high_s(n, rows)
+            if lanes.committed_s(rows, 0, high) + high > cap:
+                return len(rows)
+            rows.append({"metered_seconds": lanes.gate_high_s(n)})
+    return len(rows)
+
+
+@pytest.mark.parametrize("sizes", [
+    pytest.param({"ulb": 435}, id="one"),
+    pytest.param({"ulb": 435, "ieee_cis": 833}, id="two"),
+    pytest.param({"ieee_cis": 833, "ulb": 435}, id="reversed")])
+def test_the_blocks_cap_admits_every_call(sizes):
+    """PR 173 and PR 194 reviews: the approved block and the cap check used
+    different figures. The real check is replayed at the block's cap."""
+    b = lanes.block_quote(sizes)
+    assert _admitted(sizes, b["cap_admitting_every_call_s"]) == b["calls"]
+
+
+def test_a_cap_a_second_lower_stops_before_the_last_call():
+    b = lanes.block_quote({"ulb": 435})
+    assert _admitted({"ulb": 435}, b["cap_admitting_every_call_s"] - 1) == \
+        b["calls"] - 1
+
+
+def test_no_call_is_priced_below_the_dearest_on_record():
+    """The recorded device results at these settings hold the figure."""
+    import json
+    seen = []
+    for p in sorted(lanes.RESULTS.glob("f*_device.json")):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        if doc.get("settings") == lanes.SETTINGS:
+            seen += [r["metered_seconds"] for r in doc["rows"]]
+    assert seen and lanes.DEAREST_RECORDED_S == max(seen)
+    assert lanes.gate_high_s(91) == lanes.DEAREST_RECORDED_S
+
+
+@pytest.mark.parametrize("found, want", [
+    pytest.param({"intents": ["x"], "responses": []}, True, id="intent"),
+    pytest.param({"intents": [], "responses": ["x"]}, True, id="response"),
+    pytest.param({"intents": [], "responses": []}, False, id="neither")])
+def test_a_unit_with_an_intent_or_a_response_is_held(monkeypatch, found, want):
+    import device_store
+    monkeypatch.setattr(device_store, "lookup", lambda sha: found)
+    assert lanes.held("a") is want
+
+
+def test_the_block_figures_can_fail():
+    _proof("cap = sum(dear) - min(dear) + COST_MARGIN * max(dear)",
+           "cap = sum(dear)", "test_the_blocks_cap_admits_every_call",
+           "a cap the check does not admit")
+    _proof('return max(float(f218.price(n)["high_s"]), DEAREST_RECORDED_S)',
+           'return float(f218.price(n)["high_s"])',
+           "test_no_call_is_priced_below_the_dearest_on_record",
+           "a price below a recorded cost")
+    for old, new, case in (
+            ('found["intents"] or found["responses"]', 'found["responses"]',
+             "intent"),
+            ('found["intents"] or found["responses"]', 'found["intents"]',
+             "response")):
+        _proof(old, new, "test_a_unit_with_an_intent_or_a_response_is_held"
+               f"[{case}]", f"a unit with an {case} was not held")
+    _proof("    return 0 if done else 1", "    return 0",
+           "test_a_started_send_is_held_and_the_block_stays_incomplete",
+           "an incomplete block exited 0")
+    _proof('"held_units": sorted(holds)', '"held_units": []',
+           "test_a_started_send_is_held_and_the_block_stays_incomplete",
+           "a held unit missing from the result")
 
 
 def test_the_cap_check_uses_the_gate_figure(tmp_path, monkeypatch):
@@ -146,9 +208,10 @@ def test_a_started_send_is_held_and_the_block_stays_incomplete(
         raise AssertionError("a held unit was fitted for a send")
     monkeypatch.setattr(lanes, "fit_unit", fit_unit)
     assert lanes.run_metered("F204", make_client=lambda: None,
-                             balance=lambda c: 1e6) == 0
+                             balance=lambda c: 1e6) == 1
     out = capsys.readouterr().out
     assert "HELD ulb_42" in out and "REFUSING to mark complete" in out
+    assert written[-1]["held_units"] == ["ulb_42"]
 
 
 def test_the_cap_counts_unread_costs_and_held_units():
@@ -449,6 +512,62 @@ def test_a_run_with_an_unread_unit_is_not_marked_complete(tmp_path, monkeypatch,
     _metered_stubs(tmp_path, monkeypatch, [{"unit": "ulb_42", "status": "failed"}],
                    written)
     assert lanes.run_metered("F204", make_client=lambda: None,
-                             balance=lambda c: 1e6) == 0
+                             balance=lambda c: 1e6) == 1
     assert "REFUSING to mark complete: not every unit was read" in capsys.readouterr().out
     assert written[-1]["complete"] is False
+
+
+def test_f256s_dry_run_builds_and_hashes_every_unit(monkeypatch):
+    """A unit the dry run did not hash is sent unchecked and cannot be
+    held, so all ten are built."""
+    _dry_stubs(monkeypatch, dict.fromkeys(lanes.SEEDS, 435))
+    doc = lanes.dry_run("F256")
+    assert [r["unit"] for r in doc["rows"]] == \
+        [lanes.unit_name(d, s) for d, s in lanes.units("F256")]
+    assert all(r["problem_sha256"] for r in doc["rows"])
+
+
+def test_an_unread_cost_counts_at_its_own_figure_when_that_is_higher():
+    unread = {"metered_seconds": 80.0, "metered_seconds_parsed": False}
+    assert lanes.committed_s([unread], 0, 52.0) == 80.0
+
+
+def test_analyze_reads_only_the_units_that_were_read(tmp_path, monkeypatch):
+    import json
+
+    import f256_qci_note as f256
+    written: list = []
+    _no_writes(monkeypatch, written)
+    out = tmp_path / "out.json"
+    out.write_text(json.dumps({"rows": [
+        {"status": "ok", "seed": 42}, {"status": "failed", "seed": 43},
+        {"status": "ok", "seed": 45}]}), encoding="utf-8")
+    monkeypatch.setattr(lanes, "out_path", lambda card: out)
+    monkeypatch.setattr(f256, "device_analysis", lambda rows: {"n": len(rows)})
+    assert lanes.analyze_f256() == {"seeds": [42, 45], "n": 2}
+
+
+def test_the_reviewed_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('    dry_seeds = cfg.get("dry_seeds", DRY_SEEDS)',
+             '    dry_seeds = DRY_SEEDS',
+             'test_f256s_dry_run_builds_and_hashes_every_unit'),
+            ('else max(s, high)',
+             'else high',
+             'test_an_unread_cost_counts_at_its_own_figure_when_that_is_higher'),
+            ('    ok = [r for r in doc["rows"] if r.get("status") == "ok"]',
+             '    ok = doc["rows"]',
+             'test_analyze_reads_only_the_units_that_were_read'),
+            ('    if len(ok) < 2:',
+             '    if False:',
+             'test_analyze_needs_two_units_and_reads_f256_only'),
+            ('        if a.card != "F256":',
+             '        if False:',
+             'test_analyze_needs_two_units_and_reads_f256_only'),
+            ('        raise RuntimeError(f"no stored proxy row for {dataset} seed {seed}")\n    f = {',
+             '        return 0.0\n    f = {',
+             'test_the_note_lane_reads_its_own_stored_row'),):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the rule removed")

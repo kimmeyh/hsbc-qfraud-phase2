@@ -80,3 +80,6 @@ as the supplement to P2-A35 fixes.
   row, and is not tuned.
 - CPU only. A GPU would allow larger contexts, which this grid's edge
   suggests could help TabICL.
+- The commit named in the result file is that of the last re-analysis,
+  which changed only the analysis section. The run that made the rows was
+  earlier, and the file does not name its commit (PR 194 review).

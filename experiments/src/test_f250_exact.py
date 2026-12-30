@@ -141,14 +141,17 @@ def _refit(monkeypatch, J, C):
         "tests": {"test": (np.array([0, 1]), None)}})
 
 
-@pytest.mark.parametrize("J, C", [
-    pytest.param(np.eye(3), np.ones(2), id="shape"),
-    pytest.param(np.eye(2) + 1e-9, np.ones(2), id="J"),
-    pytest.param(np.eye(2), np.ones(2) + 1e-9, id="C")])
-def test_a_refit_that_is_not_the_stored_problem_is_refused(monkeypatch, J, C):
+# "shape": a 1 x 1 matrix broadcasts against the stored one, so only the
+# shape term can refuse it.
+@pytest.mark.parametrize("J, C, stored", [
+    pytest.param(np.ones((1, 1)), np.ones(2), np.ones((2, 2)), id="shape"),
+    pytest.param(np.eye(2) + 1e-9, np.ones(2), np.eye(2), id="J"),
+    pytest.param(np.eye(2), np.ones(2) + 1e-9, np.eye(2), id="C")])
+def test_a_refit_that_is_not_the_stored_problem_is_refused(
+        monkeypatch, J, C, stored):
     _refit(monkeypatch, J, C)
     with pytest.raises(RuntimeError, match="not F204's stored problem"):
-        m.ulb_test_matrix(42, np.eye(2), np.ones(2))
+        m.ulb_test_matrix(42, stored, np.ones(2))
 
 
 def test_a_refit_with_no_test_row_matrix_is_refused(monkeypatch):
@@ -186,3 +189,67 @@ def test_the_run_refusals_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")
+
+
+def test_a_negative_index_is_refused():
+    with pytest.raises(ValueError, match="out of range"):
+        m.require_selection([-1, 0, 1], 10, 3)
+
+
+def test_an_extra_repeated_index_is_refused():
+    with pytest.raises(ValueError, match="3 distinct of 4"):
+        m.require_selection([0, 1, 2, 2], 10, 3)
+
+
+def test_the_test_row_matrix_is_the_one_kept(monkeypatch):
+    import f157_device_lanes as dl
+    import qubo_proxy as qp
+    train, test = np.ones((2, 5)), np.array([[1.0, -1.0], [-1.0, 1.0]])
+    monkeypatch.setattr(qp, "h_matrix", lambda clf, X: X)
+
+    def fit_unit(ds, seed):
+        for X in (train, test, train):
+            qp.h_matrix(None, X)
+        return {"problem": {"J": np.eye(2), "C": np.ones(2)},
+                "tests": {"test": (np.array([0, 1]), None)}}
+    monkeypatch.setattr(dl, "fit_unit", fit_unit)
+    H, y = m.ulb_test_matrix(42, np.eye(2), np.ones(2))
+    assert np.array_equal(H, test) and list(y) == [0, 1]
+
+
+def test_part_b_checks_each_solvers_selection(monkeypatch):
+    import outcome_record as orec
+    short = {"energy": -1.0, "dual_bound": -1.0, "support": [0, 1]}
+    monkeypatch.setattr(m, "ulb_problem", lambda s: (
+        np.eye(50), np.ones(50), m.ROOT / "x.npz"))
+    monkeypatch.setattr(m, "ulb_test_matrix", lambda *a: (
+        np.ones((50, 4)), np.array([0, 1, 0, 1])))
+    for f in ("annealing_until", "swap_until", "emulator_until", "scip"):
+        monkeypatch.setattr(m, f, lambda *a, **k: dict(short))
+    monkeypatch.setattr(orec, "record", lambda *a, **k: {
+        "at_budget_on_test": {"recall": 0.0}})
+    with pytest.raises(ValueError, match=f"expected exactly {m.M_ULB}"):
+        m.part_b((42,))
+
+
+def test_the_reviewed_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('S[0] < 0 or ',
+             '',
+             'test_a_negative_index_is_refused'),
+            ('len(S) != m or len(set(S)) != m',
+             'len(set(S)) != m',
+             'test_an_extra_repeated_index_is_refused'),
+            ('if H.shape == (len(C), len(y_te))]',
+             'if True]',
+             'test_the_test_row_matrix_is_the_one_kept'),
+            ('            S = require_selection(r["support"], len(C), m)',
+             '            S = r["support"]',
+             'test_part_b_checks_each_solvers_selection'),
+            ('    if doc.get("complete") is not True:',
+             '    if False:',
+             'test_ties_refuses_an_incomplete_result_and_changed_scores'),):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the rule removed")

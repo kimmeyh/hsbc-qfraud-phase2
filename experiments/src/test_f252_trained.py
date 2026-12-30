@@ -93,3 +93,50 @@ def test_the_run_refusals_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")
+
+
+def test_training_stops_when_the_loss_does_not_fall(monkeypatch):
+    losses = iter([1.0, 0.9, 0.95])
+    monkeypatch.setattr(f224, "weights", lambda y: None)
+    monkeypatch.setattr(f224, "gradient", lambda *a: None)
+    monkeypatch.setattr(f224, "step", lambda U, g, s: U)
+    monkeypatch.setattr(f224, "loss", lambda *a: next(losses))
+    with pytest.raises(RuntimeError, match="did not fall"):
+        m.train_until(np.ones((2, 2)), None, 0.3)
+
+
+def test_a_step_that_rises_once_is_passed_over(monkeypatch):
+    got = {0.3: [1.0, 0.5, 0.6], 0.1: [1.0, 0.9, 0.8]}
+    monkeypatch.setattr(f224, "train", lambda P, y, s, n: (None, got[s]))
+    assert m.choose_step(None, None, (0.3, 0.1)) == 0.1
+
+
+def test_a_run_over_the_cap_stops(tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "OUT", tmp_path / "f252_x.json")
+    monkeypatch.setattr(m, "CAP_S", -1)
+    monkeypatch.setattr(m, "seed_row", lambda seed, grid: {"seed": seed})
+    with pytest.raises(RuntimeError, match="over the -1 s cap"):
+        m.run()
+
+
+def test_the_reviewed_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('        f224.require_descent(losses[-2:])\n',
+             '',
+             'test_training_stops_when_the_loss_does_not_fall'),
+            ('        if all(ls[i] < ls[i - 1]',
+             '        if any(ls[i] < ls[i - 1]',
+             'test_a_step_that_rises_once_is_passed_over'),
+            ('        f224.require_within_cap(time.perf_counter() - t0, CAP_S)\n',
+             '',
+             'test_a_run_over_the_cap_stops'),
+            ('    if not keep:',
+             '    if False:',
+             'test_steps_at_or_above_the_bound_are_dropped'),
+            ('    if [r["seed"] for r in rows] != list(SEEDS):',
+             '    if False:',
+             'test_a_run_missing_a_planned_seed_is_not_complete'),):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the rule removed")

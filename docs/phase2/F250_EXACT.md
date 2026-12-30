@@ -73,3 +73,6 @@ order.
   that. Its row says nothing about a device.
 - One pool per dataset. The flat landscape is a property of this ULB
   pool, whose learners agree on almost every training row.
+- The commit named in the result file is the one that added the tie-aware
+  recall. The run that solved both parts was earlier, and the file does
+  not name its commit (PR 194 review). No stored row was changed.

@@ -234,6 +234,12 @@ def write_result(path, doc: dict, generator, seeds, run_id: str,
                     "replace it")
             block["replaces"] = {"reason": str(replace),
                                  "previous_run_id": old_run}
+            # A re-analysis keeps rows another commit computed, so the
+            # replaced run's commit and its own chain stay (PR 194 review).
+            was = (old.get("provenance") or {}) if isinstance(old, dict) else {}
+            for key in ("generator_commit", "replaces"):
+                if key in was:
+                    block["replaces"][f"previous_{key}"] = was[key]
         else:
             if run_id not in _ISSUED:
                 raise FileExistsError(

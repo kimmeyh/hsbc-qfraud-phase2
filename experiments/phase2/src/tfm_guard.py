@@ -23,15 +23,22 @@ TFM_FIELDS = ("model_name", "weight_version", "weight_sha256")
 API_CLIENTS = ("tabpfn_client", "neuralk", "neuralk_ai")
 NIM_MARKERS = ("integrate.api.nvidia.com", "nvcf.nvidia.com",
                "ai.api.nvidia.com")
-TFM_PACKAGES = ("tabpfn", "tabicl", "tabpfn_client", "neuralk")
+LANE_FIELDS = ("model_name", "model", "lane", "algo")
 
 
 def tfm_lanes(doc: dict) -> list[tuple[str, dict]]:
     """(where, lane) for every lane dict that a TFM produced: a lane whose
-    key or `model_name` names a TFM. An entry under `against` that holds a
+    key or one of `LANE_FIELDS` names a TFM, in a dict or a list. An entry under `against` that holds a
     `published` figure is a comparison with someone else's number, not a
     run here, so it has no weights to name (F253)."""
     found = []
+
+    def names_tfm(text) -> bool:
+        return any(p in str(text).lower() for p in ("tabpfn", "tabicl"))
+
+    def named(lane) -> bool:
+        return any(names_tfm(lane[f]) for f in LANE_FIELDS
+                   if isinstance(lane.get(f), str))
 
     def walk(node, where):
         if isinstance(node, dict):
@@ -39,16 +46,18 @@ def tfm_lanes(doc: dict) -> list[tuple[str, dict]]:
                 if where.endswith("/against") and isinstance(v, dict) \
                         and "published" in v:
                     continue
-                if isinstance(v, dict) and (
-                        any(p in str(k).lower() for p in ("tabpfn", "tabicl"))
-                        or any(p in str(v.get("model_name", "")).lower()
-                               for p in ("tabpfn", "tabicl"))):
+                if isinstance(v, dict) and (names_tfm(k) or named(v)):
                     found.append((f"{where}/{k}", v))
                 else:
                     walk(v, f"{where}/{k}")
         elif isinstance(node, list):
             for i, v in enumerate(node):
-                walk(v, f"{where}[{i}]")
+                if isinstance(v, dict) and named(v):
+                    found.append((f"{where}[{i}]", v))
+                else:
+                    walk(v, f"{where}[{i}]")
+    if isinstance(doc, dict) and named(doc):
+        found.append(("", doc))
     walk(doc, "")
     return found
 
@@ -86,8 +95,10 @@ def check_module(source: str) -> list[str]:
         elif isinstance(node, ast.Call):
             f = node.func
             name = getattr(f, "id", None) or getattr(f, "attr", None)
-            if name in ("__import__", "import_module") and node.args:
-                a = node.args[0]
+            given = node.args[:1] + [k.value for k in node.keywords
+                                     if k.arg == "name"]
+            if name in ("__import__", "import_module") and given:
+                a = given[0]
                 if isinstance(a, ast.Constant) and isinstance(a.value, str) \
                         and _root(a.value) in API_CLIENTS:
                     problems.append(f"line {node.lineno}: imports {a.value} "
@@ -97,19 +108,3 @@ def check_module(source: str) -> list[str]:
                 problems.append(f"line {node.lineno}: names an NVIDIA NIM "
                                 "endpoint")
     return problems
-
-
-def is_tfm_module(source: str) -> bool:
-    """Does the module import a TFM package (or an API client)?"""
-    try:
-        tree = ast.parse(source)
-    except SyntaxError:
-        return False
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import) and any(
-                _root(a.name) in TFM_PACKAGES for a in node.names):
-            return True
-        if isinstance(node, ast.ImportFrom) and node.module and \
-                _root(node.module) in TFM_PACKAGES:
-            return True
-    return False

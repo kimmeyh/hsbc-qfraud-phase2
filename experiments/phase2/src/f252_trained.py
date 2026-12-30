@@ -111,7 +111,8 @@ def seed_row(seed: int, grid) -> dict:
            "stopped": "plateau" if plateaued(losses) else "max_steps",
            "train_loss_first_last": [round(losses[0], 6), round(losses[-1], 6)],
            "train_loss_every_10": [round(v, 6) for v in losses[::10]],
-           "loss_fell_every_step": True, "at_checkpoints": at,
+           "loss_fell_every_step": all(
+               b < a for a, b in zip(losses, losses[1:])), "at_checkpoints": at,
            "test_auroc": float(roc_auc_score(yte, p)),
            "test_auprc": float(average_precision_score(yte, p)),
            "outcome": orec.record("f252_A", seed, yte, p),

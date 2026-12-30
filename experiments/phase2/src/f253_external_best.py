@@ -335,7 +335,7 @@ def run(protocol: str) -> None:
     prior = json.loads(out.read_text(encoding="utf-8")) if resume else {}
     rows = prior.get("rows", [])
     df, n_dupes, label = load(protocol)
-    meta = {"rows": int(len(df)), "exact_duplicates_removed": n_dupes}
+    meta = {"n_rows": int(len(df)), "exact_duplicates_removed": n_dupes}
     for seed in SEEDS:
         if seed in {r["seed"] for r in rows}:
             continue

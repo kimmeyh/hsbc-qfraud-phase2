@@ -190,3 +190,129 @@ def test_the_run_refusals_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")
+
+
+def _frame(same: bool):
+    import pandas as pd
+    n = 1000
+    return pd.DataFrame({"a": np.zeros(n) if same else np.arange(n),
+                         "Class": [1] * 50 + [0] * (n - 50)})
+
+
+def test_the_test_rows_stay_out_of_every_training_fold(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(m, "ulb_fold", lambda df, tr, ev, name: seen.update(
+        {name: (set(tr.tolist()), set(ev.tolist()))}))
+    d = m.seed_data(_frame(False), "Class", 42, "ulb_uddin")
+    (tr, va), (trva, te) = seen["validation"], seen["test"]
+    assert trva == tr | va and len(trva) + len(te) == 1000
+    assert not te & trva and not va & tr
+    assert d["test_rows_copied_in_train"] == 0
+
+
+def test_test_rows_copied_in_training_are_counted(monkeypatch):
+    monkeypatch.setattr(m, "ulb_fold", lambda *a: {})
+    d = m.seed_data(_frame(True), "Class", 42, "ulb_uddin")
+    assert d["test_rows_copied_in_train"] == d["sizes"]["test"] > 0
+
+
+def test_the_feature_pipeline_is_fitted_on_training_rows_only(monkeypatch):
+    import ieee_controls
+    import ieee_features
+    import ieee_harness
+    import pandas as pd
+    calls = []
+
+    class Pipe:
+        def fit_transform(self, X):
+            calls.append(("fit", list(X["a"])))
+            return X
+
+        def transform(self, X):
+            calls.append(("transform", list(X["a"])))
+            return X
+    monkeypatch.setattr(ieee_features, "IEEEFeaturePipeline", Pipe)
+    monkeypatch.setattr(ieee_features, "add_day", lambda X: X["a"])
+    monkeypatch.setattr(ieee_harness, "numeric", lambda X: X)
+    monkeypatch.setattr(ieee_controls, "apply_item4_controls",
+                        lambda *a, **k: {"features": ["a"]})
+    df = pd.DataFrame({"a": [1.0, 2.0, 3.0, 4.0], "isFraud": [0, 1, 0, 1]})
+    m.ieee_fold(df, [0, 1], [2, 3], "test")
+    assert calls == [("fit", [1.0, 2.0]), ("transform", [3.0, 4.0])]
+
+
+def test_the_proxy_gap_is_proxy_minus_the_best_lane():
+    def lane(v):
+        return {"test": {"auprc": v}}
+    rows = [{"lanes": {"proxy": lane(0.4), "lightgbm": lane(0.6)}}] * 3
+    r = m.analyze(rows, "ieee_hw")["proxy_minus_lightgbm"]
+    assert np.isclose(r["mean"], -0.2)
+
+
+def _capped(tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "out_path", lambda protocol: tmp_path / "f253_x.json")
+    monkeypatch.setattr(m, "load", lambda protocol: ([], 0, "y"))
+    monkeypatch.setattr(m, "seed_data", lambda *a: {})
+    monkeypatch.setattr(m, "seed_run", lambda seed, *a: {"seed": seed,
+                                                         "lanes": {}})
+    monkeypatch.setattr(m, "SEEDS", (42, 43))
+
+
+def test_a_run_stopped_at_its_cap_closes_and_says_so(tmp_path, monkeypatch):
+    import json
+    _capped(tmp_path, monkeypatch)
+    monkeypatch.setattr(m, "at_cap", bool)          # full after one seed
+    m.run("ieee_hw")
+    doc = json.loads((tmp_path / "f253_x.json").read_text(encoding="utf-8"))
+    assert doc["seeds"] == [42] and doc["complete"] is True
+    assert doc["stopped_at_cap"]["seeds_done"] == 1 and doc["n_rows"] == 0
+
+
+def test_finalize_closes_a_run_stopped_at_its_cap(tmp_path, monkeypatch):
+    import json
+    import provenance
+    _capped(tmp_path, monkeypatch)
+    out = tmp_path / "f253_x.json"
+    rows = [{"seed": 42, "minutes": 700.0, "lanes": {}}]
+    rid, _ = provenance.start(out)
+    provenance.write_result(out, m._doc("ieee_hw", rows, {}), m.__file__,
+                            [42], rid)
+    m.finalize("ieee_hw")
+    doc = json.loads(out.read_text(encoding="utf-8"))
+    assert doc["complete"] is True and doc["rows"] == rows
+    assert doc["stopped_at_cap"]["seeds_done"] == 1
+
+
+def test_the_reviewed_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('np.concatenate([parts["train"], parts["val"]])',
+             'np.concatenate([parts["train"], parts["test"]])',
+             'test_the_test_rows_stay_out_of_every_training_fold'),
+            ('    return int(te.isin(set(tr.to_numpy())).sum())',
+             '    return 0',
+             'test_test_rows_copied_in_training_are_counted'),
+            ('pipe.transform(Xev_raw)',
+             'pipe.fit_transform(Xev_raw)',
+             'test_the_feature_pipeline_is_fitted_on_training_rows_only'),
+            ('             - r["lanes"][best]["test"]["auprc"] for r in rows])',
+             '             + r["lanes"][best]["test"]["auprc"] for r in rows])',
+             'test_the_proxy_gap_is_proxy_minus_the_best_lane'),
+            ('        if at_cap(rows):',
+             '        if False:',
+             'test_a_run_stopped_at_its_cap_closes_and_says_so'),
+            ('    if missing and "stopped_at_cap" not in meta:',
+             '    if missing:',
+             'test_a_run_stopped_at_its_cap_closes_and_says_so'),
+            ('    if missing and "stopped_at_cap" not in meta:',
+             '    if False:',
+             'test_a_run_missing_a_planned_seed_is_not_complete'),
+            ('    if doc.get("complete") is True:',
+             '    if False:',
+             'test_finalize_refuses_a_run_under_the_cap'),
+            ('    new = _doc(protocol, rows, meta, complete=True)',
+             '    new = _doc(protocol, rows, meta)',
+             'test_finalize_closes_a_run_stopped_at_its_cap'),):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the rule removed")

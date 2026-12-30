@@ -108,3 +108,111 @@ def test_the_run_refusals_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")
+
+
+def test_the_cap_stops_only_after_the_work_is_saved(tmp_path, monkeypatch):
+    """The error says "rerun resumes", so the row must be on disk first."""
+    import provenance
+    monkeypatch.setattr(m, "OUT", tmp_path / "f193_x.json")
+    monkeypatch.setattr(m, "run_cell", lambda name, label, seed, kind: {
+        "cell": name, "label": label, "seed": seed, "split": kind})
+    saved = []
+    monkeypatch.setattr(provenance, "write_result",
+                        lambda path, doc, *a, **k: saved.append(doc) or doc)
+    monkeypatch.setattr(m, "CAP_S", -1)
+    with pytest.raises(RuntimeError, match="over the -1 s cap"):
+        m.run()
+    assert len(saved) == 1 and saved[0]["rows"]
+
+
+@pytest.mark.parametrize("name", ["target", "target_real", "in_pocket"])
+def test_each_label_column_is_refused(name):
+    with pytest.raises(ValueError, match=name):
+        m.check_features(["a", name])
+
+
+def test_prepare_checks_the_features_it_uses(monkeypatch):
+    import data
+    import spectra_segment as ss
+    import pandas as pd
+    df = pd.DataFrame({"a": [1.0], "target": [1]})
+    monkeypatch.setattr(data, "load_spectra", lambda name: df)
+    monkeypatch.setattr(m, "split", lambda *a: (df,) * 6)
+    monkeypatch.setattr(ss, "segment_feature_cols", lambda X: ["a", "target"])
+    with pytest.raises(ValueError, match="label columns"):
+        m.prepare("energy_steel", "target", 42, "70_30")
+
+
+def test_the_split_checks_its_folds(monkeypatch):
+    import pandas as pd
+    df = pd.DataFrame({"a": range(20), "target": [0, 1] * 10,
+                       "target_real": [0, 1] * 10})
+    seen = []
+    monkeypatch.setattr(m, "require_disjoint",
+                        lambda *ix: seen.append([len(i) for i in ix]))
+    m.split(df, "target", 42, "70_30")
+    assert seen == [[14, 0, 6]]
+
+
+def test_the_paired_reading_names_the_lower_lane():
+    down = [_row("energy_steel", "target", s, 0.6 - 0.001 * s, 0.7)
+            for s in range(10)]
+    r = m.paired(down, "proxy", "xgboost", "auprc", 2)
+    assert r["energy_steel/target"]["verdict"] == "a below"
+
+
+def test_wins_read_each_metric_on_its_own():
+    row = _row("a", "target", 1, 0.8, 0.7)
+    row["lanes"]["proxy"]["pocket_test"]["auc_roc"] = 0.1
+    assert m.wins([row]) == {"roc": 0, "pr": 1, "valid": 1}
+    row = _row("a", "target", 1, 0.8, 0.7)
+    row["lanes"]["proxy"]["pocket_test"]["auprc"] = 0.1
+    assert m.wins([row]) == {"roc": 1, "pr": 0, "valid": 1}
+
+
+@pytest.mark.parametrize("roc, pr, want", [
+    pytest.param(5, 6, True, id="both"), pytest.param(4, 6, False, id="roc"),
+    pytest.param(5, 5, False, id="pr")])
+def test_step_1_needs_both_win_counts(monkeypatch, roc, pr, want):
+    monkeypatch.setattr(m, "wins", lambda rows: {"roc": roc, "pr": pr})
+    monkeypatch.setattr(m, "paired", lambda *a: {})
+    monkeypatch.setattr(m.np, "mean", lambda v: 0.0)
+    assert m.analyze({"rows": []})["step1"]["reproduced"] is want
+
+
+def test_the_reviewed_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('        provenance.write_result(OUT, _doc(rows), __file__, seeds, rid)',
+             '        pass',
+             'test_the_cap_stops_only_after_the_work_is_saved'),
+            ('{"target", "target_real", "in_pocket"}',
+             '{"target_real", "in_pocket"}',
+             'test_each_label_column_is_refused[target]'),
+            ('{"target", "target_real", "in_pocket"}',
+             '{"target", "in_pocket"}',
+             'test_each_label_column_is_refused[target_real]'),
+            ('{"target", "target_real", "in_pocket"}',
+             '{"target", "target_real"}',
+             'test_each_label_column_is_refused[in_pocket]'),
+            ('    check_features(cols)\n',
+             '',
+             'test_prepare_checks_the_features_it_uses'),
+            ('    require_disjoint(Xtr.index, Xva.index, Xte.index)\n',
+             '',
+             'test_the_split_checks_its_folds'),
+            ('if diffs.mean() > 0 else "a below"',
+             'if True else "a below"',
+             'test_the_paired_reading_names_the_lower_lane'),
+            ('out["roc"] += pa["auc_roc"] >= pb["auc_roc"]',
+             'out["roc"] += pa["auprc"] >= pb["auprc"]',
+             'test_wins_read_each_metric_on_its_own'),
+            ('w["roc"] >= 5 and w["pr"] >= 6',
+             'w["pr"] >= 6',
+             'test_step_1_needs_both_win_counts[roc]'),
+            ('w["roc"] >= 5 and w["pr"] >= 6',
+             'w["roc"] >= 5',
+             'test_step_1_needs_both_win_counts[pr]'),):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the rule removed")

@@ -506,3 +506,34 @@ def test_the_run_refusals_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")
+
+
+def test_ordinary_tests_run_here_and_not_in_the_copy(monkeypatch):
+    seen = []
+    monkeypatch.setattr(sp, "changed_files", lambda base: {"x"})
+    monkeypatch.setattr(sp, "select_tests", lambda changed: ["t.py"])
+    monkeypatch.setattr(sp, "other_changes", lambda: ["dirty"])
+    monkeypatch.setattr(sp, "names_head", lambda base: True)
+    monkeypatch.setattr(sp, "git", lambda *a: ["base"])
+
+    def make_copy():
+        raise AssertionError("ordinary tests sent to the copy")
+    monkeypatch.setattr(sp, "make_copy", make_copy)
+
+    class Failed:
+        returncode = 1
+    monkeypatch.setattr(sp.subprocess, "run",
+                        lambda cmd, cwd=None, **k: seen.append(cwd) or Failed())
+    assert sp.main(["--tests"]) == 1
+    assert seen == [sp.ROOT]
+
+
+def test_the_reviewed_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('make_copy() if (args.run and chosen) else ROOT',
+             'make_copy() if chosen else ROOT',
+             'test_ordinary_tests_run_here_and_not_in_the_copy'),):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the rule removed")

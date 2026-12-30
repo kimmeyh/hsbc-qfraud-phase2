@@ -151,3 +151,84 @@ def test_the_run_refusals_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")
+
+
+@pytest.mark.parametrize("field", m.WEIGHT_FIELDS)
+def test_a_fit_whose_weights_cannot_be_named_is_refused(field):
+    rec = dict.fromkeys(m.WEIGHT_FIELDS, "x")
+    assert m.require_weights(rec) == rec
+    with pytest.raises(RuntimeError, match=field):
+        m.require_weights({**rec, field: None})
+
+
+def test_the_weights_refusal_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    node = "test_a_fit_whose_weights_cannot_be_named_is_refused"
+    for f in m.WEIGHT_FIELDS:
+        assert_can_fail(
+            [Mutation(SRC, "if not rec.get(f)]",
+                      f"if not rec.get(f) and f != {f!r}]",
+                      expect_occurrences=1)],
+            lambda f=f: run_pytest(f"{THIS}::{node}[{f}]", ROOT),
+            f"weights with no {f} accepted")
+
+
+def test_a_fit_checks_its_folds_months():
+    F = {"meta": {"train_months": [0, 1, 4], "eval_month": 4}}
+    with pytest.raises(ValueError, match="at or after the scored month 4"):
+        m.fit_score("tabicl", 42, F, ["a"], 10)
+
+
+def test_tabpfn_is_not_run_past_its_third_seed(monkeypatch):
+    import f166_ulb_algorithms as f166
+    monkeypatch.setattr(m, "ranked", lambda V, seed: ["a"])
+    monkeypatch.setattr(f166, "stratified_rows", lambda *a: np.arange(2))
+
+    def fit(*a):
+        raise AssertionError("a fourth seed was fitted")
+    monkeypatch.setattr(m, "fit_score", fit)
+    fold = {"yev": np.array([0, 1])}
+    r = m.seed_run(m.SEEDS[3], {"val": fold, "test": fold}, ("tabpfn_v2",))
+    assert r["lanes"] == {}
+
+
+def test_a_run_stopped_at_its_cap_closes_and_says_so(tmp_path, monkeypatch):
+    import json
+    timing = tmp_path / "t.json"
+    timing.write_text(json.dumps({"seeds_under_cap": [42, 43, 44], "seed_s": 1.0,
+                                  "row": {"seed": 42, "lanes": {}}}),
+                      encoding="utf-8")
+    monkeypatch.setattr(m, "TIMING", timing)
+    monkeypatch.setattr(m, "OUT", tmp_path / "f246_x.json")
+    monkeypatch.setattr(m, "CAP_S", -1)
+    monkeypatch.setattr(m, "folds", lambda: {})
+    monkeypatch.setattr(m, "analyze", lambda rows: {})
+    monkeypatch.setattr(m, "seed_run", lambda seed, d: {"seed": seed,
+                                                        "lanes": {}})
+    m.run()
+    doc = json.loads(m.OUT.read_text(encoding="utf-8"))
+    assert [r["seed"] for r in doc["rows"]] == [42, 43]
+    assert doc["complete"] is True and '"stopped_at_cap": true' in json.dumps(doc)
+
+
+def test_the_reviewed_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('    require_context_before(np.asarray(F["meta"]["train_months"]),',
+             '    (lambda *a: None)(np.asarray(F["meta"]["train_months"]),',
+             'test_a_fit_checks_its_folds_months'),
+            ('        if plan["max_seeds"] is not None and',
+             '        if False and',
+             'test_tabpfn_is_not_run_past_its_third_seed'),
+            ('    if missing and not meta.get("stopped_at_cap"):',
+             '    if missing:',
+             'test_a_run_stopped_at_its_cap_closes_and_says_so'),
+            ('    if missing and not meta.get("stopped_at_cap"):',
+             '    if False:',
+             'test_a_run_missing_a_planned_seed_is_not_complete'),
+            ('    if doc.get("complete") is not True:',
+             '    if False:',
+             'test_reanalyze_refuses_an_incomplete_result'),):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the rule removed")

@@ -112,6 +112,15 @@ def weights_record(model) -> dict:
             "weight_sha256": sha}
 
 
+def require_weights(rec: dict) -> dict:
+    """Stop at the first fit whose weights cannot be named, not hours later
+    when the suite reads the result (PR 194 review)."""
+    missing = [f for f in WEIGHT_FIELDS if not rec.get(f)]
+    if missing:
+        raise RuntimeError(f"{rec.get('model_name')}: no {', '.join(missing)}")
+    return rec
+
+
 def make(name: str, seed: int):
     if name == "tabicl":
         from tabicl import TabICLClassifier
@@ -159,7 +168,8 @@ def fit_score(name: str, seed: int, F: dict, cols: list[str], size: int,
     m.fit(Xc, F["ytr"][ctx])
     p = np.concatenate([m.predict_proba(Xe[a:a + CHUNK])[:, 1]
                         for a in range(0, len(Xe), CHUNK)])
-    return p, round(time.perf_counter() - t0, 1), weights_record(m)
+    return (p, round(time.perf_counter() - t0, 1),
+            require_weights(weights_record(m)))
 
 
 def seed_run(seed: int, d: dict, models=MODELS) -> dict:

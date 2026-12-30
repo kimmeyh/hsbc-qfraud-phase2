@@ -57,6 +57,10 @@ IEEE_MONTHS = (4, 5)             # month 4 as F174; month 5 as F238
 DRY_SEEDS = (42, 43)             # built, screened and checked in the dry run
 REPRODUCE_TOL = 1e-9
 COST_MARGIN = 1.3                # over the block's dearest call so far
+# The dearest call on record at SETTINGS (f256_device.json, 435 variables).
+# Cost does not follow size alone: 833 variables cost at most 34 s
+# (f204_device.json), so this is a floor for every size.
+DEAREST_RECORDED_S = 52.0
 CARDS = {
     "F205": {"datasets": ("ieee_cis",), "cap_s": 340.0, "entry": "P2-A23",
              "screen": "enforce"},
@@ -284,9 +288,10 @@ def gate_high_s(n: int) -> float:
     run's block shows it too, so the cap approved and the cap enforced use
     one estimator (PR 173 review: the block was sized with
     `qpu_cost_model.quote` and gated with `f218_device.price`, so F204's
-    approved 340 s could not admit its tenth call)."""
+    approved 340 s could not admit its tenth call). Never below the
+    dearest call on record at these settings (PR 194 review)."""
     import f218_device as f218
-    return float(f218.price(n)["high_s"])
+    return max(float(f218.price(n)["high_s"]), DEAREST_RECORDED_S)
 
 
 def next_call_high_s(n: int, rows: list[dict]) -> float:
@@ -313,10 +318,13 @@ def committed_s(rows: list[dict], n_held: int, high: float) -> float:
 
 def block_quote(n_by_dataset: dict, seeds=SEEDS) -> dict:
     """The block's quote: every unit priced from its dataset's size, with
-    the cap check's own per-call figure and the cap that admits every call
-    if each earlier call costs its quote's high figure."""
+    the cap check's own per-call figure and the cap under which that check
+    admits every call, in any order, if none costs more than its high
+    figure."""
+    import math
+
     from qpu_cost_model import quote
-    per, lo, hi, need = {}, 0.0, 0.0, 0.0
+    per, lo, hi, dear = {}, 0.0, 0.0, []
     for ds, n in n_by_dataset.items():
         q = quote(n, SETTINGS["num_samples"],
                   relaxation_schedule=SETTINGS["relaxation_schedule"])
@@ -327,11 +335,15 @@ def block_quote(n_by_dataset: dict, seeds=SEEDS) -> dict:
         per[ds]["gate_high_s"] = gate_high_s(n)
         lo += len(seeds) * float(q["low_s"])
         hi += len(seeds) * float(q["high_s"])
-        need = max(need, gate_high_s(n) - float(q["high_s"]))
+        dear += [max(gate_high_s(n), float(q["high_s"]))] * len(seeds)
+    cap = sum(dear) - min(dear) + COST_MARGIN * max(dear)
     return {"calls": len(seeds) * len(n_by_dataset), "per_dataset": per,
             "quote_low_s": round(lo, 1), "quote_high_s": round(hi, 1),
-            "cap_check": "spent + gate_high_s of the next call <= cap",
-            "cap_admitting_every_call_s": round(hi + need, 1)}
+            "cap_check": "committed + the next call's high figure <= cap; "
+                         "committed counts an unread or held call at that "
+                         "figure, which is gate_high_s or "
+                         f"{COST_MARGIN} times the dearest call so far",
+            "cap_admitting_every_call_s": math.ceil(cap * 10) / 10}
 
 
 def dry_run(card: str) -> dict:
@@ -428,13 +440,14 @@ def send(card: str, unit: str, J, C, sha: str, n: int, client, on_submitted) -> 
 
 
 def held(sha: str | None) -> bool:
-    """A unit whose send was started and never returned (a stopped
-    process). The others go on; the block stays incomplete."""
+    """A unit whose send was started and never returned, or whose response
+    was stored and never read into a row (a stopped process). The others
+    go on; the block stays incomplete."""
     import device_store
     if sha is None:
         return False
     found = device_store.lookup(sha)
-    return bool(found["intents"]) and not found["responses"]
+    return bool(found["intents"] or found["responses"])
 
 
 def run_metered(card: str, make_client=None, balance=None) -> int:
@@ -452,7 +465,6 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
     unread = [r["unit"] for r in rows if r.get("status") == "submitted_reading"]
     if unread:
         raise SystemExit(f"REFUSING: {unread} were paid for but never read")
-    spent = sum(float(r.get("metered_seconds") or 0) for r in rows)
     done_units = {r["unit"] for r in rows}
     holds = {u for u in (unit_name(d, s) for d, s in units(card))
              if u not in done_units and held(sha_dry.get(u))}
@@ -462,8 +474,11 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
                "evidence_tag": "HW", "device_type": DEVICE,
                "settings": SETTINGS, "config": cfg.get("config", CONFIG),
                "entry": f"experiments/phase2/PREREGISTRATION_AMENDMENTS.md {cfg['entry']}",
-               "cap_s": cfg["cap_s"], "metered_seconds": round(spent, 3),
-               "rows": rows, "complete": complete}
+               "cap_s": cfg["cap_s"],
+               "metered_seconds": round(sum(float(r.get("metered_seconds") or 0)
+                                            for r in rows), 3),
+               "rows": rows, "held_units": sorted(holds),
+               "complete": complete}
         if complete and card == "F256":
             import f256_qci_note as f256
             doc["analysis"] = f256.device_analysis(rows)
@@ -474,8 +489,9 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
         if any(r["unit"] == unit for r in rows):
             continue                                   # never pay twice
         if unit in holds:
-            print(f"HELD {unit}: an intent with no response; it is not sent "
-                  "again without the team lead's re-approval", flush=True)
+            print(f"HELD {unit}: an intent or a response with no row; it is "
+                  "not sent again without the team lead's re-approval",
+                  flush=True)
             continue
         sent: dict = {}
 
@@ -507,14 +523,10 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
         try:
             u = fit_unit(ds, seed, solver)
         except RuntimeError as exc:
-            row = sent.get("row")
-            if row is not None:
-                spent += float(row.get("metered_seconds") or 0)
             save()
             print(f"STOPPING at {unit}: {exc}; not retried", flush=True)
             return 1
         row = sent["row"]
-        spent += float(row.get("metered_seconds") or 0)
         row.update({"dataset": ds, "seed": seed, "status": "ok",
                     "screen": sent["screen"],
                     "device": scored(f"{card.lower()}_device_{ds}", seed, u["tests"])})
@@ -527,7 +539,7 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
     save(complete=done)
     if done:
         print("complete", flush=True)
-    return 0
+    return 0 if done else 1
 
 
 def analyze_f256() -> dict:

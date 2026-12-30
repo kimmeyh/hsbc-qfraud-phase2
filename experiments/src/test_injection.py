@@ -449,6 +449,24 @@ def _tree(tmp_path, marked):
     return f
 
 
+def test_a_linked_worktree_is_a_work_tree(tmp_path):
+    """In a linked worktree `.git` is a file."""
+    import injection
+    (tmp_path / ".git").write_text("gitdir: x", encoding="utf-8")
+    assert injection._work_tree(tmp_path / "a.py") == tmp_path.resolve()
+
+
+def test_the_worktree_rule_can_fail():
+    assert_can_fail(
+        [Mutation(ROOT / "experiments" / "src" / "injection.py",
+                  '        if (parent / ".git").exists():',
+                  '        if (parent / ".git").is_dir():',
+                  expect_occurrences=1)],
+        lambda: run_pytest(
+            f"{THIS}::test_a_linked_worktree_is_a_work_tree", ROOT),
+        "a linked worktree not seen as a work tree")
+
+
 def test_a_write_in_a_work_tree_without_the_marker_is_refused(tmp_path):
     f = _tree(tmp_path, marked=False)
     with pytest.raises(InjectionError, match="not a proof copy"):

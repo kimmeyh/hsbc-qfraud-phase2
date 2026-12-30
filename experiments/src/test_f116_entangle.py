@@ -174,3 +174,119 @@ def test_the_run_refusals_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         f"{node}: the refusal removed")
+
+
+def test_the_cap_stops_only_after_the_work_is_saved(tmp_path, monkeypatch):
+    """The error says "rerun resumes", so the row must be on disk first."""
+    import provenance
+    _stub_run(tmp_path, monkeypatch, stored=1.0)
+    saved = []
+    monkeypatch.setattr(provenance, "write_result",
+                        lambda path, doc, *a, **k: saved.append(doc) or doc)
+    monkeypatch.setattr(m, "CAP_S", -1)
+    with pytest.raises(RuntimeError, match="over the -1 s cap"):
+        m.run(True)
+    assert len(saved) == 1 and saved[0]["rows"]
+
+
+def test_the_gap_is_on_minus_off(monkeypatch):
+    monkeypatch.setattr(m, "N_BOOT", 20)
+    y = np.array([0, 1] * 20)
+    good, bad = y.astype(float), 1.0 - y
+    r = m.gap_interval((42,), {42: y}, {42: good}, {42: bad})
+    assert r["mean_gap_auprc"] > 0 and r["interval"][0] > 0
+    assert r["reading"] == "entanglement helps"
+
+
+def test_a_resume_keeps_on_and_off_apart(tmp_path, monkeypatch):
+    import json
+
+    import provenance
+    _stub_run(tmp_path, monkeypatch, stored=1.0)
+    m.OUT.write_text(json.dumps({"rows": [
+        {"seed": 43, "lanes": {"on": "ON", "off": "OFF"}}]}), encoding="utf-8")
+    monkeypatch.setattr(provenance, "start", lambda p: ("0" * 32, True))
+    monkeypatch.setattr(m, "load_scores", lambda lane: ("y", lane))
+    seen = []
+    monkeypatch.setattr(m, "gap_interval",
+                        lambda seeds, ys, on, off: seen.append((on, off)))
+    m.run(True)
+    assert seen == [({43: "ON"}, {43: "OFF"})]
+
+
+REQUIRE_OFF = m.require_off
+
+
+def test_a_trained_off_lane_with_a_ring_angle_is_refused(tmp_path, monkeypatch):
+    _stub_run(tmp_path, monkeypatch, stored=1.0)
+    monkeypatch.setattr(m, "require_off", REQUIRE_OFF)
+    with pytest.raises(ValueError, match="ring angles"):
+        m.run(True)
+
+
+def _cloud(monkeypatch, simulator, balances):
+    """qBraid replaced whole: a device, one finished job, a balance."""
+    import importlib
+    from types import SimpleNamespace as NS
+
+    import f244_suite as f244
+    import qbraid.runtime as qr
+    # `qbraid_core.client` as an attribute is a function of the same name.
+    qc = importlib.import_module("qbraid_core.client")
+    sent, left = [], list(balances)
+    job = NS(is_terminal_state=lambda: True, result=lambda: NS(data=NS(
+        get_counts=lambda: {"0": m.SHOTS})))
+    dev = NS(profile=NS(simulator=simulator,
+                        pricing=NS(perTask=0, perShot=0, perMinute=0)),
+             status=lambda: "ONLINE",
+             run=lambda c, shots: sent.append(shots) or job)
+    monkeypatch.setattr(f244, "load_key", lambda: "x")
+    monkeypatch.setattr(qr, "QbraidProvider",
+                        lambda api_key: NS(get_device=lambda name: dev))
+    monkeypatch.setattr(qc, "QbraidClientV1", lambda api_key: NS(
+        user_credits_value=lambda: left.pop(0)))
+    circuit = NS(copy=lambda: NS(measure_all=lambda: None))
+    return sent, lambda: m.cloud_one(circuit, np.array([1.0, 0.0]))
+
+
+def test_a_device_that_is_not_a_free_simulator_gets_no_job(monkeypatch):
+    sent, call = _cloud(monkeypatch, False, [5.0, 5.0])
+    with pytest.raises(RuntimeError, match="not a simulator"):
+        call()
+    assert sent == []
+
+
+def test_a_job_that_moves_the_balance_stops_the_run(monkeypatch):
+    sent, call = _cloud(monkeypatch, True, [5.0, 4.0])
+    with pytest.raises(RuntimeError, match="the balance changed"):
+        call()
+    assert sent == [m.SHOTS]
+
+
+def test_the_reviewed_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('        provenance.write_result(OUT, _doc(rows), __file__,',
+             '        (lambda *a: None)(OUT, _doc(rows), __file__,',
+             'test_the_cap_stops_only_after_the_work_is_saved'),
+            ('    d = np.array([average_precision_score(ys[s], on[s])',
+             '    d = np.array([average_precision_score(ys[s], 1 - on[s])',
+             'test_the_gap_is_on_minus_off'),
+            ('            boot[i, j] = (average_precision_score(y[b], on[s][b])',
+             '            boot[i, j] = (average_precision_score(y[b], 1 - on[s][b])',
+             'test_the_gap_is_on_minus_off'),
+            ('load_scores(r["lanes"]["on"])',
+             'load_scores(r["lanes"]["off"])',
+             'test_a_resume_keeps_on_and_off_apart'),
+            ('        require_off(p_off)\n',
+             '',
+             'test_a_trained_off_lane_with_a_ring_angle_is_refused'),
+            ('    f244.require_free(CLOUD_DEVICE,',
+             '    (lambda *a: None)(CLOUD_DEVICE,',
+             'test_a_device_that_is_not_a_free_simulator_gets_no_job'),
+            ('        f244.require_balance_unchanged(before, after)',
+             '        pass',
+             'test_a_job_that_moves_the_balance_stops_the_run'),):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the rule removed")

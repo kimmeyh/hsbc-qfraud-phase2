@@ -1934,6 +1934,9 @@ as the runner stopped; the vendor's file list shows no upload for it
 and the balance did not move, so nothing was sent. It is held, and the
 other seeds go on in order. The reading is over the seeds run, with n
 stated; sending seed 44 and any seed past the cap is a new decision.
+*Added later on 2026-12-30:* the margin became 30% during the block, after
+its third call cost 24% more than the dearest before it. That is stricter
+than the 10% above, and the block stopped at six calls.
 
 **Supplement to P2-A36, 2026-12-30, after the run: the closing branch is
 not applied.** The entry stops a seed at the plateau or at 600 steps, and
