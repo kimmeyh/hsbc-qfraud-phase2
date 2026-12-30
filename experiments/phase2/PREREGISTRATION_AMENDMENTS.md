@@ -1569,3 +1569,55 @@ month (each class weighted by its count over its sampled count), on
 seeds 42-44 only; its outcome blocks are on the sample and say so.
 TabICL runs as fixed above. The seed count comes from TabICL's time per
 seed plus 0.3 of TabPFN's.
+
+### P2-A36. 2026-12-30: F224's shape-free model trained until its loss stops falling (F252)
+
+- **Filed section**: 7, the gate-based arm, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F252 run (Sprint 38 Task F, #200). Labeled
+exploratory. Simulated, zero metered seconds.
+
+**Learning question (P2-A10).** Trained until the loss stops falling,
+does the shape-free model exceed F106's circuit (mean test AUPRC 0.175
+on the same seeds, F157)? Yes: the circuit's shape limited the QNN, and
+a shape-free simulated lane stays open. No: the 8 encoded features are
+the limit, and quantum-classifier lanes on them close.
+
+**Theorem 2's bound, re-read (2026-12-30).** Srimahajariyapong et al.,
+arXiv 2611.27815 v1 (2026-11-20; no later version). Theorem 2 is the
+informal form of Theorem 7 (Appendix B), whose assumption A1 is
+0 < s_min <= s_k <= theta / (2 xi), theta in (0, 1), with
+xi = (1/N) sum_i |c_i| ||O_i|| (operator norm), for the loss
+(1/N) sum_i c_i Tr[U rho_i U' O_i] + b_i. Our loss is
+sum_i c_i Tr[...] with c_i = 1/(2 n_class); in the paper's form that is
+c'_i = N c_i, so xi = sum_i c_i ||O_i|| = 1 (each O_i a projector), and
+the sufficient bound is s < 0.5. This replaces P2-A22's "Unverified".
+The bound is sufficient, not necessary: F224's step of 1.0 is above it,
+and its loss still fell at every step.
+
+**Fixed now.**
+- **Scope**: F224 part 1 only, encoding A only, seeds 42-46, F157's rows
+  and features, F224's encoding, loss, gradient and step code unchanged.
+- **Step**: the card's grid (10, 3, 1, 0.3), with every step at or above
+  the bound dropped, which leaves 0.3; F224's rule (the largest step
+  that lowers the loss on each of the first 5 steps) applied to what is
+  left.
+- **Stop**: when the loss falls by less than 1e-4 over 20 steps, or at
+  600 steps. The loss must fall at every step, or the run stops with an
+  error.
+- **Report**: per seed, the step count, the stop reason, the loss path
+  (every 10th step), test ROC AUC and AUPRC at steps 60 and 200 and at
+  the stop, and the outcome block (0.1%, 0.5%, 5%). The reading: mean
+  test AUPRC against 0.175, and whether every seed exceeds it.
+- **Reference, where the rule must not fire**: at step 60 the model is
+  F224's encoding A run at a smaller step, so its test AUPRC at step 60
+  should be at or below F224's (0.128); a value far above it means the
+  code path differs from F224's.
+- **Refusals**: a grid step at or above the bound kept, and a stop while
+  the loss still falls by more than 1e-4 over 20 steps, each with a test
+  proven red.
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 60-minute
+  estimate: 4 hours.
+- Module `experiments/phase2/src/f252_trained.py`; result
+  `experiments/phase2/results/f252_trained.json`.

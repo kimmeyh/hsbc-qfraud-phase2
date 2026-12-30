@@ -1,0 +1,70 @@
+"""F252 (Sprint 38 Task F): the step bound, the grid filter and the
+stopping rule."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+THIS = Path(__file__).relative_to(ROOT).as_posix()
+SRC = ROOT / "experiments" / "phase2" / "src" / "f252_trained.py"
+sys.path.insert(0, str(SRC.parent))
+sys.path.insert(0, str(ROOT / "experiments" / "src"))
+import f252_trained as m  # noqa: E402
+import f224_riemannian as f224  # noqa: E402
+
+NL = chr(10)
+
+
+def test_xi_is_one_for_balanced_class_weights():
+    assert abs(m.xi(f224.weights(np.array([1] * 295 + [0] * 6000))) - 1) < 1e-12
+
+
+def test_steps_at_or_above_the_bound_are_dropped():
+    assert m.allowed_steps((10.0, 3.0, 1.0, 0.3), 0.5) == (0.3,)
+    assert m.allowed_steps((0.5, 0.3), 0.5) == (0.3,)
+    with pytest.raises(ValueError, match="no step"):
+        m.allowed_steps((10.0, 3.0), 0.5)
+
+
+def test_the_plateau_rule():
+    assert not m.plateaued([1.0 - 1e-3 * i for i in range(30)])
+    assert m.plateaued([1.0 - 1e-6 * i for i in range(30)])
+    assert not m.plateaued([1.0] * 20)          # too few steps to judge
+
+
+def test_a_step_inside_the_bound_descends_on_a_small_case():
+    rng = np.random.default_rng(0)
+    X = rng.random((24, 2))
+    y = (X[:, 0] > 0.5).astype(int)
+    Psi = f224.encode(X, "A")
+    m_steps = m.MAX_STEPS
+    try:
+        m.MAX_STEPS = 50
+        _, losses = m.train_until(Psi, y, 0.3)
+    finally:
+        m.MAX_STEPS = m_steps
+    assert all(losses[i] < losses[i - 1] for i in range(1, len(losses)))
+
+
+def test_the_rules_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node, label in (
+            ("    keep = tuple(s for s in grid if s < bound)" + NL,
+             "    keep = tuple(grid)" + NL,
+             "test_steps_at_or_above_the_bound_are_dropped",
+             "a grid step above the bound kept"),
+            ("    return len(losses) > window and losses[-window - 1]"
+             " - losses[-1] < tol" + NL,
+             "    return len(losses) > window" + NL,
+             "test_the_plateau_rule", "a stop while the loss still falls"),
+            ("    return float(np.sum(np.abs(c)) * op_norm)" + NL,
+             "    return float(np.mean(np.abs(c)) * op_norm)" + NL,
+             "test_xi_is_one_for_balanced_class_weights",
+             "xi taken as a mean")):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        label)
