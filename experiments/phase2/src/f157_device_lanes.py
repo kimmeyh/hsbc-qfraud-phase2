@@ -288,6 +288,15 @@ def gate_high_s(n: int) -> float:
     return float(f218.price(n)["high_s"])
 
 
+def next_call_high_s(n: int, rows: list[dict]) -> float:
+    """The figure the cap check uses for the next call: the price's high
+    figure, or the block's own costliest call plus 10% when that is
+    higher. F256's first calls cost 39 and 42 s against a high of 26.5 s,
+    so the price alone would have let the block pass its approved cap."""
+    seen = [float(r.get("metered_seconds") or 0) for r in rows]
+    return max([gate_high_s(n)] + [1.1 * s for s in seen])
+
+
 def block_quote(n_by_dataset: dict, seeds=SEEDS) -> dict:
     """The block's quote: every unit priced from its dataset's size, with
     the cap check's own per-call figure and the cap that admits every call
@@ -404,6 +413,16 @@ def send(card: str, unit: str, J, C, sha: str, n: int, client, on_submitted) -> 
     return row
 
 
+def held(sha: str | None) -> bool:
+    """A unit whose send was started and never returned (a stopped
+    process). The others go on; the block stays incomplete."""
+    import device_store
+    if sha is None:
+        return False
+    found = device_store.lookup(sha)
+    return bool(found["intents"]) and not found["responses"]
+
+
 def run_metered(card: str, make_client=None, balance=None) -> int:
     import f218_device as f218
     import provenance
@@ -437,13 +456,18 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
         unit = unit_name(ds, seed)
         if any(r["unit"] == unit for r in rows):
             continue                                   # never pay twice
+        if held(sha_dry.get(unit)):
+            print(f"HELD {unit}: an intent with no response; it is not sent "
+                  "again without the team lead's re-approval", flush=True)
+            continue
         sent: dict = {}
 
         def solver(rec):
             J, C = rec["J"], rec["C"]
             require_same_problem(J, C, sha_dry.get(unit))
             sent["screen"] = screen_gate(cfg, v.resolution_screen(J, C))
-            f218.require_within_cap(spent, gate_high_s(len(C)), cfg["cap_s"])
+            f218.require_within_cap(spent, next_call_high_s(len(C), rows),
+                                    cfg["cap_s"])
 
             def on_submitted(row):
                 if row not in rows:

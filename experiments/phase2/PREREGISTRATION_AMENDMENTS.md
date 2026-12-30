@@ -1922,3 +1922,15 @@ alert counts. The result therefore also gives the expected recall at
 exactly the budget, the tied group broken at random, and mean test
 AUPRC. The entry's own reading is still reported. This was decided
 after the stored recalls were seen; no solver is rerun.
+
+**Supplement to P2-A39, 2026-12-30, during the block: calls cost more
+than the price.** The first two calls (seeds 42 and 43) cost 39 and 42
+metered seconds against the price's 17.7 s expected and 26.5 s high, so
+the cap check would have admitted a call past the 300 s cap. The runner
+was stopped after the second call was read. The check now prices the
+next call at the block's costliest call plus 10%, which at these costs
+stops the block at seven of its ten calls. Seed 44's intent was written
+as the runner stopped; the vendor's file list shows no upload for it
+and the balance did not move, so nothing was sent. It is held, and the
+other seeds go on in order. The reading is over the seeds run, with n
+stated; sending seed 44 and any seed past the cap is a new decision.

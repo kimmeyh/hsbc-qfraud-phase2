@@ -122,9 +122,51 @@ def test_the_cap_check_uses_the_gate_figure(tmp_path, monkeypatch):
     assert seen == [123.0]
 
 
+def test_the_next_call_is_priced_from_the_block_when_that_is_dearer():
+    """F256, 2026-12-30: calls cost 39 and 42 s against a price of 26.5."""
+    price = lanes.gate_high_s(435)
+    assert lanes.next_call_high_s(435, []) == price
+    assert lanes.next_call_high_s(435, [{"metered_seconds": 1.0}]) == price
+    rows = [{"metered_seconds": 39.0}, {"metered_seconds": 42.0}]
+    assert np.isclose(lanes.next_call_high_s(435, rows), 46.2)
+
+
+def test_a_started_send_is_held_and_the_block_stays_incomplete(
+        tmp_path, monkeypatch, capsys):
+    import device_store
+    written: list = []
+    _metered_stubs(tmp_path, monkeypatch, [], written)
+    lanes.dry_path("F204").write_text(
+        '{"rows": [{"unit": "ulb_42", "problem_sha256": "a"}]}',
+        encoding="utf-8")
+    monkeypatch.setattr(device_store, "lookup", lambda sha: {
+        "responses": [], "intents": ["x"], "unreadable": []})
+
+    def fit_unit(*a, **k):
+        raise AssertionError("a held unit was fitted for a send")
+    monkeypatch.setattr(lanes, "fit_unit", fit_unit)
+    assert lanes.run_metered("F204", make_client=lambda: None,
+                             balance=lambda c: 1e6) == 0
+    out = capsys.readouterr().out
+    assert "HELD ulb_42" in out and "REFUSING to mark complete" in out
+
+
+def test_the_hold_can_fail():
+    _proof("        if held(sha_dry.get(unit)):", "        if False:",
+           "test_a_started_send_is_held_and_the_block_stays_incomplete",
+           "a started send was repeated")
+
+
+def test_the_block_price_rule_can_fail():
+    _proof("return max([gate_high_s(n)] + [1.1 * s for s in seen])",
+           "return gate_high_s(n)",
+           "test_the_next_call_is_priced_from_the_block_when_that_is_dearer",
+           "a dearer block still priced from the line")
+
+
 def test_the_gate_figure_rule_can_fail():
-    _proof('f218.require_within_cap(spent, gate_high_s(len(C)), cfg["cap_s"])',
-           'f218.require_within_cap(spent, 1.0, cfg["cap_s"])',
+    _proof("f218.require_within_cap(spent, next_call_high_s(len(C), rows),",
+           "f218.require_within_cap(spent, 1.0,",
            "test_the_cap_check_uses_the_gate_figure", "gate figure not used")
 
 
