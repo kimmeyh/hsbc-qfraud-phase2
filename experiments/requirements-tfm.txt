@@ -1,0 +1,9 @@
+# Optional: the local tabular foundation models F246 runs (Sprint 38 Task C).
+# Not installed by CI and not needed by any other figure. The versions they
+# pulled in are in requirements-lock.txt, 2026-12-30 entry. Install with:
+#   uv pip install -r experiments/requirements-tfm.txt --index-strategy unsafe-best-match
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+tabpfn==10.5.0
+tabicl==2.2.1
+huggingface-hub==2.8.0

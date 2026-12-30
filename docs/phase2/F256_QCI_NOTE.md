@@ -101,6 +101,10 @@ pool (435 variables), cap 300 metered seconds. Result
   largest weight gap to the exact solve is 5.0e-5, and device minus
   proxy ROC-AUC is 0 on the note's test rows and under 1e-5 at the real
   rate: a tie by the entry's rule.
+- **It did so above its design range.** These problems span up to 28.3
+  dB between their largest and smallest coefficients, against the 23 dB
+  QCi says the device is designed for
+  (`experiments/phase2/results/f229_dynamic_range.json`).
 - **The device lane is below XGBoost too**: ROC-AUC -0.012 (-0.024 to
   -0.0004) under the note's protocol and -0.009 (-0.012 to -0.005) at
   the real rate. So the note's tie is not explained by our using a

@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-30
 
+- **fix**: `experiments/requirements-tfm.txt` declares F246's optional packages, and `test_requirements_complete` allows them in F246's module only, with a red proof (#197). F229's range table covers F256's six stored device problems (up to 28.3 dB, above the 23 dB design figure, and still solved exactly) (#203).
 - **docs**: the learning documents at their next versions (plain terms 1.12, machine learning 1.11, quantum computing 1.11) with this sprint's results: F246, F250, F253 (two of three protocols), F256 with its device block, F193, F116 and F252 (#204).
 - **feat**: F256's Dirac-3S block, 6 of 10 calls, 264 metered seconds (cap 300, D4): the device reproduces the exact solve (largest weight gap 5.0e-5) and is below XGBoost on both test sets, so the note's tie is not explained by the proxy. It stopped before a call that could pass the cap; finishing it is stored as D6. An `--analyze` mode writes the reading and sends nothing (#203).
 - **docs**: F250 result, `docs/phase2/F250_EXACT.md`: SCIP certifies the optimum on F240's six instances (the heuristics were already optimal) and on ten ULB problems, so no gap is left for a device and the selection lane stays closed; on ULB equal-energy selections predict very differently (mean test AUPRC 0.473 for SCIP's optimum, 0.772 for annealing's), so the flat objective is the limit, not the solver (#199).
