@@ -1,7 +1,7 @@
 # Sprint 38 Plan: The External Bars, an Exact Solve, and QCi's Fraud Note Repeated
 
 **Sprint**: 38 | **Branch**: `feature/20261226_Sprint_38`
-**Planned**: 2026-12-27 | **Status**: DRAFT, awaiting approval (3.7).
+**Planned**: 2026-12-27 | **Status**: APPROVED 2026-12-29 (team lead: "Sprint plan approved as amended ... proceed with execution"); issues #195 to #204 (A to J).
 **Scope** (team lead, 2026-12-27, D1 as written): F255, F253, F246,
 F249, F250, F252, F193, F116, and a new card, F256 (QCi's
 QBoost-against-XGBoost fraud note repeated); the learning-document

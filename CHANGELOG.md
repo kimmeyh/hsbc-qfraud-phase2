@@ -7,6 +7,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 ### 2026-12-29
 
 - **docs**: two cards for Sprint 39, from the team lead's request to implement two kit prompts with exceptions proposed for this repository: F257 (Decisions, Improvements and Requests in one method and one register per sprint, with fixed option letters; it reverses the CLAUDE.md "typing a digit" rule) and F258 (backlog refinement shown as the recommendation, every item and every item's detail). Each card lists its proposed exceptions and the rule locations it changes. Sprint 38's scope is unchanged.
+- **docs**: Sprint 38 plan approved by the team lead (2026-12-29); task issues #195 to #204 (A to J) recorded; status to Phase 4.
 
 ### 2026-12-27
 

@@ -3,14 +3,56 @@
     "number": 38,
     "name": "The External Bars, an Exact Solve, and QCi's Fraud Note Repeated",
     "branch": "feature/20261226_Sprint_38",
-    "status": "phase_3_planning",
+    "status": "phase_4_execution",
     "plan_doc": "docs/sprints/SPRINT_38_PLAN.md",
     "pr": 194,
-    "plan_approved": false,
-    "github_issues": [],
+    "plan_approved": true,
+    "github_issues": [
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204
+    ],
     "task_actuals": {},
     "task_started": {},
-    "task_issues": {},
+    "task_issues": {
+      "A": [
+        195
+      ],
+      "B": [
+        196
+      ],
+      "C": [
+        197
+      ],
+      "D": [
+        198
+      ],
+      "E": [
+        199
+      ],
+      "F": [
+        200
+      ],
+      "G": [
+        201
+      ],
+      "H": [
+        202
+      ],
+      "I": [
+        203
+      ],
+      "J": [
+        204
+      ]
+    },
     "review_task": null
   },
   "last_completed_sprint": {
@@ -24,5 +66,5 @@
     "freeze_commit": "95751b9",
     "tag": "prereg-freeze"
   },
-  "updated": "2026-12-27"
+  "updated": "2026-12-29"
 }
