@@ -38,7 +38,7 @@ metered seconds; CPU only, no API client. Built with PriorLabs-TabPFN.
 | Mean | | 0.4912 | 0.3317 |
 
 TabICL chose the largest context and the largest k on every seed, and
-its month-3 AUPRC rose with both (seed 44: 0.378 at 2,000 and 50, 0.513
+its month-3 AUPRC rose with both (seed 44: 0.377 at 2,000 and 50, 0.513
 at 5,000 and 100). The grid's edge is the best point, so a larger
 context or more features may score higher; on CPU, the next context
 size would not fit inside the cap (P2-A35 pre-flight).

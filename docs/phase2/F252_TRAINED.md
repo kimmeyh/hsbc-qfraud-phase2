@@ -67,8 +67,9 @@ each block records the flagged count.
 ## Proposed follow-up card (not run)
 
 Continue the four unconverged seeds from their step-600 parameters
-under the same plateau rule, with the step limit raised to 3,000 (about
-75 minutes per seed at the measured 1.5 s per step, run in parallel),
+under the same plateau rule, with the step limit raised to 3,000 (up to
+2,400 more steps, about 60 minutes per seed at the measured 1.3 to 1.7 s
+per step, run in parallel),
 and read the same rule against 0.175. Zero metered seconds. Its
 learning question is P2-A36's, unchanged. The card goes to the backlog
 at the retrospective.
