@@ -166,8 +166,10 @@ def seed_run(seed: int, d: dict, models=MODELS) -> dict:
     from sklearn.metrics import average_precision_score
     V, T = d["val"], d["test"]
     cols_all = ranked(V, seed)
+    cols_test = ranked(T, seed)          # the test fold has its own features
     vrows = f166.stratified_rows(V["yev"], VAL_ROWS, seed)
-    out = {"seed": seed, "features_ranked": cols_all, "lanes": {}}
+    out = {"seed": seed, "features_ranked": cols_all,
+           "features_ranked_test": cols_test, "lanes": {}}
     for name in models:
         if name not in PLAN:
             continue
@@ -189,7 +191,7 @@ def seed_run(seed: int, d: dict, models=MODELS) -> dict:
         i = f166.choose(tried) if tried[0]["val_auprc"] is not None else 0
         c = tried[i]
         rows = test_sample(T["yev"], plan["test_rows"], seed)
-        p_te, s, w = fit_score(name, seed, T, cols_all[:c["k"]], c["context"],
+        p_te, s, w = fit_score(name, seed, T, cols_test[:c["k"]], c["context"],
                                rows)
         y_te = T["yev"] if rows is None else T["yev"][rows]
         wt = sample_weights(T["yev"], rows)
