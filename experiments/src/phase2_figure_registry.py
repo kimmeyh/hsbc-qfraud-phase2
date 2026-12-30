@@ -533,4 +533,16 @@ REGISTERED: dict[str, dict[str, str]] = {
                      "0.837", "0.846", "0.866", "0.875", "0.883", "0.899",
                      "0.902")},
     },
+    "EXTERNAL_BEST.md": {
+        **{f: "a published figure quoted from its source (Uddin et al. "
+              "2026; Becerra-Suarez et al. 2026; the Prior Labs cookbook; "
+              "the Kaggle first-place write-up), opened 2026-12-29 or "
+              "2026-12-30"
+           for f in ("0.553", "0.8207", "0.9045", "0.9459", "0.9864")},
+        "0.5785": "F174's month-4 LightGBM AUPRC, quoted from "
+                  "algorithms/IEEE_LIGHTGBM.md",
+        **{f: "a DOI prefix, quoted; not a figure"
+           for f in ("10.3389", "10.3390")},
+        "2606.10393": "an arXiv identifier, quoted; not a figure",
+    },
 }

@@ -29,7 +29,11 @@ was not opened.
   which our documents cited as the reference. On a time-ordered split
   the same paper gives 0.553 (partial). Our month-4 LightGBM (0.5785,
   F174) is time-ordered too, but the splits differ.
-- **Our results** under each protocol are in "Our lanes" below.
+- **Our results** (details in "Our lanes" below): under Han and Wu's
+  protocol our LightGBM (0.777, 8 seeds) and even our CVQBoost proxy
+  (0.709) beat every figure they publish, with a stated caveat about our
+  entity-key features on a random split. Under Uddin's ULB protocol our
+  CatBoost (0.859, 6 seeds) is not separated from the published best.
 
 ## Published figures
 
@@ -94,10 +98,56 @@ this; it is our reading.
 
 ## Our lanes under each protocol
 
-Pending: the three runs (`ieee_hw`, `ieee_uddin`, `ulb_uddin`) are in
-progress. This section is written from the result files when they are
-complete, with the seed count stated where the run time cap stops a run
-early.
+Two runs are complete at the 7.5-hour cap (P2-A33), each with fewer
+than the ten planned seeds; the rule's intervals use the seeds run. The
+third (`ieee_uddin`) is reported below when it finishes.
+
+### IEEE-CIS, Han and Wu's protocol (`ieee_hw`, 8 seeds, 42-49)
+
+Results `experiments/phase2/results/f253_ieee_hw.json`. Stratified
+random 60/20/20, exact duplicates removed (3 rows), our F174 features.
+
+- **Measured [SIM]. Our LightGBM beats every published figure under
+  this protocol.** Mean test AUPRC 0.777 (range 0.726 to 0.808).
+  Against Han and Wu's LightGBM 0.6480: +0.129 (95% t interval +0.110
+  to +0.149); against their fusion 0.6699: +0.108 (+0.088 to +0.127).
+- **Our CVQBoost proxy also beats them**: mean 0.709, +0.039 over the
+  fusion (+0.018 to +0.061). It stays below our LightGBM by 0.068
+  (-0.092 to -0.044).
+- **Caveat, inferred and not tested here.** Our features include
+  entity-key aggregates (F174) that Han and Wu's do not. On a random
+  split, such aggregates may let a model recognize the same card or
+  client on both sides of the split, the effect the Uddin random and
+  time-ordered figures suggest above. Part of the margin may be that
+  effect, not a better model. Our time-ordered month-4 LightGBM
+  (0.5785) is the deployment-like figure.
+
+### ULB, Uddin et al.'s protocol (`ulb_uddin`, 6 seeds, 42-47)
+
+Results `experiments/phase2/results/f253_ulb_uddin.json`. Stratified
+random 72/8/20, duplicates kept as the paper's counts imply; 308 to 355
+test rows per seed have an exact copy in the training rows.
+
+- **Measured [SIM]. No lane is separated from the published best.**
+  CatBoost mean test AUPRC 0.859 (0.812 to 0.896): against Uddin's
+  XGBoost 0.874, -0.015 (-0.045 to +0.015), not separated; against the
+  vendor's TabPFN-4 0.8884, -0.029 (-0.059 to +0.001), not separated.
+- Our XGBoost (0.848) is below the vendor figure (-0.041, -0.068 to
+  -0.013) and not separated from Uddin's. The proxy (0.805) is below
+  Uddin's XGBoost and the vendor figure, and below our CatBoost by
+  0.054 (-0.083 to -0.025).
+- Six seeds give wide intervals; the published figures are from three
+  splits (Uddin) and one 5-fold CV (vendor), so their own spread is
+  not in the comparison.
+
+### What this changes
+
+- Han and Wu's 0.6480, which our documents cited as the IEEE-CIS
+  reference, is not a bar for our pipeline under its own protocol. The
+  higher published random-split figure is Uddin's 0.874, which the
+  `ieee_uddin` run tests.
+- On ULB, the best published figures are level with our best lane
+  within six seeds' noise; neither side is shown better.
 
 ## Limits
 
