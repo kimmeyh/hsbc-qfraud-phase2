@@ -32,8 +32,11 @@ was not opened.
 - **Our results** (details in "Our lanes" below): under Han and Wu's
   protocol our LightGBM (0.777, 8 seeds) and even our CVQBoost proxy
   (0.709) beat every figure they publish, with a stated caveat about our
-  entity-key features on a random split. Under Uddin's ULB protocol our
-  CatBoost (0.859, 6 seeds) is not separated from the published best.
+  entity-key features on a random split. **Under Uddin's IEEE-CIS
+  protocol our LightGBM (0.776, 10 seeds) is below their 0.874 by about
+  0.10**, so the best random-split figure is theirs, not ours. Under
+  Uddin's ULB protocol our CatBoost (0.859, 6 seeds) is not separated
+  from the published best.
 
 ## Published figures
 
@@ -98,9 +101,9 @@ this; it is our reading.
 
 ## Our lanes under each protocol
 
-Two runs are complete at the 7.5-hour cap (P2-A33), each with fewer
-than the ten planned seeds; the rule's intervals use the seeds run. The
-third (`ieee_uddin`) is reported below when it finishes.
+`ieee_uddin` ran all ten planned seeds. The other two stopped at the
+7.5-hour cap (P2-A33) with 8 and 6; the rule's intervals use the seeds
+run.
 
 ### IEEE-CIS, Han and Wu's protocol (`ieee_hw`, 8 seeds, 42-49)
 
@@ -121,6 +124,28 @@ random 60/20/20, exact duplicates removed (3 rows), our F174 features.
   time-ordered figures suggest above. Part of the margin may be that
   effect, not a better model. Our time-ordered month-4 LightGBM
   (0.5785) is the deployment-like figure.
+
+### IEEE-CIS, Uddin et al.'s protocol (`ieee_uddin`, 10 seeds, 42-51)
+
+Results `experiments/phase2/results/f253_ieee_uddin.json`. Stratified
+random 72/8/20, exact duplicates removed (3 rows), our F174 features.
+
+- **Measured [SIM]. Both our lanes are below the published figures.**
+  LightGBM mean test AUPRC 0.776 (range 0.739 to 0.808): -0.098 against
+  Uddin's LightGBM 0.874 (95% t interval -0.112 to -0.084) and -0.090
+  against their XGBoost 0.866 (-0.104 to -0.076). By P2-A33, 0.874 is
+  the bar for later lanes under this protocol.
+- The proxy (0.708) is below both too, and below our LightGBM by 0.068
+  (-0.080 to -0.056).
+- **What may explain the gap, inferred and not tested here.**
+  - Our tuning grid was too small. All ten seeds chose its largest tree
+    size (63 leaves) and its highest learning rate (0.1), and on seed 42
+    validation AUPRC was still rising there (0.657 at 15 leaves, 0.772
+    at 63, both at rate 0.1).
+  - The features differ: 180 to 187 of ours after F174's controls,
+    against their 432 columns.
+- The same grid limits the other two protocols, so our scores there may
+  be low as well.
 
 ### ULB, Uddin et al.'s protocol (`ulb_uddin`, 6 seeds, 42-47)
 
@@ -145,8 +170,8 @@ test rows per seed have an exact copy in the training rows.
 
 - Han and Wu's 0.6480, which our documents cited as the IEEE-CIS
   reference, is not a bar for our pipeline under its own protocol. The
-  higher published random-split figure is Uddin's 0.874, which the
-  `ieee_uddin` run tests.
+  higher published random-split figure, Uddin's 0.874, is a bar we do not
+  reach (-0.098).
 - On ULB, the best published figures are not separated from our best lane
   over six seeds; our mean is lower than both.
 

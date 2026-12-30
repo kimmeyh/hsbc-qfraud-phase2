@@ -502,10 +502,14 @@ about the fraud rate.
   and even our quantum-inspired model scored 0.709. A random split can
   put payments from the same card on both sides, and our card-history
   features may then recognize the card. Our score on a later month,
-  0.5785, is the one a bank would see. On [ULB](#ds-ulb), under another study's
-  split, our best model (0.859) was not separated from that
-  study's best score (0.874) (`docs/phase2/EXTERNAL_BEST.md`,
+  0.5785, is the one a bank would see. **Under a
+  second study's split we did not reach its best score**: 0.776 over 10
+  repeats against 0.874. We tried only a few settings for our model, and
+  the best was always the largest one we tried, so a wider search might
+  close some of the gap. On [ULB](#ds-ulb), under that second study's split, our
+  best model (0.859) was not separated from its best score (0.874) (`docs/phase2/EXTERNAL_BEST.md`,
   `experiments/phase2/results/f253_ieee_hw.json`,
+  `experiments/phase2/results/f253_ieee_uddin.json`,
   `experiments/phase2/results/f253_ulb_uddin.json`).
 
 ### What outside research says
@@ -1290,7 +1294,7 @@ record.
   a computer and a search of published results. Two ready-made models for tables did not
   beat our best ordinary model. Under one study's own split, our
   ordinary model beat that study's best score, with a caveat about the
-  split. A vendor's report of a tie between its quantum-inspired booster
+  split; under a second study's split it fell well short. A vendor's report of a tie between its quantum-inspired booster
   and a standard model did not repeat, on a computer or on the device,
   and neither did one good run on customer segments. The links between qubits help our circuit, but only
   to the level of a simple classical model. A newer quantum training

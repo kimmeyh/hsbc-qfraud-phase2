@@ -19,7 +19,8 @@ card (F...) and sprint beside it point to the full record.
   within seed [noise](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-noise). Under Han and Wu's random split our LightGBM and
   the proxy beat every figure they publish, with a leakage caveat for
   our entity-key [features](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-feature); on [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) under Uddin's split CatBoost is not
-  separated from the published best. QCi's QBoost tie with XGBoost does
+  separated from the published best, but on their random split of the
+  first dataset our LightGBM is 0.098 below theirs. QCi's QBoost tie with XGBoost does
   not [repeat](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-repeat), and neither does the tuned [CVQBoost](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qml-cvqboost) pocket lead. F106's
   entangling terms reliably beat a product circuit, but only to the
   level of a [GAM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-gam). F224's model was not converged after 600 steps. An
@@ -409,7 +410,7 @@ deterministic lanes decided more readings than any model choice.
   0.132, against LightGBM's 0.1389 (`docs/phase2/F246_TFM.md`,
   `experiments/phase2/results/f246_tfm.json`).
 - [SIM] F253 (Sprint 38, exploratory): our lanes under published
-  protocols, run to the 7.5-hour cap. Han and Wu's stratified random
+  protocols (two stopped at the 7.5-hour cap). Han and Wu's stratified random
   60/20/20 split of [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis), 8 seeds: LightGBM mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.777,
   above their LightGBM (0.6480) by +0.129 (t interval +0.110 to +0.149)
   and above their fusion (0.6699) by +0.108 (+0.088 to +0.127); the
@@ -417,11 +418,16 @@ deterministic lanes decided more readings than any model choice.
   F174 features include entity-key aggregates theirs lack; on a random
   split these may carry card identity across the split, so part of the
   margin may be that, not modeling (our inference, not tested). Uddin's
-  72/8/20 split of [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) with duplicates kept, 6 seeds: CatBoost 0.859,
+  stratified random 72/8/20 split of the same data, 10 seeds: LightGBM
+  0.776, below their LightGBM (0.874) by 0.098 (-0.112 to -0.084); the
+  proxy 0.708. Every seed chose our grid's edge (63 leaves, rate 0.1),
+  and we keep 180 to 187 features against their 432, so tuning and
+  features are both open causes. Uddin's 72/8/20 split of [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) with duplicates kept, 6 seeds: CatBoost 0.859,
   not separated from Uddin's XGBoost (0.874; -0.015, -0.045 to +0.015)
   or the vendor's TabPFN-4 figure (0.8884)
   (`docs/phase2/EXTERNAL_BEST.md`,
   `experiments/phase2/results/f253_ieee_hw.json`,
+  `experiments/phase2/results/f253_ieee_uddin.json`,
   `experiments/phase2/results/f253_ulb_uddin.json`).
 
 ### What outside research says

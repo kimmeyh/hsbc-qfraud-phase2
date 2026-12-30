@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-30
 
+- **docs**: F253's third protocol, Uddin's random split of IEEE-CIS, all ten seeds: our LightGBM (0.776) is below their 0.874 by 0.098, so that figure is the bar there; every seed chose our tuning grid's edge, named as a possible cause. EXTERNAL_BEST and the learning documents updated (#196, #204).
 - **docs**: Sprint 38 Manual Validation list (draft) and D7, whether F252's literal "No" closes the quantum-classifier lanes on the 8 encoded features (#200).
 - **test**: the staged-rename test uses a file with its own text; with the fixture's identical files git paired the rename elsewhere and the test could not fail (its red proof caught it). Two figure registry entries that now resolve are removed (#203).
 - **data**: F246's analysis rewritten from its own rows with the reference check: seeds 42 and 43 differ by more than the margin for both models, so `margin_separates` is false for each (#197).
