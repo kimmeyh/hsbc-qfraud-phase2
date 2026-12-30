@@ -59,6 +59,7 @@ PLAN = {"tabicl": {"contexts": CONTEXTS, "ks": KS, "test_rows": None,
                       "max_seeds": 3}}
 VAL_ROWS = 10_000              # stratified month-3 rows for the choice
 MI_ROWS = 50_000
+CHUNK = 2_000                  # rows per predict call: bounds memory (2026-12-30)
 SEEDS = tuple(range(42, 52))
 MIN_SEEDS = 3
 CAP_S = 7.5 * 3600             # P2-A32: max(4 h, 3 x 150 min)
@@ -156,7 +157,8 @@ def fit_score(name: str, seed: int, F: dict, cols: list[str], size: int,
     m = make(name, seed)
     t0 = time.perf_counter()
     m.fit(Xc, F["ytr"][ctx])
-    p = m.predict_proba(Xe)[:, 1]
+    p = np.concatenate([m.predict_proba(Xe[a:a + CHUNK])[:, 1]
+                        for a in range(0, len(Xe), CHUNK)])
     return p, round(time.perf_counter() - t0, 1), weights_record(m)
 
 
