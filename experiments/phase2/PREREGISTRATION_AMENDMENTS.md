@@ -1733,3 +1733,66 @@ cover (F106's GAM), and gate-based lanes on this design close.
   estimate: 9 hours.
 - Module `experiments/phase2/src/f116_entangle.py`; result
   `experiments/phase2/results/f116_entangle.json`.
+
+### P2-A39. 2026-12-30: QCi's QBoost-against-XGBoost fraud note, under its own protocol and at the real fraud rate (F256)
+
+- **Filed section**: 6, a published comparison repeated, run for learning
+  under P2-A10
+- **Kind**: new entry
+
+Written before any F256 run (Sprint 38 Task I, #203). Labeled
+exploratory. Zero metered seconds; the optional Dirac-3S block is its own
+Criterion H decision and is not run without approval.
+
+**Source.** QCi, "Fraud Detection using QCi's Dirac-3", July 2024
+(EvidenceBasedDB `quantumcomputinginc-nd-fraud-detection-using-qci-s`):
+QBoost on Dirac-3 with weak classifiers of logistic regression, decision
+tree, naive Bayes and Gaussian process on one or two features, a
+"balanced" subsample of "about 3000" ULB rows split 80/20; on test,
+QBoost and XGBoost both reach accuracy 0.84 and ROC-AUC 0.87.
+
+**Learning question (P2-A10).** Under the note's protocol, do QBoost and
+XGBoost tie at about 0.87 ROC-AUC, and does the tie hold at the real
+fraud rate? (1) A tie under both: the note stands, and the proxy joins
+F253's lanes. (2) A tie on the subsample only: the result depends on
+balancing and does not transfer to a bank's fraud rate. (3) XGBoost far
+above 0.87: the note's XGBoost was under-configured, and its comparison
+is not a bar. (4) QBoost below XGBoost: the note does not repeat with
+our builder.
+
+**Fixed now.**
+- **Data**: ULB with exact duplicates removed (473 frauds). Per seed
+  (42-51), our 60/20/20 split stratified on the label; every subsample
+  is drawn from the 60% training fold only, so the real-rate test fold
+  (20%) is never seen in training.
+- **Readings**: (a) every training-fold fraud plus as many non-frauds
+  (about 568 rows); (b) every training-fold fraud plus non-frauds to
+  3,000 rows (about 9.5% fraud). Each subsample is split 80/20 stratified
+  (the note's protocol). Refusal: a subsample that does not hold every
+  fraud of the fold it is drawn from (test proven red).
+- **QBoost**: the proxy (`qubo_proxy`: J = HH' + lambda I, C = -2Hy,
+  weights on the simplex, solved exactly), schedule 2 (one- and
+  two-feature learners, sequential pairs, 435 learners per type), lambda
+  at the proxy's default multiple of n_train, one pool per weak type
+  (`lg`, `dct`, `nb`, `gp`) and their union. **XGBoost** at its library
+  defaults.
+- **Cost limit, set before the run**: a Gaussian-process learner took
+  5.9 s on 2,400 rows, so a gp pool on reading (b) costs about 43
+  minutes per seed. On reading (b) the gp and union pools run on seeds
+  42-44 only; every other pool runs on all ten seeds.
+- **Metrics**: under the note's protocol, accuracy, precision, recall
+  and F1 at 0.5, ROC-AUC and AUPRC; at the real rate, ROC-AUC, AUPRC and
+  the outcome block (0.1%, 0.5%, 5%).
+- **Equality rule**: a tie is a 95% t interval of the seed-paired mean
+  of QBoost minus XGBoost ROC-AUC that lies wholly within +-0.01 (the
+  note's two-decimal rounding); "below" or "above" when the interval
+  excludes 0; otherwise "not separated".
+- **Reference, where the rule must not fire**: XGBoost on reading (a)
+  under the note's protocol should sit near our own ULB XGBoost ROC-AUC
+  (0.974, `docs/phase2/algorithms/ULB_XGBOOST.md`) minus the cost of a
+  small training set; a value below 0.87 would mean our pipeline, not
+  the note's, is under-configured.
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 120-minute
+  estimate: 6 hours; the run resumes after a stop.
+- Module `experiments/phase2/src/f256_qci_note.py`; result
+  `experiments/phase2/results/f256_qci_note.json`.
