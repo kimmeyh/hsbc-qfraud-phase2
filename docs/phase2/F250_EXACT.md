@@ -64,10 +64,11 @@ order.
 
 - SCIP closed each ULB problem in seconds, so the 60 s wall limit never
   bound it, and its warm start changed nothing.
-- **The emulator's integer mode did not receive this problem.** After
-  its 200:1 rounding, the data kept correlation 0.000 with its unrounded
-  values, and one distinct coefficient was left. Its selections come
-  from a problem with no information in it, repaired to 25 learners. Its
+- **The emulator's integer mode did not receive this problem.** The
+  run's log warns that after its 200:1 rounding the data kept correlation
+  0.000 with its unrounded values and one distinct coefficient was left
+  (the result file does not store this). Its selections come from a
+  problem with no information in it beyond the count of 25. Its
   energy is still -0.92 because every selection is within about 1e-4 of
   that. Its row says nothing about a device.
 - One pool per dataset. The flat landscape is a property of this ULB

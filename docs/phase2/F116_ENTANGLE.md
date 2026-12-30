@@ -46,8 +46,9 @@ Simulated; zero metered seconds and zero credits.
 | 48 | 0.7365 | 0.6862 | +0.050 | 0.960 | 0.955 |
 | 49 | 0.6869 | 0.6708 | +0.016 | 0.958 | 0.932 |
 
-ROC AUC does not separate the two (ON ahead on 5 of 8 seeds). The gap
-is in the top of the ranking, which AUPRC weights.
+ROC AUC does not separate the two (ON ahead on 5 of 8 seeds). AUPRC
+weights the top of the ranking more than ROC AUC does; mean recall is
+0.010, 0.020 and 0.015 higher for ON at the three budgets.
 
 ## Outcome block (recall at the alert budget, test fold)
 

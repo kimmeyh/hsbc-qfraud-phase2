@@ -28,7 +28,9 @@ every fraud dataset we tried, ordinary machine learning models, tuned
 with care, were the best detectors. The best of them were boosted
 [decision trees](#ml-decision-tree), a common method in industry. The
 [quantum-inspired](#qc-quantum-inspired) model came close on some tests.
-It never won a test whose rules were set before the run.
+It never beat our best
+ordinary model on a fraud dataset in a test whose rules were set before
+the run.
 
 The quantum hardware itself worked. We used two machines from the company
 QCi, [Dirac-3](#qc-dirac-3) and [Dirac-3S](#qc-dirac-3s). They solved the
@@ -489,8 +491,9 @@ about the fraud rate.
   0.491 and the other (TabPFN) 0.332, against 0.5785 for our tuned
   boosted trees. TabICL came level with the quantum-inspired model
   (0.4862), but its own repeats differed by more than our margin, so we
-  cannot say which of the two is higher. From now on, a quantum claim on
-  this dataset must also beat TabICL (`docs/phase2/F246_TFM.md`,
+  cannot say which of the two is higher. To be
+  careful, we will also compare any quantum claim on this dataset with
+  TabICL (`docs/phase2/F246_TFM.md`,
   `experiments/phase2/results/f246_tfm.json`).
 - [SIM] **Under a published study's own way of splitting the data, our
   ordinary model beat the study's best [IEEE-CIS](#ds-ieee-cis) score, but that split
@@ -500,8 +503,8 @@ about the fraud rate.
   put payments from the same card on both sides, and our card-history
   features may then recognize the card. Our score on a later month,
   0.5785, is the one a bank would see. On [ULB](#ds-ulb), under another study's
-  split, our best model (0.859) was not separated from the best
-  published score (0.874) (`docs/phase2/EXTERNAL_BEST.md`,
+  split, our best model (0.859) was not separated from that
+  study's best score (0.874) (`docs/phase2/EXTERNAL_BEST.md`,
   `experiments/phase2/results/f253_ieee_hw.json`,
   `experiments/phase2/results/f253_ulb_uddin.json`).
 
@@ -700,8 +703,9 @@ them (`docs/phase2/DIRAC_UNDERSTANDINGS.md`).
   same score, 0.87, to its booster on [Dirac-3](#qc-dirac-3) and to XGBoost. With
   the booster's exact classical copy and 10 repeats, XGBoost scored
   higher in all 18 comparisons, and XGBoost itself scored 0.976 on the
-  note's measure, far above 0.87. The note's XGBoost was probably set
-  up badly, so its tie is not a bar to beat. We also ran one of the
+  note's measure, far above 0.87. Both
+  of our models scored well above the note's, so its data or its setup
+  may differ from ours, and its tie is not a bar to beat. We also ran one of the
   boosters on Dirac-3S itself, on 6 of the 10 repeats: it gave the
   exact copy's answer and was below XGBoost too
   (`docs/phase2/F256_QCI_NOTE.md`,
@@ -711,7 +715,8 @@ them (`docs/phase2/DIRAC_UNDERSTANDINGS.md`).
   segments did not hold up over repeats.** An earlier single run had it
   ahead of XGBoost inside the segment on most datasets. With its exact
   classical copy, that run's own seed gave 2 wins of 7, and over 10
-  repeats it was never reliably ahead and was reliably behind on 4 of 7.
+  repeats it was never reliably ahead on our main measure and was
+  reliably behind on 4 of 7.
   On one telecom dataset it led over 20 repeats, but by much less on the
   second 10 (`docs/phase2/F193_POCKET_REPEAT.md`,
   `experiments/phase2/results/f193_pocket_repeat.json`).

@@ -620,8 +620,8 @@ classical pool build is the cost that grows fastest.
   untouched real-rate test fold. QBoost minus XGBoost [AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) (95% t
   interval over seeds) is below 0 for all 18 pool, subsample and test-set
   combinations. XGBoost's mean [AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) under the note's protocol is 0.976
-  and 0.983. At the real rate on the balanced subsample, the union
-  pool's mean [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) (0.695) is above XGBoost's (0.661): a description
+  and 0.983. At the real rate on the balanced
+  subsample, not reliably, the union pool's mean [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) (0.695) is above XGBoost's (0.661): a description
   only, outside the entry's metric. On Dirac-3S (the logistic pool, 435
   variables, 6 of 10 seeds, stopped at its cap) the device equals the
   exact solve (largest weight gap 5.0e-5) and is below XGBoost on both
@@ -746,8 +746,9 @@ not on those three properties.
   falls by less than 1e-4 over 20 steps, or 600 steps. Four of five
   seeds hit 600 steps with the loss still falling (1.6e-4 to 2.9e-4 per
   20 steps). Mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.138, against F106's circuit (0.175); one
-  seed (0.181) is above it. Not converged, so the entry's closing branch
-  is not applied (`docs/phase2/F252_TRAINED.md`,
+  seed (0.181) is above it. The entry read
+  literally gives "No"; its closing branch is not applied because the model
+  had not converged, a choice made after the result (`docs/phase2/F252_TRAINED.md`,
   `experiments/phase2/results/f252_trained.json`).
 
 ### What outside research says

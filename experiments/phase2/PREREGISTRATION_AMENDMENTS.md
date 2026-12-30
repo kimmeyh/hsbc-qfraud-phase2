@@ -1934,3 +1934,20 @@ as the runner stopped; the vendor's file list shows no upload for it
 and the balance did not move, so nothing was sent. It is held, and the
 other seeds go on in order. The reading is over the seeds run, with n
 stated; sending seed 44 and any seed past the cap is a new decision.
+
+**Supplement to P2-A36, 2026-12-30, after the run: the closing branch is
+not applied.** The entry stops a seed at the plateau or at 600 steps, and
+reads mean test AUPRC against 0.175. Four seeds stopped at 600 steps with
+the loss still falling, and the mean is 0.138, so read literally the
+answer is "No" and the quantum-classifier lanes on the 8 features close.
+That branch is not applied, because the learning question asks about a
+model trained until its loss stops falling. This is a choice made after
+the result was seen; the document says so, and a follow-up card proposes
+the longer run that would settle it.
+
+**Supplement to P2-A35, 2026-12-30, after the run: TabICLv2 is added to
+the baselines without being shown above the proxy.** The entry adds a TFM
+to the default baselines when it is above the proxy. TabICLv2's mean is
+above it, but the reference fired (seeds 42 and 43 differ by more than
+the margin), so that is not shown. It is added as a cautious choice made
+after the result was seen.

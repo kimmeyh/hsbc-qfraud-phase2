@@ -20,14 +20,16 @@ metered seconds; CPU only, no API client. Built with PriorLabs-TabPFN.
 - **Recall at the 0.5% alert budget**: TabICL 0.132 (all month-4 rows),
   TabPFN v2 0.111 (a weighted 10,000-row sample), against LightGBM's
   0.1389 and the proxy's 0.1377.
-- **What it changes**: per P2-A35, a TFM that reaches the proxy joins
-  the default baseline set, so later quantum claims on IEEE-CIS must
-  also clear TabICLv2 at this setting. The bar to beat stays LightGBM.
+- **What it changes**: P2-A35 adds a TFM to the default baseline set
+  when it is above the proxy. The reference fired, so that is not
+  shown. We add TabICLv2 anyway, a cautious choice made after the
+  result was seen: later quantum claims on IEEE-CIS are compared with
+  it too. The bar to beat stays LightGBM.
   TabPFN v2 at its defaults on a 2,000-row context is weak here.
 - **Cost**: TabICL's month-4 score alone took 65 to 87 minutes per
   seed, and its four month-3 choices came on top; TabPFN v2 took 13 to
-  17 minutes on its sample. The timed seed took about 1.9 hours in all,
-  on a machine shared with other runs.
+  17 minutes on its sample. The timed seed took about 2.1 hours, plus 11
+  minutes to build features, on a machine shared with other runs.
 
 ## Per seed
 
@@ -41,8 +43,9 @@ metered seconds; CPU only, no API client. Built with PriorLabs-TabPFN.
 TabICL chose the largest context and the largest k on every seed, and
 its month-3 AUPRC rose with both (seed 44: 0.377 at 2,000 and 50, 0.513
 at 5,000 and 100). The grid's edge is the best point, so a larger
-context or more features may score higher; on CPU, the next context
-size would not fit inside the cap (P2-A35 pre-flight).
+context or more features may score higher; on CPU, a
+50,000-row context would not fit inside the cap (P2-A35 pre-flight),
+and 10,000 rows was not tried.
 
 ## Outcome block (recall at the alert budget)
 
@@ -69,8 +72,8 @@ as the supplement to P2-A35 fixes.
 
 ## Limits
 
-- Three seeds, the minimum the entry allows, because one seed took
-  about 1.9 hours.
+- Three seeds, the minimum the entry allows: the seed count was set
+  from 1.9 hours per seed (TabICL's time plus 0.3 of TabPFN's).
 - The month-4 features are ranked on their own fold's months 0-3 (the
   supplement to P2-A35); the month-3 choice is unchanged.
 - TabPFN v2 runs one fixed setting on a sample, not on every month-4

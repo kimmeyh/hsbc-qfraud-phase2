@@ -20,7 +20,8 @@ card (F...) and sprint beside it point to the full record.
   classical [GAM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-gam). F224's measurement-free model, trained at a step its
   convergence bound allows, had not converged at 600 steps. QCi's
   QBoost-against-XGBoost tie and a single-run [CVQBoost](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qml-cvqboost) pocket lead both
-  fail to [repeat](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-repeat) on the exact proxy, which a device can at best match.
+  fail to [repeat](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-repeat) on the exact proxy, whose objective value a
+  device can at best match.
   An exact solver leaves no certified gap on the selection problem.
   ([Entanglement](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-entanglement) F116, training to convergence F252, QCi note F256,
   pockets F193, exact selection F250; Sprint 38.)
@@ -704,8 +705,9 @@ slow step is the classical pool build, not the solve.
   `experiments/phase2/results/f256_device.json`).
 - [SIM] F193 (Sprint 38, exploratory): a single device run's in-pocket
   lead for tuned CVQBoost on [SPECTRA](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-spectra) does not repeat on the exact proxy:
-  2 of 7 wins on the published seed (5 and 6 of 7 published), none
-  reliable over 10 seeds, 4 of 7 reliably below
+  2 of 7 wins on the published seed (5 and 6 of 7 published), none reliable on [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) over 10 seeds, 4 of 7 reliably below. One
+  cell, telecom_churn `target`, is above over 20 seeds, but the lead
+  falls from +0.045 on the first ten to +0.006 on the second
   (`docs/phase2/F193_POCKET_REPEAT.md`,
   `experiments/phase2/results/f193_pocket_repeat.json`).
 

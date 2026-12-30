@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-30
 
+- **data**: F246's analysis rewritten from its own rows with the reference check: seeds 42 and 43 differ by more than the margin for both models, so `margin_separates` is false for each (#197).
 - **docs**: document review of every result page against its data: the tables reproduce, and 18 sentences are corrected. F252 says its entry read literally gives "No" and that withholding the closing branch was decided after the result; F246 says TabICLv2 joins the baselines by choice, not by its entry's rule (both with dated supplements); F256, F193, F250, F116, EXTERNAL_BEST and the learning documents drop claims the data does not support (#200, #204).
 - **fix**: code review findings, none changing a recorded score. The device cap check counts a call whose cost was not read at the next call's high figure (it counted 10 s), counts a held unit the same way (it counted nothing), and prices the next call at the block's dearest plus 30% (it was 10%; one call came in 24% over); F246's analysis states P2-A35's reference check; the proof copy drops the old name of a staged rename; the TFM client check reads every module; F250's rebuild check is absolute at 1e-12, as its entry says. Tests and red proofs for the cap, the rename and the reference (#203).
 - **docs**: the test inventory regenerated with this sprint's eight new test files, from the full non-proof suite and the red-proof passes (times are from a machine shared with experiment runs) (#195).

@@ -15,11 +15,14 @@ Simulated, zero metered seconds; run time 5,436 s (91 min), inside the
 - **At the stop, the model does not exceed F106's circuit.** Mean test
   AUPRC 0.138 (range 0.095 to 0.181) against the circuit's 0.175. One
   seed of five (46, 0.181) is above it.
-- **Per P2-A36, a "No" closes the quantum-classifier lanes on the 8
-  encoded features. This run does not apply that branch**, because the
-  model did not reach the stop the entry names on four seeds. The
-  result is "below the circuit at 600 steps", not "below the circuit
-  when trained out".
+- **Read literally, P2-A36 gives "No", which closes the
+  quantum-classifier lanes on the 8 encoded features. We do not apply
+  that branch, and decided so after seeing the result.** The entry's
+  stop is the plateau or 600 steps, so four seeds did stop where it
+  says. But its question is about a model trained until its loss stops
+  falling, and theirs had not. The result is "below the circuit at 600
+  steps", not "below the circuit when trained out" (supplement to
+  P2-A36).
 - **The trend is slow.** Mean test AUPRC rose from 0.126 at step 60 to
   0.128 at step 200 and to 0.138 at the stop. Extending the run is a
   follow-up card (below), not part of this task.
@@ -50,8 +53,10 @@ s < 0.5, with xi = 1). The loss fell at every step on every seed.
 | 45 | 0.019 | 0.057 | 0.153 |
 | 46 | 0.025 | 0.098 | 0.228 |
 
-The 0.1% budget is not met exactly on every seed (ties in the scores);
-each block records the flagged count.
+Ties in the scores flag slightly more rows than the budget on some
+seeds: 95 against 86 at 0.1% (seed 42), 431 and 430 against 427 at
+0.5% (seeds 43 and 44), and 4,267 to 4,276 against 4,266 at 5% (all
+five). Each block records the flagged count.
 
 ## What it teaches
 

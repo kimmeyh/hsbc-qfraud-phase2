@@ -17,7 +17,8 @@ simplex QP solved exactly). Step 6, a device run, is not run.
   in-pocket AUPRC** (step 2's primary metric). It is reliably below on
   4 of 7 cells (both oilgas labels, both maintenance labels), with no
   reliable difference on the other 3.
-- **One cell holds a small, consistent lead: telecom_churn `target`.**
+- **One cell holds a lead, and it does not keep its size: telecom_churn
+  `target`.**
   Mean in-pocket AUPRC 0.807 for the proxy against 0.762 for XGBoost.
   At ten seeds the AUPRC test misses step 2's level (p 0.0098 against
   0.0071), and ROC-AUC passes it (p 0.0039). Step 4, the 20-seed test
@@ -25,8 +26,10 @@ simplex QP solved exactly). Step 6, a device run, is not run.
   and above tuned HGB (+0.021, p 0.0017), both inside the 0.025 level.
   Against tuned XGBoost (step 3) it misses (p 0.0039 against 0.0036).
   **The lead shrinks on the new seeds**: proxy minus XGBoost is +0.045
-  on seeds 42-51 but +0.006 on seeds 52-61 (ahead on 7 of 10). The
-  20-seed result rests mostly on the first ten seeds.
+  on seeds 42-51 but +0.006 on seeds 52-61 (ahead on 7 of 10). On
+  ROC-AUC it reverses there: +0.024 on the first ten seeds, -0.006 on
+  the second (ahead on 4 of 10). The 20-seed result rests mostly on the
+  first ten seeds.
 - **Step 5 did not test its question.** At lambda = 20 x n_train the
   verdicts match step 2 cell by cell, but the proxy's in-pocket
   train-test AUPRC gap did not fall (0.178 at the default lambda, 0.181
@@ -87,7 +90,10 @@ tuned CVQBoost FourierWall2 configuration on the classical proxy: on
 seed 20260804 and a 70/30 split, 2 of 7 ROC and 2 of 7 PR in-pocket
 wins (published 5 of 7 and 6 of 7); over ten seeds, no cell reliably
 above XGBoost on in-pocket AUPRC and four cells reliably below; one
-cell, telecom_churn target, above XGBoost and tuned HGB over 20 seeds.
+cell, telecom_churn target, above XGBoost and tuned HGB over 20 seeds
+(+0.025 and +0.021 AUPRC), but against XGBoost +0.045 on the first ten
+seeds and +0.006 on the second ten, and not reliably above tuned
+XGBoost at ten seeds.
 Source: docs/phase2/F193_POCKET_REPEAT.md."
 
 ## Proposed follow-up card (not run)
@@ -108,3 +114,6 @@ note.
   record; step 1's 70/30 stratified split is an inference from the
   recorded lambdas (P2-A37).
 - The proxy solves the QP exactly; the published run used a device.
+- Before the entry was written, a smoke run had scored one cell
+  (maintenance `target_real`, seed 42) on its test rows (disclosure to
+  P2-A37).

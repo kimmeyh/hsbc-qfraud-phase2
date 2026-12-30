@@ -14,22 +14,28 @@ metered; a Dirac-3S block on one pool spent 264 metered seconds.
   on the low side). This is outcome (4) of P2-A39.
 - **XGBoost is far above the note's 0.87.** Mean ROC-AUC 0.976 on the
   balanced subsample (reading a) and 0.983 on the 3,000-row subsample
-  (reading b). This is also outcome (3): the note's XGBoost was
-  under-configured or its split was unlucky, so its 0.87 is not a bar.
-- **The gaps are small except for the Gaussian-process pool.** Best
-  QBoost pools trail XGBoost by about 0.010 ROC-AUC (logistic pool on
-  reading a, union on reading b). The Gaussian-process pool trails by
-  0.074.
-- **One result the rule does not read.** At the real fraud rate, on
-  reading (a), QBoost's union pool has a higher mean test AUPRC than
-  XGBoost (0.695 against 0.661). AUPRC is not P2-A39's equality metric,
-  and no interval was fixed for it, so this is a description, not a
-  finding. On reading (b), XGBoost is higher (0.744 against 0.679).
+  (reading b). This is also outcome (3), which reads it as an
+  under-configured XGBoost in the note. But our QBoost pools (the
+  Gaussian-process pool aside) are also about 0.09 above the note's
+  0.87, so the note's data or split may explain both. Either way its
+  0.87 is not a bar.
+- **The best pools trail closely; others do not.** The best pool trails
+  XGBoost by 0.010 ROC-AUC on reading (a) (logistic) and 0.011 on
+  reading (b) (union). On reading (b) the logistic and naive Bayes pools
+  trail by 0.03 to 0.04, and on reading (a) the Gaussian-process pool
+  trails by 0.074.
+- **AUPRC, which the rule does not read, does not separate them on
+  reading (a).** At the real fraud rate three QBoost pools have a higher
+  mean test AUPRC than XGBoost's 0.661 (union 0.695, logistic 0.675,
+  tree 0.665), but none reliably: union minus XGBoost is +0.034, with a
+  95% t interval of -0.055 to +0.124 (post hoc). On reading (b), XGBoost is higher (0.744 against 0.679).
 - **The reference does not fire.** XGBoost on reading (a) has mean
   ROC-AUC 0.976, at our own full-fold ULB XGBoost's 0.974
-  (`docs/phase2/algorithms/ULB_XGBOOST.md`) and far above 0.87.
-- **What it changes**: QCi's note is not evidence of a QBoost tie with
-  a configured XGBoost. The proxy does not join F253's lanes as a
+  (`docs/phase2/algorithms/ULB_XGBOOST.md`) and far above 0.87. This
+  reference was written after a smoke run on seed 42 had shown XGBoost
+  at 0.970 (disclosure to P2-A39).
+- **What it changes**: QCi's note is not evidence that QBoost ties
+  XGBoost at its library defaults. The proxy does not join F253's lanes as a
   contender on ULB.
 
 ## Setup
@@ -99,8 +105,8 @@ pool (435 variables), cap 300 metered seconds. Result
 - **Measured [HW]. The device reproduces the exact solve, so the proxy
   stands for it on the note's problem.** On seeds 42, 43 and 45-48, the
   largest weight gap to the exact solve is 5.0e-5, and device minus
-  proxy ROC-AUC is 0 on the note's test rows and under 1e-5 at the real
-  rate: a tie by the entry's rule.
+  proxy ROC-AUC is 0 on the note's test rows and, at the real rate, 3.5e-6
+  in mean and 1.4e-5 at most: a tie by the entry's rule.
 - **It did so above its design range.** These problems span up to 28.3
   dB between their largest and smallest coefficients, against the 23 dB
   QCi says the device is designed for

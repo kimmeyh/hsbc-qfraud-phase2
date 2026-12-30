@@ -147,8 +147,8 @@ test rows per seed have an exact copy in the training rows.
   reference, is not a bar for our pipeline under its own protocol. The
   higher published random-split figure is Uddin's 0.874, which the
   `ieee_uddin` run tests.
-- On ULB, the best published figures are level with our best lane
-  within six seeds' noise; neither side is shown better.
+- On ULB, the best published figures are not separated from our best lane
+  over six seeds; our mean is lower than both.
 
 ## Limits
 

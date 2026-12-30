@@ -1180,6 +1180,8 @@
    "model_name": "TabICLClassifier",
    "weight_version": "tabicl-classifier-v2-20260212.ckpt",
    "weight_sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+   "seed_42_43_difference": 0.010781554167496654,
+   "margin_separates": false,
    "n": 3,
    "auprc_mean": 0.4911873243029798,
    "auprc_min": 0.48078890257940915,
@@ -1194,6 +1196,8 @@
    "model_name": "TabPFNClassifier",
    "weight_version": "tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
    "weight_sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49",
+   "seed_42_43_difference": 0.0161128413780689,
+   "margin_separates": false,
    "n": 3,
    "auprc_mean": 0.3316545350612427,
    "auprc_min": 0.3193838412405173,
@@ -1207,7 +1211,7 @@
  },
  "provenance": {
   "generator": "experiments/phase2/src/f246_tfm.py",
-  "generator_commit": "7b176b5e513d73285b9655b2514217e1182aeada",
+  "generator_commit": "86aa2d13727f45ec6b1521f4d94e161072c18998",
   "generator_clean": true,
   "seeds": [
    42,
@@ -1227,10 +1231,10 @@
    "eqc-models": "0.22.1",
    "qci-client": "5.0.3"
   },
-  "run_id": "861f0d1f5fbb46638ee11b50fd0324cb",
+  "run_id": "091940e26df4409587ef5b26f29d606b",
   "replaces": {
-   "reason": "the analysis section names each model, so it carries the weight record F249 requires; rows unchanged",
-   "previous_run_id": "1e06708c395d4963b72bb4c8544e14cc"
+   "reason": "the analysis section carries P2-A35's reference check, the difference between two context seeds against the margin; rows unchanged",
+   "previous_run_id": "861f0d1f5fbb46638ee11b50fd0324cb"
   }
  }
 }
