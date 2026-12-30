@@ -83,6 +83,29 @@ def test_the_cap_stops_before_a_seed_that_would_cross_it():
     assert m.at_cap([{"minutes": 70.0}] * 6)          # 420 + 70 > 450
 
 
+def test_finalize_refuses_a_file_without_its_sidecar(tmp_path, monkeypatch):
+    import json
+    f = tmp_path / "f253_x.json"
+    f.write_text(json.dumps({"complete": False,
+                             "rows": [{"minutes": 70.0}] * 6}), encoding="utf-8")
+    monkeypatch.setattr(m, "out_path", lambda protocol: f)
+    with pytest.raises(FileExistsError, match="cannot resume"):
+        m.finalize("ieee_hw")
+    assert json.loads(f.read_text(encoding="utf-8"))["complete"] is False
+
+
+def test_a_run_missing_a_planned_seed_is_not_complete(tmp_path, monkeypatch):
+    out = tmp_path / "f253_x.json"
+    monkeypatch.setattr(m, "out_path", lambda protocol: out)
+    monkeypatch.setattr(m, "load", lambda protocol: ([], 0, "y"))
+    monkeypatch.setattr(m, "seed_data", lambda *a: {})
+    monkeypatch.setattr(m, "seed_run", lambda seed, *a: {"seed": 99,
+                                                         "lanes": {}})
+    monkeypatch.setattr(m, "SEEDS", (42,))
+    with pytest.raises(RuntimeError, match="have no row"):
+        m.run("ieee_hw")
+
+
 def test_finalize_refuses_a_run_under_the_cap(tmp_path, monkeypatch):
     import json
     f = tmp_path / "f253_x.json"

@@ -24,10 +24,14 @@ simplex QP solved exactly). Step 6, a device run, is not run.
   fixed for this cell, finds the proxy above XGBoost (+0.025, p 0.0064)
   and above tuned HGB (+0.021, p 0.0017), both inside the 0.025 level.
   Against tuned XGBoost (step 3) it misses (p 0.0039 against 0.0036).
-- **Less memorizing does not change the reading.** At lambda = 20 x
-  n_train (step 5) the verdicts match step 2 cell by cell. The proxy's
-  in-pocket train-test AUPRC gap stays near XGBoost's (0.178 at the
-  default lambda, 0.181 at 20 x, XGBoost 0.162).
+  **The lead shrinks on the new seeds**: proxy minus XGBoost is +0.045
+  on seeds 42-51 but +0.006 on seeds 52-61 (ahead on 7 of 10). The
+  20-seed result rests mostly on the first ten seeds.
+- **Step 5 did not test its question.** At lambda = 20 x n_train the
+  verdicts match step 2 cell by cell, but the proxy's in-pocket
+  train-test AUPRC gap did not fall (0.178 at the default lambda, 0.181
+  at 20 x; XGBoost 0.162). The larger lambda did not reduce memorizing,
+  so step 5 says nothing about whether a lead needs the overfit.
 - **What it changes**: the EvidenceBasedDB claim
   `cvqboost-tuned-in-segment-wins-single-run` has a measured counterpart
   here: not reproduced on the proxy over seeds. The telecom_churn
@@ -93,7 +97,10 @@ seeds, against the proxy's exact solve, with its block quoted for
 Criterion H approval. Its learning question: does the device hold the
 proxy's pocket lead? Earlier device lanes reproduced the exact solve
 (F204, F206), so the expected answer is yes, and the card's value is
-low; it goes to the backlog at the retrospective with that note.
+low. The lead itself is weak: +0.006 on seeds 52-61 against +0.045 on
+seeds 42-51. A classical check on more seeds would come before any
+device time. It goes to the backlog at the retrospective with that
+note.
 
 ## Limits
 

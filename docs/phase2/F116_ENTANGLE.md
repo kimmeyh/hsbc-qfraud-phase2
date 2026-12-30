@@ -12,17 +12,19 @@ Simulated; zero metered seconds and zero credits.
   every two-qubit term held at 0) in test AUPRC: mean +0.037, 95%
   paired stratified bootstrap interval +0.016 to +0.055. ON is ahead on
   all 8 seeds (42-49). By P2-A38's rule: "entanglement helps".
-- **The help does not make the circuit better than classical models.**
-  ON's mean test AUPRC is 0.699; OFF's is 0.662, level with F106's
-  logistic regression (0.6619). F106's classical twins with pairwise
-  terms reach the same level as ON or above it: GAM 0.7039, GA2M 0.7054,
-  HGB 0.7193 (`docs/phase2/F106_DEQUANTIZATION.md`). The two-qubit terms
-  add what a pairwise classical model also adds.
-- **What it changes**: per P2-A38, an entangling quantum lane on these
-  features is worth keeping in the sense that its two-qubit terms carry
-  signal a product circuit lacks. It does not open an advantage claim:
-  a classical GA2M matches it. The next useful test of this design is
-  against GA2M, not against the product circuit.
+- **The help lifts the circuit only to an additive classical model's
+  level.** ON's mean test AUPRC is 0.699; OFF's is 0.662, level with
+  F106's logistic regression (0.6619). F106's GAM, a sum of
+  single-feature functions with no pairwise terms, already scores 0.7039,
+  at or above ON; GA2M (0.7054) adds about 0.0015 to it, and HGB reaches
+  0.7193 (`docs/phase2/F106_DEQUANTIZATION.md`). So entanglement lifts
+  this circuit over its own product version, but not past what
+  single-feature classical functions give.
+- **What it changes**: by P2-A38's rule, the two-qubit terms carry
+  signal this product circuit lacks, so the entangling design is kept
+  over its product version. It does not open an advantage claim: a
+  classical GAM matches it. The next useful test of this design is
+  against GAM, not against the product circuit.
 - **The reference does not fire**: ON rescored equals F106's stored
   AUPRC to 1e-9 on every seed, so the rows and the code match F106's.
 - **Suite (F244)**: both circuits match the NumPy state on Qiskit Aer

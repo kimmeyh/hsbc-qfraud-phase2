@@ -10,7 +10,7 @@ exactly), not Dirac-3.
 
 - **Measured [SIM]. The note's tie does not repeat. QBoost is below
   XGBoost in ROC-AUC on every pool, on both readings, under the note's
-  protocol and at the real fraud rate** (20 of 20 intervals exclude 0
+  protocol and at the real fraud rate** (18 of 18 intervals exclude 0
   on the low side). This is outcome (4) of P2-A39.
 - **XGBoost is far above the note's 0.87.** Mean ROC-AUC 0.976 on the
   balanced subsample (reading a) and 0.983 on the 3,000-row subsample
@@ -83,9 +83,11 @@ budgets (the outcome block).
 | b | XGBoost | 0.985 | 0.976 | 0.863 | 0.983 | 0.973 | 0.744 | 0.528 / 0.848 / 0.919 |
 
 The note reports QBoost precision 0.96 and recall 0.70, XGBoost 0.87
-and 0.78. The pattern repeats in kind on reading (a): QBoost's
-precision is higher and its recall lower than XGBoost's. On reading
-(a), both lanes score higher than the note's on every metric.
+and 0.78. On reading (a), the logistic, tree, naive Bayes and union
+pools repeat the pattern in kind: precision higher and recall lower
+than XGBoost's, and every metric above the note's. The Gaussian-process
+pool does not: its accuracy (0.581), precision (0.737) and recall
+(0.253) are all below XGBoost's and below the note's.
 
 ## The optional Dirac-3S block
 

@@ -43,6 +43,15 @@ def test_a_malformed_hash_fails():
         "/rows[0]/lanes/tabicl: weight_sha256 is not a SHA-256"]
 
 
+def test_only_a_published_figure_under_against_needs_no_weights():
+    quote = {"published": 0.8884, "mean": -0.03}
+    ok = {"analysis": {"catboost": {"against": {"tabpfn4_vendor_cv": quote}}}}
+    assert g.check_result(ok) == []
+    assert len(g.check_result({"lanes": {"tabpfn4": quote}})) == 3
+    run = {"analysis": {"against": {"tabpfn4": {"test_auprc": 0.4}}}}
+    assert len(g.check_result(run)) == 3
+
+
 def test_a_lane_named_by_its_model_is_found():
     doc = {"lanes": {"x": {"model_name": "TabPFNClassifier"}}}
     assert len(g.check_result(doc)) == 2
@@ -110,7 +119,11 @@ def test_the_checks_can_fail():
              "test_each_api_client_form_fails", "a dynamic import"),
             ("            if any(m in node.value for m in NIM_MARKERS):" + NL,
              "            if False:" + NL,
-             "test_each_api_client_form_fails", "an NIM endpoint")):
+             "test_each_api_client_form_fails", "an NIM endpoint"),
+            ('if where.endswith("/against") and isinstance(v, dict)',
+             "if isinstance(v, dict)",
+             "test_only_a_published_figure_under_against_needs_no_weights",
+             "a published key anywhere hid a TFM lane")):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)

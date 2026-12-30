@@ -24,9 +24,10 @@ metered seconds; CPU only, no API client. Built with PriorLabs-TabPFN.
   the default baseline set, so later quantum claims on IEEE-CIS must
   also clear TabICLv2 at this setting. The bar to beat stays LightGBM.
   TabPFN v2 at its defaults on a 2,000-row context is weak here.
-- **Cost**: about 65 to 87 minutes per seed for TabICL (its four
-  month-3 choices plus the month-4 score) and 13 to 17 minutes for
-  TabPFN v2 on its sample, on a machine shared with other runs.
+- **Cost**: TabICL's month-4 score alone took 65 to 87 minutes per
+  seed, and its four month-3 choices came on top; TabPFN v2 took 13 to
+  17 minutes on its sample. The timed seed took about 1.9 hours in all,
+  on a machine shared with other runs.
 
 ## Per seed
 

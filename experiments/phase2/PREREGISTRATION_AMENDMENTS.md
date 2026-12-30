@@ -1868,3 +1868,46 @@ it; the Aer and PennyLane checks are unchanged and still required. The
 eight seeds' scores printed by the stopped run (ON equal to F106's
 stored AUPRC on every seed) were seen before the rerun; the rerun
 recomputes every row.
+
+**Supplement to P2-A33, 2026-12-30: two runs stopped at the cap with
+fewer than ten seeds.** The module had no cap in code when its runs
+started. `ulb_uddin` used 429 minutes for 6 seeds (42-47) and `ieee_hw`
+412 minutes for 8 seeds (42-49); a further seed at each run's mean
+(71.5 and 51.5 minutes) would have passed the 450-minute cap, so both
+were stopped from outside after a saved seed, with nothing from the
+seed in progress kept. The module now stops before such a seed itself
+(`at_cap`), and `finalize` closes a run stopped from outside, refused
+when the next seed would still have fitted. The rule's interval is read
+over the seeds run (6 and 8), not the entry's 10, and the result says
+so. `ieee_uddin` runs under the cap in code from its start. Separately,
+the reference now stores both lanes' outcome blocks and is rerun; its
+two seeds and its rule are unchanged.
+
+**Supplement to P2-A39, 2026-12-30: the Dirac-3S block, before any
+call.** The team lead approved the optional block (Sprint 38 D4 option
+1): 10 calls, seeds 42-51, on reading (a)'s logistic pool (435
+variables), cap 300 metered seconds. **Learning question**: does
+Dirac-3S reproduce the exact solve on the note's own problem, and is
+the device lane, like the proxy, below XGBoost? A device lane level
+with the proxy: the note's tie is not explained by our use of a proxy.
+A device lane away from the proxy: the device's own error changes the
+note's comparison, and the proxy does not stand for it here.
+- **Sent**: the proxy's problem divided by n_train (J = HH'/n + 2I,
+  C = -2Hy/n), sum constraint 1, relaxation schedule 2, 8 samples; the
+  best sample by objective is scored on the note's 20% and on the
+  real-rate test fold, with outcome blocks on both.
+- **Reading**: the entry's equality rule on device minus XGBoost, and on
+  device minus the exact proxy, in ROC-AUC over the ten seeds; also the
+  largest weight gap and the objective difference to the exact solve.
+- **Reference**: the dry run builds all ten problems; each exact solve
+  must reproduce the stored proxy AUPRC to 1e-9, and a problem whose
+  hash differs from the dry run's is not sent.
+- **Screen**: A31's resolution screen is reported, not enforced, as for
+  F204 (P2-A29): F204 failed it on its problems and the device still
+  matched the exact solve.
+- **Cost**: `f218_device.price(435)` gives 17.7 s expected and 26.5 s
+  high per call; a call is refused when the seconds spent plus 26.5 s
+  would pass the cap. One attempt per unit; nothing is sent twice.
+- Runner `f157_device_lanes.py --card F256`; results
+  `f256_device_dry_run.json` and `f256_device.json` in
+  `experiments/phase2/results/`.

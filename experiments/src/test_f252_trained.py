@@ -50,6 +50,14 @@ def test_a_step_inside_the_bound_descends_on_a_small_case():
     assert all(losses[i] < losses[i - 1] for i in range(1, len(losses)))
 
 
+def test_a_run_missing_a_planned_seed_is_not_complete(tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "OUT", tmp_path / "f252_x.json")
+    monkeypatch.setattr(m, "seed_row", lambda seed, grid: {"seed": 99})
+    with pytest.raises(RuntimeError, match="not every seed has a row"):
+        m.run()
+    assert not (tmp_path / "f252_x.json").exists()
+
+
 def test_the_rules_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     for old, new, node, label in (

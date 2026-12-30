@@ -128,7 +128,8 @@ Results `experiments/phase2/results/f253_ulb_uddin.json`. Stratified
 random 72/8/20, duplicates kept as the paper's counts imply; 308 to 355
 test rows per seed have an exact copy in the training rows.
 
-- **Measured [SIM]. No lane is separated from the published best.**
+- **Measured [SIM]. No lane beats the published best; CatBoost is not
+  separated from it.**
   CatBoost mean test AUPRC 0.859 (0.812 to 0.896): against Uddin's
   XGBoost 0.874, -0.015 (-0.045 to +0.015), not separated; against the
   vendor's TabPFN-4 0.8884, -0.029 (-0.059 to +0.001), not separated.

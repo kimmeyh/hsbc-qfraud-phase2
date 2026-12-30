@@ -184,7 +184,7 @@ per seed (42-51), on reading (a)'s best pool, re-quoted from its
 variable count and shown for approval. The best pool on reading (a)
 is the logistic-regression pool, 435 variables. The proxy run already
 answers the card's question: QBoost is below XGBoost in ROC-AUC on
-every pool, both readings, both test sets (20 of 20 intervals below 0),
+every pool, both readings, both test sets (18 of 18 intervals below 0),
 and XGBoost (0.976) is far above the note's 0.87.
 **Why it matters.**
 - Running it tests whether the device reproduces the exact solve at
@@ -220,6 +220,11 @@ The seconds have more value on a question the proxy cannot answer.
    (435 variables), seeds 42-51, cap 300 metered seconds, the balance
    read before and after.
 2. Do not run the block; F256 closes on the proxy result.
+
+**Answer (team lead, 2026-12-30): option 1** ("d4. 1"). The block is
+approved under Criterion H as option 1 states it: 10 Dirac-3S calls on
+reading (a)'s logistic pool (435 variables), seeds 42-51, cap 300
+metered seconds, the balance read before and after.
 
 ## D5. Is F116's free qBraid simulator job sent with a renewed key?
 Written 2026-12-30 in Phase 4, after F116's first full run stopped at

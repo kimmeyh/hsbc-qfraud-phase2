@@ -500,6 +500,8 @@ REGISTERED: dict[str, dict[str, str]] = {
               "f106_dequant.json (lr, gam, ga2m, hgb), quoted from "
               "F106_DEQUANTIZATION.md; recomputed 2026-12-30"
            for f in ("0.6619", "0.7039", "0.7054", "0.7193")},
+        "0.0015": "GA2M's mean minus GAM's (0.7054 - 0.7039); recomputed "
+                  "2026-12-30",
     },
     "F246_TFM.md": {
         "0.011": "TabICL's seed 43 minus seed 42 month-4 AUPRC in "
@@ -524,14 +526,14 @@ REGISTERED: dict[str, dict[str, str]] = {
     "F256_QCI_NOTE.md": {
         **{f: "a ten-seed mean of one lane's stored metric in "
               "f256_qci_note.json (the means table: note protocol "
-              "accuracy, recall, ROC-AUC; real-rate AUPRC and outcome-"
+              "accuracy, precision, recall, ROC-AUC; real-rate AUPRC and outcome-"
               "block recall); recomputed 2026-12-30"
            for f in ("0.238", "0.260", "0.485", "0.486", "0.497", "0.502",
                      "0.504", "0.507", "0.509", "0.528", "0.581", "0.612",
                      "0.619", "0.643", "0.647", "0.665", "0.679", "0.695",
                      "0.786", "0.806", "0.815", "0.820", "0.823", "0.829",
-                     "0.837", "0.846", "0.866", "0.875", "0.883", "0.899",
-                     "0.902")},
+                     "0.837", "0.846", "0.866", "0.875",
+                     "0.883", "0.899", "0.902")},
     },
     "EXTERNAL_BEST.md": {
         **{f: "a published figure quoted from its source (Uddin et al. "

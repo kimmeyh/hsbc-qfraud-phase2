@@ -75,6 +75,33 @@ def test_the_analysis_carries_the_weight_record():
     assert tfm_guard.check_result(doc) == []
 
 
+def test_a_run_missing_a_planned_seed_is_not_complete(tmp_path, monkeypatch):
+    import json
+    timing = tmp_path / "t.json"
+    timing.write_text(json.dumps({"seeds_under_cap": [42, 43], "seed_s": 1.0,
+                                  "row": {"seed": 42, "lanes": {}}}),
+                      encoding="utf-8")
+    monkeypatch.setattr(m, "TIMING", timing)
+    monkeypatch.setattr(m, "OUT", tmp_path / "f246_x.json")
+    monkeypatch.setattr(m, "folds", lambda: {})
+    monkeypatch.setattr(m, "seed_run", lambda seed, d: {"seed": 99,
+                                                        "lanes": {}})
+    with pytest.raises(RuntimeError, match="have no row"):
+        m.run()
+    assert json.loads((tmp_path / "f246_x.json").read_text(
+        encoding="utf-8"))["complete"] is False
+
+
+def test_reanalyze_refuses_an_incomplete_result(tmp_path, monkeypatch):
+    import json
+    out = tmp_path / "f246_x.json"
+    out.write_text(json.dumps({"complete": False, "rows": []}),
+                   encoding="utf-8")
+    monkeypatch.setattr(m, "OUT", out)
+    with pytest.raises(SystemExit, match="needs a complete result"):
+        m.reanalyze()
+
+
 def test_the_rules_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     assert_can_fail(

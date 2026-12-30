@@ -28,12 +28,17 @@ TFM_PACKAGES = ("tabpfn", "tabicl", "tabpfn_client", "neuralk")
 
 def tfm_lanes(doc: dict) -> list[tuple[str, dict]]:
     """(where, lane) for every lane dict that a TFM produced: a lane whose
-    key or `model_name` names a TFM."""
+    key or `model_name` names a TFM. An entry under `against` that holds a
+    `published` figure is a comparison with someone else's number, not a
+    run here, so it has no weights to name (F253)."""
     found = []
 
     def walk(node, where):
         if isinstance(node, dict):
             for k, v in node.items():
+                if where.endswith("/against") and isinstance(v, dict) \
+                        and "published" in v:
+                    continue
                 if isinstance(v, dict) and (
                         any(p in str(k).lower() for p in ("tabpfn", "tabicl"))
                         or any(p in str(v.get("model_name", "")).lower()

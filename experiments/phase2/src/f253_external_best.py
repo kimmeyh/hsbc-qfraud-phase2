@@ -389,9 +389,7 @@ def finalize(protocol: str) -> None:
     if not at_cap(rows):
         raise SystemExit(f"{out.name}: the next seed fits under the cap "
                          f"({cap_record(rows)}); resume the run instead")
-    rid, resume = provenance.start(out)
-    if not resume:
-        raise SystemExit(f"{out.name}: not this run's sidecar; nothing done")
+    rid, _ = provenance.start(out)     # refuses a file without its sidecar
     meta = {"exact_duplicates_removed": doc.get("exact_duplicates_removed"),
             "stopped_at_cap": cap_record(rows)}
     new = _doc(protocol, rows, meta, complete=True)
