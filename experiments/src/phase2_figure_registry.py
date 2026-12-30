@@ -513,6 +513,12 @@ REGISTERED: dict[str, dict[str, str]] = {
         "0.1377": "the proxy's recall at 0.5%, quoted from "
                   "algorithms/IEEE_CVQBOOST_PROXY.md",
     },
+    "F250_EXACT.md": {
+        **{f: "a certified gap of Part A in f250_exact.json (part_a, "
+              "certified_gap), written as a mantissa with its power of "
+              "ten; recomputed 2026-12-30"
+           for f in ("1.9", "6.3", "8.0", "8.2", "8.6", "9.1")},
+    },
     "F252_TRAINED.md": {
         **{f: "a seed's last 20-step loss drop (train_loss_every_10[-3] "
               "minus [-1]) in f252_trained.json, written as a mantissa "
