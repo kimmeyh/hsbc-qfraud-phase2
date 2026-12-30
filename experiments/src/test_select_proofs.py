@@ -67,6 +67,7 @@ def test_a_proof_run_uses_the_changed_files_rule(monkeypatch):
         "experiments/phase2/src/f157_spectra_algorithms.py"})
     monkeypatch.setattr(sp, "test_files", lambda: TESTS)
     monkeypatch.setattr(sp, "_read", SOURCES.__getitem__)
+    monkeypatch.setattr(sp, "make_copy", lambda: ROOT)    # F255: no real copy
     monkeypatch.setattr(sp.subprocess, "run", lambda cmd, **k: seen.update(
         cmd=cmd) or type("R", (), {"returncode": 0})())
     assert sp.main(["--run"]) == 0
@@ -347,3 +348,108 @@ def test_the_gate_refusal_rule_can_fail():
                         f"{THIS}::test_the_refusal_check_is_skipped_where_it_"
                         "cannot_apply", ROOT),
                     "the check runs on a document-only push")
+
+
+# F255: the red proofs run in a disposable, marked copy.
+
+def _repo(tmp_path):
+    import subprocess
+    repo = tmp_path / "repo"
+    repo.mkdir()
+
+    def g(*a):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t",
+                        *a], cwd=repo, check=True, capture_output=True)
+    g("init", "-q")
+    for name in ("kept.txt", "edited.txt", "deleted.txt"):
+        (repo / name).write_text("committed\n", encoding="utf-8")
+    g("add", ".")
+    g("commit", "-q", "-m", "x")
+    (repo / "edited.txt").write_text("uncommitted\n", encoding="utf-8")
+    (repo / "deleted.txt").unlink()
+    (repo / "new.txt").write_text("untracked\n", encoding="utf-8")
+    return repo
+
+
+def test_the_copy_holds_the_working_tree_and_the_marker(tmp_path):
+    repo = _repo(tmp_path)
+    dest = sp.make_copy(tmp_path / "copy", root=repo)
+    assert (dest / "kept.txt").read_text(encoding="utf-8") == "committed\n"
+    assert (dest / "edited.txt").read_text(encoding="utf-8") == "uncommitted\n"
+    assert (dest / "new.txt").read_text(encoding="utf-8") == "untracked\n"
+    assert not (dest / "deleted.txt").exists()
+    assert (dest / sp.PROOF_COPY).is_file()
+    assert not (repo / sp.PROOF_COPY).exists()
+
+
+def test_a_stale_copy_is_replaced(tmp_path):
+    repo = _repo(tmp_path)
+    dest = sp.make_copy(tmp_path / "copy", root=repo)
+    (dest / "kept.txt").write_text("left mutated by a stopped proof\n",
+                                   encoding="utf-8")
+    dest = sp.make_copy(tmp_path / "copy", root=repo)
+    assert (dest / "kept.txt").read_text(encoding="utf-8") == "committed\n"
+
+
+def test_no_copy_is_made_from_inside_a_copy(tmp_path):
+    repo = _repo(tmp_path)
+    (repo / sp.PROOF_COPY).write_text("x", encoding="utf-8")
+    with pytest.raises(SystemExit, match="is a proof copy"):
+        sp.make_copy(tmp_path / "copy", root=repo)
+    assert not (tmp_path / "copy").exists()
+
+
+def test_no_copy_overlaps_its_tree(tmp_path):
+    repo = _repo(tmp_path)
+    for dest in (repo, repo / "inner", tmp_path):
+        with pytest.raises(SystemExit, match="would overlap"):
+            sp.make_copy(dest, root=repo)
+    assert (repo / "kept.txt").is_file()
+
+
+def test_proofs_run_in_the_copy_and_tests_here(monkeypatch, tmp_path):
+    seen = []
+    monkeypatch.setattr(sp, "changed_files", lambda base: {"x"})
+    monkeypatch.setattr(sp, "select_proofs", lambda changed: ["t.py"])
+    monkeypatch.setattr(sp, "make_copy", lambda: tmp_path)
+
+    class Done:
+        returncode = 0
+    monkeypatch.setattr(sp.subprocess, "run",
+                        lambda cmd, cwd=None, **k: seen.append(cwd) or Done())
+    assert sp.main(["--run"]) == 0
+    assert seen == [tmp_path]
+
+
+def test_the_proof_copy_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    assert_can_fail([Mutation(SRC, "    where = make_copy() if (args.run and "
+                              "chosen) else ROOT\n", "    where = ROOT\n",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_proofs_run_in_the_copy_and_tests_here",
+                        ROOT), "proofs run in the tracked tree")
+    assert_can_fail([Mutation(SRC, "    (dest / PROOF_COPY).write_text(",
+                              "    (dest / 'unmarked').write_text(",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_the_copy_holds_the_working_tree_and_"
+                        "the_marker", ROOT), "an unmarked copy")
+    assert_can_fail([Mutation(SRC, "        elif dst.exists():\n            "
+                              "dst.unlink()", "        elif False:\n"
+                              "            dst.unlink()",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_the_copy_holds_the_working_tree_and_"
+                        "the_marker", ROOT), "a deleted file kept in the copy")
+    assert_can_fail([Mutation(SRC, "    if (Path(root) / PROOF_COPY).is_file():"
+                              "\n", "    if False:\n", expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_no_copy_is_made_from_inside_a_copy",
+                        ROOT), "a copy made inside a copy")
+    assert_can_fail([Mutation(SRC, "    if d == r or r in d.parents or d in "
+                              "r.parents:\n", "    if False:\n",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_no_copy_overlaps_its_tree", ROOT),
+                    "a copy over its own tree")

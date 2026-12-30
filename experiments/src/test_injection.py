@@ -436,6 +436,78 @@ THIS = Path(__file__).relative_to(ROOT).as_posix()
 INJ = ROOT / "experiments" / "src" / "injection.py"
 HOOK = ROOT / "experiments" / "src" / "injection_hook.py"
 
+
+# ------------------------------------- F255: writes only in a proof copy
+
+def _tree(tmp_path, marked):
+    """A fake work tree: a `.git` folder, a file, and the marker if asked."""
+    (tmp_path / ".git").mkdir()
+    if marked:
+        (tmp_path / ".proof_copy").write_text("x", encoding="utf-8")
+    f = tmp_path / "guarded.py"
+    f.write_text("LIMIT = 2\n", encoding="utf-8")
+    return f
+
+
+def test_a_write_in_a_work_tree_without_the_marker_is_refused(tmp_path):
+    f = _tree(tmp_path, marked=False)
+    with pytest.raises(InjectionError, match="not a proof copy"):
+        Mutation(f, "LIMIT = 2", "LIMIT = 1").apply()
+    assert f.read_text(encoding="utf-8") == "LIMIT = 2\n"
+
+
+def test_injected_refuses_before_any_write(tmp_path):
+    f = _tree(tmp_path, marked=False)
+    with pytest.raises(InjectionError, match="not a proof copy"):
+        with injected(Mutation(f, "LIMIT = 2", "LIMIT = 1")):
+            pass
+    assert f.read_text(encoding="utf-8") == "LIMIT = 2\n"
+
+
+def test_a_write_in_a_marked_copy_is_allowed(tmp_path):
+    f = _tree(tmp_path, marked=True)
+    with injected(Mutation(f, "LIMIT = 2", "LIMIT = 1")):
+        assert f.read_text(encoding="utf-8") == "LIMIT = 1\n"
+    assert f.read_text(encoding="utf-8") == "LIMIT = 2\n"
+
+
+def test_this_tree_is_refused_unless_it_is_a_copy():
+    import injection
+    if (ROOT / ".proof_copy").is_file():
+        injection.check_writable(INJ)         # the copy: allowed
+    else:
+        with pytest.raises(InjectionError, match="not a proof copy"):
+            injection.check_writable(INJ)
+
+
+def test_the_marker_is_never_tracked():
+    import subprocess
+    out = subprocess.run(["git", "ls-files", ".proof_copy"], cwd=ROOT,
+                         capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "", "a tracked marker disables F255"
+    ignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "/.proof_copy" in ignore.splitlines()
+
+
+def test_the_proof_copy_refusal_can_fail():
+    assert_can_fail(
+        [Mutation(INJ, "    if tree is not None and not (tree / PROOF_COPY)"
+                       ".is_file():\n", "    if False:\n",
+                  expect_occurrences=1)],
+        lambda: run_pytest(
+            f"{THIS}::test_a_write_in_a_work_tree_without_the_marker_is_refused",
+            ROOT), "a write outside a proof copy")
+    assert_can_fail(
+        [Mutation(INJ, "        check_writable(m.path)      # F255",
+                  "        pass  # F255", expect_occurrences=1),
+         Mutation(INJ, "def _write(path: Path, text: str) -> None:\n"
+                       "    check_writable(path)\n",
+                  "def _write(path: Path, text: str) -> None:\n",
+                  expect_occurrences=1)],
+        lambda: run_pytest(
+            f"{THIS}::test_injected_refuses_before_any_write", ROOT),
+        "injected writing before the check")
+
 # conftest.py marks any test that calls `assert_can_fail` by name as a red
 # proof, and the push job and diff coverage skip proofs. The vacuous-guard
 # test below runs no subprocess (its guard is `lambda: True`), so it is

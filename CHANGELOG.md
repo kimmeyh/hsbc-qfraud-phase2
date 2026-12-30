@@ -4,6 +4,10 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ## [Unreleased]
 
+### 2026-12-30
+
+- **feat**: F255, red proofs in a disposable copy. `scripts/select_proofs.py --run` makes a detached worktree of HEAD at the temp folder's `qfp_proofs`, with the uncommitted and untracked files copied over it and the `.proof_copy` marker, and runs the proofs there; a stale copy is replaced at the next run's start. `injection.py` refuses to write any file in a git work tree without the marker (`check_writable`), so a stopped proof can leave a mutated guard only in the copy. `make_copy` refuses to run inside a copy or over its own tree (found when a test's `main(["--run"])` replaced the copy its own proof run was using). The marker is ignored and a test holds it untracked. Each refusal has a test and a red proof (Issue #195, Sprint 38 Task A).
+
 ### 2026-12-29
 
 - **docs**: two cards for Sprint 39, from the team lead's request to implement two kit prompts with exceptions proposed for this repository: F257 (Decisions, Improvements and Requests in one method and one register per sprint, with fixed option letters; it reverses the CLAUDE.md "typing a digit" rule) and F258 (backlog refinement shown as the recommendation, every item and every item's detail). Each card lists its proposed exceptions and the rule locations it changes. Sprint 38's scope is unchanged.
