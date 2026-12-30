@@ -89,26 +89,41 @@ def scip(J, C, m: int, limit_s: float, start=None) -> dict:
     t0 = time.perf_counter()
     n = len(C)
     Jm = (J + J.T) / 2.0 / m ** 2
-    lin = C / m + np.diag(Jm)               # x_i^2 = x_i for binaries
+    # P2-A34 supplement: a convex form. For binaries with sum x = m,
+    # x'Jm x = x'(Jm - mu I)x + mu m, mu the smallest eigenvalue of Jm.
+    # Jm - mu I is PSD, factored as V V'; z >= |V'x|^2 is a convex
+    # quadratic SCIP bounds tightly. (The first form moved the diagonal
+    # into the linear term and left an indefinite off-diagonal part,
+    # which SCIP relaxed to about 0: the reference fired.)
+    w, U = np.linalg.eigh(Jm)
+    mu = float(w[0])
+    keep = (w - mu) > 1e-12 * max(1.0, float(np.abs(w).max()))
+    V = U[:, keep] * np.sqrt(w[keep] - mu)
+    lin = C / m
     mod = Model()
     mod.hideOutput()
     x = [mod.addVar(vtype="B", name=f"x{i}") for i in range(n)]
-    z = mod.addVar(lb=None, name="z")
+    t = [mod.addVar(lb=None, name=f"t{k}") for k in range(V.shape[1])]
+    z = mod.addVar(lb=0.0, name="z")
     mod.addCons(quicksum(x) == m)
-    iu = np.triu_indices(n, 1)
-    quad = quicksum(2.0 * Jm[i, j] * x[i] * x[j]
-                    for i, j in zip(iu[0].tolist(), iu[1].tolist())
-                    if Jm[i, j] != 0.0)
-    mod.addCons(z >= quad)
-    mod.setObjective(z + quicksum(float(lin[i]) * x[i] for i in range(n)),
-                     "minimize")
+    for k in range(V.shape[1]):
+        col = V[:, k]
+        mod.addCons(t[k] == quicksum(float(col[i]) * x[i]
+                                     for i in range(n) if col[i] != 0.0))
+    mod.addCons(z >= quicksum(tk * tk for tk in t))
+    mod.setObjective(z + mu * m + quicksum(float(lin[i]) * x[i]
+                                           for i in range(n)), "minimize")
     if start is not None:
         sol = mod.createSol()
         S = set(int(i) for i in start)
+        xs = np.zeros(n)
+        xs[list(S)] = 1.0
+        tv = V.T @ xs
         for i in range(n):
-            mod.setSolVal(sol, x[i], 1.0 if i in S else 0.0)
-        mod.setSolVal(sol, z, float(sum(2.0 * Jm[i, j]
-                                       for i in S for j in S if i < j)))
+            mod.setSolVal(sol, x[i], xs[i])
+        for k in range(V.shape[1]):
+            mod.setSolVal(sol, t[k], float(tv[k]))
+        mod.setSolVal(sol, z, float(tv @ tv))
         mod.addSol(sol, free=True)
     build_s = time.perf_counter() - t0
     mod.setParam("limits/time", float(limit_s))

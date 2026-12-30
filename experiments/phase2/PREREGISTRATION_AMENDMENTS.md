@@ -1796,3 +1796,50 @@ our builder.
   estimate: 6 hours; the run resumes after a stop.
 - Module `experiments/phase2/src/f256_qci_note.py`; result
   `experiments/phase2/results/f256_qci_note.json`.
+
+**Supplement to P2-A34, 2026-12-30: the reference fired, and SCIP's
+form changed.** Part A ran with the first form (the diagonal moved into
+the linear term, the off-diagonal part as an epigraph). At 600 s SCIP's
+gap stayed open on every instance reached, including the reference
+instances: 43 mid 0.934 and 44 free 0.549 (also 42 free 0.524, 43 free
+0.545). The entry says a gap on the reference means the gap measure or
+the build is wrong and Part B is not read, so the run was stopped before
+Part B and nothing from it is reported as a result. Cause: the
+off-diagonal part alone is indefinite, and SCIP's relaxation of it is
+near 0 (on F204's ULB problem the dual bound -1.88 is -2 + 3/25, the
+linear part alone). New form: with mu the smallest eigenvalue of
+J/m^2, the objective is x'(J/m^2 - mu I)x + mu m + C'x/m for binaries
+with sum x = m, the first term convex and written as z >= |V'x|^2 with
+V V' = J/m^2 - mu I. Checked before rerunning: SCIP proves the
+optimum (-0.92, gap 0) on F204's seed-42 ULB problem in 1.7 s, and on a
+60-learner sub-problem (-0.8, gap 0) in 0.2 s. Everything else in the
+entry is unchanged; Part A and Part B rerun from the start, Part B after
+the proof runs finish so the 60 s wall times are not set by a loaded
+machine.
+
+**Disclosure, 2026-12-30.** Before the entry was written, SCIP,
+annealing and the emulator were run on F204's seed-42 stored ULB problem
+and a 60-learner sub-problem (energies only; no selection was scored on
+test rows). The entry's degenerate-landscape note came from that run,
+not only from reading the stored arrays.
+
+**Supplement to P2-A35, 2026-12-30: the month-4 features.** The entry
+fixes the feature ranking on a sample of months 0-2. Months 0-2 and
+months 0-3 build different engineered columns (171 against 181), so a
+month-3 ranking cannot select month-4 columns; the first timing run
+stopped on a missing column before any month-4 score. The month-4 fit
+now ranks its own fold's features on a stratified 50,000-row sample of
+months 0-3, with the same rule; the month-3 choice of context and k is
+unchanged. No month-4 row enters any ranking.
+
+**Disclosure for P2-A37, 2026-12-30.** Before the entry was written, a
+smoke run of the module scored one cell, maintenance_ai4i `target_real`
+on seed 42 (60/20/20), on its test rows (in-pocket AUPRC: proxy 0.494,
+XGBoost 0.628, tuned HGB 0.810). That row is recomputed by the run; the
+smoke output was not kept.
+
+**Disclosure for P2-A39, 2026-12-30.** Before the entry was written, a
+smoke run scored seed 42 reading (a) with two weak types on test rows
+(note-protocol ROC-AUC: XGBoost 0.970, QBoost `lg` 0.944, `nb` 0.908,
+their union 0.941). The entry's reference line on XGBoost (near 0.974)
+was written after that output was seen. The run recomputes every row.
