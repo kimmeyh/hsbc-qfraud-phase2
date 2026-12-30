@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-30
 
+- **docs**: Sprint 38 Manual Validation list (draft) and D7, whether F252's literal "No" closes the quantum-classifier lanes on the 8 encoded features (#200).
 - **test**: the staged-rename test uses a file with its own text; with the fixture's identical files git paired the rename elsewhere and the test could not fail (its red proof caught it). Two figure registry entries that now resolve are removed (#203).
 - **data**: F246's analysis rewritten from its own rows with the reference check: seeds 42 and 43 differ by more than the margin for both models, so `margin_separates` is false for each (#197).
 - **docs**: document review of every result page against its data: the tables reproduce, and 18 sentences are corrected. F252 says its entry read literally gives "No" and that withholding the closing branch was decided after the result; F246 says TabICLv2 joins the baselines by choice, not by its entry's rule (both with dated supplements); F256, F193, F250, F116, EXTERNAL_BEST and the learning documents drop claims the data does not support (#200, #204).

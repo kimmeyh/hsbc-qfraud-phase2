@@ -305,3 +305,41 @@ would repeat a known result.
 1. Send seeds 44, 49, 50 and 51 (4 calls), with the block's cap raised
    to 500 metered seconds in all.
 2. Close the block at six seeds and 264 metered seconds.
+
+## D7. Does F252's result close the quantum-classifier lanes on the 8 encoded features?
+Written 2026-12-30 in Phase 5, after the document review found that
+F252's page declined its entry's closing branch without saying the
+choice was made after the result. To be asked at the Manual Validation
+handover.
+**What.** P2-A36 trains F224's shape-free model until its loss stops
+falling or 600 steps, then reads mean test AUPRC against F106's circuit
+(0.175). "No" closes the quantum-classifier lanes on the 8 encoded
+IEEE-CIS features. The mean is 0.138, one seed of five is above 0.175,
+and four seeds stopped at 600 steps with the loss still falling. Read
+literally, that is "No". The page keeps the lanes open, because the
+question was about a trained-out model; that was Claude's choice after
+seeing the result.
+**Why it matters.**
+- Closing follows the rule as written before the run, which is what a
+  preregistered rule is for. It ends work on a lane whose best circuit
+  (0.175) is far below LightGBM (0.5785).
+- Keeping it open costs a longer run whose likely best outcome is
+  matching that circuit.
+**Kind per option.**
+- Option 1: Prevention (the written rule decides, so a result cannot
+  move its own bar).
+- Option 2: planned work (the question answered as it was meant).
+**Cost per option.**
+- Option 1: about 10 minutes and 2 files (the page and a dated note in
+  the amendments); the follow-up card is not written.
+- Option 2: about 5 minutes now (the card), then up to 60 minutes per
+  seed for four seeds when it is selected, zero metered.
+**Recommendation: 1.** The rule was fixed before the run and its literal
+answer is clear. The score rose slowly (0.128 at step 200, 0.138 at the
+stop), and the circuit it is chasing is itself far below LightGBM.
+**Options.**
+
+1. Apply P2-A36 as written: the lanes close, and no follow-up card is
+   written.
+2. Keep the lanes open: a backlog card continues the four unconverged
+   seeds to 3,000 steps under the same plateau rule.
