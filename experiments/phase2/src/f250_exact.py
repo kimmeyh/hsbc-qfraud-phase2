@@ -326,11 +326,72 @@ def summary(rows_b: list[dict]) -> dict:
     return out
 
 
+TIES = ("adds the tie-aware recall: an equal-weight vote of 25 learners ties "
+        "many rows, so the recall at the 0.5% cutoff flagged up to 4.5 times "
+        "the budget; every stored row is unchanged")
+
+
+def expected_recall(y, p, n_budget: int) -> float:
+    """Recall when exactly n_budget rows are flagged and the group tied at
+    the cutoff is broken at random (its expectation)."""
+    y, p = np.asarray(y).astype(int), np.asarray(p, dtype=float)
+    cut = np.sort(p)[::-1][n_budget - 1]
+    above, tied = p > cut, p == cut
+    share = (n_budget - int(above.sum())) / int(tied.sum())
+    return float((y[above].sum() + share * y[tied].sum()) / y.sum())
+
+
+def add_ties() -> None:
+    """Tie-aware recall per solver and seed from the stored scores (post
+    hoc, after Part B; P2-A34's supplement), written under `replace=`."""
+    import hashlib
+    import provenance
+    from scipy import stats
+    doc = json.loads(OUT.read_text(encoding="utf-8"))
+    if doc.get("complete") is not True:
+        raise SystemExit("ties needs a complete result")
+    rid, _ = provenance.start(OUT, replace=TIES)
+    doc.pop("provenance", None)
+    got: dict = {}
+    for r in doc["part_b"]:
+        for k, v in r["solvers"].items():
+            t = v["outcome"]["test_scores"]
+            raw = (ROOT / t["path"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != t["sha256"]:
+                raise RuntimeError(f"{t['path']} differs from its block")
+            z = np.load(ROOT / t["path"])
+            for name, key in (("0.1pct", "at_low_budget_on_test"),
+                              ("0.5pct", "at_budget_on_test"),
+                              ("5pct", "at_high_budget_on_test")):
+                got.setdefault(name, {}).setdefault(k, []).append(
+                    expected_recall(z["y_test"], z["p_test"],
+                                    v["outcome"][key]["n_budget"]))
+    out = {}
+    for name, by in got.items():
+        base = np.asarray(by["annealing"])
+        out[name] = {}
+        for k, v in by.items():
+            d = np.asarray(v) - base
+            h = float(stats.t.ppf(0.975, len(d) - 1) * d.std(ddof=1)
+                      / np.sqrt(len(d)))
+            out[name][k] = {"mean": float(np.mean(v)), "per_seed": v,
+                            "minus_annealing": float(d.mean()),
+                            "t95": [float(d.mean()) - h, float(d.mean()) + h]}
+    doc["part_b_tie_aware_recall"] = out
+    doc["part_b_mean_auprc"] = {
+        k: float(np.mean([r["solvers"][k]["test_auprc"] for r in doc["part_b"]]))
+        for k in got["0.5pct"]}
+    provenance.write_result(OUT, doc, __file__, list(SEEDS), rid, replace=TIES)
+
+
 def main(argv=None) -> int:
     import provenance
     mode = (argv or sys.argv[1:] or [""])[0]
+    if mode == "ties":
+        add_ties()
+        return 0
     if mode not in ("part_a", "part_b"):
-        raise SystemExit("mode required: part_a | part_b")
+        raise SystemExit("mode required: part_a | part_b | ties")
     doc = (json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists()
            else {"card": "F250", "sprint": 38, "phase": 2,
                  "evidence_tag": "SIM", "metered_seconds": 0,

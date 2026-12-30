@@ -1911,3 +1911,14 @@ note's comparison, and the proxy does not stand for it here.
 - Runner `f157_device_lanes.py --card F256`; results
   `f256_device_dry_run.json` and `f256_device.json` in
   `experiments/phase2/results/`.
+
+**Supplement to P2-A34, 2026-12-30, after Part B: the recall is read
+tie-aware (post hoc).** Part B scores a selection as an equal-weight
+vote of 25 learners, so many test rows share a score. The stored recall
+at 0.5% flags every row tied at the cutoff: up to 1,275 rows against a
+budget of 284, and not equally across solvers (about 950 for annealing,
+about 350 for SCIP), so the entry's prediction gain compares different
+alert counts. The result therefore also gives the expected recall at
+exactly the budget, the tied group broken at random, and mean test
+AUPRC. The entry's own reading is still reported. This was decided
+after the stored recalls were seen; no solver is rerun.

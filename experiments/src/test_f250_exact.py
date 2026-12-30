@@ -76,6 +76,29 @@ def test_the_penalty_form_prefers_m_ones():
 NL = chr(10)
 
 
+def test_a_tied_group_at_the_cutoff_is_shared():
+    y, p = np.array([1, 0, 1, 0, 0]), np.array([.9, .5, .5, .5, .1])
+    assert m.expected_recall(y, p, 1) == 0.5
+    assert np.isclose(m.expected_recall(y, p, 2), (1 + 1 / 3) / 2)
+    assert m.expected_recall(y, p, 4) == 1.0
+
+
+def test_ties_refuses_an_incomplete_result_and_changed_scores(tmp_path, monkeypatch):
+    import json
+    f = tmp_path / "f250_x.json"
+    monkeypatch.setattr(m, "OUT", f)
+    f.write_text(json.dumps({"complete": False}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="complete result"):
+        m.add_ties()
+    (tmp_path / "s.npz").write_bytes(b"x")
+    monkeypatch.setattr(m, "ROOT", tmp_path)
+    block = {"test_scores": {"path": "s.npz", "sha256": "0" * 64}}
+    f.write_text(json.dumps({"complete": True, "part_b": [
+        {"solvers": {"annealing": {"outcome": block}}}]}), encoding="utf-8")
+    with pytest.raises(RuntimeError, match="differs from its block"):
+        m.add_ties()
+
+
 def test_the_rules_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     size = "    if len(S) != m or len(set(S)) != m:" + NL
@@ -90,7 +113,11 @@ def test_the_rules_can_fail():
              "test_an_index_out_of_range_is_refused", "an index out of range"),
             ("    if gap < -1e-7:" + NL, "    if False:" + NL,
              "test_a_dual_bound_above_the_best_energy_is_refused",
-             "a dual bound above the energy")):
+             "a dual bound above the energy"),
+            ('            if hashlib.sha256(raw).hexdigest() != t["sha256"]:' + NL,
+             "            if False:" + NL,
+             "test_ties_refuses_an_incomplete_result_and_changed_scores",
+             "ties read changed scores")):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)

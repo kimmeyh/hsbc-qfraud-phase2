@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-30
 
+- **feat**: F250 `ties` mode: the recall at exactly each budget, with the group tied at the cutoff broken at random (its expectation), from the stored scores after their hashes match. Part B's votes of 25 learners tie many rows, so its stored recall at 0.5% flagged up to 4.5 times the budget; supplement to P2-A34, post hoc (#199).
 - **test**: the F256 device card's tests: the approved block (ten units, cap 300 s, every problem hashed by the dry run), the note lane's stored row, the screen rule for F204 and F256, and the device analysis paired by seed (#203).
 - **feat**: F256's approved Dirac-3S block (Sprint 38 D4 option 1; supplement to P2-A39, before any call): `f157_device_lanes.py` gains card F256, reading (a)'s logistic pool, ten calls, cap 300 s; its dry run builds and hashes all ten problems; `f256_qci_note.device_analysis` reads the device against the stored XGBoost and exact lanes. F193 and F256 pass their seeds through `qubo_proxy.seeded_weak_params`, as the pool rule requires; the values are unchanged (#203).
 - **fix**: the TFM guard skips a published figure under `against` (F253 compares with a vendor's TabPFN-4 number it did not run); a TFM lane anywhere else still needs its weight record, with a test and a red-proof mutation (#196).
