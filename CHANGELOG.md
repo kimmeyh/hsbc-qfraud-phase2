@@ -7,6 +7,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 ### 2026-12-30
 
 - **feat**: F255, red proofs in a disposable copy. `scripts/select_proofs.py --run` makes a detached worktree of HEAD at the temp folder's `qfp_proofs`, with the uncommitted and untracked files copied over it and the `.proof_copy` marker, and runs the proofs there; a stale copy is replaced at the next run's start. `injection.py` refuses to write any file in a git work tree without the marker (`check_writable`), so a stopped proof can leave a mutated guard only in the copy. `make_copy` refuses to run inside a copy or over its own tree (found when a test's `main(["--run"])` replaced the copy its own proof run was using). The marker is ignored and a test holds it untracked. Each refusal has a test and a red proof (Issue #195, Sprint 38 Task A).
+- **feat**: F253 entry P2-A33 and its module `experiments/phase2/src/f253_external_best.py`, before any run: our best lanes (LightGBM on IEEE-CIS, CatBoost and XGBoost on ULB) and the CVQBoost proxy under three published protocols (Han and Wu's IEEE-CIS 60/20/20; Uddin et al.'s 72/8/20 on IEEE-CIS and on ULB with duplicates kept), each read against the published figure by a 10-seed t-interval rule, with a reference run where the rule must not fire. The split refusals have tests and red proofs (Issue #196, Sprint 38 Task B).
 
 ### 2026-12-29
 

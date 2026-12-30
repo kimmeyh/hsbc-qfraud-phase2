@@ -1374,3 +1374,71 @@ run against 120 minutes to choose its size (for example
 `PREREGISTRATION_FINAL.md` line 866) are not changed by this entry.
 Metered caps (Criterion H) are not changed. Entries already written keep
 their caps. The rule is also in `docs/SPRINT_PLANNING.md`.
+
+### P2-A33. 2026-12-30: Our best lanes under three published protocols (F253)
+
+- **Filed section**: 6, a new experiment, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F253 run (Sprint 38 Task B, #196). Labeled
+exploratory. Zero metered seconds.
+
+**Learning question (P2-A10).** Under each published protocol, does any
+lane of ours beat the published best? Yes: a prediction gain, labeled
+with its lane (classical or quantum-inspired), read only under that
+protocol. No: the published figure is the bar every later lane must
+clear, now measured under its own split. A large gap between protocols
+on the same data teaches how much a protocol, not a model, moves the
+figure.
+
+**Published figures (primary-source search, 2026-12-29 and 30).**
+- IEEE-CIS, stratified random 60/20/20: Han and Wu, arXiv 2606.10393
+  (2026), LightGBM AUPRC 0.6480 (XGBoost 0.6402, best fusion 0.6699).
+  Seed, AP method and code not stated.
+- IEEE-CIS, stratified random 80/20 with 10% of the 80% as validation:
+  Uddin et al., Risks 14(12):274 (2026), doi:10.3390/risks14120274,
+  LightGBM PR-AUC 0.874 +/- 0.002 (XGBoost 0.866), 432 features without
+  entity-key aggregates. Duplicates not addressed. The same paper's
+  time-ordered split gives LightGBM 0.553.
+- ULB, the same 80/20 split: Uddin et al., XGBoost PR-AUC 0.874 +/-
+  0.022 over three splits; the counts imply duplicates were kept. The
+  highest ULB figure found is vendor-published (Prior Labs' TabPFN-4
+  cookbook, 5-fold mean 0.8884, hosted model); it is recorded beside the
+  run, not run.
+- No published result found meets all of this project's leakage rules
+  (duplicates removed, several seeds, validation-only tuning, step-wise
+  AP). The run therefore reproduces each protocol as written.
+
+**Fixed now.**
+- **Protocols** (`f253_external_best.PROTOCOLS`): `ieee_hw` (60/20/20,
+  duplicates removed), `ieee_uddin` (72/8/20, duplicates removed),
+  `ulb_uddin` (72/8/20, duplicates kept, as the paper's counts imply;
+  the test rows with an exact copy in training are counted per seed).
+- **Lanes**: LightGBM (our best on IEEE-CIS, F174), CatBoost (our best
+  on ULB, F166), XGBoost on ULB (the published best's algorithm), and the
+  CVQBoost proxy; F166's grids; each configuration fitted on the
+  training part and chosen on validation AUPRC, the chosen one refitted
+  on training plus validation and scored once on test (F174's `lane`).
+- **Features**: IEEE-CIS uses F174's pipeline (entity-key aggregates
+  fitted per fold on training rows, then the item-4 controls), not the
+  papers'; ULB its 30 raw columns. This difference is reported with
+  every comparison.
+- **Seeds**: 42-51 vary the split, the model random state and the
+  proxy's ranking subsample.
+- **Rule**: a lane beats a published figure when the lower bound of the
+  95% t-interval of (ours - published) over the 10 seeds is above 0; it
+  is below when the upper bound is under 0; otherwise not separated.
+- **Reference, run first** (`reference`): LightGBM against itself under
+  `ieee_hw`, model random states s and s+100 on the splits of seeds 42
+  and 43. The rule must not fire there; if it does, the rule is
+  redesigned before the main run reads.
+- **Refusals**: a split whose parts share or lose a row, and a split
+  whose part's fraud rate departs from the file's by more than 0.001
+  (`require_disjoint`, `require_stratified`), each with a test proven
+  red.
+- **Outcome blocks** at 0.1%, 0.5% and 5% on every test row scored.
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 150-minute
+  task estimate: 7.5 hours per protocol run.
+- Module `experiments/phase2/src/f253_external_best.py`; results
+  `experiments/phase2/results/f253_reference.json` and
+  `f253_<protocol>.json`; reference page `docs/phase2/EXTERNAL_BEST.md`.
