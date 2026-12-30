@@ -385,11 +385,16 @@ def test_the_copy_holds_the_working_tree_and_the_marker(tmp_path):
 def test_a_staged_rename_leaves_no_old_file_in_the_copy(tmp_path):
     import subprocess
     repo = _repo(tmp_path)
-    subprocess.run(["git", "mv", "kept.txt", "moved.txt"], cwd=repo,
-                   check=True, capture_output=True)
+    # Its own text: the fixture's files are identical, so git would pair
+    # the new name with the deleted file and still list the old one.
+    (repo / "old.txt").write_text("only this file says so", encoding="utf-8")
+    for cmd in (["add", "old.txt"],
+                ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q",
+                 "-m", "y", "--", "old.txt"], ["mv", "old.txt", "moved.txt"]):
+        subprocess.run(["git", *cmd], cwd=repo, check=True, capture_output=True)
     dest = sp.make_copy(tmp_path / "copy", root=repo)
     assert (dest / "moved.txt").is_file()
-    assert not (dest / "kept.txt").exists()
+    assert not (dest / "old.txt").exists()
 
 
 def test_the_copy_keeps_lf_under_autocrlf(tmp_path):

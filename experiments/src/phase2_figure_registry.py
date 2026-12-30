@@ -506,8 +506,6 @@ REGISTERED: dict[str, dict[str, str]] = {
     "F246_TFM.md": {
         "2.1": "the timed seed's two lanes in f246_timing.json (6,619.2 + "
                "1,037.3 s) in hours; recomputed 2026-12-30",
-        "0.011": "TabICL's seed 43 minus seed 42 month-4 AUPRC in "
-                 "f246_tfm.json (0.4916 - 0.4808); recomputed 2026-12-30",
         "1.9": "the timed seed's seconds in f246_timing.json (seed_s "
                "6930.4) in hours; recomputed 2026-12-30",
         "0.1389": "LightGBM's recall at 0.5%, quoted from "
@@ -546,8 +544,6 @@ REGISTERED: dict[str, dict[str, str]] = {
               "seeds, mean and 95% t interval, from f256_qci_note.json; "
               "recomputed 2026-12-30"
            for f in ("0.034", "-0.055", "0.124")},
-        "0.970": "the smoke run's XGBoost ROC-AUC, quoted from the "
-                 "disclosure to P2-A39",
         "17.7": "f218_device.price(435)'s expected seconds per call; "
                 "recomputed 2026-12-30",
         **{f: "a ten-seed mean of one lane's stored metric in "
