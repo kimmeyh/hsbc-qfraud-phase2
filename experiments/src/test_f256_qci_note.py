@@ -34,10 +34,9 @@ def test_reading_a_is_balanced_and_b_reaches_its_size():
     assert set(a) <= set(POOL) and set(b) <= set(POOL)
 
 
-def test_gp_runs_on_reading_b_for_three_seeds_only():
+def test_gp_runs_on_reading_a_only():
     assert m.weak_types("a", 50) == m.WEAK
-    assert m.weak_types("b", 42) == m.WEAK
-    assert "gp" not in m.weak_types("b", 45)
+    assert "gp" not in m.weak_types("b", 42)
 
 
 def test_the_tie_rule():

@@ -1843,3 +1843,12 @@ smoke run scored seed 42 reading (a) with two weak types on test rows
 (note-protocol ROC-AUC: XGBoost 0.970, QBoost `lg` 0.944, `nb` 0.908,
 their union 0.941). The entry's reference line on XGBoost (near 0.974)
 was written after that output was seen. The run recomputes every row.
+
+**Supplement to P2-A39, 2026-12-30: no gp pool on reading (b).** The
+gp pool on reading (b) (435 Gaussian-process learners on about 2,400
+rows) held 17 GB before it finished: each fitted learner keeps several
+2,400 x 2,400 matrices. It exhausted the machine twice and stopped the
+sprint's other runs. Reading (b) therefore runs the `lg`, `dct` and
+`nb` pools and their union on all ten seeds, and no gp pool; reading (a)
+keeps all four types and their union. The cut is a cost limit, set
+before any reading (b) result was seen.

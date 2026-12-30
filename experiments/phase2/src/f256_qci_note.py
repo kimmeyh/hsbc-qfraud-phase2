@@ -57,9 +57,11 @@ NOTE = {"accuracy": 0.84, "roc_auc": 0.87,
         "xgboost": {"precision": 0.87, "recall": 0.78}}
 CAP_S = 6 * 3600                  # P2-A32: max(4 h, 3 x 120 min)
 # A Gaussian-process learner took 5.9 s on 2,400 rows (2026-12-30), so a
-# 435-learner gp pool on reading (b) costs about 43 minutes per seed. On
-# reading (b) the gp and union pools run on these seeds only (P2-A39).
-GP_B_SEEDS = (42, 43, 44)
+# 435-learner gp pool on reading (b) costs about 43 minutes per seed, and
+# each fitted learner keeps several 2,400 x 2,400 matrices: the pool took
+# 17 GB before it finished and exhausted the machine. So reading (b) runs
+# no gp pool; its union is of the other three (P2-A39 supplement).
+GP_B_SEEDS = ()
 
 
 # ------------------------------------------------------------- refusals
@@ -163,7 +165,7 @@ def run_seed(df, seed: int) -> list[dict]:
         clfs = pools(X[s_tr], y[s_tr], seed, types)
         ev = {"sub": X[s_te], "real": X[F["test"]]}
         lanes = {}
-        for pool in (types + ("union",) if types == WEAK else types):
+        for pool in types + ("union",):
             use = list(clfs.values()) if pool == "union" else [clfs[pool]]
             lanes[f"qboost_{pool}"] = qboost_scores(use, X[s_tr], y[s_tr], ev)
         xgb = XGBClassifier(random_state=seed).fit(X[s_tr], y[s_tr])
