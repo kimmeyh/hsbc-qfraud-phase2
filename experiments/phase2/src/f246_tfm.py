@@ -317,6 +317,10 @@ def run() -> None:
         if time.perf_counter() - t0 > CAP_S:
             meta["stopped_at_cap"] = True
             break
+    missing = set(seeds) - {r["seed"] for r in rows}
+    if missing and not meta.get("stopped_at_cap"):
+        raise RuntimeError(f"seeds {sorted(missing)} have no row and the cap "
+                           "was not reached; the run is not complete")
     doc = _doc(rows, meta, complete=True)
     doc["analysis"] = analyze(rows)
     provenance.write_result(OUT, doc, __file__, [r["seed"] for r in rows], rid)

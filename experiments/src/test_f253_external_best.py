@@ -77,6 +77,25 @@ def test_the_beats_rule_reads_the_interval():
     assert m.beats([0.70], 0.65)["verdict"] == "too few seeds"
 
 
+def test_the_cap_stops_before_a_seed_that_would_cross_it():
+    assert not m.at_cap([])
+    assert not m.at_cap([{"minutes": 70.0}] * 5)      # 350 + 70 <= 450
+    assert m.at_cap([{"minutes": 70.0}] * 6)          # 420 + 70 > 450
+
+
+def test_finalize_refuses_a_run_under_the_cap(tmp_path, monkeypatch):
+    import json
+    f = tmp_path / "f253_x.json"
+    f.write_text(json.dumps({"complete": False,
+                             "rows": [{"minutes": 70.0}] * 2}), encoding="utf-8")
+    monkeypatch.setattr(m, "out_path", lambda protocol: f)
+    with pytest.raises(SystemExit, match="fits under the cap"):
+        m.finalize("ieee_hw")
+    f.write_text(json.dumps({"complete": True, "rows": []}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="already complete"):
+        m.finalize("ieee_hw")
+
+
 def test_the_rules_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     for old, new, node, label in (
@@ -88,7 +107,10 @@ def test_the_rules_can_fail():
              "        if False:\n", "test_an_unstratified_split_is_refused",
              "an unstratified split"),
             ("    elif iv[\"lo\"] > 0:\n", "    elif False:\n",
-             "test_the_beats_rule_reads_the_interval", "beats never read")):
+             "test_the_beats_rule_reads_the_interval", "beats never read"),
+            ("    if not at_cap(rows):\n", "    if False:\n",
+             "test_finalize_refuses_a_run_under_the_cap",
+             "finalize ended a run under the cap")):
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)

@@ -30,6 +30,12 @@ differs (XGBoost on ULB), and the CVQBoost proxy.
     <venv python> experiments/phase2/src/f253_external_best.py reference
     <venv python> experiments/phase2/src/f253_external_best.py run PROTOCOL
     <venv python> experiments/phase2/src/f253_external_best.py analyze PROTOCOL
+    <venv python> experiments/phase2/src/f253_external_best.py finalize PROTOCOL
+
+A run stops before a seed that would take it past the cap (its saved
+seeds' minutes plus their mean). `finalize` closes a run that was
+stopped from outside at the cap: it refuses unless the next seed would
+have crossed the cap, so it cannot end a run early.
 
 Zero metered seconds. Writes `experiments/phase2/results/f253_<protocol>.json`
 through `provenance.write_result` after every seed; resumable by seed.
@@ -54,6 +60,7 @@ LONG_RUN = True
 SEEDS = tuple(range(42, 52))
 PREVALENCE_TOL = 0.001        # each part's fraud rate within 0.1 point
 LEVEL = 0.95
+CAP_S = 7.5 * 3600            # P2-A33: P2-A32's cap, per protocol run
 
 PROTOCOLS = {
     "ieee_hw": {
@@ -305,6 +312,7 @@ def reference() -> None:
                          pred_dir=pred_dir("reference"))
         rows.append({"split_seed": seed, "a_auprc": a["test"]["auprc"],
                      "b_auprc": b["test"]["auprc"],
+                     "a_outcome": a["outcome"], "b_outcome": b["outcome"],
                      "a_params": a["chosen_params"],
                      "b_params": b["chosen_params"]})
         print(rows[-1], flush=True)
@@ -331,6 +339,9 @@ def run(protocol: str) -> None:
     for seed in SEEDS:
         if seed in {r["seed"] for r in rows}:
             continue
+        if at_cap(rows):
+            meta["stopped_at_cap"] = cap_record(rows)
+            break
         t0 = time.perf_counter()
         r = seed_run(seed, seed_data(df, label, seed, protocol), p["lanes"],
                      protocol)
@@ -339,27 +350,73 @@ def run(protocol: str) -> None:
         provenance.write_result(out, _doc(protocol, rows, meta), __file__,
                                 [x["seed"] for x in rows], rid)
         print(f"seed {seed} done, {r['minutes']} min", flush=True)
+    missing = set(SEEDS) - {r["seed"] for r in rows}
+    if missing and "stopped_at_cap" not in meta:
+        raise RuntimeError(f"seeds {sorted(missing)} have no row and the cap "
+                           "was not reached; the run is not complete")
     doc = _doc(protocol, rows, meta, complete=True)
     doc["analysis"] = analyze(rows, protocol)
     provenance.write_result(out, doc, __file__, [x["seed"] for x in rows], rid)
     print("complete", flush=True)
 
 
+def at_cap(rows: list[dict]) -> bool:
+    """True when one more seed, at the saved seeds' mean, would pass the
+    cap."""
+    if not rows:
+        return False
+    m = [r["minutes"] for r in rows]
+    return (sum(m) + float(np.mean(m))) * 60 > CAP_S
+
+
+def cap_record(rows: list[dict]) -> dict:
+    m = [r["minutes"] for r in rows]
+    return {"cap_minutes": CAP_S / 60, "minutes_used": round(sum(m), 2),
+            "mean_seed_minutes": round(float(np.mean(m)), 2),
+            "seeds_done": len(m)}
+
+
+def finalize(protocol: str) -> None:
+    """Close a run stopped from outside at the cap: mark it complete with
+    its analysis on the saved seeds. Refused for a complete result, and
+    for a run whose next seed would still have fitted under the cap."""
+    import provenance
+    out = out_path(protocol)
+    doc = json.loads(out.read_text(encoding="utf-8"))
+    if doc.get("complete") is True:
+        raise SystemExit(f"{out.name} is already complete")
+    rows = doc["rows"]
+    if not at_cap(rows):
+        raise SystemExit(f"{out.name}: the next seed fits under the cap "
+                         f"({cap_record(rows)}); resume the run instead")
+    rid, resume = provenance.start(out)
+    if not resume:
+        raise SystemExit(f"{out.name}: not this run's sidecar; nothing done")
+    meta = {"exact_duplicates_removed": doc.get("exact_duplicates_removed"),
+            "stopped_at_cap": cap_record(rows)}
+    new = _doc(protocol, rows, meta, complete=True)
+    new["analysis"] = analyze(rows, protocol)
+    provenance.write_result(out, new, __file__, [r["seed"] for r in rows], rid)
+    print(json.dumps(new["stopped_at_cap"]), flush=True)
+
+
 def main(argv=None) -> int:
     args = list(argv or sys.argv[1:]) or [""]
     mode = args[0]
-    if mode in ("run", "analyze"):
+    if mode in ("run", "analyze", "finalize"):
         if len(args) < 2 or args[1] not in PROTOCOLS:
             raise SystemExit(f"protocol required: {' | '.join(PROTOCOLS)}")
         if mode == "run":
             run(args[1])
+        elif mode == "finalize":
+            finalize(args[1])
         else:
             doc = json.loads(out_path(args[1]).read_text(encoding="utf-8"))
             print(json.dumps(analyze(doc["rows"], args[1]), indent=1))
     elif mode == "reference":
         reference()
     else:
-        raise SystemExit("mode required: reference | run | analyze")
+        raise SystemExit("mode required: reference | run | analyze | finalize")
     return 0
 
 

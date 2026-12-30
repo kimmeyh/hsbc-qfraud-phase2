@@ -133,6 +133,8 @@ def run() -> dict:
     for seed in SEEDS:
         rows.append(seed_row(seed, grid))
         f224.require_within_cap(time.perf_counter() - t0, CAP_S)
+    if [r["seed"] for r in rows] != list(SEEDS):
+        raise RuntimeError("not every seed has a row; the run is not complete")
     a = [r["test_auprc"] for r in rows]
     summary = {"mean_test_auprc": float(np.mean(a)),
                "min_test_auprc": float(min(a)), "max_test_auprc": float(max(a)),
