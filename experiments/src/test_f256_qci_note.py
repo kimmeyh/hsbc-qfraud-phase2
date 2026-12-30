@@ -45,6 +45,24 @@ def test_the_tie_rule():
     assert m.verdict([0.05, -0.06, 0.04, -0.05])["verdict"] == "not separated"
 
 
+def test_the_device_analysis_pairs_by_seed_with_the_stored_lanes():
+    import json
+    rows = [r for r in json.loads(m.OUT.read_text(encoding="utf-8"))["rows"]
+            if r["reading"] == "a"]
+    dev = [{"seed": r["seed"], "max_weight_gap_to_exact": 0.0,
+            "objective_best": 1.0, "objective_exact": 1.0,
+            "device": {"note": {"auroc": r["lanes"]["qboost_lg"]
+                                ["note_protocol"]["roc_auc"]},
+                       "test": {"auroc": r["lanes"]["qboost_lg"]
+                                ["real_rate"]["roc_auc"]}}}
+           for r in reversed(rows)]        # order must not matter
+    a = m.device_analysis(dev)
+    same = a["device_minus_qboost_lg_roc_auc"]["note_protocol"]
+    assert same["mean"] == 0.0 and same["verdict"] == "tie"
+    got = a["device_minus_xgboost_roc_auc"]["real_rate"]
+    assert np.isclose(got["mean"], m.analyze(rows)["a"]["lg"]["real_rate"]["mean"])
+
+
 def test_the_rules_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     for old, new, node, label in (

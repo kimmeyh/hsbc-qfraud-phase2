@@ -124,7 +124,7 @@ def pool(d: dict, seed: int) -> dict:
     import qubo_proxy as qp
     y = np.where(d["ytr"] == 1, 1, -1)
     clf = qp.build_pool(d["Xtr"], y, 3, "xgb", "sequential",
-                        weak_params={"random_state": int(seed), "n_jobs": 1},
+                        weak_params=qp.seeded_weak_params(seed, {"n_jobs": 1}),
                         lambda_coef=LAMBDA * len(y))
     H = {k: qp.h_matrix(clf, d[x]) for k, x in
          (("tr", "Xtr"), ("va", "Xva"), ("te", "Xte")) if len(d[x])}

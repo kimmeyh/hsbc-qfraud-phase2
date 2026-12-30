@@ -3,7 +3,9 @@ repeated under its own protocol, then at the real fraud rate.
 
 The entry is P2-A39 in `experiments/phase2/PREREGISTRATION_AMENDMENTS.md`,
 committed before this module's first run. Run for learning (P2-A10).
-Zero metered seconds; the optional Dirac-3S block is not in this module.
+Zero metered seconds here; the approved Dirac-3S block (Sprint 38 D4) is
+sent by `f157_device_lanes.py --card F256`, which builds each problem with
+`device_unit` below.
 
 The note (QCi, "Fraud Detection using QCi's Dirac-3", July 2024): QBoost
 weights on weak classifiers of one or two features (logistic regression,
@@ -117,9 +119,9 @@ def pools(Xs, ys, seed: int, types=WEAK) -> dict:
     out = {}
     for wt in types:
         # GaussianNB takes no random_state; the other three do.
-        params = {} if wt == "nb" else {"random_state": int(seed)}
         out[wt] = qp.build_pool(Xs, y, SCHEDULE, wt, "sequential",
-                                weak_params=params)
+                                weak_params={} if wt == "nb" else
+                                qp.seeded_weak_params(seed))
     return out
 
 
@@ -192,6 +194,42 @@ def run_seed(df, seed: int) -> list[dict]:
             f"{k} {v['note_protocol']['roc_auc']:.3f}/{v['real_rate']['auprc']:.3f}"
             for k, v in out.items()), flush=True)
     return rows
+
+
+def device_unit(seed: int) -> dict:
+    """Reading (a)'s logistic pool for one seed, built and scored as
+    `run_seed` does. The caller intercepts the solve."""
+    from sklearn.model_selection import train_test_split
+    F = folds(load(), seed)
+    X, y = F["X"], F["y"]
+    sub = subsample(y, F["train"], "a", seed)
+    s_tr, s_te = train_test_split(sub, test_size=0.20, stratify=y[sub],
+                                  random_state=seed)
+    clf = pools(X[s_tr], y[s_tr], seed, ("lg",))["lg"]
+    s = qboost_scores([clf], X[s_tr], y[s_tr],
+                      {"sub": X[s_te], "real": X[F["test"]]})
+    return {"tests": {"test": (y[F["test"]], s["real"]),
+                      "note": (y[s_te], s["sub"])},
+            "n_learners": s["n_learners"]}
+
+
+def device_analysis(dev_rows: list[dict]) -> dict:
+    """The device lane under the entry's equality rule, against the stored
+    XGBoost and the stored exact proxy, reading (a), same seeds."""
+    doc = json.loads(OUT.read_text(encoding="utf-8"))
+    base = {r["seed"]: r["lanes"] for r in doc["rows"] if r["reading"] == "a"}
+    out = {}
+    for ref in ("xgboost", "qboost_lg"):
+        out[f"device_minus_{ref}_roc_auc"] = {
+            where: verdict([r["device"][k]["auroc"]
+                            - base[r["seed"]][ref][where]["roc_auc"]
+                            for r in dev_rows])
+            for where, k in (("note_protocol", "note"), ("real_rate", "test"))}
+    out["max_weight_gap_to_exact"] = max(r["max_weight_gap_to_exact"]
+                                         for r in dev_rows)
+    out["objective_minus_exact"] = [r["objective_best"] - r["objective_exact"]
+                                    for r in dev_rows]
+    return out
 
 
 # ------------------------------------------------------------- reading

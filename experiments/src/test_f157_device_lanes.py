@@ -156,11 +156,12 @@ def test_the_reproduce_refusal_can_fail():
            "a problem that is not the lane's accepted")
 
 
-def test_only_f204_reports_the_screen_and_the_others_enforce_it():
+def test_f204_and_f256_report_the_screen_and_the_others_enforce_it():
     """P2-A29: F204 sends a unit that fails the screen and stores the
     screen; F205 and F206 still refuse it; an unnamed rule is refused."""
     bad = {"pass": False}
-    assert lanes.screen_gate(lanes.CARDS["F204"], bad) is bad
+    for card in ("F204", "F256"):          # F256: P2-A39's supplement
+        assert lanes.screen_gate(lanes.CARDS[card], bad) is bad
     for card in ("F205", "F206"):
         with pytest.raises(RuntimeError, match="screen fails"):
             lanes.screen_gate(lanes.CARDS[card], bad)
@@ -168,9 +169,29 @@ def test_only_f204_reports_the_screen_and_the_others_enforce_it():
         lanes.screen_gate({}, bad)
 
 
+def test_the_f256_block_is_the_approved_one():
+    """Sprint 38 D4 option 1: ten calls, cap 300 s, and every problem
+    built and hashed by the dry run, so none is sent unchecked."""
+    cfg = lanes.CARDS["F256"]
+    assert lanes.units("F256") == [("ulb_note", s) for s in range(42, 52)]
+    assert cfg["cap_s"] == 300.0
+    assert tuple(cfg["dry_seeds"]) == lanes.SEEDS
+
+
+def test_the_note_lane_reads_its_own_stored_row():
+    import f256_qci_note as f256
+    import json
+    rows = json.loads(f256.OUT.read_text(encoding="utf-8"))["rows"]
+    want = next(r for r in rows if r["seed"] == 42 and r["reading"] == "a")
+    assert lanes.stored_auprc("ulb_note", 42) == \
+        want["lanes"]["qboost_lg"]["real_rate"]["auprc"]
+    with pytest.raises(RuntimeError, match="no stored proxy row"):
+        lanes.stored_auprc("ulb_note", 7)
+
+
 def test_the_screen_rule_can_fail():
     _proof('    if mode == "enforce":', "    if False:",
-           "test_only_f204_reports_the_screen_and_the_others_enforce_it",
+           "test_f204_and_f256_report_the_screen_and_the_others_enforce_it",
            "an enforcing card sent a unit that fails the screen")
 
 

@@ -1,4 +1,5 @@
-"""F205, F204 and F206 (Sprint 37 Tasks B, L and M): F157's CVQBoost proxy
+"""F205, F204 and F206 (Sprint 37 Tasks B, L and M) and F256's device
+block (Sprint 38 Task I, D4): F157's CVQBoost proxy
 lanes fitted on Dirac-3S, each block approved on its own (Criterion H).
 
 The entries are P2-A23 (F205, IEEE-CIS), P2-A24 (F204, ULB) and P2-A25
@@ -64,6 +65,12 @@ CARDS = {
              "screen": "report"},
     "F206": {"datasets": SPECTRA, "cap_s": 1300.0, "entry": "P2-A25",
              "screen": "enforce"},
+    # Sprint 38 D4 option 1 (2026-12-30): QCi's note, reading (a)'s
+    # logistic pool. The dry run builds all ten problems.
+    "F256": {"datasets": ("ulb_note",), "cap_s": 300.0,
+             "entry": "P2-A39 (device supplement)", "screen": "report",
+             "sprint": 38, "config": "f256 reading (a), pool lg",
+             "dry_seeds": SEEDS},
 }
 
 
@@ -122,6 +129,13 @@ def require_reproduces(exact: float, stored: float, tol: float = REPRODUCE_TOL) 
 
 def stored_auprc(dataset: str, seed: int) -> float:
     """The proxy lane's recorded test AUPRC for one unit."""
+    if dataset == "ulb_note":
+        import f256_qci_note as f256
+        d = json.loads(f256.OUT.read_text(encoding="utf-8"))
+        for r in d["rows"]:
+            if r["seed"] == seed and r["reading"] == "a":
+                return float(r["lanes"]["qboost_lg"]["real_rate"]["auprc"])
+        raise RuntimeError(f"no stored proxy row for {dataset} seed {seed}")
     f = {"ieee_cis": "f174_ieee_algorithms", "ulb": "f166_ulb_algorithms"}.get(
         dataset, "f157_spectra_algorithms")
     d = json.loads((RESULTS / f"{f}.json").read_text(encoding="utf-8"))
@@ -192,6 +206,10 @@ def fit_unit(dataset: str, seed: int, solver=None) -> dict:
             f = f166.fit_proxy(CONFIG, seed, f166.parallel_ok())
             tests = {"test": (f["yte"], f["p_te"])}
             val = (f["yva"], f["p_va"])
+        elif dataset == "ulb_note":
+            import f256_qci_note as f256
+            f = f256.device_unit(seed)
+            tests, val = f["tests"], None
         elif dataset == "ieee_cis":
             import f174_ieee_algorithms as f174
             g = ieee_fold()
@@ -230,13 +248,14 @@ def unit_name(dataset: str, seed: int) -> str:
 # ------------------------------------------------------------- scoring
 def scored(name: str, seed: int, tests: dict) -> dict:
     import outcome_record as orec
-    from sklearn.metrics import average_precision_score
+    from sklearn.metrics import average_precision_score, roc_auc_score
     out = {}
     for k, (y, p) in tests.items():
         y = np.asarray(y).astype(int)
         ok = 0 < y.sum() < len(y)
         out[k] = {"n": int(len(y)), "positives": int(y.sum()),
                   "auprc": float(average_precision_score(y, p)) if ok else None,
+                  "auroc": float(roc_auc_score(y, p)) if ok else None,
                   "outcome": orec.record(f"{name}_{k}", seed, y, p) if ok else None}
     return out
 
@@ -303,9 +322,10 @@ def dry_run(card: str) -> dict:
     cfg = require_card(card)
     path = dry_path(card)
     rid, _ = provenance.start(path, resumable=False)
+    dry_seeds = cfg.get("dry_seeds", DRY_SEEDS)
     rows, n_by = [], {}
     for ds in cfg["datasets"]:
-        for seed in DRY_SEEDS:
+        for seed in dry_seeds:
             t0 = time.perf_counter()
             u = fit_unit(ds, seed)
             J, C = u["problem"]["J"], u["problem"]["C"]
@@ -329,17 +349,19 @@ def dry_run(card: str) -> dict:
             # reported here; the metered run enforces it (P2-A23 to P2-A25)
             print(rows[-1]["unit"], len(C), round(ex[key]["auprc"], 6), stored,
                   scr["pass"], rows[-1]["seconds"], flush=True)
-    if len(rows) != len(cfg["datasets"]) * len(DRY_SEEDS):
+    if len(rows) != len(cfg["datasets"]) * len(dry_seeds):
         raise RuntimeError(f"{len(rows)} dry-run units built")
     blk = block_quote(n_by)
     blk["cap_s"] = cfg["cap_s"]
     blk["screen_failures"] = [r["unit"] for r in rows if not r["screen"]["pass"]]
-    doc = {"card": card, "sprint": 37, "phase": 2, "evidence_tag": "SIM",
+    doc = {"card": card, "sprint": cfg.get("sprint", 37), "phase": 2,
+           "evidence_tag": "SIM",
            "metered_seconds": 0, "kind": "dry run", "device_type": DEVICE,
            "entry": f"experiments/phase2/PREREGISTRATION_AMENDMENTS.md {cfg['entry']}",
-           "settings": SETTINGS, "config": CONFIG, "dry_seeds": list(DRY_SEEDS),
+           "settings": SETTINGS, "config": cfg.get("config", CONFIG),
+           "dry_seeds": list(dry_seeds),
            "rows": rows, "block": blk, "complete": True}
-    return provenance.write_result(path, doc, __file__, list(DRY_SEEDS), rid)
+    return provenance.write_result(path, doc, __file__, list(dry_seeds), rid)
 
 
 # -------------------------------------------------------------- metered
@@ -400,11 +422,15 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
     spent = sum(float(r.get("metered_seconds") or 0) for r in rows)
 
     def save(complete=False):
-        doc = {"card": card, "sprint": 37, "phase": 2, "evidence_tag": "HW",
-               "device_type": DEVICE, "settings": SETTINGS, "config": CONFIG,
+        doc = {"card": card, "sprint": cfg.get("sprint", 37), "phase": 2,
+               "evidence_tag": "HW", "device_type": DEVICE,
+               "settings": SETTINGS, "config": cfg.get("config", CONFIG),
                "entry": f"experiments/phase2/PREREGISTRATION_AMENDMENTS.md {cfg['entry']}",
                "cap_s": cfg["cap_s"], "metered_seconds": round(spent, 3),
                "rows": rows, "complete": complete}
+        if complete and card == "F256":
+            import f256_qci_note as f256
+            doc["analysis"] = f256.device_analysis(rows)
         provenance.write_result(out, doc, __file__, list(SEEDS), run_id)
 
     for ds, seed in units(card):
