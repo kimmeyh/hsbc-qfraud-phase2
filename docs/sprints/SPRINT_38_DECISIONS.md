@@ -173,3 +173,50 @@ returns when a reader is named.
 
 **Answer (team lead, 2026-12-27): option 2** ("d3. 2"). F199 moves to
 HOLD (no submission known).
+
+## D4. Is F256's optional Dirac-3S block run?
+Written 2026-12-30 in Phase 4, after F256's proxy run finished
+(`docs/phase2/F256_QCI_NOTE.md`). Asked at the Manual Validation
+handover, as late as possible (Criterion H; the team lead's
+2026-12-27 instruction to ask questions late).
+**What.** F256's card names an optional block: 10 Dirac-3S calls, one
+per seed (42-51), on reading (a)'s best pool, re-quoted from its
+variable count and shown for approval. The best pool on reading (a)
+is the logistic-regression pool, 435 variables. The proxy run already
+answers the card's question: QBoost is below XGBoost in ROC-AUC on
+every pool, both readings, both test sets (20 of 20 intervals below 0),
+and XGBoost (0.976) is far above the note's 0.87.
+**Why it matters.**
+- Running it tests whether the device reproduces the exact solve at
+  435 variables on ULB. F204 already showed that on ULB at 833
+  variables (device minus exact AUPRC -0.00013), and F206 and F208
+  showed it on other lanes. The proxy solves the same QUBO exactly, so
+  the device reaches the same objective at best; it cannot turn
+  "below" into a tie except by chance.
+- Declining keeps the seconds for a block with a learning question the
+  proxy cannot answer. The card is complete either way (its card text:
+  "Declining the block leaves the card complete").
+**Kind per option.**
+- Option 1: planned work (a device confirmation run for learning,
+  P2-A10).
+- Option 2: closure of the optional part; the card's question is
+  answered by the proxy.
+**Cost per option.**
+- Option 1: 10 calls; `f218_device.price(435)` gives 17.7 s expected
+  and 26.5 s high per call, so 177 s expected, 265 s high, and a cap of
+  300 metered seconds (F204 measured 31-34 s per call at 833 variables,
+  where the same price gives 31.1 s expected). About 30 active minutes
+  and 2 files (a device module run through `device_store.py`, and the
+  result document). The balance read 6,362 s on 2026-12-14; it is
+  re-read before the first call.
+- Option 2: 0 metered seconds; about 2 minutes (a line in
+  `docs/phase2/F256_QCI_NOTE.md`).
+**Recommendation: 2.** The device cannot change the verdict by design,
+and four earlier device lanes already show it equals the exact solve.
+The seconds have more value on a question the proxy cannot answer.
+**Options.**
+
+1. Run the block: 10 Dirac-3S calls on reading (a)'s logistic pool
+   (435 variables), seeds 42-51, cap 300 metered seconds, the balance
+   read before and after.
+2. Do not run the block; F256 closes on the proxy result.
