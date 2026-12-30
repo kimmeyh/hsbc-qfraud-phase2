@@ -1,0 +1,3 @@
+2026-12-30T14:31:54.375037+00:00  INTENT f256_ulb_note_45_a1 vars=435 samples=8 expected=26.5 balance=6281 attempt=1
+2026-12-30T14:33:05.014696+00:00  OK job_id=6b3515e3e01c0036d8cdc4cc
+2026-12-30T14:33:05.128932+00:00  BALANCE after=6229 cost=52.0

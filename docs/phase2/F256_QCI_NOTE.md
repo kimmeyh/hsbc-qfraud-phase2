@@ -3,8 +3,8 @@
 Sprint 38 Task I (#203). Entry P2-A39. Module
 `experiments/phase2/src/f256_qci_note.py`; result
 `experiments/phase2/results/f256_qci_note.json`. Labeled exploratory.
-Zero metered seconds: QBoost is the classical proxy (the QUBO solved
-exactly), not Dirac-3.
+The main run is the classical proxy (the QUBO solved exactly), zero
+metered; a Dirac-3S block on one pool spent 264 metered seconds.
 
 ## BLUF
 
@@ -89,22 +89,35 @@ than XGBoost's, and every metric above the note's. The Gaussian-process
 pool does not: its accuracy (0.581), precision (0.737) and recall
 (0.253) are all below XGBoost's and below the note's.
 
-## The optional Dirac-3S block
+## The Dirac-3S block (6 of 10 seeds)
 
-P2-A39 names an optional device block: 10 calls on the best pool under
-the note's protocol. The best pool is the logistic pool on reading (a)
-(435 variables) and the union on reading (b) (1,305 variables). The
-block is a Criterion H decision (`docs/sprints/SPRINT_38_DECISIONS.md`)
-and is not run without approval. The proxy solves the same QUBO
-exactly, so a device run reaches the same objective at best. A worse
-objective can score differently on test rows by chance, not by design,
-so the block would test the device, not the note's comparison.
+Approved as Sprint 38 D4 option 1: ten calls on reading (a)'s logistic
+pool (435 variables), cap 300 metered seconds. Result
+`experiments/phase2/results/f256_device.json`; dry run
+`experiments/phase2/results/f256_device_dry_run.json`.
+
+- **Measured [HW]. The device reproduces the exact solve, so the proxy
+  stands for it on the note's problem.** On seeds 42, 43 and 45-48, the
+  largest weight gap to the exact solve is 5.0e-5, and device minus
+  proxy ROC-AUC is 0 on the note's test rows and under 1e-5 at the real
+  rate: a tie by the entry's rule.
+- **The device lane is below XGBoost too**: ROC-AUC -0.012 (-0.024 to
+  -0.0004) under the note's protocol and -0.009 (-0.012 to -0.005) at
+  the real rate. So the note's tie is not explained by our using a
+  proxy in place of Dirac-3S. The first interval only just clears 0.
+- **The block stopped at 264 s, before its seventh call.** Calls cost 39
+  to 52 s, against the price's 17.7 s expected and 26.5 s high. After
+  two calls the runner was stopped and its cap check corrected
+  (supplement to P2-A39), and the corrected check refused the seventh
+  call because it could have passed the cap. Seed 44 was being prepared when the
+  runner stopped and never reached the device; it is held. Whether to
+  finish the four seeds is Sprint 38 D6.
 
 ## Limits
 
-- QBoost here is the proxy. The note ran Dirac-3; its selections may
-  differ from the exact optimum, so the note's numbers are not
-  reproduced in detail, only its comparison.
+- The note ran Dirac-3 in 2024; the block ran Dirac-3S, on one of the
+  five pools. The note's numbers are not reproduced in detail, only its
+  comparison.
 - The note gives no seed, split or XGBoost settings; this run uses ten
   seeds and XGBoost's library defaults.
 - Reading (b) has no Gaussian-process pool (memory limit, above).

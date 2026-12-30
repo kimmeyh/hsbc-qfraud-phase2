@@ -266,3 +266,42 @@ doing before the next qBraid card, which can be noted on that card.
    `mimiq-sv` jobs (1,024 shots each, zero credits).
 2. The lane stays "not sent" for Sprint 38; the next card that uses
    qBraid lists a key check as its first step.
+
+## D6. Are the four unsent seeds of F256's Dirac-3S block run?
+Written 2026-12-30 in Phase 4, after D4's block stopped at its cap.
+**What.** D4 approved ten calls and 300 metered seconds. Its quote was
+too low: `f218_device.price(435)` gave 17.7 s expected and 26.5 s high
+per call, and the six calls sent cost 39 to 52 s (264 s in all). The
+block stopped before the seventh call would have passed the cap. Seeds
+44, 49, 50 and 51 are unsent. Seed 44 also has a stored intent, written
+as the runner was stopped; the vendor's file list shows no upload for it
+and the balance did not move, so nothing was sent, but the store refuses
+it until the team lead re-approves it. The balance read 6,098 s after the block; it is
+re-read before any call.
+**Why it matters.**
+- The six seeds already answer the block's question: the device equals
+  the exact solve (largest weight gap 5.0e-5) and is below XGBoost on
+  both test sets, though the note-protocol interval only just clears 0
+  (-0.024 to -0.0004).
+- Four more seeds would complete the ten the supplement names and
+  narrow that interval. Because the device equals the proxy, the proxy's
+  ten seeds already show what they would give (-0.010, -0.018 to
+  -0.003).
+**Kind per option.**
+- Option 1: planned work, completing an approved block.
+- Option 2: closure with the seeds run, n stated.
+**Cost per option.**
+- Option 1: 4 calls, about 176 s expected (44 s each), up to 229 s at
+  57.2 s each; the block's cap rises from 300 to 500 metered seconds in
+  all. About 10 minutes and 3 files (the card's cap, seed 44's intent
+  moved to a dated name, the result document).
+- Option 2: 0 metered seconds; about 5 minutes (the result closed as
+  stopped at its cap).
+**Recommendation: 2.** The question is answered, and the device has now
+matched the exact solve on every convex lane tried, so four more seeds
+would repeat a known result.
+**Options.**
+
+1. Send seeds 44, 49, 50 and 51 (4 calls), with the block's cap raised
+   to 500 metered seconds in all.
+2. Close the block at six seeds and 264 metered seconds.

@@ -530,6 +530,8 @@ REGISTERED: dict[str, dict[str, str]] = {
            for f in ("1.3", "1.7")},
     },
     "F256_QCI_NOTE.md": {
+        "17.7": "f218_device.price(435)'s expected seconds per call; "
+                "recomputed 2026-12-30",
         **{f: "a ten-seed mean of one lane's stored metric in "
               "f256_qci_note.json (the means table: note protocol "
               "accuracy, precision, recall, ROC-AUC; real-rate AUPRC and outcome-"
