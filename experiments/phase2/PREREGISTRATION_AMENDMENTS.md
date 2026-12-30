@@ -1442,3 +1442,60 @@ figure.
 - Module `experiments/phase2/src/f253_external_best.py`; results
   `experiments/phase2/results/f253_reference.json` and
   `f253_<protocol>.json`; reference page `docs/phase2/EXTERNAL_BEST.md`.
+
+### P2-A34. 2026-12-30: An exact solve of F240's selection form, and the ULB selection at matched wall time (F250)
+
+- **Filed section**: 7, the device arm's selection lane, run for learning
+  under P2-A10
+- **Kind**: new entry
+
+Written before any F250 run (Sprint 38 Task E, #199). Labeled
+exploratory. Zero metered seconds.
+
+**Learning question (P2-A10).** Where the heuristics stop, does a
+certified gap remain that a device could close, and does any solver's
+selection predict better? A certified gap: a Dirac-3S block is proposed
+as its own Criterion H decision, with the gap stated. No gap: the device
+lane on selection stays closed, with evidence. A selection by any solver
+with better held-out recall at 0.5% than annealing's: a prediction gain,
+labeled classical (D16's note).
+
+**Fixed now.**
+- **Form**: F240's cardinality form, binary x with exactly m ones,
+  E(x) = (x/m)'J(x/m) + C'(x/m).
+- **Part A**: SCIP (`pyscipopt` 6.2.1) on F240's six instances, the
+  objective as an epigraph of the quadratic, warm-started from F240's
+  best support, 600 s per instance. Reported: SCIP's energy, its dual
+  bound, the certified gap (best energy found minus the dual bound) and
+  SCIP's status.
+- **Part B**: F204's ten stored ULB problems (833 learners, seeds
+  42-51), m = 25. Four solvers at 60 s of wall time each: SCIP (cold,
+  and again warm-started from the best heuristic support), simulated
+  annealing restarts (F240's schedule, at least 40 steps per variable),
+  swap descent from random starts, and the emulator's integer mode with
+  the cardinality as a penalty P (sum x - m)^2 (P the largest scaled
+  coefficient), each sample repaired to exactly m. The refit of F204's
+  pool must rebuild the stored problem to 1e-12, or the seed is refused.
+  Each selection is scored on ULB's test rows as an equal-weight vote of
+  its m learners, with the outcome block (0.1%, 0.5%, 5%).
+- **Noted before the run, from a read of the stored problems
+  (2026-12-30)**: F204's ULB J has diagonal 3 and off-diagonal entries
+  between 0.99979 and 1.0, and C lies between -2.0 and -1.99974 with 7
+  distinct values on seed 42: the 833 learners are nearly identical on
+  the training rows, so every selection's energy is within about 1e-4
+  of -0.92 at m = 25. The run measures whether that flat landscape
+  leaves any gap or any difference in held-out recall.
+- **Reading**: a gap is closed when it is below 1e-6. A solver's
+  prediction gain is its recall at 0.5% minus annealing's, per seed and
+  in mean.
+- **Reference, where the rule must not fire**: on F240's instances with
+  one local minimum found (42 mid, 43 mid, 44 free), SCIP's gap must
+  close; a gap reported there means the gap measure or the build is
+  wrong, and Part B is not read.
+- **Refusals**: a selection that is not exactly m distinct indices in
+  range (`require_selection`), and a dual bound above the best energy
+  found (`certified_gap`), each with a test proven red.
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 120-minute
+  task estimate: 6 hours.
+- Module `experiments/phase2/src/f250_exact.py`; result
+  `experiments/phase2/results/f250_exact.json`.
