@@ -220,3 +220,44 @@ The seconds have more value on a question the proxy cannot answer.
    (435 variables), seeds 42-51, cap 300 metered seconds, the balance
    read before and after.
 2. Do not run the block; F256 closes on the proxy result.
+
+## D5. Is F116's free qBraid simulator job sent with a renewed key?
+Written 2026-12-30 in Phase 4, after F116's first full run stopped at
+its qBraid step. Asked at the Manual Validation handover, as late as
+possible.
+**What.** P2-A38 sends seed 42's ON and OFF circuits as 1,024-shot jobs
+to qBraid's free `mimiq-sv` simulator (zero credits, checked before and
+after). It reports that lane and does not require it. On 2026-12-30
+qBraid answered that the repository's API key is inactive (HTTP 401),
+before any job existed. F116 now records "not sent: qBraid refused the
+key" for that lane (supplement to P2-A38). Only the team lead can renew
+the key, in the gitignored `.env`; Claude never prints or stores it.
+**Why it matters.**
+- Sending it adds a third simulator's sampled counts to the two exact
+  simulators and Aer's counts. All three local checks are already
+  required, so the cloud lane adds a check of qBraid's service, not of
+  the circuit.
+- Any later card that uses qBraid (F244's suite) needs a live key; an
+  inactive key found during a later sprint costs a rerun there too.
+**Kind per option.**
+- Option 1: Prevention (the key works again for this and later cards).
+- Option 2: Workaround (this sprint's result stands without the lane;
+  the key stays inactive).
+**Cost per option.**
+- Option 1: the team lead's key renewal (a few minutes in qBraid's
+  account page and `.env`); then about 10 minutes for Claude: a
+  `--suite-only` mode in `f116_entangle.py` that reads seed 42's saved
+  ON and OFF parameters, sends the two jobs (zero credits), and adds the
+  counts to the result with a dated note; 2 files. Zero metered
+  seconds.
+- Option 2: 0 minutes; F116's result records the lane as not sent.
+**Recommendation: 2.** The lane is report-only, and the three required
+local checks already test the circuits. Renewing the key is worth
+doing before the next qBraid card, which can be noted on that card.
+**Options.**
+
+1. The team lead renews the qBraid key in `.env`; Claude adds
+   `--suite-only` to `f116_entangle.py` and sends seed 42's two
+   `mimiq-sv` jobs (1,024 shots each, zero credits).
+2. The lane stays "not sent" for Sprint 38; the next card that uses
+   qBraid lists a key check as its first step.
