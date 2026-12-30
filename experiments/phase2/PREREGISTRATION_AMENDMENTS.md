@@ -1689,3 +1689,47 @@ from F162 is the weak-learner type and is reported as such.
 estimate: 12 hours; the run resumes after a stop.
 Module `experiments/phase2/src/f193_pocket_repeat.py`; result
 `experiments/phase2/results/f193_pocket_repeat.json`.
+
+### P2-A38. 2026-12-30: F106's circuit with its entangling terms on and off, on the free simulator suite (F116)
+
+- **Filed section**: 7, the gate-based arm, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F116 run (Sprint 38 Task H, #202). Labeled
+exploratory (F106 was inconclusive, so the card's old hold no longer
+applies under P2-A10). Simulated; zero metered seconds and zero credits.
+
+**Learning question (P2-A10).** Does F106's circuit need its entangling
+terms? ON above OFF reliably: the two-qubit terms carry signal a product
+circuit cannot, and an entangling quantum lane on these features is worth
+keeping. No reliable difference or OFF above: the circuit's value (if
+any) comes from single-qubit feature maps, which classical twins already
+cover (F106's GAM), and gate-based lanes on this design close.
+
+**Fixed now.**
+- **ON**: F106's trained circuits as stored (`f106_dequant.json`,
+  `params_flat`, ULB, seeds 42-49), scored again on their test rows.
+  Reference, where the rule must not fire: each rescored ON AUPRC must
+  equal F106's stored circuit AUPRC to 1e-9, or the run stops (the rows
+  or the code differ).
+- **OFF**: the same circuit trained by F106's code with the same seed,
+  rows, batches, steps (750), learning rate and starting rotations, with
+  every ring angle lambda started at 0 and its gradient held at 0, so no
+  two-qubit term acts (a product state). A refusal: an OFF circuit with
+  any nonzero ring angle (test proven red). A test also shows the module's
+  ON path equals F106's training exactly.
+- **Reading**: the gap ON minus OFF in test AUPRC, its mean over the
+  eight seeds with a paired stratified bootstrap interval (1,000
+  resamples, 95%, F106's method). Lower bound above 0: entanglement
+  helps; upper bound below 0: it hurts; else no reliable difference.
+  Outcome blocks (0.1%, 0.5%, 5%) for both lanes.
+- **Suite (F244)**: seed 42 on F244's test row; both circuits as exact
+  states on Qiskit Aer statevector and PennyLane `lightning.qubit` (each
+  held to fidelity 1 - 1e-10 against the NumPy reference), and as counts
+  at 1,024 shots on Aer (within F244's sampling bound, required) and on
+  qBraid's free `mimiq-sv` (under F244's `require_free` and balance
+  checks; reported).
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 180-minute
+  estimate: 9 hours.
+- Module `experiments/phase2/src/f116_entangle.py`; result
+  `experiments/phase2/results/f116_entangle.json`.
