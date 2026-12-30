@@ -382,6 +382,15 @@ def test_the_copy_holds_the_working_tree_and_the_marker(tmp_path):
     assert not (repo / sp.PROOF_COPY).exists()
 
 
+def test_the_copy_keeps_lf_under_autocrlf(tmp_path):
+    import subprocess
+    repo = _repo(tmp_path)
+    subprocess.run(["git", "config", "core.autocrlf", "true"], cwd=repo,
+                   check=True, capture_output=True)
+    dest = sp.make_copy(tmp_path / "copy", root=repo)
+    assert (dest / "kept.txt").read_bytes() == b"committed\n"
+
+
 def test_a_stale_copy_is_replaced(tmp_path):
     repo = _repo(tmp_path)
     dest = sp.make_copy(tmp_path / "copy", root=repo)
@@ -442,6 +451,11 @@ def test_the_proof_copy_can_fail():
                     lambda: run_pytest(
                         f"{THIS}::test_the_copy_holds_the_working_tree_and_"
                         "the_marker", ROOT), "a deleted file kept in the copy")
+    assert_can_fail([Mutation(SRC, 'g("-c", "core.autocrlf=false", "worktree"',
+                              'g("worktree"', expect_occurrences=1)],
+                    lambda: run_pytest(
+                        f"{THIS}::test_the_copy_keeps_lf_under_autocrlf",
+                        ROOT), "a CRLF checkout in the copy")
     assert_can_fail([Mutation(SRC, "    if (Path(root) / PROOF_COPY).is_file():"
                               "\n", "    if False:\n", expect_occurrences=1)],
                     lambda: run_pytest(

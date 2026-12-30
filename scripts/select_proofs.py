@@ -388,7 +388,12 @@ def make_copy(dest: Path | None = None, root: Path = ROOT,
         if dest.exists():
             shutil.rmtree(dest)
     g("worktree", "prune")
-    g("worktree", "add", "--detach", str(dest), "HEAD")
+    # The repository's bytes, not a CRLF checkout: with core.autocrlf
+    # true, a worktree's files get CRLF while this tree's are LF, and every
+    # injection target that holds a newline then misses (Sprint 38: seven
+    # proofs failed in the copy only).
+    g("-c", "core.autocrlf=false", "worktree", "add", "--detach", str(dest),
+      "HEAD")
     changed = g("diff", "--name-only", "HEAD")
     changed += g("ls-files", "--others", "--exclude-standard")
     for rel in sorted(set(changed)):

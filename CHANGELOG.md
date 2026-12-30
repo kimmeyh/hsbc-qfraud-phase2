@@ -6,6 +6,7 @@ Policy (disposition item 8, adapted from spamfilter-multi ADR-0025): updated in 
 
 ### 2026-12-30
 
+- **fix**: F255's proof copy checks out the repository's bytes (`core.autocrlf=false` for the worktree): with autocrlf on, the copy's files had CRLF while this tree's are LF, so every injection target holding a newline missed and four proofs (`test_ci_workflow` twice, `test_agent_prompts`, `test_refusal_coverage`) failed in the copy only; a test and a red-proof mutation (#195).
 - **fix**: F246's analysis section carries each model's name, weight version and weight SHA-256 (F249's guard reads every place a TFM is named), with a test, and a `reanalyze` mode rewrites a complete result's analysis from its own rows under `replace=` (#197).
 - **docs**: F246 result, `docs/phase2/F246_TFM.md`: over seeds 42-44, TabICLv2 reaches month-4 AUPRC 0.491 and TabPFN v2 0.332, both below LightGBM's 0.5785; TabICL reaches the proxy by P2-A35's rule, but its reference fired (seeds 42 and 43 differ by more than the 0.005 margin), so it is level with the proxy within seed noise (#197).
 - **docs**: F193 result, `docs/phase2/F193_POCKET_REPEAT.md`: the single-run in-pocket lead does not repeat (step 1: 2 of 7 ROC and PR wins against the published 5 and 6); over ten seeds no cell is reliably above XGBoost on in-pocket AUPRC and four are below; telecom_churn `target` leads XGBoost and tuned HGB over 20 seeds (step 4); a device card for that pocket is proposed. Sprint 38 D5 (the inactive qBraid key) stored in full before it is asked (#201).
