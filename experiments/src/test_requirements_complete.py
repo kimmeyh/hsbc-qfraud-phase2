@@ -40,7 +40,12 @@ ALIASES = {
     "imblearn": "imbalanced-learn",
     "qiskit_aer": "qiskit-aer",          # F236, Sprint 36
     "qbraid_core": "qbraid-core",        # F244, Sprint 37
+    "huggingface_hub": "huggingface-hub",  # F246, Sprint 38
 }
+
+# Optional groups: a requirements file, and the only modules that may import
+# what it declares (F246: torch is large, and CI does not need it).
+OPTIONAL = {ROOT / "experiments" / "requirements-tfm.txt": {"f246_tfm.py"}}
 
 # Imports that are legitimately absent from requirements.txt.
 EXEMPT = {
@@ -48,11 +53,11 @@ EXEMPT = {
 }
 
 
-def _declared() -> set[str]:
+def _declared(reqs: Path = REQS) -> set[str]:
     out = set()
-    for line in REQS.read_text(encoding="utf-8").splitlines():
+    for line in reqs.read_text(encoding="utf-8").splitlines():
         line = line.split("#")[0].strip()
-        if line:
+        if line and not line.startswith("--"):
             out.add(re.split(r"[><=\[!]", line)[0].strip().lower())
     return out
 
@@ -115,12 +120,39 @@ def _imports() -> dict[str, set[str]]:
     return found
 
 
+def _undeclared(used: dict[str, set[str]]) -> dict[str, list[str]]:
+    """Imports in neither requirements.txt nor an optional group that names
+    every module importing them."""
+    declared = _declared()
+    groups = [(_declared(f), mods) for f, mods in OPTIONAL.items()]
+    return {k: sorted(v) for k, v in used.items() if k not in declared
+            and not any(k in d and v <= mods for d, mods in groups)}
+
+
+def test_an_optional_package_is_allowed_only_in_its_module():
+    assert _undeclared({"tabpfn": {"f246_tfm.py"}}) == {}
+    assert _undeclared({"tabpfn": {"f246_tfm.py", "x.py"}}) == {
+        "tabpfn": ["f246_tfm.py", "x.py"]}
+    assert _undeclared({"nowhere": {"f246_tfm.py"}}) == {
+        "nowhere": ["f246_tfm.py"]}
+
+
+def test_the_optional_rule_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    this = Path(__file__)
+    old = "and not any(k in d and " + "v <= mods for d, mods in groups)}"
+    assert_can_fail(
+        [Mutation(this, old, "and not any(k in d for d, mods in groups)}",
+                  expect_occurrences=1)],
+        lambda: run_pytest(f"{this.relative_to(ROOT).as_posix()}::"
+                           "test_an_optional_package_is_allowed_only_in_its_module",
+                           ROOT), "an optional package allowed anywhere")
+
+
 def test_every_third_party_import_is_declared():
     """A package the code imports but requirements.txt omits is a build that
     only works on the machine where someone happened to pip install it."""
-    declared = _declared()
-    used = _imports()
-    missing = {k: sorted(v) for k, v in used.items() if k not in declared}
+    missing = _undeclared(_imports())
     assert not missing, (
         f"imported but NOT in requirements.txt: {missing}. CI found pypdf this "
         f"way after it had been missing for weeks; anyone building from the "

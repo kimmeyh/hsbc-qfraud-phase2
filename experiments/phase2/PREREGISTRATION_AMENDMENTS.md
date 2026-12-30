@@ -1374,3 +1374,583 @@ run against 120 minutes to choose its size (for example
 `PREREGISTRATION_FINAL.md` line 866) are not changed by this entry.
 Metered caps (Criterion H) are not changed. Entries already written keep
 their caps. The rule is also in `docs/SPRINT_PLANNING.md`.
+
+### P2-A33. 2026-12-30: Our best lanes under three published protocols (F253)
+
+- **Filed section**: 6, a new experiment, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F253 run (Sprint 38 Task B, #196). Labeled
+exploratory. Zero metered seconds.
+
+**Learning question (P2-A10).** Under each published protocol, does any
+lane of ours beat the published best? Yes: a prediction gain, labeled
+with its lane (classical or quantum-inspired), read only under that
+protocol. No: the published figure is the bar every later lane must
+clear, now measured under its own split. A large gap between protocols
+on the same data teaches how much a protocol, not a model, moves the
+figure.
+
+**Published figures (primary-source search, 2026-12-29 and 30).**
+- IEEE-CIS, stratified random 60/20/20: Han and Wu, arXiv 2606.10393
+  (2026), LightGBM AUPRC 0.6480 (XGBoost 0.6402, best fusion 0.6699).
+  Seed, AP method and code not stated.
+- IEEE-CIS, stratified random 80/20 with 10% of the 80% as validation:
+  Uddin et al., Risks 14(12):274 (2026), doi:10.3390/risks14120274,
+  LightGBM PR-AUC 0.874 +/- 0.002 (XGBoost 0.866), 432 features without
+  entity-key aggregates. Duplicates not addressed. The same paper's
+  time-ordered split gives LightGBM 0.553.
+- ULB, the same 80/20 split: Uddin et al., XGBoost PR-AUC 0.874 +/-
+  0.022 over three splits; the counts imply duplicates were kept. The
+  highest ULB figure found is vendor-published (Prior Labs' TabPFN-4
+  cookbook, 5-fold mean 0.8884, hosted model); it is recorded beside the
+  run, not run.
+- No published result found meets all of this project's leakage rules
+  (duplicates removed, several seeds, validation-only tuning, step-wise
+  AP). The run therefore reproduces each protocol as written.
+
+**Fixed now.**
+- **Protocols** (`f253_external_best.PROTOCOLS`): `ieee_hw` (60/20/20,
+  duplicates removed), `ieee_uddin` (72/8/20, duplicates removed),
+  `ulb_uddin` (72/8/20, duplicates kept, as the paper's counts imply;
+  the test rows with an exact copy in training are counted per seed).
+- **Lanes**: LightGBM (our best on IEEE-CIS, F174), CatBoost (our best
+  on ULB, F166), XGBoost on ULB (the published best's algorithm), and the
+  CVQBoost proxy; F166's grids; each configuration fitted on the
+  training part and chosen on validation AUPRC, the chosen one refitted
+  on training plus validation and scored once on test (F174's `lane`).
+- **Features**: IEEE-CIS uses F174's pipeline (entity-key aggregates
+  fitted per fold on training rows, then the item-4 controls), not the
+  papers'; ULB its 30 raw columns. This difference is reported with
+  every comparison.
+- **Seeds**: 42-51 vary the split, the model random state and the
+  proxy's ranking subsample.
+- **Rule**: a lane beats a published figure when the lower bound of the
+  95% t-interval of (ours - published) over the 10 seeds is above 0; it
+  is below when the upper bound is under 0; otherwise not separated.
+- **Reference, run first** (`reference`): LightGBM against itself under
+  `ieee_hw`, model random states s and s+100 on the splits of seeds 42
+  and 43. The rule must not fire there; if it does, the rule is
+  redesigned before the main run reads.
+- **Refusals**: a split whose parts share or lose a row, and a split
+  whose part's fraud rate departs from the file's by more than 0.001
+  (`require_disjoint`, `require_stratified`), each with a test proven
+  red.
+- **Outcome blocks** at 0.1%, 0.5% and 5% on every test row scored.
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 150-minute
+  task estimate: 7.5 hours per protocol run.
+- Module `experiments/phase2/src/f253_external_best.py`; results
+  `experiments/phase2/results/f253_reference.json` and
+  `f253_<protocol>.json`; reference page `docs/phase2/EXTERNAL_BEST.md`.
+
+### P2-A34. 2026-12-30: An exact solve of F240's selection form, and the ULB selection at matched wall time (F250)
+
+- **Filed section**: 7, the device arm's selection lane, run for learning
+  under P2-A10
+- **Kind**: new entry
+
+Written before any F250 run (Sprint 38 Task E, #199). Labeled
+exploratory. Zero metered seconds.
+
+**Learning question (P2-A10).** Where the heuristics stop, does a
+certified gap remain that a device could close, and does any solver's
+selection predict better? A certified gap: a Dirac-3S block is proposed
+as its own Criterion H decision, with the gap stated. No gap: the device
+lane on selection stays closed, with evidence. A selection by any solver
+with better held-out recall at 0.5% than annealing's: a prediction gain,
+labeled classical (D16's note).
+
+**Fixed now.**
+- **Form**: F240's cardinality form, binary x with exactly m ones,
+  E(x) = (x/m)'J(x/m) + C'(x/m).
+- **Part A**: SCIP (`pyscipopt` 6.2.1) on F240's six instances, the
+  objective as an epigraph of the quadratic, warm-started from F240's
+  best support, 600 s per instance. Reported: SCIP's energy, its dual
+  bound, the certified gap (best energy found minus the dual bound) and
+  SCIP's status.
+- **Part B**: F204's ten stored ULB problems (833 learners, seeds
+  42-51), m = 25. Four solvers at 60 s of wall time each: SCIP (cold,
+  and again warm-started from the best heuristic support), simulated
+  annealing restarts (F240's schedule, at least 40 steps per variable),
+  swap descent from random starts, and the emulator's integer mode with
+  the cardinality as a penalty P (sum x - m)^2 (P the largest scaled
+  coefficient), each sample repaired to exactly m. The refit of F204's
+  pool must rebuild the stored problem to 1e-12, or the seed is refused.
+  Each selection is scored on ULB's test rows as an equal-weight vote of
+  its m learners, with the outcome block (0.1%, 0.5%, 5%).
+- **Noted before the run, from a read of the stored problems
+  (2026-12-30)**: F204's ULB J has diagonal 3 and off-diagonal entries
+  between 0.99979 and 1.0, and C lies between -2.0 and -1.99974 with 7
+  distinct values on seed 42: the 833 learners are nearly identical on
+  the training rows, so every selection's energy is within about 1e-4
+  of -0.92 at m = 25. The run measures whether that flat landscape
+  leaves any gap or any difference in held-out recall.
+- **Reading**: a gap is closed when it is below 1e-6. A solver's
+  prediction gain is its recall at 0.5% minus annealing's, per seed and
+  in mean.
+- **Reference, where the rule must not fire**: on F240's instances with
+  one local minimum found (42 mid, 43 mid, 44 free), SCIP's gap must
+  close; a gap reported there means the gap measure or the build is
+  wrong, and Part B is not read.
+- **Refusals**: a selection that is not exactly m distinct indices in
+  range (`require_selection`), and a dual bound above the best energy
+  found (`certified_gap`), each with a test proven red.
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 120-minute
+  task estimate: 6 hours.
+- Module `experiments/phase2/src/f250_exact.py`; result
+  `experiments/phase2/results/f250_exact.json`.
+
+### P2-A35. 2026-12-30: Local tabular foundation models on IEEE-CIS month 4 (F246)
+
+- **Filed section**: 6, a new comparator, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F246 run (Sprint 38 Task C, #197). Labeled
+exploratory. Zero metered seconds.
+
+**Learning question (P2-A10).** Does a no-tuning tabular foundation
+model (TFM) on a subsampled context reach LightGBM's month-4 AUPRC
+(0.5785, F174) or the proxy's (0.4862), and what is its recall at 0.5%?
+Above the proxy: TFMs join the default baseline set, and every quantum
+claim must clear them. Below it: TFMs are weak at this size and
+prevalence, and the bar stays LightGBM.
+
+**Pre-flight (2026-12-30).** Both models load locally on CPU, with no
+API client and no gated download: TabPFN v2
+(`tabpfn-v2-classifier-finetuned-zk73skhh.ckpt`, SHA-256
+cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49, from
+`Prior-Labs/TabPFN-v2-clf`, not gated; license Prior Labs License 1.1,
+Apache 2.0 with an attribution clause, so results say "Built with
+PriorLabs-TabPFN") and TabICLv2 (`tabicl-classifier-v2-20260212.ckpt`
+from `jingang/TabICL`, BSD-3-Clause). Installed: `torch` 2.16.0+cpu,
+`tabpfn` 10.5.0, `tabicl` 2.2.1; no installed package changed version.
+On synthetic data of this shape, TabICL fitted a 10,000-row context in
+10 s and predicted 5,000 rows in 217 s on a loaded machine, so a
+50,000-row context, as the card first proposed, cannot be scored on
+85,302 month-4 rows within the cap on CPU.
+
+**Fixed now.**
+- **Folds**: F174's (features fitted on months 0-2 and scored on month
+  3 for the choices; refitted on months 0-3 and scored once on every
+  month-4 row).
+- **Context**: every fraud up to half the context, the rest non-frauds
+  at random from the fold's training months; the seed varies the
+  sample. Sizes 2,000 and 5,000.
+- **Features**: the top k by mutual information on a stratified
+  50,000-row sample of months 0-2, k 50 or 100; missing values filled
+  with the training median.
+- **Choice**: per model, the context size and k with the best AUPRC on
+  a stratified 10,000-row sample of month 3.
+- **Seeds**: seed 42 is timed first (`time`); the run takes 10 seeds or
+  as many as the 7.5-hour cap allows (P2-A32: 3 x 150 minutes), at least
+  3.
+- **Reading**: a TFM reaches a reference when its mean month-4 AUPRC is
+  at least the reference minus 0.005 (the preregistration's equivalence
+  margin). Reference where this must not fire: the same TFM on two
+  context seeds; if seeds 42 and 43 differ by more than 0.005, the
+  margin cannot separate the models, and the result says so.
+- **Refusal**: a context drawn from the scored month or later
+  (`require_context_before`), with a test proven red.
+- **Recorded per result** (F249): the model name, the weight version and
+  the weight file's SHA-256.
+- Outcome blocks at 0.1%, 0.5% and 5% on every month-4 row.
+- Module `experiments/phase2/src/f246_tfm.py`; results
+  `experiments/phase2/results/f246_timing.json` and `f246_tfm.json`.
+
+**Supplement to P2-A35, 2026-12-30, before any F246 run.** A second
+timing on synthetic data (3,000-row context, 50 features, the machine
+loaded by other runs): TabPFN v2 at its defaults fitted in 35 s and
+predicted 2,000 rows in 548 s; TabICL fitted in 5 s and predicted 2,000
+rows in 39 s. Scoring every month-4 row with TabPFN v2 would take about
+6.5 hours per seed. So TabPFN v2 runs at its defaults with one fixed
+setting (a 2,000-row context, k = 50; no month-3 choice), on a stratified
+10,000-row sample of month 4 whose AUPRC is weighted back to the whole
+month (each class weighted by its count over its sampled count), on
+seeds 42-44 only; its outcome blocks are on the sample and say so.
+TabICL runs as fixed above. The seed count comes from TabICL's time per
+seed plus 0.3 of TabPFN's.
+
+### P2-A36. 2026-12-30: F224's shape-free model trained until its loss stops falling (F252)
+
+- **Filed section**: 7, the gate-based arm, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F252 run (Sprint 38 Task F, #200). Labeled
+exploratory. Simulated, zero metered seconds.
+
+**Learning question (P2-A10).** Trained until the loss stops falling,
+does the shape-free model exceed F106's circuit (mean test AUPRC 0.175
+on the same seeds, F157)? Yes: the circuit's shape limited the QNN, and
+a shape-free simulated lane stays open. No: the 8 encoded features are
+the limit, and quantum-classifier lanes on them close.
+
+**Theorem 2's bound, re-read (2026-12-30).** Srimahajariyapong et al.,
+arXiv 2611.27815 v1 (2026-11-20; no later version). Theorem 2 is the
+informal form of Theorem 7 (Appendix B), whose assumption A1 is
+0 < s_min <= s_k <= theta / (2 xi), theta in (0, 1), with
+xi = (1/N) sum_i |c_i| ||O_i|| (operator norm), for the loss
+(1/N) sum_i c_i Tr[U rho_i U' O_i] + b_i. Our loss is
+sum_i c_i Tr[...] with c_i = 1/(2 n_class); in the paper's form that is
+c'_i = N c_i, so xi = sum_i c_i ||O_i|| = 1 (each O_i a projector), and
+the sufficient bound is s < 0.5. This replaces P2-A22's "Unverified".
+The bound is sufficient, not necessary: F224's step of 1.0 is above it,
+and its loss still fell at every step.
+
+**Fixed now.**
+- **Scope**: F224 part 1 only, encoding A only, seeds 42-46, F157's rows
+  and features, F224's encoding, loss, gradient and step code unchanged.
+- **Step**: the card's grid (10, 3, 1, 0.3), with every step at or above
+  the bound dropped, which leaves 0.3; F224's rule (the largest step
+  that lowers the loss on each of the first 5 steps) applied to what is
+  left.
+- **Stop**: when the loss falls by less than 1e-4 over 20 steps, or at
+  600 steps. The loss must fall at every step, or the run stops with an
+  error.
+- **Report**: per seed, the step count, the stop reason, the loss path
+  (every 10th step), test ROC AUC and AUPRC at steps 60 and 200 and at
+  the stop, and the outcome block (0.1%, 0.5%, 5%). The reading: mean
+  test AUPRC against 0.175, and whether every seed exceeds it.
+- **Reference, where the rule must not fire**: at step 60 the model is
+  F224's encoding A run at a smaller step, so its test AUPRC at step 60
+  should be at or below F224's (0.128); a value far above it means the
+  code path differs from F224's.
+- **Refusals**: a grid step at or above the bound kept, and a stop while
+  the loss still falls by more than 1e-4 over 20 steps, each with a test
+  proven red.
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 60-minute
+  estimate: 4 hours.
+- Module `experiments/phase2/src/f252_trained.py`; result
+  `experiments/phase2/results/f252_trained.json`.
+
+### P2-A37. 2026-12-30: CVQBoost in the SPECTRA pocket, the FourierWall2 configuration repeated on the proxy (F193)
+
+- **Filed section**: 6, the SPECTRA pocket (F162's question), run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F193 run (Sprint 38 Task G, #201). Labeled
+exploratory. Zero metered seconds; step 6 (a device run) is not run and
+would need its own Criterion H approval.
+
+**Learning question (P2-A10).** Does the tuned CVQBoost configuration's
+single-run in-pocket lead over XGBoost (EvidenceBasedDB
+`cvqboost-tuned-in-segment-wins-single-run`: ROC 5 of 7, PR-AUC 6 of 7
+valid cells, seed 20260804) repeat on the classical proxy, over seeds,
+against tuned baselines, and with less memorizing? A reliable lead on a
+cell: a pocket where a CVQBoost lane is worth a device run (step 6, its
+own decision). No reliable lead: the single run was seed noise or an
+untuned baseline, and EvidenceBasedDB gets a measured counterpart to
+read from this repository.
+
+**Fixed now (the configuration, CVQBoost_Findings.md section 10).**
+weak_cls_schedule 3, sequential pairs, XGBoost weak learners at their
+library defaults (depth 6, 100 trees) with `n_jobs=1` (faster on 1-3
+features; a learner's fit does not depend on it), lambda = 2 x n_train,
+the simplex QP solved exactly (the proxy; num_samples and
+relaxation_schedule are device settings with no proxy meaning). Leak-free
+features (`target`, `target_real` and `in_pocket` never features, a
+refusal with a red proof); telecom_churn drops `age` as FourierWall2 did.
+All four datasets, both labels: 8 cells.
+
+**The split, inferred.** The Findings record lambda 49,056 (energy),
+51,426 (oilgas), 14,000 (maintenance) and about 4,400 (telecom). At
+2 x n_train these give n_train = 70% of each dataset's rows (35,040,
+36,733, 10,000 and about 3,150), so FourierWall2 trained on 70%. Its
+stratification and its test share are not on record; step 1 uses a
+70/30 split stratified on the cell's label.
+
+**Steps, each with its confirm and refute.**
+1. Seed 20260804, the 70/30 split, proxy against XGBoost at its
+   defaults; in-pocket wins counted over the valid cells (a tie counts
+   as a win, as the Findings counted). Confirms: at least 5 ROC wins and
+   6 PR wins. Refutes or redirects: fewer, so the result depends on the
+   device or on a split not on record.
+2. Seeds 42-51 on the 60/20/20 split (F162's), in-pocket AUPRC
+   (primary) and ROC-AUC, proxy minus XGBoost per cell, exact two-sided
+   Wilcoxon at 0.05 / m, m the number of cells with a two-class pocket
+   on every seed. Confirms: "proxy above" on a cell. Refutes: no cell.
+3. Step 2's rows against XGBoost and HGB tuned on the validation fold by
+   AUPRC (grids of 8 each, in the module), at 0.05 / 2m. Confirms: the
+   lead survives a tuned baseline. Refutes: it was a lead over an
+   untuned model.
+4. telecom_churn `target` on 20 seeds (step 2's ten plus 52-61), proxy
+   minus XGBoost and minus tuned HGB at 0.05 / 2 (F162's suggestion).
+5. Step 2's pools solved at lambda = 20 x n_train. Confirms: a lead that
+   survives less memorizing (the in-pocket train-test AUPRC gap is
+   reported per lane). Refutes: the lead needs the overfit.
+
+Every lane carries an outcome block (0.1%, 0.5%, 5%) on the test rows.
+**Reference, where the rule must not fire**: XGBoost at its defaults
+against itself is not run; instead, step 2's "proxy minus XGBoost" on
+energy_steel `target` and oilgas `target` must agree in sign with F162's
+reliable "proxy below" (which used `dct` learners), or the difference
+from F162 is the weak-learner type and is reported as such.
+**Cap**: P2-A32, the larger of 4 hours and 3 times the 240-minute
+estimate: 12 hours; the run resumes after a stop.
+Module `experiments/phase2/src/f193_pocket_repeat.py`; result
+`experiments/phase2/results/f193_pocket_repeat.json`.
+
+### P2-A38. 2026-12-30: F106's circuit with its entangling terms on and off, on the free simulator suite (F116)
+
+- **Filed section**: 7, the gate-based arm, run for learning under P2-A10
+- **Kind**: new entry
+
+Written before any F116 run (Sprint 38 Task H, #202). Labeled
+exploratory (F106 was inconclusive, so the card's old hold no longer
+applies under P2-A10). Simulated; zero metered seconds and zero credits.
+
+**Learning question (P2-A10).** Does F106's circuit need its entangling
+terms? ON above OFF reliably: the two-qubit terms carry signal a product
+circuit cannot, and an entangling quantum lane on these features is worth
+keeping. No reliable difference or OFF above: the circuit's value (if
+any) comes from single-qubit feature maps, which classical twins already
+cover (F106's GAM), and gate-based lanes on this design close.
+
+**Fixed now.**
+- **ON**: F106's trained circuits as stored (`f106_dequant.json`,
+  `params_flat`, ULB, seeds 42-49), scored again on their test rows.
+  Reference, where the rule must not fire: each rescored ON AUPRC must
+  equal F106's stored circuit AUPRC to 1e-9, or the run stops (the rows
+  or the code differ).
+- **OFF**: the same circuit trained by F106's code with the same seed,
+  rows, batches, steps (750), learning rate and starting rotations, with
+  every ring angle lambda started at 0 and its gradient held at 0, so no
+  two-qubit term acts (a product state). A refusal: an OFF circuit with
+  any nonzero ring angle (test proven red). A test also shows the module's
+  ON path equals F106's training exactly.
+- **Reading**: the gap ON minus OFF in test AUPRC, its mean over the
+  eight seeds with a paired stratified bootstrap interval (1,000
+  resamples, 95%, F106's method). Lower bound above 0: entanglement
+  helps; upper bound below 0: it hurts; else no reliable difference.
+  Outcome blocks (0.1%, 0.5%, 5%) for both lanes.
+- **Suite (F244)**: seed 42 on F244's test row; both circuits as exact
+  states on Qiskit Aer statevector and PennyLane `lightning.qubit` (each
+  held to fidelity 1 - 1e-10 against the NumPy reference), and as counts
+  at 1,024 shots on Aer (within F244's sampling bound, required) and on
+  qBraid's free `mimiq-sv` (under F244's `require_free` and balance
+  checks; reported).
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 180-minute
+  estimate: 9 hours.
+- Module `experiments/phase2/src/f116_entangle.py`; result
+  `experiments/phase2/results/f116_entangle.json`.
+
+### P2-A39. 2026-12-30: QCi's QBoost-against-XGBoost fraud note, under its own protocol and at the real fraud rate (F256)
+
+- **Filed section**: 6, a published comparison repeated, run for learning
+  under P2-A10
+- **Kind**: new entry
+
+Written before any F256 run (Sprint 38 Task I, #203). Labeled
+exploratory. Zero metered seconds; the optional Dirac-3S block is its own
+Criterion H decision and is not run without approval.
+
+**Source.** QCi, "Fraud Detection using QCi's Dirac-3", July 2024
+(EvidenceBasedDB `quantumcomputinginc-nd-fraud-detection-using-qci-s`):
+QBoost on Dirac-3 with weak classifiers of logistic regression, decision
+tree, naive Bayes and Gaussian process on one or two features, a
+"balanced" subsample of "about 3000" ULB rows split 80/20; on test,
+QBoost and XGBoost both reach accuracy 0.84 and ROC-AUC 0.87.
+
+**Learning question (P2-A10).** Under the note's protocol, do QBoost and
+XGBoost tie at about 0.87 ROC-AUC, and does the tie hold at the real
+fraud rate? (1) A tie under both: the note stands, and the proxy joins
+F253's lanes. (2) A tie on the subsample only: the result depends on
+balancing and does not transfer to a bank's fraud rate. (3) XGBoost far
+above 0.87: the note's XGBoost was under-configured, and its comparison
+is not a bar. (4) QBoost below XGBoost: the note does not repeat with
+our builder.
+
+**Fixed now.**
+- **Data**: ULB with exact duplicates removed (473 frauds). Per seed
+  (42-51), our 60/20/20 split stratified on the label; every subsample
+  is drawn from the 60% training fold only, so the real-rate test fold
+  (20%) is never seen in training.
+- **Readings**: (a) every training-fold fraud plus as many non-frauds
+  (about 568 rows); (b) every training-fold fraud plus non-frauds to
+  3,000 rows (about 9.5% fraud). Each subsample is split 80/20 stratified
+  (the note's protocol). Refusal: a subsample that does not hold every
+  fraud of the fold it is drawn from (test proven red).
+- **QBoost**: the proxy (`qubo_proxy`: J = HH' + lambda I, C = -2Hy,
+  weights on the simplex, solved exactly), schedule 2 (one- and
+  two-feature learners, sequential pairs, 435 learners per type), lambda
+  at the proxy's default multiple of n_train, one pool per weak type
+  (`lg`, `dct`, `nb`, `gp`) and their union. **XGBoost** at its library
+  defaults.
+- **Cost limit, set before the run**: a Gaussian-process learner took
+  5.9 s on 2,400 rows, so a gp pool on reading (b) costs about 43
+  minutes per seed. On reading (b) the gp and union pools run on seeds
+  42-44 only; every other pool runs on all ten seeds.
+- **Metrics**: under the note's protocol, accuracy, precision, recall
+  and F1 at 0.5, ROC-AUC and AUPRC; at the real rate, ROC-AUC, AUPRC and
+  the outcome block (0.1%, 0.5%, 5%).
+- **Equality rule**: a tie is a 95% t interval of the seed-paired mean
+  of QBoost minus XGBoost ROC-AUC that lies wholly within +-0.01 (the
+  note's two-decimal rounding); "below" or "above" when the interval
+  excludes 0; otherwise "not separated".
+- **Reference, where the rule must not fire**: XGBoost on reading (a)
+  under the note's protocol should sit near our own ULB XGBoost ROC-AUC
+  (0.974, `docs/phase2/algorithms/ULB_XGBOOST.md`) minus the cost of a
+  small training set; a value below 0.87 would mean our pipeline, not
+  the note's, is under-configured.
+- **Cap**: P2-A32, the larger of 4 hours and 3 times the 120-minute
+  estimate: 6 hours; the run resumes after a stop.
+- Module `experiments/phase2/src/f256_qci_note.py`; result
+  `experiments/phase2/results/f256_qci_note.json`.
+
+**Supplement to P2-A34, 2026-12-30: the reference fired, and SCIP's
+form changed.** Part A ran with the first form (the diagonal moved into
+the linear term, the off-diagonal part as an epigraph). At 600 s SCIP's
+gap stayed open on every instance reached, including the reference
+instances: 43 mid 0.934 and 44 free 0.549 (also 42 free 0.524, 43 free
+0.545). The entry says a gap on the reference means the gap measure or
+the build is wrong and Part B is not read, so the run was stopped before
+Part B and nothing from it is reported as a result. Cause: the
+off-diagonal part alone is indefinite, and SCIP's relaxation of it is
+near 0 (on F204's ULB problem the dual bound -1.88 is -2 + 3/25, the
+linear part alone). New form: with mu the smallest eigenvalue of
+J/m^2, the objective is x'(J/m^2 - mu I)x + mu m + C'x/m for binaries
+with sum x = m, the first term convex and written as z >= |V'x|^2 with
+V V' = J/m^2 - mu I. Checked before rerunning: SCIP proves the
+optimum (-0.92, gap 0) on F204's seed-42 ULB problem in 1.7 s, and on a
+60-learner sub-problem (-0.8, gap 0) in 0.2 s. Everything else in the
+entry is unchanged; Part A and Part B rerun from the start, Part B after
+the proof runs finish so the 60 s wall times are not set by a loaded
+machine.
+
+**Disclosure, 2026-12-30.** Before the entry was written, SCIP,
+annealing and the emulator were run on F204's seed-42 stored ULB problem
+and a 60-learner sub-problem (energies only; no selection was scored on
+test rows). The entry's degenerate-landscape note came from that run,
+not only from reading the stored arrays.
+
+**Supplement to P2-A35, 2026-12-30: the month-4 features.** The entry
+fixes the feature ranking on a sample of months 0-2. Months 0-2 and
+months 0-3 build different engineered columns (171 against 181), so a
+month-3 ranking cannot select month-4 columns; the first timing run
+stopped on a missing column before any month-4 score. The month-4 fit
+now ranks its own fold's features on a stratified 50,000-row sample of
+months 0-3, with the same rule; the month-3 choice of context and k is
+unchanged. No month-4 row enters any ranking.
+
+**Disclosure for P2-A37, 2026-12-30.** Before the entry was written, a
+smoke run of the module scored one cell, maintenance_ai4i `target_real`
+on seed 42 (60/20/20), on its test rows (in-pocket AUPRC: proxy 0.494,
+XGBoost 0.628, tuned HGB 0.810). That row is recomputed by the run; the
+smoke output was not kept.
+
+**Disclosure for P2-A39, 2026-12-30.** Before the entry was written, a
+smoke run scored seed 42 reading (a) with two weak types on test rows
+(note-protocol ROC-AUC: XGBoost 0.970, QBoost `lg` 0.944, `nb` 0.908,
+their union 0.941). The entry's reference line on XGBoost (near 0.974)
+was written after that output was seen. The run recomputes every row.
+
+**Supplement to P2-A39, 2026-12-30: no gp pool on reading (b).** The
+gp pool on reading (b) (435 Gaussian-process learners on about 2,400
+rows) held 17 GB before it finished: each fitted learner keeps several
+2,400 x 2,400 matrices. It exhausted the machine twice and stopped the
+sprint's other runs. Reading (b) therefore runs the `lg`, `dct` and
+`nb` pools and their union on all ten seeds, and no gp pool; reading (a)
+keeps all four types and their union. The cut is a cost limit, set
+before any reading (b) result was seen.
+
+**Supplement to P2-A38, 2026-12-30: qBraid refused the key, and the
+run now resumes.** The first full run trained all eight OFF circuits,
+then stopped at the suite's qBraid step: the service answered that the
+API key is inactive (HTTP 401 on its user check), before any job
+existed, so nothing was sent and no credit moved. The module wrote
+nothing, because it saved only at the end. Two changes, neither of
+which alters what is computed: the module now saves after each seed and
+resumes from the saved seeds (reading their scores from the files the
+outcome blocks name, after their SHA-256 matches), and a key that qBraid
+refuses is recorded as "not sent: qBraid refused the key" in place of
+the `mimiq-sv` counts. The entry reports that lane and does not require
+it; the Aer and PennyLane checks are unchanged and still required. The
+eight seeds' scores printed by the stopped run (ON equal to F106's
+stored AUPRC on every seed) were seen before the rerun; the rerun
+recomputes every row.
+
+**Supplement to P2-A33, 2026-12-30: two runs stopped at the cap with
+fewer than ten seeds.** The module had no cap in code when its runs
+started. `ulb_uddin` used 429 minutes for 6 seeds (42-47) and `ieee_hw`
+412 minutes for 8 seeds (42-49); a further seed at each run's mean
+(71.5 and 51.5 minutes) would have passed the 450-minute cap, so both
+were stopped from outside after a saved seed, with nothing from the
+seed in progress kept. The module now stops before such a seed itself
+(`at_cap`), and `finalize` closes a run stopped from outside, refused
+when the next seed would still have fitted. The rule's interval is read
+over the seeds run (6 and 8), not the entry's 10, and the result says
+so. `ieee_uddin` runs under the cap in code from its start. Separately,
+the reference now stores both lanes' outcome blocks and is rerun; its
+two seeds and its rule are unchanged.
+
+**Supplement to P2-A39, 2026-12-30: the Dirac-3S block, before any
+call.** The team lead approved the optional block (Sprint 38 D4 option
+1): 10 calls, seeds 42-51, on reading (a)'s logistic pool (435
+variables), cap 300 metered seconds. **Learning question**: does
+Dirac-3S reproduce the exact solve on the note's own problem, and is
+the device lane, like the proxy, below XGBoost? A device lane level
+with the proxy: the note's tie is not explained by our use of a proxy.
+A device lane away from the proxy: the device's own error changes the
+note's comparison, and the proxy does not stand for it here.
+- **Sent**: the proxy's problem divided by n_train (J = HH'/n + 2I,
+  C = -2Hy/n), sum constraint 1, relaxation schedule 2, 8 samples; the
+  best sample by objective is scored on the note's 20% and on the
+  real-rate test fold, with outcome blocks on both.
+- **Reading**: the entry's equality rule on device minus XGBoost, and on
+  device minus the exact proxy, in ROC-AUC over the ten seeds; also the
+  largest weight gap and the objective difference to the exact solve.
+- **Reference**: the dry run builds all ten problems; each exact solve
+  must reproduce the stored proxy AUPRC to 1e-9, and a problem whose
+  hash differs from the dry run's is not sent.
+- **Screen**: A31's resolution screen is reported, not enforced, as for
+  F204 (P2-A29): F204 failed it on its problems and the device still
+  matched the exact solve.
+- **Cost**: `f218_device.price(435)` gives 17.7 s expected and 26.5 s
+  high per call; a call is refused when the seconds spent plus 26.5 s
+  would pass the cap. One attempt per unit; nothing is sent twice.
+- Runner `f157_device_lanes.py --card F256`; results
+  `f256_device_dry_run.json` and `f256_device.json` in
+  `experiments/phase2/results/`.
+
+**Supplement to P2-A34, 2026-12-30, after Part B: the recall is read
+tie-aware (post hoc).** Part B scores a selection as an equal-weight
+vote of 25 learners, so many test rows share a score. The stored recall
+at 0.5% flags every row tied at the cutoff: up to 1,275 rows against a
+budget of 284, and not equally across solvers (about 950 for annealing,
+about 350 for SCIP), so the entry's prediction gain compares different
+alert counts. The result therefore also gives the expected recall at
+exactly the budget, the tied group broken at random, and mean test
+AUPRC. The entry's own reading is still reported. This was decided
+after the stored recalls were seen; no solver is rerun.
+
+**Supplement to P2-A39, 2026-12-30, during the block: calls cost more
+than the price.** The first two calls (seeds 42 and 43) cost 39 and 42
+metered seconds against the price's 17.7 s expected and 26.5 s high, so
+the cap check would have admitted a call past the 300 s cap. The runner
+was stopped after the second call was read. The check now prices the
+next call at the block's costliest call plus 10%, which at these costs
+stops the block at seven of its ten calls. Seed 44's intent was written
+as the runner stopped; the vendor's file list shows no upload for it
+and the balance did not move, so nothing was sent. It is held, and the
+other seeds go on in order. The reading is over the seeds run, with n
+stated; sending seed 44 and any seed past the cap is a new decision.
+*Added later on 2026-12-30:* the margin became 30% during the block, after
+its third call cost 24% more than the dearest before it. That is stricter
+than the 10% above, and the block stopped at six calls.
+
+**Supplement to P2-A36, 2026-12-30, after the run: the closing branch is
+not applied.** The entry stops a seed at the plateau or at 600 steps, and
+reads mean test AUPRC against 0.175. Four seeds stopped at 600 steps with
+the loss still falling, and the mean is 0.138, so read literally the
+answer is "No" and the quantum-classifier lanes on the 8 features close.
+That branch is not applied, because the learning question asks about a
+model trained until its loss stops falling. This is a choice made after
+the result was seen; the document says so, and a follow-up card proposes
+the longer run that would settle it.
+
+**Supplement to P2-A35, 2026-12-30, after the run: TabICLv2 is added to
+the baselines without being shown above the proxy.** The entry adds a TFM
+to the default baselines when it is above the proxy. TabICLv2's mean is
+above it, but the reference fired (seeds 42 and 43 differ by more than
+the margin), so that is not shown. It is added as a cautious choice made
+after the result was seen.

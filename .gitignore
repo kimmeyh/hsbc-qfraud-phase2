@@ -160,3 +160,6 @@ coverage.xml
 # ignored files are not seen, so drafts and notes go here and are moved
 # into place after the run.
 /wip/
+
+# F255: the red-proof copy marker; a tracked one would disable the refusal
+/.proof_copy

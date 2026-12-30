@@ -1,0 +1,371 @@
+{
+ "card": "F253",
+ "sprint": 38,
+ "evidence_tag": "SIM",
+ "metered_seconds": 0,
+ "exploratory": true,
+ "purpose": "the beats rule on our lane against itself",
+ "rows": [
+  {
+   "split_seed": 42,
+   "a_auprc": 0.7799931136880235,
+   "b_auprc": 0.7687495158517468,
+   "a_outcome": {
+    "name": "f174_lightgbm",
+    "seed": 42,
+    "n_test": 118108,
+    "n_positives": 4133,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 591,
+     "n_flagged": 591,
+     "budget_met": true,
+     "confusion": {
+      "tn": 113974,
+      "fp": 1,
+      "fn": 3543,
+      "tp": 590
+     },
+     "recall": 0.14275344785869828,
+     "precision": 0.9983079526226735
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 119,
+     "n_flagged": 119,
+     "budget_met": true,
+     "confusion": {
+      "tn": 113975,
+      "fp": 0,
+      "fn": 4014,
+      "tp": 119
+     },
+     "recall": 0.028792644568110332,
+     "precision": 1.0
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 5906,
+     "n_flagged": 5906,
+     "budget_met": true,
+     "confusion": {
+      "tn": 111308,
+      "fp": 2667,
+      "fn": 894,
+      "tp": 3239
+     },
+     "recall": 0.7836922332446165,
+     "precision": 0.5484253301727057
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.25476705455223975,
+      "confusion": {
+       "tn": 113383,
+       "fp": 592,
+       "fn": 1316,
+       "tp": 2817
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.9789455152671507,
+      "confusion": {
+       "tn": 113974,
+       "fp": 1,
+       "fn": 3541,
+       "tp": 592
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f253_reference/f174_lightgbm_42.npz",
+     "sha256": "bd62502f584e7e4fb62868673234c311791f74667f863e89ac38beb1dc023a78",
+     "n_rows": 118108
+    }
+   },
+   "b_outcome": {
+    "name": "f174_lightgbm",
+    "seed": 142,
+    "n_test": 118108,
+    "n_positives": 4133,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 591,
+     "n_flagged": 591,
+     "budget_met": true,
+     "confusion": {
+      "tn": 113973,
+      "fp": 2,
+      "fn": 3544,
+      "tp": 589
+     },
+     "recall": 0.14251149286232762,
+     "precision": 0.9966159052453468
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 119,
+     "n_flagged": 119,
+     "budget_met": true,
+     "confusion": {
+      "tn": 113975,
+      "fp": 0,
+      "fn": 4014,
+      "tp": 119
+     },
+     "recall": 0.028792644568110332,
+     "precision": 1.0
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 5906,
+     "n_flagged": 5906,
+     "budget_met": true,
+     "confusion": {
+      "tn": 111260,
+      "fp": 2715,
+      "fn": 942,
+      "tp": 3191
+     },
+     "recall": 0.7720783934188241,
+     "precision": 0.540298002031832
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.22462473405570227,
+      "confusion": {
+       "tn": 113133,
+       "fp": 842,
+       "fn": 1261,
+       "tp": 2872
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.9764698251186483,
+      "confusion": {
+       "tn": 113972,
+       "fp": 3,
+       "fn": 3464,
+       "tp": 669
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f253_reference/f174_lightgbm_142.npz",
+     "sha256": "7bad092486544dfadf42d615b5bbee9eeaa1ee18921cb6ccd20f6fc4eee833ae",
+     "n_rows": 118108
+    }
+   },
+   "a_params": {
+    "num_leaves": 63,
+    "learning_rate": 0.1,
+    "reg_lambda": 0.0
+   },
+   "b_params": {
+    "num_leaves": 63,
+    "learning_rate": 0.1,
+    "reg_lambda": 0.0
+   }
+  },
+  {
+   "split_seed": 43,
+   "a_auprc": 0.7255834639614451,
+   "b_auprc": 0.7394303928482046,
+   "a_outcome": {
+    "name": "f174_lightgbm",
+    "seed": 43,
+    "n_test": 118108,
+    "n_positives": 4133,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 591,
+     "n_flagged": 591,
+     "budget_met": true,
+     "confusion": {
+      "tn": 113973,
+      "fp": 2,
+      "fn": 3544,
+      "tp": 589
+     },
+     "recall": 0.14251149286232762,
+     "precision": 0.9966159052453468
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 119,
+     "n_flagged": 119,
+     "budget_met": true,
+     "confusion": {
+      "tn": 113975,
+      "fp": 0,
+      "fn": 4014,
+      "tp": 119
+     },
+     "recall": 0.028792644568110332,
+     "precision": 1.0
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 5906,
+     "n_flagged": 5906,
+     "budget_met": true,
+     "confusion": {
+      "tn": 111081,
+      "fp": 2894,
+      "fn": 1121,
+      "tp": 3012
+     },
+     "recall": 0.7287684490684733,
+     "precision": 0.5099898408398239
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.20617200165301716,
+      "confusion": {
+       "tn": 111426,
+       "fp": 2549,
+       "fn": 1158,
+       "tp": 2975
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.9743796450715212,
+      "confusion": {
+       "tn": 113972,
+       "fp": 3,
+       "fn": 3416,
+       "tp": 717
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f253_reference/f174_lightgbm_43.npz",
+     "sha256": "6a5146a44796a0d5cf9ffc6336043eb4172ff5643594a11c2b132601056a93f6",
+     "n_rows": 118108
+    }
+   },
+   "b_outcome": {
+    "name": "f174_lightgbm",
+    "seed": 143,
+    "n_test": 118108,
+    "n_positives": 4133,
+    "at_budget_on_test": {
+     "budget": 0.005,
+     "n_budget": 591,
+     "n_flagged": 591,
+     "budget_met": true,
+     "confusion": {
+      "tn": 113974,
+      "fp": 1,
+      "fn": 3543,
+      "tp": 590
+     },
+     "recall": 0.14275344785869828,
+     "precision": 0.9983079526226735
+    },
+    "at_low_budget_on_test": {
+     "budget": 0.001,
+     "n_budget": 119,
+     "n_flagged": 119,
+     "budget_met": true,
+     "confusion": {
+      "tn": 113975,
+      "fp": 0,
+      "fn": 4014,
+      "tp": 119
+     },
+     "recall": 0.028792644568110332,
+     "precision": 1.0
+    },
+    "at_high_budget_on_test": {
+     "budget": 0.05,
+     "n_budget": 5906,
+     "n_flagged": 5906,
+     "budget_met": true,
+     "confusion": {
+      "tn": 111125,
+      "fp": 2850,
+      "fn": 1077,
+      "tp": 3056
+     },
+     "recall": 0.7394144689087829,
+     "precision": 0.5174398916356248
+    },
+    "operating_points_from_validation": [
+     {
+      "operating_point": "max_f1_on_val",
+      "threshold": 0.23964294575032483,
+      "confusion": {
+       "tn": 112049,
+       "fp": 1926,
+       "fn": 1179,
+       "tp": 2954
+      }
+     },
+     {
+      "operating_point": "alert_budget_0.005",
+      "threshold": 0.9783297302368619,
+      "confusion": {
+       "tn": 113974,
+       "fp": 1,
+       "fn": 3460,
+       "tp": 673
+      }
+     }
+    ],
+    "test_scores": {
+     "path": "experiments/phase2/predictions/f253_reference/f174_lightgbm_143.npz",
+     "sha256": "2278abf67a08292f1a37740160bb195508eb9373b5333197a12fd7d47186d1b3",
+     "n_rows": 118108
+    }
+   },
+   "a_params": {
+    "num_leaves": 63,
+    "learning_rate": 0.1,
+    "reg_lambda": 1.0
+   },
+   "b_params": {
+    "num_leaves": 63,
+    "learning_rate": 0.1,
+    "reg_lambda": 0.0
+   }
+  }
+ ],
+ "interval": {
+  "n": 2,
+  "mean": -0.0013016655252413578,
+  "lo": -0.16070435026592106,
+  "hi": 0.15810101921543834
+ },
+ "rule_fires": false,
+ "exact_duplicates_removed": 3,
+ "provenance": {
+  "generator": "experiments/phase2/src/f253_external_best.py",
+  "generator_commit": "3edd57d35daf38c2697ef26c582f026224536ac0",
+  "generator_clean": true,
+  "seeds": [
+   42,
+   43
+  ],
+  "versions": {
+   "python": "3.12.10",
+   "numpy": "1.26.4",
+   "scipy": "1.17.1",
+   "pandas": "2.3.3",
+   "scikit-learn": "1.9.0",
+   "xgboost": "3.4.1",
+   "lightgbm": "4.7.0",
+   "catboost": "1.2.10",
+   "imbalanced-learn": "0.14.2",
+   "eqc-models": "0.22.1",
+   "qci-client": "5.0.3"
+  },
+  "run_id": "109c20a70aac4f4698077fab3ea158e0"
+ }
+}

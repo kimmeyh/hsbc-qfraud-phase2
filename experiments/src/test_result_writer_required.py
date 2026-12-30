@@ -198,13 +198,36 @@ def test_a_result_from_before_the_rule_is_refused(tmp_path):
 
 
 def test_a_stated_replacement_is_recorded(tmp_path):
-    _write(tmp_path, RUN1)
+    first = _write(tmp_path, RUN1)["provenance"]["generator_commit"]
     out = _write(tmp_path, RUN2, replace="the full run replaces the pilot")
     assert out["provenance"]["replaces"] == {
-        "reason": "the full run replaces the pilot", "previous_run_id": RUN1}
+        "reason": "the full run replaces the pilot", "previous_run_id": RUN1,
+        "previous_generator_commit": first}
     # A later write of the same run keeps the record of what it replaced.
     out = _write(tmp_path, RUN2, doc={"auprc": 0.7})
     assert out["provenance"]["replaces"]["previous_run_id"] == RUN1
+
+
+def test_a_second_replacement_keeps_the_first(tmp_path):
+    first = _write(tmp_path, RUN1, replace=None)
+    one = _write(tmp_path, RUN2, replace="one")["provenance"]["replaces"]
+    two = _write(tmp_path, "c" * 32, replace="two")["provenance"]["replaces"]
+    assert two["previous_replaces"] == one
+    assert one["previous_generator_commit"] == \
+        first["provenance"]["generator_commit"]
+
+
+def test_the_replacement_chain_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for key in ("generator_commit", "replaces"):
+        assert_can_fail(
+            [Mutation(Path(prov.__file__),
+                      'for key in ("generator_commit", "replaces"):',
+                      f"for key in ({key!r},):", expect_occurrences=1)],
+            lambda: run_pytest(
+                f"{Path(__file__).relative_to(ROOT).as_posix()}::"
+                "test_a_second_replacement_keeps_the_first", ROOT),
+            f"a replacement that keeps only {key}")
 
 
 def test_a_blank_reason_or_run_id_is_refused(tmp_path):
@@ -369,7 +392,8 @@ def test_start_with_a_stated_reason_replaces_and_records_it(tmp_path):
     assert not resume and rid != old
     out = _write(tmp_path, rid, replace="rows gain their job ids")
     assert out["provenance"]["replaces"] == {
-        "reason": "rows gain their job ids", "previous_run_id": old}
+        "reason": "rows gain their job ids", "previous_run_id": old,
+        "previous_generator_commit": out["provenance"]["generator_commit"]}
     with pytest.raises(ValueError, match="state why"):
         prov.start(tmp_path / "r.json", replace="  ")
 

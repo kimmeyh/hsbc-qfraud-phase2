@@ -1437,6 +1437,84 @@
    "over_design": false
   },
   {
+   "file": "f256_ulb_note_42_6b351433e01c0036d8cdc4ca.json",
+   "job_id": "6b351433e01c0036d8cdc4ca",
+   "card": "F256",
+   "unit": "ulb_note_42",
+   "device_type": "dirac-3s",
+   "seed": 42,
+   "arrays_file": "f256_ulb_note_42_6b351433e01c0036d8cdc4ca.npz",
+   "problem_sha256": "941e5b748abc38262ad9c721c4611e428a7bc178751e33723a1958d9b97ae305",
+   "dynamic_range_db": 28.33147111912785,
+   "source": "device_samples/f256_ulb_note_42_6b351433e01c0036d8cdc4ca.npz (the stored problem arrays)",
+   "over_design": true
+  },
+  {
+   "file": "f256_ulb_note_43_6b351478e01c0036d8cdc4cb.json",
+   "job_id": "6b351478e01c0036d8cdc4cb",
+   "card": "F256",
+   "unit": "ulb_note_43",
+   "device_type": "dirac-3s",
+   "seed": 43,
+   "arrays_file": "f256_ulb_note_43_6b351478e01c0036d8cdc4cb.npz",
+   "problem_sha256": "d556566ae7d46a9d46b995579732b50bdbcffd2ea57ce61939ec729a57fa81d1",
+   "dynamic_range_db": 28.33147111912785,
+   "source": "device_samples/f256_ulb_note_43_6b351478e01c0036d8cdc4cb.npz (the stored problem arrays)",
+   "over_design": true
+  },
+  {
+   "file": "f256_ulb_note_45_6b3515e3e01c0036d8cdc4cc.json",
+   "job_id": "6b3515e3e01c0036d8cdc4cc",
+   "card": "F256",
+   "unit": "ulb_note_45",
+   "device_type": "dirac-3s",
+   "seed": 45,
+   "arrays_file": "f256_ulb_note_45_6b3515e3e01c0036d8cdc4cc.npz",
+   "problem_sha256": "c562b02d10e8bb453fe50be0dd716d5d2c66198c0bef41fbe81c7a8c20a7be22",
+   "dynamic_range_db": 28.33147111912785,
+   "source": "device_samples/f256_ulb_note_45_6b3515e3e01c0036d8cdc4cc.npz (the stored problem arrays)",
+   "over_design": true
+  },
+  {
+   "file": "f256_ulb_note_46_6b351636e01c0036d8cdc4cd.json",
+   "job_id": "6b351636e01c0036d8cdc4cd",
+   "card": "F256",
+   "unit": "ulb_note_46",
+   "device_type": "dirac-3s",
+   "seed": 46,
+   "arrays_file": "f256_ulb_note_46_6b351636e01c0036d8cdc4cd.npz",
+   "problem_sha256": "b40672a50f164611c18850cfd485baac7e0bcb8517ea61327e22a94dab786036",
+   "dynamic_range_db": 28.33147111912785,
+   "source": "device_samples/f256_ulb_note_46_6b351636e01c0036d8cdc4cd.npz (the stored problem arrays)",
+   "over_design": true
+  },
+  {
+   "file": "f256_ulb_note_47_6b351680e01c0036d8cdc4ce.json",
+   "job_id": "6b351680e01c0036d8cdc4ce",
+   "card": "F256",
+   "unit": "ulb_note_47",
+   "device_type": "dirac-3s",
+   "seed": 47,
+   "arrays_file": "f256_ulb_note_47_6b351680e01c0036d8cdc4ce.npz",
+   "problem_sha256": "fd728f7a571797837dc87af4feaf32a327d2bf7a6ebca87ed8abaddf928d5cef",
+   "dynamic_range_db": 28.33147111912785,
+   "source": "device_samples/f256_ulb_note_47_6b351680e01c0036d8cdc4ce.npz (the stored problem arrays)",
+   "over_design": true
+  },
+  {
+   "file": "f256_ulb_note_48_6b3516c6e01c0036d8cdc4cf.json",
+   "job_id": "6b3516c6e01c0036d8cdc4cf",
+   "card": "F256",
+   "unit": "ulb_note_48",
+   "device_type": "dirac-3s",
+   "seed": 48,
+   "arrays_file": "f256_ulb_note_48_6b3516c6e01c0036d8cdc4cf.npz",
+   "problem_sha256": "68443b42b8b3fee3e071319e1504db91ece906b9a0cf7a3c6270879d58f7bb6e",
+   "dynamic_range_db": 28.33147111912785,
+   "source": "device_samples/f256_ulb_note_48_6b3516c6e01c0036d8cdc4cf.npz (the stored problem arrays)",
+   "over_design": true
+  },
+  {
    "file": "f95_b1_dct_42_6aec8ad8358b23d0cb37424b.json",
    "job_id": "6aec8ad8358b23d0cb37424b",
    "card": "F95",
@@ -1491,9 +1569,9 @@
  ],
  "summary": {
   "design_db": 23.0,
-  "n_stored": 113,
-  "n_with_range": 113,
-  "n_over_design": 19,
+  "n_stored": 119,
+  "n_with_range": 119,
+  "n_over_design": 25,
   "unranged": [],
   "by_card": {
    "B4": {
@@ -1556,6 +1634,12 @@
     "max_db": 5.403302215093419,
     "n_over_design": 0
    },
+   "F256": {
+    "n": 6,
+    "min_db": 28.33147111912785,
+    "max_db": 28.33147111912785,
+    "n_over_design": 6
+   },
    "F95": {
     "n": 4,
     "min_db": 4.771518695607588,
@@ -1566,7 +1650,7 @@
  },
  "provenance": {
   "generator": "experiments/phase2/src/f229_dynamic_range.py",
-  "generator_commit": "01f34237489c226b001f7f2887b2bc953f71e1fa",
+  "generator_commit": "6cd0543d870c6ec8aac9c2b9c0944f7ba0685e46",
   "generator_clean": true,
   "seeds": [
    42,
@@ -1593,10 +1677,10 @@
    "eqc-models": "0.22.1",
    "qci-client": "5.0.3"
   },
-  "run_id": "570b2db3994e4e719d3f781805d0701d",
+  "run_id": "e6526dfc942447acaa9eb43e43fdc61c",
   "replaces": {
-   "reason": "Sprint 37 D15 option 1 (2026-12-14): F204's seed 51 device call (job 6b1f7837e01c0036d8cda9b8) added one stored response; the rerun ranges it by its dry-run problem hash, as the 2026-12-13 rerun ranged the others",
-   "previous_run_id": "3e5c34fc973348608a72679d632956d9"
+   "reason": "F256's six Dirac-3S responses joined the device store (Sprint 38 D4)",
+   "previous_run_id": "570b2db3994e4e719d3f781805d0701d"
   }
  }
 }

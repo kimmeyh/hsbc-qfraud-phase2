@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Machine Learning Expert Version
 
-**Version 1.10**, 2026-12-14 (Sprint 37, card F178). For readers with
+**Version 1.11**, 2026-12-30 (Sprint 38, card F178). For readers with
 undergraduate-or-above or professional machine learning and data-science
 experience. Acronyms and common terms link to the
 [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md),
@@ -13,6 +13,22 @@ covers the [devices](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Ad
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.11, 2026-12-30**: runs on a computer, a search of published
+  results and one [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s) block (6 calls, 264 metered seconds). Local tabular foundation models are
+  below LightGBM on [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis) month 4, and TabICL is level with the proxy
+  within seed [noise](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-noise). Under Han and Wu's random split our LightGBM and
+  the proxy beat every figure they publish, with a leakage caveat for
+  our entity-key [features](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-feature); on [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) under Uddin's split CatBoost is not
+  separated from the published best, but on their random split of the
+  first dataset our LightGBM is 0.098 below theirs. QCi's QBoost tie with XGBoost does
+  not [repeat](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-repeat), and neither does the tuned [CVQBoost](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qml-cvqboost) pocket lead. F106's
+  entangling terms reliably beat a product circuit, but only to the
+  level of a [GAM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-gam). F224's model was not converged after 600 steps. An
+  exact solver closes every selection gap, but selections of equal
+  energy predict very differently.
+  (Tabular foundation models F246, published protocols F253, QCi note F256, pockets F193,
+  [entanglement](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-entanglement) F116, training to convergence F252, exact
+  selection F250; Sprint 38.)
 - **1.10, 2026-12-14**: five device blocks on [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s), 75 calls,
   1,958 metered seconds, each approved first. Fitted on the device, the
   proxy's pool reproduces the exact solve on [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) and on four [SPECTRA](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-spectra)
@@ -382,6 +398,37 @@ deterministic lanes decided more readings than any model choice.
   oilgas_gasturbine (0.8532 against 0.8394) and telecom_churn (0.8441
   against 0.7254); exact Wilcoxon on adjacent pairs, Bonferroni 0.05 / 6
   (`experiments/phase2/results/f157_spectra_algorithms_rbf.json`).
+- [SIM] F246 (Sprint 38, exploratory): TabICLv2 and TabPFN v2, run
+  locally, on [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis) month 4. TabICL's context (2,000 or 5,000 rows)
+  and feature count (top 50 or 100 by mutual information) were chosen on
+  month 3; TabPFN v2 ran one fixed setting on a weighted 10,000-row
+  sample of month 4. Mean month-4 [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) over seeds 42-44: TabICL 0.491,
+  TabPFN v2 0.332, against LightGBM's 0.5785 (F174). TabICL reaches the
+  proxy (0.4862) by P2-A35's margin rule, but its seeds 42 and 43 differ
+  by 0.011, more than the 0.005 margin, so the margin cannot separate
+  them. TabICL chose the grid's edge on every seed. Recall at 0.5%:
+  0.132, against LightGBM's 0.1389 (`docs/phase2/F246_TFM.md`,
+  `experiments/phase2/results/f246_tfm.json`).
+- [SIM] F253 (Sprint 38, exploratory): our lanes under published
+  protocols (two stopped at the 7.5-hour cap). Han and Wu's stratified random
+  60/20/20 split of [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis), 8 seeds: LightGBM mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.777,
+  above their LightGBM (0.6480) by +0.129 (t interval +0.110 to +0.149)
+  and above their fusion (0.6699) by +0.108 (+0.088 to +0.127); the
+  proxy (0.709) is above the fusion too (+0.039, +0.018 to +0.061). Our
+  F174 features include entity-key aggregates theirs lack; on a random
+  split these may carry card identity across the split, so part of the
+  margin may be that, not modeling (our inference, not tested). Uddin's
+  stratified random 72/8/20 split of the same data, 10 seeds: LightGBM
+  0.776, below their LightGBM (0.874) by 0.098 (-0.112 to -0.084); the
+  proxy 0.708. Every seed chose our grid's edge (63 leaves, rate 0.1),
+  and we keep 180 to 187 features against their 432, so tuning and
+  features are both open causes. Uddin's 72/8/20 split of [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) with duplicates kept, 6 seeds: CatBoost 0.859,
+  not separated from Uddin's XGBoost (0.874; -0.015, -0.045 to +0.015)
+  or the vendor's TabPFN-4 figure (0.8884)
+  (`docs/phase2/EXTERNAL_BEST.md`,
+  `experiments/phase2/results/f253_ieee_hw.json`,
+  `experiments/phase2/results/f253_ieee_uddin.json`,
+  `experiments/phase2/results/f253_ulb_uddin.json`).
 
 ### What outside research says
 
@@ -560,6 +607,46 @@ classical pool build is the cost that grows fastest.
   Restoring telecom's dropped feature `age` (969 variables) leaves the
   edges negative. The in-segment lane closes on both device
   generations (`docs/phase2/F161_B4_DEVICE.md`).
+- [SIM] F250 (Sprint 38, exploratory): the equal-weight cardinality form
+  solved to a certified optimum by [SCIP](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-scip). On F240's six [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis)
+  instances every gap closes and F240's heuristics were already optimal.
+  On ten [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) pools of 833 learners every solver reaches the same
+  energy, -0.92, with different selections: mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.473 for
+  [SCIP](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-scip)'s optimum (the last 25 learners in the list, on all ten seeds)
+  against 0.772 for annealing's. Recall at exactly the 0.5% budget, ties
+  broken at random: 0.589 against 0.820. The objective is flat, so which
+  optimum a solver returns is arbitrary, and that choice decides the
+  test score (`docs/phase2/F250_EXACT.md`,
+  `experiments/phase2/results/f250_exact.json`).
+- [HW, SIM] F256 (Sprint 38, exploratory): QCi's 2024 QBoost note (Dirac-3,
+  [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb), a balanced subsample, QBoost and XGBoost both [AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) 0.87)
+  repeated with the exact proxy on seeds 42-51, on two subsamples drawn
+  from the training fold (every fraud plus as many non-frauds, 568 rows;
+  and 3,000 rows), each scored under the note's 80/20 protocol and on the
+  untouched real-rate test fold. QBoost minus XGBoost [AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) (95% t
+  interval over seeds) is below 0 for all 18 pool, subsample and test-set
+  combinations. XGBoost's mean [AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) under the note's protocol is 0.976
+  and 0.983. At the real rate on the balanced
+  subsample, not reliably, the union pool's mean [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) (0.695) is above XGBoost's (0.661): a description
+  only, outside the entry's metric. On Dirac-3S (the logistic pool, 435
+  variables, 6 of 10 seeds, stopped at its cap) the device equals the
+  exact solve (largest weight gap 5.0e-5) and is below XGBoost on both
+  test sets (`docs/phase2/F256_QCI_NOTE.md`,
+  `experiments/phase2/results/f256_qci_note.json`,
+  `experiments/phase2/results/f256_device.json`).
+- [SIM] F193 (Sprint 38, exploratory): the tuned CVQBoost FourierWall2
+  configuration on the [SPECTRA](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-spectra) pockets (proxy, XGBoost [weak learners](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-weak-learner),
+  schedule 3, lambda = 2 x n_train). On the published seed and a 70/30
+  split: 2 of 7 in-pocket wins on [AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) and on [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc), against the
+  published 5 and 6 of 7. Over seeds 42-51 (60/20/20, exact Wilcoxon at
+  0.05 / 7), no cell is reliably above XGBoost on in-pocket [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) and
+  four are reliably below. telecom_churn `target` leads over 20 seeds
+  (+0.025 against XGBoost, +0.021 against tuned [HGB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-hgb)), but by +0.006 on
+  seeds 52-61 against +0.045 on 42-51. At lambda = 20 x n_train the
+  proxy's in-pocket train-test gap did not fall (0.178 to 0.181), so
+  that step did not test memorizing
+  (`docs/phase2/F193_POCKET_REPEAT.md`,
+  `experiments/phase2/results/f193_pocket_repeat.json`).
 
 ## 6. Quantum machine learning
 
@@ -648,6 +735,27 @@ not on those three properties.
   device's. The optimum is a one-feature vertex, so the model is a
   one-feature ranking and the match is not a benefit
   (`docs/phase2/F208_QSVM_DEVICE.md`).
+- [SIM] F116 (Sprint 38, exploratory): F106's 8-qubit circuit on [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb)
+  with every ring angle of its two-qubit rotations held at 0 (a product
+  state; the same code, seeds, batches and 750 steps), against the
+  stored entangling circuit, seeds 42-49. Entangling minus product, test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc):
+  +0.037 (paired stratified bootstrap 95% +0.016 to +0.055), ahead
+  on 8 of 8, so P2-A38 reads "entanglement helps". The entangling circuit (0.699) is
+  level with
+  F106's [GAM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-gam) (0.7039), which has no pairwise terms; the
+  product circuit (0.662) is level with logistic regression (0.6619). [AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) does not separate the
+  two (`docs/phase2/F116_ENTANGLE.md`,
+  `experiments/phase2/results/f116_entangle.json`).
+- [SIM] F252 (Sprint 38, exploratory): F224's shape-free model
+  (encoding A, [IEEE-CIS](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ieee-cis)) trained at the one grid step under Theorem 7's
+  sufficient bound (s < 0.5 with xi = 1, so step 0.3) until the loss
+  falls by less than 1e-4 over 20 steps, or 600 steps. Four of five
+  seeds hit 600 steps with the loss still falling (1.6e-4 to 2.9e-4 per
+  20 steps). Mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.138, against F106's circuit (0.175); one
+  seed (0.181) is above it. The entry read
+  literally gives "No"; its closing branch is not applied because the model
+  had not converged, a choice made after the result (`docs/phase2/F252_TRAINED.md`,
+  `experiments/phase2/results/f252_trained.json`).
 
 ### What outside research says
 

@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection: Quantum Computing Expert Version
 
-**Version 1.10**, 2026-12-14 (Sprint 37, card F178). For readers with
+**Version 1.11**, 2026-12-30 (Sprint 38, card F178). For readers with
 undergraduate-or-above or professional quantum computing experience,
 not necessarily in machine learning. Acronyms and common terms link to
 the [plain-terms version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md);
@@ -13,6 +13,18 @@ The appendix here holds only what neither defines.
 Each entry says what the work did and what it found or changed; the
 card (F...) and sprint beside it point to the full record.
 
+- **1.11, 2026-12-30**: runs in simulation and on classical solvers,
+  and one [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s) [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device)
+  block (6 calls, 264 metered seconds). Switching off F106's two-qubit rotations lowers
+  its [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) on every seed, but the entangling circuit only reaches a
+  classical [GAM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-gam). F224's measurement-free model, trained at a step its
+  convergence bound allows, had not converged at 600 steps. QCi's
+  QBoost-against-XGBoost tie and a single-run [CVQBoost](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qml-cvqboost) pocket lead both
+  fail to [repeat](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-repeat) on the exact proxy, whose objective value a
+  device can at best match.
+  An exact solver leaves no certified gap on the selection problem.
+  ([Entanglement](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-entanglement) F116, training to convergence F252, QCi note F256,
+  pockets F193, exact selection F250; Sprint 38.)
 - **1.10, 2026-12-14**: five [device](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#def-device) blocks on [Dirac-3S](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-dirac-3s), 75 calls, 1,958
   metered seconds, each approved first. On every problem sent (27 to
   969 variables, continuous mode) the device returned the classical
@@ -486,6 +498,16 @@ design has room, but the best classical gain below greedy is under
   F221 put about 0.0024 per weight from Dirac-3S, and it scored below
   greedy and swap search on five of six instances; part of that gap is
   inferred to be the rounding (`docs/phase2/F231_WINDOWS.md`).
+- [SIM] F250 (Sprint 38, exploratory): [SCIP](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-scip) on a convex form (the
+  smallest eigenvalue moved into a constant, since exactly m variables
+  are 1) proves the optimum on all six of F240's instances and on ten
+  [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) problems of 833 variables, each in 3 s or less. F240's
+  heuristics were already optimal, so no certified gap is left for a
+  device, and the selection lane stays closed. On [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) every solver
+  reaches -0.92 with a different selection, and mean test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) runs
+  from 0.473 to 0.772: the ground state is highly degenerate, and the
+  energy does not rank its members (`docs/phase2/F250_EXACT.md`,
+  `experiments/phase2/results/f250_exact.json`).
 
 ### What outside research says
 
@@ -582,6 +604,28 @@ to simulate through many non-Clifford gates.
   pass gave 0.4291 against the exact 0.4194. Inferred: on a device this
   training is limited by depth after one or two steps
   (`docs/phase2/F224_RIEMANNIAN.md`).
+- [SIM] F116 (Sprint 38, exploratory): F106's 8-qubit circuit on [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb)
+  with its ring of two-qubit rotations switched off (every angle held at
+  0, so the state stays a product state; 24 active two-qubit terms
+  with them, 0 without), trained by the same code with the same seeds, batches
+  and 750 steps. Entangling minus product, test [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) over seeds 42-49: +0.037
+  (paired stratified bootstrap 95% +0.016 to +0.055), ahead on
+  8 of 8. The entangling terms carry signal the product circuit lacks, but
+  the entangling circuit (0.699) only reaches F106's [GAM](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-gam) (0.7039), a sum of single-feature
+  functions. Both circuits match the reference state on Qiskit Aer and
+  PennyLane [statevector simulators](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-statevector-simulator); qBraid refused the repository's key,
+  so the free cloud simulator lane was not sent
+  (`docs/phase2/F116_ENTANGLE.md`,
+  `experiments/phase2/results/f116_entangle.json`).
+- [SIM] F252 (Sprint 38, exploratory): F224's measurement-free model
+  trained at step 0.3, the one grid step under Theorem 7's sufficient
+  bound (s < 0.5 with xi = 1), until its loss stops falling or 600
+  steps. Four of five seeds reached 600 steps still falling; mean test
+  [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) 0.138 against F106's circuit (0.175). The bound costs training
+  speed here: F224's larger step also lowered the loss at every step.
+  Not converged, so the question stays open
+  (`docs/phase2/F252_TRAINED.md`,
+  `experiments/phase2/results/f252_trained.json`).
 
 ### What outside research says
 
@@ -647,6 +691,25 @@ slow step is the classical pool build, not the solve.
   full-pair build, 17,023 to 170,235 rows; a parallel build, other
   models and other datasets were not measured
   (`docs/phase2/F110_SCALING.md`).
+- [HW, SIM] F256 (Sprint 38, exploratory): QCi's 2024 note reported QBoost
+  on Dirac-3 tying XGBoost on [ULB](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ds-ulb) ([AUROC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auroc) 0.87). The exact classical
+  proxy solves the same [QUBO](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-qubo) to optimality; with it, QBoost is below
+  XGBoost in all 18 comparisons over seeds 42-51, and XGBoost scores
+  0.976, far above the note's figure. On Dirac-3S the logistic pool (435 variables, 8
+  samples, schedule 2) returned the exact solve on all 6 seeds run
+  (largest weight gap 5.0e-5) and is below XGBoost too. Its calls cost
+  39 to 52 metered seconds, above our price line's high figure of
+  26.5, so the block stopped at its cap with 4 seeds unsent
+  (`docs/phase2/F256_QCI_NOTE.md`,
+  `experiments/phase2/results/f256_qci_note.json`,
+  `experiments/phase2/results/f256_device.json`).
+- [SIM] F193 (Sprint 38, exploratory): a single device run's in-pocket
+  lead for tuned CVQBoost on [SPECTRA](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-spectra) does not repeat on the exact proxy:
+  2 of 7 wins on the published seed (5 and 6 of 7 published), none reliable on [AUPRC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-auprc) over 10 seeds, 4 of 7 reliably below. One
+  cell, telecom_churn `target`, is above over 20 seeds, but the lead
+  falls from +0.045 on the first ten to +0.006 on the second
+  (`docs/phase2/F193_POCKET_REPEAT.md`,
+  `experiments/phase2/results/f193_pocket_repeat.json`).
 
 ### What outside research says
 

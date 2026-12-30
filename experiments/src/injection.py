@@ -51,7 +51,42 @@ def _read(path: Path) -> str:
         return fh.read()
 
 
+PROOF_COPY = ".proof_copy"      # F255: the marker `select_proofs.py --run` writes
+
+
+def _work_tree(path: Path) -> Path | None:
+    """The git work tree holding `path` (a folder with `.git`, a folder in a
+    main checkout or a file in a worktree), or None outside any tree."""
+    for parent in Path(path).resolve().parents:
+        if (parent / ".git").exists():
+            return parent
+    return None
+
+
+def check_writable(path: Path) -> None:
+    """F255 (Sprint 37 i7 option d): refuse to write a file in a git work
+    tree that is not a proof copy.
+
+    A proof run that is stopped (TaskStop, a closed terminal) never reaches
+    `injected`'s restore, and the mutated, vacuous guard stays in the
+    tracked tree. It happened once, on 2026-12-15, to
+    `test_decisions_stored_in_full.py`. `scripts/select_proofs.py --run`
+    runs the proofs in a disposable worktree marked with `.proof_copy`, so
+    a stopped run leaves its damage only there. A file outside any work
+    tree (a test's temporary folder) is not refused. F227's in-memory
+    mutations write nothing and are not affected.
+    """
+    tree = _work_tree(path)
+    if tree is not None and not (tree / PROOF_COPY).is_file():
+        raise InjectionError(
+            f"refusing to write {path}: {tree} is not a proof copy (no "
+            f"{PROOF_COPY} marker). A stopped proof would leave this file "
+            "mutated in the tracked tree. Run proofs with "
+            "`scripts/select_proofs.py --run`, which makes the copy (F255).")
+
+
 def _write(path: Path, text: str) -> None:
+    check_writable(path)
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(text)
     _drop_bytecode(path)
@@ -163,6 +198,8 @@ def injected(*mutations: Mutation) -> Iterator[None]:
     if not mutations:
         raise InjectionError("no mutations supplied")
 
+    for m in mutations:
+        check_writable(m.path)      # F255: before any write, so no restore runs
     originals: list[tuple[Path, str]] = []
     try:
         for m in mutations:

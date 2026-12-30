@@ -1,4 +1,5 @@
-"""F205, F204 and F206 (Sprint 37 Tasks B, L and M): F157's CVQBoost proxy
+"""F205, F204 and F206 (Sprint 37 Tasks B, L and M) and F256's device
+block (Sprint 38 Task I, D4): F157's CVQBoost proxy
 lanes fitted on Dirac-3S, each block approved on its own (Criterion H).
 
 The entries are P2-A23 (F205, IEEE-CIS), P2-A24 (F204, ULB) and P2-A25
@@ -55,6 +56,11 @@ SETTINGS = {"sum_constraint": 1.0, "relaxation_schedule": 2, "num_samples": 8}
 IEEE_MONTHS = (4, 5)             # month 4 as F174; month 5 as F238
 DRY_SEEDS = (42, 43)             # built, screened and checked in the dry run
 REPRODUCE_TOL = 1e-9
+COST_MARGIN = 1.3                # over the block's dearest call so far
+# The dearest call on record at SETTINGS (f256_device.json, 435 variables).
+# Cost does not follow size alone: 833 variables cost at most 34 s
+# (f204_device.json), so this is a floor for every size.
+DEAREST_RECORDED_S = 52.0
 CARDS = {
     "F205": {"datasets": ("ieee_cis",), "cap_s": 340.0, "entry": "P2-A23",
              "screen": "enforce"},
@@ -64,6 +70,12 @@ CARDS = {
              "screen": "report"},
     "F206": {"datasets": SPECTRA, "cap_s": 1300.0, "entry": "P2-A25",
              "screen": "enforce"},
+    # Sprint 38 D4 option 1 (2026-12-30): QCi's note, reading (a)'s
+    # logistic pool. The dry run builds all ten problems.
+    "F256": {"datasets": ("ulb_note",), "cap_s": 300.0,
+             "entry": "P2-A39 (device supplement)", "screen": "report",
+             "sprint": 38, "config": "f256 reading (a), pool lg",
+             "dry_seeds": SEEDS},
 }
 
 
@@ -122,6 +134,13 @@ def require_reproduces(exact: float, stored: float, tol: float = REPRODUCE_TOL) 
 
 def stored_auprc(dataset: str, seed: int) -> float:
     """The proxy lane's recorded test AUPRC for one unit."""
+    if dataset == "ulb_note":
+        import f256_qci_note as f256
+        d = json.loads(f256.OUT.read_text(encoding="utf-8"))
+        for r in d["rows"]:
+            if r["seed"] == seed and r["reading"] == "a":
+                return float(r["lanes"]["qboost_lg"]["real_rate"]["auprc"])
+        raise RuntimeError(f"no stored proxy row for {dataset} seed {seed}")
     f = {"ieee_cis": "f174_ieee_algorithms", "ulb": "f166_ulb_algorithms"}.get(
         dataset, "f157_spectra_algorithms")
     d = json.loads((RESULTS / f"{f}.json").read_text(encoding="utf-8"))
@@ -192,6 +211,10 @@ def fit_unit(dataset: str, seed: int, solver=None) -> dict:
             f = f166.fit_proxy(CONFIG, seed, f166.parallel_ok())
             tests = {"test": (f["yte"], f["p_te"])}
             val = (f["yva"], f["p_va"])
+        elif dataset == "ulb_note":
+            import f256_qci_note as f256
+            f = f256.device_unit(seed)
+            tests, val = f["tests"], None
         elif dataset == "ieee_cis":
             import f174_ieee_algorithms as f174
             g = ieee_fold()
@@ -230,13 +253,14 @@ def unit_name(dataset: str, seed: int) -> str:
 # ------------------------------------------------------------- scoring
 def scored(name: str, seed: int, tests: dict) -> dict:
     import outcome_record as orec
-    from sklearn.metrics import average_precision_score
+    from sklearn.metrics import average_precision_score, roc_auc_score
     out = {}
     for k, (y, p) in tests.items():
         y = np.asarray(y).astype(int)
         ok = 0 < y.sum() < len(y)
         out[k] = {"n": int(len(y)), "positives": int(y.sum()),
                   "auprc": float(average_precision_score(y, p)) if ok else None,
+                  "auroc": float(roc_auc_score(y, p)) if ok else None,
                   "outcome": orec.record(f"{name}_{k}", seed, y, p) if ok else None}
     return out
 
@@ -264,17 +288,43 @@ def gate_high_s(n: int) -> float:
     run's block shows it too, so the cap approved and the cap enforced use
     one estimator (PR 173 review: the block was sized with
     `qpu_cost_model.quote` and gated with `f218_device.price`, so F204's
-    approved 340 s could not admit its tenth call)."""
+    approved 340 s could not admit its tenth call). Never below the
+    dearest call on record at these settings (PR 194 review)."""
     import f218_device as f218
-    return float(f218.price(n)["high_s"])
+    return max(float(f218.price(n)["high_s"]), DEAREST_RECORDED_S)
+
+
+def next_call_high_s(n: int, rows: list[dict]) -> float:
+    """The figure the cap check uses for the next call: the price's high
+    figure, or the block's own costliest call plus 30% when that is
+    higher. F256's first calls cost 39 and 42 s against a high of 26.5 s,
+    and its third cost 24% more than the dearest before it. A call that
+    costs more than this can still end past the cap by the excess."""
+    seen = [float(r.get("metered_seconds") or 0) for r in rows]
+    return max([gate_high_s(n)] + [COST_MARGIN * s for s in seen])
+
+
+def committed_s(rows: list[dict], n_held: int, high: float) -> float:
+    """What the block may already have cost, for the cap check: measured
+    seconds; the next call's high figure for a call whose cost was not
+    read (`metered_fit` records a nominal 10 s for it); and the same for
+    each held unit, which the vendor may have billed."""
+    total = n_held * high
+    for r in rows:
+        s = float(r.get("metered_seconds") or 0)
+        total += s if r.get("metered_seconds_parsed", True) else max(s, high)
+    return total
 
 
 def block_quote(n_by_dataset: dict, seeds=SEEDS) -> dict:
     """The block's quote: every unit priced from its dataset's size, with
-    the cap check's own per-call figure and the cap that admits every call
-    if each earlier call costs its quote's high figure."""
+    the cap check's own per-call figure and the cap under which that check
+    admits every call, in any order, if none costs more than its high
+    figure."""
+    import math
+
     from qpu_cost_model import quote
-    per, lo, hi, need = {}, 0.0, 0.0, 0.0
+    per, lo, hi, dear = {}, 0.0, 0.0, []
     for ds, n in n_by_dataset.items():
         q = quote(n, SETTINGS["num_samples"],
                   relaxation_schedule=SETTINGS["relaxation_schedule"])
@@ -285,11 +335,15 @@ def block_quote(n_by_dataset: dict, seeds=SEEDS) -> dict:
         per[ds]["gate_high_s"] = gate_high_s(n)
         lo += len(seeds) * float(q["low_s"])
         hi += len(seeds) * float(q["high_s"])
-        need = max(need, gate_high_s(n) - float(q["high_s"]))
+        dear += [max(gate_high_s(n), float(q["high_s"]))] * len(seeds)
+    cap = sum(dear) - min(dear) + COST_MARGIN * max(dear)
     return {"calls": len(seeds) * len(n_by_dataset), "per_dataset": per,
             "quote_low_s": round(lo, 1), "quote_high_s": round(hi, 1),
-            "cap_check": "spent + gate_high_s of the next call <= cap",
-            "cap_admitting_every_call_s": round(hi + need, 1)}
+            "cap_check": "committed + the next call's high figure <= cap; "
+                         "committed counts an unread or held call at that "
+                         "figure, which is gate_high_s or "
+                         f"{COST_MARGIN} times the dearest call so far",
+            "cap_admitting_every_call_s": math.ceil(cap * 10) / 10}
 
 
 def dry_run(card: str) -> dict:
@@ -303,9 +357,10 @@ def dry_run(card: str) -> dict:
     cfg = require_card(card)
     path = dry_path(card)
     rid, _ = provenance.start(path, resumable=False)
+    dry_seeds = cfg.get("dry_seeds", DRY_SEEDS)
     rows, n_by = [], {}
     for ds in cfg["datasets"]:
-        for seed in DRY_SEEDS:
+        for seed in dry_seeds:
             t0 = time.perf_counter()
             u = fit_unit(ds, seed)
             J, C = u["problem"]["J"], u["problem"]["C"]
@@ -329,17 +384,19 @@ def dry_run(card: str) -> dict:
             # reported here; the metered run enforces it (P2-A23 to P2-A25)
             print(rows[-1]["unit"], len(C), round(ex[key]["auprc"], 6), stored,
                   scr["pass"], rows[-1]["seconds"], flush=True)
-    if len(rows) != len(cfg["datasets"]) * len(DRY_SEEDS):
+    if len(rows) != len(cfg["datasets"]) * len(dry_seeds):
         raise RuntimeError(f"{len(rows)} dry-run units built")
     blk = block_quote(n_by)
     blk["cap_s"] = cfg["cap_s"]
     blk["screen_failures"] = [r["unit"] for r in rows if not r["screen"]["pass"]]
-    doc = {"card": card, "sprint": 37, "phase": 2, "evidence_tag": "SIM",
+    doc = {"card": card, "sprint": cfg.get("sprint", 37), "phase": 2,
+           "evidence_tag": "SIM",
            "metered_seconds": 0, "kind": "dry run", "device_type": DEVICE,
            "entry": f"experiments/phase2/PREREGISTRATION_AMENDMENTS.md {cfg['entry']}",
-           "settings": SETTINGS, "config": CONFIG, "dry_seeds": list(DRY_SEEDS),
+           "settings": SETTINGS, "config": cfg.get("config", CONFIG),
+           "dry_seeds": list(dry_seeds),
            "rows": rows, "block": blk, "complete": True}
-    return provenance.write_result(path, doc, __file__, list(DRY_SEEDS), rid)
+    return provenance.write_result(path, doc, __file__, list(dry_seeds), rid)
 
 
 # -------------------------------------------------------------- metered
@@ -382,6 +439,17 @@ def send(card: str, unit: str, J, C, sha: str, n: int, client, on_submitted) -> 
     return row
 
 
+def held(sha: str | None) -> bool:
+    """A unit whose send was started and never returned, or whose response
+    was stored and never read into a row (a stopped process). The others
+    go on; the block stays incomplete."""
+    import device_store
+    if sha is None:
+        return False
+    found = device_store.lookup(sha)
+    return bool(found["intents"] or found["responses"])
+
+
 def run_metered(card: str, make_client=None, balance=None) -> int:
     import f218_device as f218
     import provenance
@@ -397,27 +465,43 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
     unread = [r["unit"] for r in rows if r.get("status") == "submitted_reading"]
     if unread:
         raise SystemExit(f"REFUSING: {unread} were paid for but never read")
-    spent = sum(float(r.get("metered_seconds") or 0) for r in rows)
+    done_units = {r["unit"] for r in rows}
+    holds = {u for u in (unit_name(d, s) for d, s in units(card))
+             if u not in done_units and held(sha_dry.get(u))}
 
     def save(complete=False):
-        doc = {"card": card, "sprint": 37, "phase": 2, "evidence_tag": "HW",
-               "device_type": DEVICE, "settings": SETTINGS, "config": CONFIG,
+        doc = {"card": card, "sprint": cfg.get("sprint", 37), "phase": 2,
+               "evidence_tag": "HW", "device_type": DEVICE,
+               "settings": SETTINGS, "config": cfg.get("config", CONFIG),
                "entry": f"experiments/phase2/PREREGISTRATION_AMENDMENTS.md {cfg['entry']}",
-               "cap_s": cfg["cap_s"], "metered_seconds": round(spent, 3),
-               "rows": rows, "complete": complete}
+               "cap_s": cfg["cap_s"],
+               "metered_seconds": round(sum(float(r.get("metered_seconds") or 0)
+                                            for r in rows), 3),
+               "rows": rows, "held_units": sorted(holds),
+               "complete": complete}
+        if complete and card == "F256":
+            import f256_qci_note as f256
+            doc["analysis"] = f256.device_analysis(rows)
         provenance.write_result(out, doc, __file__, list(SEEDS), run_id)
 
     for ds, seed in units(card):
         unit = unit_name(ds, seed)
         if any(r["unit"] == unit for r in rows):
             continue                                   # never pay twice
+        if unit in holds:
+            print(f"HELD {unit}: an intent or a response with no row; it is "
+                  "not sent again without the team lead's re-approval",
+                  flush=True)
+            continue
         sent: dict = {}
 
         def solver(rec):
             J, C = rec["J"], rec["C"]
             require_same_problem(J, C, sha_dry.get(unit))
             sent["screen"] = screen_gate(cfg, v.resolution_screen(J, C))
-            f218.require_within_cap(spent, gate_high_s(len(C)), cfg["cap_s"])
+            high = next_call_high_s(len(C), rows)
+            f218.require_within_cap(committed_s(rows, len(holds), high), high,
+                                    cfg["cap_s"])
 
             def on_submitted(row):
                 if row not in rows:
@@ -439,14 +523,10 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
         try:
             u = fit_unit(ds, seed, solver)
         except RuntimeError as exc:
-            row = sent.get("row")
-            if row is not None:
-                spent += float(row.get("metered_seconds") or 0)
             save()
             print(f"STOPPING at {unit}: {exc}; not retried", flush=True)
             return 1
         row = sent["row"]
-        spent += float(row.get("metered_seconds") or 0)
         row.update({"dataset": ds, "seed": seed, "status": "ok",
                     "screen": sent["screen"],
                     "device": scored(f"{card.lower()}_device_{ds}", seed, u["tests"])})
@@ -459,7 +539,25 @@ def run_metered(card: str, make_client=None, balance=None) -> int:
     save(complete=done)
     if done:
         print("complete", flush=True)
-    return 0
+    return 0 if done else 1
+
+
+def analyze_f256() -> dict:
+    """F256's reading over the units read so far, written into its own
+    unfinished result. Sends nothing."""
+    import f256_qci_note as f256
+    import provenance
+    out = out_path("F256")
+    rid, _ = provenance.start(out)
+    doc = json.loads(out.read_text(encoding="utf-8"))
+    doc.pop("provenance", None)
+    ok = [r for r in doc["rows"] if r.get("status") == "ok"]
+    if len(ok) < 2:
+        raise SystemExit("REFUSING: fewer than two units read")
+    doc["analysis"] = {"seeds": [r["seed"] for r in ok],
+                       **f256.device_analysis(ok)}
+    provenance.write_result(out, doc, __file__, doc["analysis"]["seeds"], rid)
+    return doc["analysis"]
 
 
 def main(argv=None) -> int:
@@ -468,7 +566,14 @@ def main(argv=None) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry-run", action="store_true")
     g.add_argument("--metered", action="store_true")
+    g.add_argument("--analyze", action="store_true",
+                   help="F256 only: the reading over the units read; sends nothing")
     a = ap.parse_args(argv)
+    if a.analyze:
+        if a.card != "F256":
+            raise SystemExit("--analyze reads F256 only")
+        print(json.dumps(analyze_f256()))
+        return 0
     if a.dry_run:
         doc = dry_run(a.card)
         print(json.dumps(doc["block"]))

@@ -26,6 +26,11 @@ D8 option 1): a red proof has one-time value, proven when its test is
 written or changed, so a change to a file the test names does not rerun
 it. No CI job runs the proofs, and there is no rotating sample.
 
+F255: `--run` runs the proofs in a disposable copy (`make_copy`), never
+in this tree, and `injection.py` refuses to write in a tree without the
+copy's `.proof_copy` marker, so a stopped proof cannot leave a mutated
+guard in the tracked files.
+
 `--tests` runs the ordinary (non-proof) tests of the selected files, plus
 the repository guards in `ALWAYS` and any test file whose source names a
 changed file's directory (D17 a). A changed document (`.md`) selects
@@ -334,6 +339,76 @@ def gate_refusals(base: str, changed: set[str], extra: list[str]) -> int:
     return code
 
 
+PROOF_COPY = ".proof_copy"       # the marker `injection.check_writable` reads
+
+
+def copy_path() -> Path:
+    """A short path: the scratchpad path plus the device-sample file names
+    passes Windows' 260-character limit (F255)."""
+    import tempfile
+    return Path(tempfile.gettempdir()) / "qfp_proofs"
+
+
+def require_not_a_copy(root: Path, dest: Path) -> None:
+    """Refuse to make a copy from inside a proof copy, or over the tree it
+    copies. Measured 2026-12-29: a test that called `main(["--run"])`
+    inside the copy made a new copy at the default path, which deleted
+    the copy its own proof run was using, and five proofs failed."""
+    if (Path(root) / PROOF_COPY).is_file():
+        raise SystemExit(f"{root} is a proof copy; a copy is made only from "
+                         "the working tree (F255)")
+    r, d = Path(root).resolve(), Path(dest).resolve()
+    if d == r or r in d.parents or d in r.parents:
+        raise SystemExit(f"the copy {d} would overlap the tree {r}")
+
+
+def make_copy(dest: Path | None = None, root: Path = ROOT,
+              run=subprocess.run) -> Path:
+    """F255: a disposable copy of the tree for the red proofs.
+
+    A detached `git worktree` of HEAD, with the uncommitted and untracked
+    files copied over it and deleted files removed, then the `.proof_copy`
+    marker. `injection.py` refuses to write in any tree without that marker,
+    so a stopped proof (TaskStop, a closed terminal) can leave a mutated
+    guard only here. The copy is kept after the run for inspection; a
+    stale one is removed and made again at the next run's start."""
+    import shutil
+    dest = Path(dest or copy_path())
+    require_not_a_copy(root, dest)
+
+    def g(*args, check=True):
+        out = run(["git", *args], cwd=root, capture_output=True, text=True)
+        if check and out.returncode != 0:
+            raise SystemExit(f"git {' '.join(args)} failed: "
+                             f"{out.stderr.strip()}")
+        return [ln for ln in out.stdout.splitlines() if ln.strip()]
+
+    if dest.exists():
+        g("worktree", "remove", "--force", str(dest), check=False)
+        if dest.exists():
+            shutil.rmtree(dest)
+    g("worktree", "prune")
+    # The repository's bytes, not a CRLF checkout: with core.autocrlf
+    # true, a worktree's files get CRLF while this tree's are LF, and every
+    # injection target that holds a newline then misses (Sprint 38: seven
+    # proofs failed in the copy only).
+    g("-c", "core.autocrlf=false", "worktree", "add", "--detach", str(dest),
+      "HEAD")
+    changed = g("diff", "--name-only", "--no-renames", "HEAD")
+    changed += g("ls-files", "--others", "--exclude-standard")
+    for rel in sorted(set(changed)):
+        src, dst = root / rel, dest / rel
+        if src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+        elif dst.exists():
+            dst.unlink()                # deleted in the working tree
+    (dest / PROOF_COPY).write_text(
+        "Disposable copy for red proofs (F255). Safe to delete.\n",
+        encoding="utf-8")
+    return dest
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     extra = argv[argv.index("--") + 1:] if "--" in argv else []
@@ -379,9 +454,13 @@ def main(argv=None) -> int:
     print(f"{len(chosen)} {what}", file=sys.stderr)
     if not (args.run or args.tests):
         return 0
+    # F255: proofs run in a disposable copy, the ordinary tests here.
+    where = make_copy() if (args.run and chosen) else ROOT
+    if where != ROOT:
+        print(f"proofs run in the copy {where}", file=sys.stderr)
     rc = 0 if not chosen else subprocess.run(
         [sys.executable, "-m", "pytest", "-m", marker, "-q", "-p",
-         "no:cacheprovider", *extra, *chosen], cwd=ROOT).returncode
+         "no:cacheprovider", *extra, *chosen], cwd=where).returncode
     if args.tests and rc == 0:
         rc = gate_refusals(args.base, changed, extra)
     if args.tests and rc == 0:

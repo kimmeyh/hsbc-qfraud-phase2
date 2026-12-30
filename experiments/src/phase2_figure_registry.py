@@ -492,4 +492,81 @@ REGISTERED: dict[str, dict[str, str]] = {
               "at_high_budget_on_test); recomputed 2026-12-11"
            for f in ("0.532", "0.752")},
     },
+    "F116_ENTANGLE.md": {
+        **{f: "an eight-seed mean of one lane's test AUPRC in "
+              "f116_entangle.json (on, off); recomputed 2026-12-30"
+           for f in ("0.699", "0.662")},
+        **{f: "an eight-seed mean of an F106 lane's test AUPRC in "
+              "f106_dequant.json (lr, gam, ga2m, hgb), quoted from "
+              "F106_DEQUANTIZATION.md; recomputed 2026-12-30"
+           for f in ("0.6619", "0.7039", "0.7054", "0.7193")},
+        "0.0015": "GA2M's mean minus GAM's (0.7054 - 0.7039); recomputed "
+                  "2026-12-30",
+    },
+    "F246_TFM.md": {
+        "2.1": "the timed seed's two lanes in f246_timing.json (6,619.2 + "
+               "1,037.3 s) in hours; recomputed 2026-12-30",
+        "1.9": "the timed seed's seconds in f246_timing.json (seed_s "
+               "6930.4) in hours; recomputed 2026-12-30",
+        "0.1389": "LightGBM's recall at 0.5%, quoted from "
+                  "algorithms/IEEE_LIGHTGBM.md",
+        "0.1377": "the proxy's recall at 0.5%, quoted from "
+                  "algorithms/IEEE_CVQBOOST_PROXY.md",
+    },
+    "F250_EXACT.md": {
+        **{f: "a certified gap of Part A in f250_exact.json (part_a, "
+              "certified_gap), written as a mantissa with its power of "
+              "ten; recomputed 2026-12-30"
+           for f in ("1.9", "6.3", "8.0", "8.2", "8.6", "9.1")},
+    },
+    "F252_TRAINED.md": {
+        **{f: "a seed's last 20-step loss drop (train_loss_every_10[-3] "
+              "minus [-1]) in f252_trained.json, written as a mantissa "
+              "of 1e-4; recomputed 2026-12-30"
+           for f in ("1.6", "2.1", "2.5", "2.9")},
+        **{f: "seconds per step (seconds / steps) over the five seeds in "
+              "f252_trained.json, the lowest and highest; recomputed "
+              "2026-12-30"
+           for f in ("1.3", "1.7")},
+    },
+    "F193_POCKET_REPEAT.md": {
+        "-0.006": "proxy minus XGBoost in-pocket ROC-AUC on telecom_churn "
+                  "target, seeds 52-61, a mean from f193_pocket_repeat.json; "
+                  "recomputed 2026-12-30",
+    },
+    "F256_QCI_NOTE.md": {
+        **{f: "device minus proxy real-rate ROC-AUC over the six seeds in "
+              "f256_device.json and f256_qci_note.json, the mean and the "
+              "largest, written as a mantissa of 1e-6 or 1e-5; recomputed "
+              "2026-12-30"
+           for f in ("3.5", "1.4")},
+        **{f: "union minus XGBoost real-rate AUPRC on reading (a), ten "
+              "seeds, mean and 95% t interval, from f256_qci_note.json; "
+              "recomputed 2026-12-30"
+           for f in ("0.034", "-0.055", "0.124")},
+        "17.7": "f218_device.price(435)'s expected seconds per call; "
+                "recomputed 2026-12-30",
+        **{f: "a ten-seed mean of one lane's stored metric in "
+              "f256_qci_note.json (the means table: note protocol "
+              "accuracy, precision, recall, ROC-AUC; real-rate AUPRC and outcome-"
+              "block recall); recomputed 2026-12-30"
+           for f in ("0.238", "0.260", "0.485", "0.486", "0.497", "0.502",
+                     "0.504", "0.507", "0.509", "0.528", "0.581", "0.612",
+                     "0.619", "0.643", "0.647", "0.665", "0.679", "0.695",
+                     "0.786", "0.806", "0.815", "0.820", "0.823", "0.829",
+                     "0.837", "0.846", "0.866", "0.875",
+                     "0.883", "0.899", "0.902")},
+    },
+    "EXTERNAL_BEST.md": {
+        **{f: "a published figure quoted from its source (Uddin et al. "
+              "2026; Becerra-Suarez et al. 2026; the Prior Labs cookbook; "
+              "the Kaggle first-place write-up), opened 2026-12-29 or "
+              "2026-12-30"
+           for f in ("0.553", "0.8207", "0.9045", "0.9459", "0.9864")},
+        "0.5785": "F174's month-4 LightGBM AUPRC, quoted from "
+                  "algorithms/IEEE_LIGHTGBM.md",
+        **{f: "a DOI prefix, quoted; not a figure"
+           for f in ("10.3389", "10.3390")},
+        "2606.10393": "an arXiv identifier, quoted; not a figure",
+    },
 }

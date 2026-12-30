@@ -1,6 +1,6 @@
 # What We Have Learned About Quantum Advantage for Fraud Detection, in Plain Terms
 
-**Version 1.11**, 2026-12-14 (Sprint 37, card F178). Written for readers
+**Version 1.12**, 2026-12-30 (Sprint 38, card F178). Written for readers
 who know some math, science, computing, machine learning and quantum
 computing, and are expert in none of them.
 
@@ -28,7 +28,9 @@ every fraud dataset we tried, ordinary machine learning models, tuned
 with care, were the best detectors. The best of them were boosted
 [decision trees](#ml-decision-tree), a common method in industry. The
 [quantum-inspired](#qc-quantum-inspired) model came close on some tests.
-It never won a test whose rules were set before the run.
+It never beat our best
+ordinary model on a fraud dataset in a test whose rules were set before
+the run.
 
 The quantum hardware itself worked. We used two machines from the company
 QCi, [Dirac-3](#qc-dirac-3) and [Dirac-3S](#qc-dirac-3s). They solved the
@@ -483,6 +485,32 @@ about the fraud rate.
   not well calibrated, which weakens the estimate. The [ULB](#ds-ulb) estimate,
   0.00016, is not usable
   (`experiments/phase2/results/f114_real_ceiling_lr05.json`).
+- [SIM] **Two ready-made models for tables, which need almost no
+  tuning, did not beat our best ordinary model on [IEEE-CIS](#ds-ieee-cis).** On the
+  test month, over 3 repeats, the better one (TabICL) scored [AUPRC](#acr-auprc)
+  0.491 and the other (TabPFN) 0.332, against 0.5785 for our tuned
+  boosted trees. TabICL came level with the quantum-inspired model
+  (0.4862), but its own repeats differed by more than our margin, so we
+  cannot say which of the two is higher. To be
+  careful, we will also compare any quantum claim on this dataset with
+  TabICL (`docs/phase2/F246_TFM.md`,
+  `experiments/phase2/results/f246_tfm.json`).
+- [SIM] **Under a published study's own way of splitting the data, our
+  ordinary model beat the study's best [IEEE-CIS](#ds-ieee-cis) score, but that split
+  may flatter it.** On Han and Wu's random split, over 8 repeats, our
+  boosted trees scored [AUPRC](#acr-auprc) 0.777 against the study's best of 0.6699,
+  and even our quantum-inspired model scored 0.709. A random split can
+  put payments from the same card on both sides, and our card-history
+  features may then recognize the card. Our score on a later month,
+  0.5785, is the one a bank would see. **Under a
+  second study's split we did not reach its best score**: 0.776 over 10
+  repeats against 0.874. We tried only a few settings for our model, and
+  the best was always the largest one we tried, so a wider search might
+  close some of the gap. On [ULB](#ds-ulb), under that second study's split, our
+  best model (0.859) was not separated from its best score (0.874) (`docs/phase2/EXTERNAL_BEST.md`,
+  `experiments/phase2/results/f253_ieee_hw.json`,
+  `experiments/phase2/results/f253_ieee_uddin.json`,
+  `experiments/phase2/results/f253_ulb_uddin.json`).
 
 ### What outside research says
 
@@ -664,6 +692,38 @@ them (`docs/phase2/DIRAC_UNDERSTANDINGS.md`).
   score. Adding back a feature we had dropped to fit the older device
   changed nothing. This lane is closed on both devices
   (`docs/phase2/F161_B4_DEVICE.md`).
+- [SIM] **We can now prove that our search for the best set of small
+  models was already finding the best answer, so a quantum device has
+  nothing left to improve there.** An exact solver confirmed it on all 6
+  [IEEE-CIS](#ds-ieee-cis) problems. On 10 [ULB](#ds-ulb) problems it also showed a catch:
+  very many sets tie for best, and they do not catch fraud equally
+  well. The exact solver's pick scored [AUPRC](#acr-auprc) 0.473 on new payments, and
+  our ordinary search's pick scored 0.772, although both were equally
+  good answers to the problem as we had set it. The weak point is the
+  goal we give the solver, not the solver (`docs/phase2/F250_EXACT.md`,
+  `experiments/phase2/results/f250_exact.json`).
+- [HW, SIM] **A vendor's report that its quantum-inspired booster ties a
+  standard model on [ULB](#ds-ulb) did not repeat.** QCi's 2024 note gave the
+  same score, 0.87, to its booster on [Dirac-3](#qc-dirac-3) and to XGBoost. With
+  the booster's exact classical copy and 10 repeats, XGBoost scored
+  higher in all 18 comparisons, and XGBoost itself scored 0.976 on the
+  note's measure, far above 0.87. Both
+  of our models scored well above the note's, so its data or its setup
+  may differ from ours, and its tie is not a bar to beat. We also ran one of the
+  boosters on Dirac-3S itself, on 6 of the 10 repeats: it gave the
+  exact copy's answer and was below XGBoost too
+  (`docs/phase2/F256_QCI_NOTE.md`,
+  `experiments/phase2/results/f256_qci_note.json`,
+  `experiments/phase2/results/f256_device.json`).
+- [SIM] **One good run for the quantum-inspired model on customer
+  segments did not hold up over repeats.** An earlier single run had it
+  ahead of XGBoost inside the segment on most datasets. With its exact
+  classical copy, that run's own seed gave 2 wins of 7, and over 10
+  repeats it was never reliably ahead on our main measure and was
+  reliably behind on 4 of 7.
+  On one telecom dataset it led over 20 repeats, but by much less on the
+  second 10 (`docs/phase2/F193_POCKET_REPEAT.md`,
+  `experiments/phase2/results/f193_pocket_repeat.json`).
 
 ### What outside research says
 
@@ -838,6 +898,21 @@ same job as well and as fast. When a classical method can, the step is
   payments, one training step needs depth 5,029 and two need 90,273.
   Our reading is that on a device, depth limits this method after one
   or two steps. The run is exploratory (`docs/phase2/F224_RIEMANNIAN.md`).
+- [SIM] **The links between qubits in our quantum circuit do help it,
+  but only up to what a simple ordinary model already does.** With its
+  [entanglement](#qc-entanglement) switched off and the circuit retrained the same way,
+  its [AUPRC](#acr-auprc) on [ULB](#ds-ulb) fell from 0.699 to 0.662 on average, and it was
+  lower on all 8 repeats. But a classical model that adds up one
+  function per feature ([GAM](#acr-gam)) scores 0.7039, as high as the circuit
+  with its links (`docs/phase2/F116_ENTANGLE.md`,
+  `experiments/phase2/results/f116_entangle.json`).
+- [SIM] **A newer way to train a quantum model, given ten times as many
+  steps, still scored below our circuit, but it had not finished
+  learning.** Over 5 repeats it stopped at the 600-step limit on 4, with
+  its error still falling. Its mean [AUPRC](#acr-auprc) was 0.138, against 0.175 for
+  our circuit, so the question stays open
+  (`docs/phase2/F252_TRAINED.md`,
+  `experiments/phase2/results/f252_trained.json`).
 
 ### What outside research says
 
@@ -1215,6 +1290,20 @@ Each entry says what the work did and what it found or changed. The
 card number (F...) and sprint beside it let a reader find the full
 record.
 
+- **1.12, 2026-12-30**: 6 paid runs on Dirac-3S (264 seconds), runs on
+  a computer and a search of published results. Two ready-made models for tables did not
+  beat our best ordinary model. Under one study's own split, our
+  ordinary model beat that study's best score, with a caveat about the
+  split; under a second study's split it fell well short. A vendor's report of a tie between its quantum-inspired booster
+  and a standard model did not repeat, on a computer or on the device,
+  and neither did one good run on customer segments. The links between qubits help our circuit, but only
+  to the level of a simple classical model. A newer quantum training
+  method had still not finished learning after ten times as many
+  steps. An exact solver proved that our model selection was already
+  at its best answer.
+  (Table models F246, published results F253, vendor note F256,
+  segments F193, qubit links F116, training method F252, exact
+  selection F250; Sprint 38.)
 - **1.11, 2026-12-14**: paid device time: 75 runs on Dirac-3S,
   1,958 metered seconds, each approved first. The device was run on
   five problems from earlier work: the model selection on five
