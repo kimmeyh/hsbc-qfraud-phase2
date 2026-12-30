@@ -1621,3 +1621,71 @@ and its loss still fell at every step.
   estimate: 4 hours.
 - Module `experiments/phase2/src/f252_trained.py`; result
   `experiments/phase2/results/f252_trained.json`.
+
+### P2-A37. 2026-12-30: CVQBoost in the SPECTRA pocket, the FourierWall2 configuration repeated on the proxy (F193)
+
+- **Filed section**: 6, the SPECTRA pocket (F162's question), run for
+  learning under P2-A10
+- **Kind**: new entry
+
+Written before any F193 run (Sprint 38 Task G, #201). Labeled
+exploratory. Zero metered seconds; step 6 (a device run) is not run and
+would need its own Criterion H approval.
+
+**Learning question (P2-A10).** Does the tuned CVQBoost configuration's
+single-run in-pocket lead over XGBoost (EvidenceBasedDB
+`cvqboost-tuned-in-segment-wins-single-run`: ROC 5 of 7, PR-AUC 6 of 7
+valid cells, seed 20260804) repeat on the classical proxy, over seeds,
+against tuned baselines, and with less memorizing? A reliable lead on a
+cell: a pocket where a CVQBoost lane is worth a device run (step 6, its
+own decision). No reliable lead: the single run was seed noise or an
+untuned baseline, and EvidenceBasedDB gets a measured counterpart to
+read from this repository.
+
+**Fixed now (the configuration, CVQBoost_Findings.md section 10).**
+weak_cls_schedule 3, sequential pairs, XGBoost weak learners at their
+library defaults (depth 6, 100 trees) with `n_jobs=1` (faster on 1-3
+features; a learner's fit does not depend on it), lambda = 2 x n_train,
+the simplex QP solved exactly (the proxy; num_samples and
+relaxation_schedule are device settings with no proxy meaning). Leak-free
+features (`target`, `target_real` and `in_pocket` never features, a
+refusal with a red proof); telecom_churn drops `age` as FourierWall2 did.
+All four datasets, both labels: 8 cells.
+
+**The split, inferred.** The Findings record lambda 49,056 (energy),
+51,426 (oilgas), 14,000 (maintenance) and about 4,400 (telecom). At
+2 x n_train these give n_train = 70% of each dataset's rows (35,040,
+36,733, 10,000 and about 3,150), so FourierWall2 trained on 70%. Its
+stratification and its test share are not on record; step 1 uses a
+70/30 split stratified on the cell's label.
+
+**Steps, each with its confirm and refute.**
+1. Seed 20260804, the 70/30 split, proxy against XGBoost at its
+   defaults; in-pocket wins counted over the valid cells (a tie counts
+   as a win, as the Findings counted). Confirms: at least 5 ROC wins and
+   6 PR wins. Refutes or redirects: fewer, so the result depends on the
+   device or on a split not on record.
+2. Seeds 42-51 on the 60/20/20 split (F162's), in-pocket AUPRC
+   (primary) and ROC-AUC, proxy minus XGBoost per cell, exact two-sided
+   Wilcoxon at 0.05 / m, m the number of cells with a two-class pocket
+   on every seed. Confirms: "proxy above" on a cell. Refutes: no cell.
+3. Step 2's rows against XGBoost and HGB tuned on the validation fold by
+   AUPRC (grids of 8 each, in the module), at 0.05 / 2m. Confirms: the
+   lead survives a tuned baseline. Refutes: it was a lead over an
+   untuned model.
+4. telecom_churn `target` on 20 seeds (step 2's ten plus 52-61), proxy
+   minus XGBoost and minus tuned HGB at 0.05 / 2 (F162's suggestion).
+5. Step 2's pools solved at lambda = 20 x n_train. Confirms: a lead that
+   survives less memorizing (the in-pocket train-test AUPRC gap is
+   reported per lane). Refutes: the lead needs the overfit.
+
+Every lane carries an outcome block (0.1%, 0.5%, 5%) on the test rows.
+**Reference, where the rule must not fire**: XGBoost at its defaults
+against itself is not run; instead, step 2's "proxy minus XGBoost" on
+energy_steel `target` and oilgas `target` must agree in sign with F162's
+reliable "proxy below" (which used `dct` learners), or the difference
+from F162 is the weak-learner type and is reported as such.
+**Cap**: P2-A32, the larger of 4 hours and 3 times the 240-minute
+estimate: 12 hours; the run resumes after a stop.
+Module `experiments/phase2/src/f193_pocket_repeat.py`; result
+`experiments/phase2/results/f193_pocket_repeat.json`.
