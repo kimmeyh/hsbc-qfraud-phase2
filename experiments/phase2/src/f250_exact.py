@@ -412,8 +412,10 @@ def main(argv=None) -> int:
     doc[f"{mode}_seconds"] = round(time.perf_counter() - t0, 1)
     doc["complete"] = "part_a" in doc and "part_b" in doc
     provenance.write_result(OUT, doc, __file__, sorted(set(seeds)), rid)
-    print("complete" if doc["complete"] else f"{mode} done; the other part "
-          "has not run", flush=True)
+    if doc["complete"]:
+        print("complete", flush=True)
+    else:
+        print(f"{mode} done; the other part has not run", flush=True)
     return 0
 
 
