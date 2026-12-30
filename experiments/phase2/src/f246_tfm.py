@@ -48,6 +48,15 @@ PRED = ROOT / "experiments" / "phase2" / "predictions" / "f246_tfm"
 MODELS = ("tabicl", "tabpfn_v2")
 CONTEXTS = (2_000, 5_000)
 KS = (50, 100)
+# P2-A35's supplement (2026-12-30, before any run): TabPFN v2 predicted
+# 2,000 rows in 548 s on CPU at a 3,000-row context, so every month-4 row
+# would take about 6.5 hours per seed. It runs at its defaults with one
+# fixed context and k, on a stratified 10,000-row month-4 sample (AUPRC
+# weighted back to the whole month), seeds 42-44 only.
+PLAN = {"tabicl": {"contexts": CONTEXTS, "ks": KS, "test_rows": None,
+                   "max_seeds": None},
+        "tabpfn_v2": {"contexts": (2_000,), "ks": (50,), "test_rows": 10_000,
+                      "max_seeds": 3}}
 VAL_ROWS = 10_000              # stratified month-3 rows for the choice
 MI_ROWS = 50_000
 SEEDS = tuple(range(42, 52))
@@ -160,24 +169,61 @@ def seed_run(seed: int, d: dict, models=MODELS) -> dict:
     vrows = f166.stratified_rows(V["yev"], VAL_ROWS, seed)
     out = {"seed": seed, "features_ranked": cols_all, "lanes": {}}
     for name in models:
+        if name not in PLAN:
+            continue
+        plan = PLAN[name]
+        if plan["max_seeds"] is not None and \
+                SEEDS.index(seed) >= plan["max_seeds"]:
+            continue
         tried = []
-        for size in CONTEXTS:
-            for k in KS:
+        for size in plan["contexts"]:
+            for k in plan["ks"]:
+                if len(plan["contexts"]) * len(plan["ks"]) == 1:
+                    tried.append({"context": size, "k": k, "seconds": 0.0,
+                                  "val_auprc": None})
+                    continue
                 p, s, _ = fit_score(name, seed, V, cols_all[:k], size, vrows)
                 tried.append({"context": size, "k": k, "seconds": s,
                               "val_auprc": float(average_precision_score(
                                   V["yev"][vrows], p))})
-        i = f166.choose(tried)
+        i = f166.choose(tried) if tried[0]["val_auprc"] is not None else 0
         c = tried[i]
-        p_te, s, w = fit_score(name, seed, T, cols_all[:c["k"]], c["context"])
+        rows = test_sample(T["yev"], plan["test_rows"], seed)
+        p_te, s, w = fit_score(name, seed, T, cols_all[:c["k"]], c["context"],
+                               rows)
+        y_te = T["yev"] if rows is None else T["yev"][rows]
+        wt = sample_weights(T["yev"], rows)
         out["lanes"][name] = {
             "tried": tried, "chosen": c, "test_seconds": s, **w,
-            "test_auprc": float(average_precision_score(T["yev"], p_te)),
-            "outcome": orec.record(f"f246_{name}", seed, T["yev"], p_te,
+            "test_rows": "all" if rows is None else int(len(rows)),
+            "test_auprc": float(average_precision_score(y_te, p_te,
+                                                        sample_weight=wt)),
+            "outcome": orec.record(f"f246_{name}", seed, y_te, p_te,
                                    pred_dir=PRED)}
         print(f"  s{seed} {name} test auprc "
               f"{out['lanes'][name]['test_auprc']:.4f} ({c}) {s} s", flush=True)
     return out
+
+
+def test_sample(y: np.ndarray, size, seed: int):
+    """None (every row) or a stratified sample of `size` month-4 rows."""
+    if size is None or size >= len(y):
+        return None
+    import f166_ulb_algorithms as f166
+    return np.sort(f166.stratified_rows(y, size, seed))
+
+
+def sample_weights(y: np.ndarray, rows):
+    """Inverse sampling weights per class, so a stratified sample's AUPRC
+    estimates the whole month's (None when every row is scored)."""
+    if rows is None:
+        return None
+    w = np.empty(len(rows))
+    ys = y[rows]
+    for c in (0, 1):
+        n_all, n_s = int((y == c).sum()), int((ys == c).sum())
+        w[ys == c] = n_all / n_s if n_s else 0.0
+    return w
 
 
 def choose_seeds(seed_s: float) -> list[int]:
@@ -223,7 +269,13 @@ def timed() -> None:
     build_s = time.perf_counter() - t0
     t1 = time.perf_counter()
     r = seed_run(42, d)
-    seed_s = time.perf_counter() - t1
+    # The seed count is set by TabICL's time per seed plus TabPFN's
+    # spread over the ten (it runs on three seeds only).
+    lane_s = {k: sum(t["seconds"] for t in v["tried"]) + v["test_seconds"]
+              for k, v in r["lanes"].items()}
+    seed_s = lane_s.get("tabicl", 0.0) + 0.3 * lane_s.get("tabpfn_v2", 0.0)
+    r["lane_seconds"] = lane_s
+    _ = t1
     doc = {"card": "F246", "sprint": 38, "evidence_tag": "SIM",
            "metered_seconds": 0, "exploratory": True,
            "attribution": "Built with PriorLabs-TabPFN",

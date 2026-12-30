@@ -1556,3 +1556,16 @@ On synthetic data of this shape, TabICL fitted a 10,000-row context in
 - Outcome blocks at 0.1%, 0.5% and 5% on every month-4 row.
 - Module `experiments/phase2/src/f246_tfm.py`; results
   `experiments/phase2/results/f246_timing.json` and `f246_tfm.json`.
+
+**Supplement to P2-A35, 2026-12-30, before any F246 run.** A second
+timing on synthetic data (3,000-row context, 50 features, the machine
+loaded by other runs): TabPFN v2 at its defaults fitted in 35 s and
+predicted 2,000 rows in 548 s; TabICL fitted in 5 s and predicted 2,000
+rows in 39 s. Scoring every month-4 row with TabPFN v2 would take about
+6.5 hours per seed. So TabPFN v2 runs at its defaults with one fixed
+setting (a 2,000-row context, k = 50; no month-3 choice), on a stratified
+10,000-row sample of month 4 whose AUPRC is weighted back to the whole
+month (each class weighted by its count over its sampled count), on
+seeds 42-44 only; its outcome blocks are on the sample and say so.
+TabICL runs as fixed above. The seed count comes from TabICL's time per
+seed plus 0.3 of TabPFN's.

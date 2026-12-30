@@ -44,6 +44,20 @@ def test_the_seed_count_follows_the_cap():
     assert len(m.choose_seeds(m.CAP_S)) == m.MIN_SEEDS
 
 
+def test_a_sample_is_weighted_back_to_the_month():
+    y = np.array([1] * 100 + [0] * 9900)
+    rows = m.test_sample(y, 1000, 42)
+    w = m.sample_weights(y, rows)
+    assert abs(w[y[rows] == 1].sum() - 100) < 1e-9
+    assert abs(w[y[rows] == 0].sum() - 9900) < 1e-9
+    assert m.test_sample(y, None, 42) is None and m.sample_weights(y, None) is None
+
+
+def test_tabpfn_runs_on_three_seeds_and_one_setting():
+    p = m.PLAN["tabpfn_v2"]
+    assert p["max_seeds"] == 3 and len(p["contexts"]) * len(p["ks"]) == 1
+
+
 def test_reaching_a_reference_uses_the_margin():
     row = {"lanes": {"tabicl": {"test_auprc": 0.4815, "outcome": {
         "at_budget_on_test": {"recall": 0.2}}}}}
