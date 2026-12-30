@@ -487,3 +487,22 @@ def test_the_proof_copy_can_fail():
                     lambda: run_pytest(
                         f"{THIS}::test_no_copy_overlaps_its_tree", ROOT),
                     "a copy over its own tree")
+
+
+def test_a_copy_of_a_folder_that_is_not_a_repository_is_refused(tmp_path):
+    import pytest
+    plain = tmp_path / "plain"
+    plain.mkdir()
+    with pytest.raises(SystemExit, match="git worktree prune failed"):
+        sp.make_copy(tmp_path / "copy", root=plain)
+
+
+def test_the_run_refusals_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('        if check and out.returncode != 0:',
+             '        if False:',
+             'test_a_copy_of_a_folder_that_is_not_a_repository_is_refused')):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the refusal removed")

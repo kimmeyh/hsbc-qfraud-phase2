@@ -121,3 +121,68 @@ def test_the_rules_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)
+
+
+def test_a_seed_without_exactly_one_stored_problem_is_refused(
+        tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "SAMPLES", tmp_path)
+    with pytest.raises(RuntimeError, match="found 0"):
+        m.ulb_problem(42)
+    for k in "ab":
+        np.savez(tmp_path / f"f204_ulb_42_{k}.npz", np.eye(2), np.ones(2))
+    with pytest.raises(RuntimeError, match="found 2"):
+        m.ulb_problem(42)
+
+
+def _refit(monkeypatch, J, C):
+    import f157_device_lanes as dl
+    monkeypatch.setattr(dl, "fit_unit", lambda ds, seed: {
+        "problem": {"J": J, "C": C},
+        "tests": {"test": (np.array([0, 1]), None)}})
+
+
+@pytest.mark.parametrize("J, C", [
+    pytest.param(np.eye(3), np.ones(2), id="shape"),
+    pytest.param(np.eye(2) + 1e-9, np.ones(2), id="J"),
+    pytest.param(np.eye(2), np.ones(2) + 1e-9, id="C")])
+def test_a_refit_that_is_not_the_stored_problem_is_refused(monkeypatch, J, C):
+    _refit(monkeypatch, J, C)
+    with pytest.raises(RuntimeError, match="not F204's stored problem"):
+        m.ulb_test_matrix(42, np.eye(2), np.ones(2))
+
+
+def test_a_refit_with_no_test_row_matrix_is_refused(monkeypatch):
+    _refit(monkeypatch, np.eye(2), np.ones(2))
+    with pytest.raises(RuntimeError, match="no test-row learner matrix"):
+        m.ulb_test_matrix(42, np.eye(2), np.ones(2))
+
+
+def test_an_unknown_mode_is_refused():
+    with pytest.raises(SystemExit, match="mode required"):
+        m.main(["other"])
+
+
+def test_the_run_refusals_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('    if len(files) != 1:',
+             '    if False:',
+             'test_a_seed_without_exactly_one_stored_problem_is_refused'),
+            ('if P["J"].shape != J.shape or not (',
+             'if not (',
+             'test_a_refit_that_is_not_the_stored_problem_is_refused[shape]'),
+            ('np.allclose(P["J"], J, rtol=0, atol=1e-12)',
+             'True',
+             'test_a_refit_that_is_not_the_stored_problem_is_refused[J]'),
+            ('np.allclose(P["C"], C, rtol=0, atol=1e-12)',
+             'True',
+             'test_a_refit_that_is_not_the_stored_problem_is_refused[C]'),
+            ('    if not Hte:',
+             '    if False:',
+             'test_a_refit_with_no_test_row_matrix_is_refused'),
+            ('        raise SystemExit("mode required: part_a | part_b | ties")',
+             '        return 0',
+             'test_an_unknown_mode_is_refused')):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the refusal removed")

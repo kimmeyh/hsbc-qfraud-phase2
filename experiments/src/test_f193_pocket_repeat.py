@@ -67,3 +67,44 @@ def test_the_rules_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)
+
+
+def test_an_unknown_split_is_refused():
+    import pandas as pd
+    df = pd.DataFrame({"a": [1, 2], "target": [0, 1], "target_real": [0, 1]})
+    with pytest.raises(ValueError, match="50_50"):
+        m.split(df, "target", 42, "50_50")
+
+
+def test_a_run_over_the_cap_stops(tmp_path, monkeypatch):
+    import provenance
+    monkeypatch.setattr(m, "OUT", tmp_path / "f193_x.json")
+    monkeypatch.setattr(m, "CAP_S", -1)
+    monkeypatch.setattr(m, "run_cell", lambda name, label, seed, kind: {
+        "cell": name, "label": label, "seed": seed, "split": kind})
+    monkeypatch.setattr(m, "analyze", lambda doc: {"step1": {}})
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    with pytest.raises(RuntimeError, match="over the -1 s cap"):
+        m.run()
+
+
+def test_an_unknown_mode_is_refused():
+    with pytest.raises(SystemExit, match="mode required"):
+        m.main(["other"])
+
+
+def test_the_run_refusals_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('        raise ValueError(kind)',
+             '        pass',
+             'test_an_unknown_split_is_refused'),
+            ('        if time.perf_counter() - t0 > CAP_S:',
+             '        if False:',
+             'test_a_run_over_the_cap_stops'),
+            ('        raise SystemExit("mode required: run | analyze")',
+             '        pass',
+             'test_an_unknown_mode_is_refused')):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the refusal removed")

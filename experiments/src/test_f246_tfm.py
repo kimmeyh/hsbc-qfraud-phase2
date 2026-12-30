@@ -127,3 +127,27 @@ def test_the_rules_can_fail():
         lambda: run_pytest(
             f"{THIS}::test_the_context_takes_frauds_up_to_half", ROOT),
         "a context of frauds only")
+
+
+def test_an_unknown_model_is_refused():
+    with pytest.raises(ValueError, match="unknown model other"):
+        m.make("other", 42)
+
+
+def test_an_unknown_mode_is_refused():
+    with pytest.raises(SystemExit, match="mode required"):
+        m.main(["other"])
+
+
+def test_the_run_refusals_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('    raise ValueError(f"unknown model {name}")',
+             '    pass',
+             'test_an_unknown_model_is_refused'),
+            ('        raise SystemExit("mode required: time | run | analyze | reanalyze")',
+             '        pass',
+             'test_an_unknown_mode_is_refused')):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the refusal removed")

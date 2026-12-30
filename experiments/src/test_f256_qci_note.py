@@ -75,3 +75,34 @@ def test_the_rules_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)
+
+
+def test_a_run_over_the_cap_stops(tmp_path, monkeypatch):
+    import provenance
+    monkeypatch.setattr(m, "OUT", tmp_path / "f256_x.json")
+    monkeypatch.setattr(m, "CAP_S", -1)
+    monkeypatch.setattr(m, "load", lambda: None)
+    monkeypatch.setattr(m, "run_seed", lambda df, seed: [{"seed": seed}])
+    monkeypatch.setattr(m, "analyze", lambda rows: {})
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+    with pytest.raises(RuntimeError, match="over the -1 s cap"):
+        m.run()
+
+
+def test_an_unknown_mode_is_refused():
+    with pytest.raises(SystemExit, match="mode required"):
+        m.main(["other"])
+
+
+def test_the_run_refusals_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('        if time.perf_counter() - t0 > CAP_S:',
+             '        if False:',
+             'test_a_run_over_the_cap_stops'),
+            ('        raise SystemExit("mode required: run | analyze")',
+             '        pass',
+             'test_an_unknown_mode_is_refused')):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the refusal removed")

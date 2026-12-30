@@ -137,3 +137,56 @@ def test_the_rules_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)
+
+
+def test_a_fold_left_with_no_features_is_refused(monkeypatch):
+    import ieee_controls
+    import ieee_features
+    import ieee_harness
+    import pandas as pd
+
+    class Pipe:
+        def fit_transform(self, X):
+            return X
+        transform = fit_transform
+    monkeypatch.setattr(ieee_features, "IEEEFeaturePipeline", Pipe)
+    monkeypatch.setattr(ieee_features, "add_day", lambda X: X["a"])
+    monkeypatch.setattr(ieee_harness, "numeric", lambda X: X)
+    monkeypatch.setattr(ieee_controls, "apply_item4_controls",
+                        lambda *a, **k: {"features": []})
+    df = pd.DataFrame({"a": [1.0, 2.0, 3.0, 4.0], "isFraud": [0, 1, 0, 1]})
+    with pytest.raises(RuntimeError, match="removed every feature"):
+        m.ieee_fold(df, [0, 1], [2, 3], "test")
+
+
+@pytest.mark.parametrize("argv", [
+    pytest.param(["run"], id="missing"),
+    pytest.param(["run", "other"], id="unknown")])
+def test_a_missing_or_unknown_protocol_is_refused(argv):
+    with pytest.raises(SystemExit, match="protocol required"):
+        m.main(argv)
+
+
+def test_an_unknown_mode_is_refused():
+    with pytest.raises(SystemExit, match="mode required"):
+        m.main(["other"])
+
+
+def test_the_run_refusals_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('    if not keep:',
+             '    if False:',
+             'test_a_fold_left_with_no_features_is_refused'),
+            ('if len(args) < 2 or args[1] not in PROTOCOLS:',
+             'if args[1] not in PROTOCOLS:',
+             'test_a_missing_or_unknown_protocol_is_refused[missing]'),
+            ('if len(args) < 2 or args[1] not in PROTOCOLS:',
+             'if len(args) < 2:',
+             'test_a_missing_or_unknown_protocol_is_refused[unknown]'),
+            ('        raise SystemExit("mode required: reference | run | analyze | finalize")',
+             '        pass',
+             'test_an_unknown_mode_is_refused')):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the refusal removed")

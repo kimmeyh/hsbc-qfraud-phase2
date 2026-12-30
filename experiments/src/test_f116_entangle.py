@@ -103,3 +103,74 @@ def test_the_rules_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)
+
+
+def _stub_run(tmp_path, monkeypatch, stored: float):
+    """One seed, everything but the refusals replaced."""
+    import data
+    import outcome_record
+    import provenance
+    d = {"Ptr": None, "Pte": None, "ytr": np.array([0, 1]),
+         "yte": np.array([0, 1, 0, 1])}
+    flat = [float(v) for v in g.Params(0.5, 43).flat()]
+    monkeypatch.setattr(m, "OUT", tmp_path / "f116_x.json")
+    monkeypatch.setattr(m, "SEEDS", (43,))
+    monkeypatch.setattr(data, "load_ulb", lambda: None)
+    monkeypatch.setattr(g, "prepare", lambda df, seed: d)
+    monkeypatch.setattr(g, "predict", lambda p, P: np.array([.1, .9, .2, .8]))
+    monkeypatch.setattr(m, "stored_on", lambda seed: {
+        "params_flat": flat, "lanes": {"circuit": {"auprc": stored}}})
+    monkeypatch.setattr(m, "train", lambda *a, **k: (g.Params(0.5, 43), []))
+    monkeypatch.setattr(m, "require_off", lambda p: None)
+    monkeypatch.setattr(m, "gap_interval", lambda *a: {})
+    monkeypatch.setattr(m, "suite", lambda *a: {})
+    monkeypatch.setattr(outcome_record, "record", lambda *a, **k: {})
+    monkeypatch.setattr(provenance, "write_result", lambda *a, **k: {})
+
+
+def test_a_rescored_circuit_that_differs_from_f106_is_refused(
+        tmp_path, monkeypatch):
+    _stub_run(tmp_path, monkeypatch, stored=0.5)
+    with pytest.raises(RuntimeError, match="ON rescored differs"):
+        m.run(True)
+
+
+def test_a_run_over_the_cap_stops(tmp_path, monkeypatch):
+    _stub_run(tmp_path, monkeypatch, stored=1.0)
+    monkeypatch.setattr(m, "CAP_S", -1)
+    with pytest.raises(RuntimeError, match="over the -1 s cap"):
+        m.run(True)
+
+
+def test_sampled_counts_outside_the_bound_are_refused(monkeypatch):
+    import data
+    import f244_suite as f244
+    import f245_optimizer as f245
+    monkeypatch.setattr(data, "load_ulb", lambda: None)
+    monkeypatch.setattr(g, "prepare", lambda df, seed: {
+        "Pte": np.zeros((3, g.N_QUBITS))})
+    monkeypatch.setattr(f245, "to_qiskit", lambda n, gates: None)
+    monkeypatch.setattr(f244, "exact_state", lambda sim, prob: prob["state"])
+    monkeypatch.setattr(f244, "aer_counts", lambda *a: {"counts": {}})
+    monkeypatch.setattr(f244, "probabilities_from_counts", lambda *a: None)
+    monkeypatch.setattr(f244, "within_sampling", lambda *a: {"within": False})
+    p = g.Params(0.5, 42)
+    with pytest.raises(RuntimeError, match="aer outside the sampling bound"):
+        m.suite(p, p, True)
+
+
+def test_the_run_refusals_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('        if not chk["within"]:',
+             '        if False:',
+             'test_sampled_counts_outside_the_bound_are_refused'),
+            ('        if abs(lanes["on"]["test_auprc"] - lanes["on"]["f106_stored_auprc"]) > 1e-9:',
+             '        if False:',
+             'test_a_rescored_circuit_that_differs_from_f106_is_refused'),
+            ('        if time.perf_counter() - t0 > CAP_S:',
+             '        if False:',
+             'test_a_run_over_the_cap_stops')):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the refusal removed")

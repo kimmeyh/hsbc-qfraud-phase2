@@ -76,3 +76,20 @@ def test_the_rules_can_fail():
         assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
                         lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
                         label)
+
+
+def test_a_grid_with_no_descending_step_is_refused(monkeypatch):
+    monkeypatch.setattr(f224, "train", lambda *a: (None, [0.5, 0.6]))
+    with pytest.raises(RuntimeError, match="no allowed step size"):
+        m.choose_step(None, None, (0.3, 0.1))
+
+
+def test_the_run_refusals_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    for old, new, node in (
+            ('    raise RuntimeError("no allowed step size lowers the loss")',
+             '    return grid[0]',
+             'test_a_grid_with_no_descending_step_is_refused')):
+        assert_can_fail([Mutation(SRC, old, new, expect_occurrences=1)],
+                        lambda node=node: run_pytest(f"{THIS}::{node}", ROOT),
+                        f"{node}: the refusal removed")
